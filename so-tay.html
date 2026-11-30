@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>html{-webkit-text-size-adjust:100%}body{margin:0}[hidden]{display:none!important}img{max-width:100%}
+.cta.alt{background:transparent;color:var(--accent);border:1px solid var(--accent)}</style>
+<title>Sổ tay Kinh tế lượng</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;1,400&family=Lexend:wght@500;600;700&family=Roboto+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: study handbook — sticky chapter index on the left, long-form chapters on the right; index becomes a scrolling strip on phones */
+:root {
+  --bg: #eef2f6;
+  --paper: #ffffff;
+  --ink: #142030;
+  --muted: #5a6779;
+  --line: #d7dee8;
+  --accent: #0e5e6f;
+  --accent-soft: #e2f0f2;
+  --mark: #b9700f;
+  --mark-soft: #fbf0df;
+  --good: #1b8752;
+  --bad: #c2412f;
+  --font-display: "Lexend", "Be Vietnam Pro", system-ui, sans-serif;
+  --font-body: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Roboto Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d141b; --paper: #151e28; --ink: #e5eaf0; --muted: #98a4b3; --line: #2a3644;
+    --accent: #5cc0cf; --accent-soft: #15323a; --mark: #f0b052; --mark-soft: #352a17;
+    --good: #4cc48a; --bad: #f07a69; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d141b; --paper: #151e28; --ink: #e5eaf0; --muted: #98a4b3; --line: #2a3644;
+  --accent: #5cc0cf; --accent-soft: #15323a; --mark: #f0b052; --mark-soft: #352a17;
+  --good: #4cc48a; --bad: #f07a69; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--bg); color: var(--ink); font: 16px/1.7 var(--font-body); }
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.wrap {
+  max-width: 1120px; margin: 0 auto;
+  padding-block: 28px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 24px;
+}
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 28px; }
+.eyebrow { font: 500 12px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+h1 { font: 700 clamp(28px, 4.4vw, 38px)/1.12 var(--font-display); margin: 8px 0 8px; letter-spacing: -.01em; text-wrap: balance; }
+.sub { margin: 0; color: var(--muted); max-width: 62ch; }
+.cta {
+  display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+  background: var(--accent); color: var(--paper); font-weight: 500;
+  padding: 10px 18px; border-radius: 10px;
+}
+
+.layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 28px; align-items: start; }
+.toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 16px); display: grid; gap: 2px; }
+.toc b { font: 600 12px/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 0 10px 10px; }
+.toc a { display: grid; grid-template-columns: 30px 1fr; gap: 4px; padding: 6px 10px; border-radius: 8px; color: var(--ink); text-decoration: none; font-size: 14px; line-height: 1.4; }
+.toc a span { font: 500 12px/1.6 var(--font-mono); color: var(--muted); }
+.toc a:hover { background: var(--paper); }
+@media (max-width: 860px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .toc { position: static; display: flex; overflow-x: auto; gap: 6px; padding-bottom: 6px; }
+  .toc b { display: none; }
+  .toc a { display: inline-flex; white-space: nowrap; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; }
+  .toc a span { margin-right: 6px; }
+}
+
+article { display: grid; gap: 22px; min-width: 0; }
+section {
+  background: var(--paper); border: 1px solid var(--line); border-radius: 16px;
+  padding: clamp(18px, 3.5vw, 34px); min-width: 0; scroll-margin-top: 16px;
+  display: grid; gap: 14px;
+}
+.sec-no { font: 500 12px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+h2 { font: 600 clamp(21px, 2.6vw, 26px)/1.25 var(--font-display); margin: 0; text-wrap: balance; }
+h3 { font: 600 17px/1.35 var(--font-display); margin: 10px 0 0; }
+p { margin: 0; max-width: 72ch; }
+ul, ol { margin: 0; padding-left: 22px; display: grid; gap: 4px; max-width: 72ch; }
+.lead { color: var(--muted); }
+
+.math { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+.flabel { font-weight: 600; margin-bottom: -10px; }
+.box { border-radius: 12px; padding: 14px 18px; display: grid; gap: 8px; min-width: 0; }
+.box > b:first-child { font: 600 13px/1 var(--font-mono); letter-spacing: .05em; text-transform: uppercase; }
+.recog { background: var(--accent-soft); }
+.recog > b:first-child { color: var(--accent); }
+.trap { background: var(--mark-soft); }
+.trap > b:first-child { color: var(--mark); }
+.example { border: 1px dashed var(--line); }
+.example > b:first-child { color: var(--muted); }
+.example .ans { border-top: 1px solid var(--line); padding-top: 8px; }
+
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; line-height: 1.5; }
+th, td { text-align: left; padding: 9px 12px; border-top: 1px solid var(--line); vertical-align: top; }
+thead th { border-top: none; background: var(--bg); font-weight: 600; font-size: 13px; color: var(--muted); }
+td code, .mono { font: 13px var(--font-mono); }
+.zone { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-radius: 10px; overflow: hidden; border: 1px solid var(--line); font-size: 13px; text-align: center; }
+.zone div { padding: 10px 6px; display: grid; gap: 2px; }
+.zone div + div { border-left: 1px solid var(--line); }
+.zone small { font: 12px var(--font-mono); color: var(--muted); }
+.zone .z-yes { background: var(--accent-soft); }
+.zone .z-no { background: var(--mark-soft); }
+@media (max-width: 560px) { .zone { grid-template-columns: minmax(0, 1fr); } .zone div + div { border-left: none; border-top: 1px solid var(--line); } }
+.foot { font-size: 13px; color: var(--muted); }
+mjx-container { max-width: 100%; }
+mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
+
+/* Bản in: nền trắng, bỏ mục lục và nút, mỗi chuyên đề sang trang mới */
+@page { size: A4; margin: 15mm 14mm 16mm; }
+@media print {
+  :root:root:root {
+    --bg: #fff; --paper: #fff; --ink: #111; --muted: #444; --line: #c9ced6;
+    --accent: #0e5e6f; --accent-soft: #eaf3f4; --mark: #8a520a; --mark-soft: #fbf3e6;
+    color-scheme: light;
+  }
+  body { font-size: 10.5pt; line-height: 1.55; background: #fff; }
+  .wrap { padding: 0; max-width: none; gap: 10px; }
+  .toc, .cta { display: none !important; }
+  .layout { display: block; }
+  article { display: block; }
+  section { border: none; border-radius: 0; padding: 0; margin: 0 0 6mm; }
+  section + section { break-before: page; }
+  h1 { font-size: 22pt; }
+  h2 { font-size: 15pt; break-after: avoid; }
+  h3 { font-size: 12pt; break-after: avoid; }
+  .box, .tbl, .math, .zone, tr, li { break-inside: avoid; }
+  .tbl, .math { overflow: visible; }
+  a { color: inherit; text-decoration: none; }
+  html { scroll-behavior: auto; }
+}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div class="eyebrow">Tóm tắt lý thuyết · nhận dạng đề · ví dụ có lời giải</div>
+      <h1>Sổ tay Kinh tế lượng</h1>
+      <p class="sub">Toàn bộ mô hình hồi quy gói trong 9 chuyên đề: mỗi phần có công thức cần nhớ, dấu hiệu nhận ra dạng bài, các bước trình bày và một ví dụ giải sẵn.</p>
+    </div>
+    <a class="cta" href="luyen-de.html">Luyện 430 câu trắc nghiệm →</a>
+    <a class="cta alt" href="so-tay-kinh-te-luong.pdf" download>Tải bản PDF để in</a>
+  </header>
+
+  <div class="layout">
+    <nav class="toc" aria-label="Mục lục">
+      <b>Mục lục</b>
+      <a href="#quy-trinh"><span>00</span>Khung 5 bước kiểm định</a>
+      <a href="#cd1"><span>01</span>Tổng thể và mẫu</a>
+      <a href="#cd2"><span>02</span>Đọc bảng Eviews</a>
+      <a href="#cd3"><span>03</span>Ý nghĩa hệ số</a>
+      <a href="#cd4"><span>04</span>Ước lượng, kiểm định β</a>
+      <a href="#cd5"><span>05</span>Kiểm định mô hình</a>
+      <a href="#cd6"><span>06</span>Phương sai sai số</a>
+      <a href="#cd7"><span>07</span>Khuyết tật mô hình</a>
+      <a href="#cd8"><span>08</span>Phân phối chuẩn</a>
+      <a href="#cd9"><span>09</span>Đề xuất mô hình</a>
+      <a href="#sbt"><span>✎</span>Bài tập SBT theo dạng</a>
+      <a href="#tra-nhanh"><span>★</span>Bảng tra nhanh</a>
+    </nav>
+
+    <article>
+<!-- ========== 00 ========== -->
+<section id="quy-trinh">
+  <div class="sec-no">Dùng cho mọi bài kiểm định</div>
+  <h2>Khung 5 bước kiểm định</h2>
+  <p>Gần như mọi câu "có ý kiến cho rằng…", "kết quả này cho kết luận gì…" đều trình bày theo cùng một khung. Thuộc khung này là đã có nửa số điểm.</p>
+  <ol>
+    <li><b>Cặp giả thuyết.</b> \(H_0\) luôn chứa dấu bằng (\(=, \le, \ge\)); điều cần chứng minh đặt ở \(H_1\) (\(\ne, \gt, \lt\)).</li>
+    <li><b>Tiêu chuẩn kiểm định</b> và phân phối của nó: T, F hoặc \(\chi^2\), kèm bậc tự do.</li>
+    <li><b>Miền bác bỏ</b> \(W_\alpha\): hai phía dùng \(\alpha/2\); một phía dùng \(\alpha\); F và \(\chi^2\) trong kiểm định khuyết tật luôn là phía phải.</li>
+    <li><b>Tính giá trị quan sát và tra bảng</b>, ghi rõ \(n, k, \alpha\).</li>
+    <li><b>Kết luận</b>: thuộc \(W_\alpha\) thì bác bỏ \(H_0\); không thuộc thì "chưa đủ cơ sở bác bỏ \(H_0\)". Kết luận bằng lời của bài toán, có đơn vị.</li>
+  </ol>
+  <div class="box trap"><b>Hay sai</b>
+    <ul>
+      <li>k là số hệ số <i>kể cả hệ số chặn</i>, không phải số biến độc lập.</li>
+      <li>Dùng p-value thì so sánh trực tiếp: Prob \(\lt \alpha\) ⇒ bác bỏ \(H_0\). Prob trong bảng Eviews là của kiểm định hai phía.</li>
+      <li>Không viết "chấp nhận \(H_0\)" một cách chắc chắn; viết "chưa đủ cơ sở bác bỏ".</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ========== 01 ========== -->
+<section id="cd1">
+  <div class="sec-no">Chuyên đề 01</div>
+  <h2>Tổng thể và mẫu</h2>
+  <p><b>Tổng thể</b> là toàn bộ đối tượng cần nghiên cứu, tham số \(\beta_j\) chưa biết. <b>Mẫu</b> là phần quan sát được, dùng để ước lượng: \(\hat\beta_j\) là ước lượng của \(\beta_j\). Hồi quy đo xem giá trị <i>trung bình</i> của Y thay đổi thế nào khi X thay đổi.</p>
+  <div class="tbl"><table>
+    <thead><tr><th></th><th>Tổng thể</th><th>Mẫu</th></tr></thead>
+    <tbody>
+      <tr><th>Hàm hồi quy</th><td>PRF: \(E(Y \mid X_i) = \beta_1 + \beta_2 X_i\)</td><td>SRF: \(\hat Y_i = \hat\beta_1 + \hat\beta_2 X_i\)</td></tr>
+      <tr><th>Mô hình hồi quy</th><td>PRM: \(Y_i = \beta_1 + \beta_2 X_i + u_i\)</td><td>SRM: \(Y_i = \hat\beta_1 + \hat\beta_2 X_i + e_i\)</td></tr>
+      <tr><th>Sai lệch</th><td>\(u_i\): sai số ngẫu nhiên</td><td>\(e_i = Y_i - \hat Y_i\): phần dư</td></tr>
+    </tbody>
+  </table></div>
+  <div class="box recog"><b>Mẹo nhớ</b>
+    <p>Có dấu mũ (\(\hat\beta, \hat Y\)) là <b>mẫu</b>. Có số hạng sai lệch ở cuối (\(u_i\) hoặc \(e_i\)) là <b>mô hình</b>; không có là <b>hàm</b>. Không bao giờ viết \(\hat Y\) cùng với \(e_i\), hay \(E(Y \mid X)\) cùng với \(u_i\).</p>
+  </div>
+</section>
+
+<!-- ========== 02 ========== -->
+<section id="cd2">
+  <div class="sec-no">Chuyên đề 02</div>
+  <h2>Đọc bảng Eviews và các công thức cơ bản</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Ô trong Eviews</th><th>Ký hiệu</th><th>Ý nghĩa</th></tr></thead>
+    <tbody>
+      <tr><td>Included observations</td><td>\(n\)</td><td>Số quan sát</td></tr>
+      <tr><td>Coefficient · Std. Error · t-Statistic · Prob.</td><td>\(\hat\beta_j,\ se(\hat\beta_j),\ t_{qs},\ p\)</td><td>Hệ số, sai số chuẩn, t quan sát của \(H_0: \beta_j = 0\), p-value</td></tr>
+      <tr><td>R-squared · Adjusted R-squared</td><td>\(R^2,\ \bar R^2\)</td><td>Tỷ lệ biến động của Y được các biến độc lập giải thích</td></tr>
+      <tr><td>S.E. of regression</td><td>\(\hat\sigma\)</td><td>Độ lệch chuẩn của sai số (bình phương lên mới là phương sai \(\hat\sigma^2\))</td></tr>
+      <tr><td>Sum squared resid</td><td>RSS</td><td>Tổng bình phương phần dư</td></tr>
+      <tr><td>Mean · S.D. dependent var</td><td>\(\bar Y,\ SD(Y)\)</td><td>Trung bình và độ lệch chuẩn của Y</td></tr>
+      <tr><td>F-statistic · Prob(F-statistic)</td><td>\(F_{qs}\)</td><td>Kiểm định sự phù hợp của mô hình</td></tr>
+      <tr><td>Durbin-Watson stat</td><td>\(d\)</td><td>Kiểm định tự tương quan bậc 1</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Công thức điền ô trống</h3>
+  <div class="math">\[\hat\beta_j = se(\hat\beta_j)\cdot t_{qs} \qquad TSS = ESS + RSS \qquad RSS = (n-k)\,\hat\sigma^2 \qquad TSS = (n-1)\,SD^2(Y)\]</div>
+  <div class="math">\[R^2 = 1 - \frac{RSS}{TSS} \qquad \bar R^2 = 1 - (1 - R^2)\frac{n-1}{n-k} = 1 - \frac{\hat\sigma^2}{SD^2(Y)} \qquad F = \frac{R^2/(k-1)}{(1-R^2)/(n-k)}\]</div>
+  <p>Hồi quy đơn (\(k = 2\)) thì \(F_{qs} = t_{qs}^2\) của hệ số góc. Đếm k: \(Y = \beta_1 + \beta_2X_2 + \beta_3X_3 + \beta_4D + \beta_5 X_2 D + u\) có \(k = 5\).</p>
+  <p>Phương sai của hệ số: \(Var(\hat\beta_j) = se^2(\hat\beta_j)\). Ba tổng bình phương: TSS là toàn bộ biến động của Y quanh giá trị trung bình; ESS là phần các biến độc lập giải thích được; RSS là phần còn lại nằm trong phần dư.</p>
+  <div class="box example"><b>Ví dụ</b>
+    <p>Bảng Eviews có \(n = 40\), 2 biến độc lập, S.E. of regression = 1.2, S.D. dependent var = 2.0. Tính RSS, TSS, ESS, \(R^2\), \(\bar R^2\), F.</p>
+    <div class="ans">
+      <p>\(k = 3\). \(RSS = 37 \times 1.2^2 = 53.28\); \(TSS = 39 \times 2^2 = 156\); \(ESS = 102.72\).</p>
+      <p>\(R^2 = 1 - 53.28/156 = 0.6585\); \(\bar R^2 = 1 - 1.44/4 = 0.64\); \(F = \dfrac{0.6585 \times 37}{0.3415 \times 2} = 35.67\).</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 03 ========== -->
+<section id="cd3">
+  <div class="sec-no">Chuyên đề 03</div>
+  <h2>Ý nghĩa kinh tế của hệ số hồi quy</h2>
+  <p>Luôn nói theo khuôn: "Khi <i>biến độc lập</i> tăng 1 …, các yếu tố khác không đổi, thì <i>biến phụ thuộc</i> trung bình tăng/giảm …". Đơn vị phụ thuộc vào dạng hàm: chỗ nào là "tuyến tính" thì nói đơn vị, chỗ nào có "log" thì nói %.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Dạng mô hình</th><th>X tăng</th><th>Y thay đổi trung bình</th></tr></thead>
+    <tbody>
+      <tr><td>Tuyến tính: \(Y = \beta_1 + \beta_j X_j\)</td><td>1 đơn vị</td><td>\(\beta_j\) đơn vị</td></tr>
+      <tr><td>Log–log: \(\ln Y = \beta_1 + \beta_j \ln X_j\)</td><td>1%</td><td>\(\beta_j\)% (hệ số co giãn)</td></tr>
+      <tr><td>Log–lin: \(\ln Y = \beta_1 + \beta_j X_j\)</td><td>1 đơn vị</td><td>\(100\beta_j\)%</td></tr>
+      <tr><td>Lin–log: \(Y = \beta_1 + \beta_j \ln X_j\)</td><td>1%</td><td>\(\beta_j/100\) đơn vị</td></tr>
+    </tbody>
+  </table></div>
+  <p>Hệ số chặn \(\beta_1\) chỉ có ý nghĩa kinh tế khi "mọi biến độc lập bằng 0" là tình huống có thật. Trong mô hình log–log thường bỏ qua.</p>
+
+  <h3>Biến giả D (0/1)</h3>
+  <p>Hệ số của D là <b>chênh lệch trung bình</b> giữa nhóm D = 1 và nhóm cơ sở D = 0, khi các biến khác như nhau. Nếu Y ở dạng log thì chênh lệch là \(100\beta_j\)%. Biến giả không bao giờ nằm trong log hay bình phương. Biến định tính có m nhóm dùng \(m - 1\) biến giả.</p>
+
+  <h3>Biến tương tác X·D</h3>
+  <div class="math">\[Y = \beta_1 + \beta_2 X + \beta_3 D + \beta_4 X D + u \;\Rightarrow\; \begin{cases} D = 0:\ Y = \beta_1 + \beta_2 X \\ D = 1:\ Y = (\beta_1 + \beta_3) + (\beta_2 + \beta_4) X \end{cases}\]</div>
+  <p>\(\beta_4\) là chênh lệch <i>tác động của X</i> giữa hai nhóm. Ví dụ \(\beta_2 = 5\), \(\beta_4 = -1\): X tăng 1 thì nhóm D = 1 tăng 4, nhóm D = 0 tăng 5, nên nhóm D = 1 "tăng ít hơn 1 đơn vị". Đổi dấu \(\beta_2, \beta_4\) sẽ ra các trường hợp tăng nhiều hơn, giảm nhiều hơn, giảm ít hơn.</p>
+  <div class="box recog"><b>Câu hỏi "có phù hợp lý thuyết kinh tế không?"</b>
+    <p>So dấu của \(\hat\beta_j\) với dấu kỳ vọng. Ví dụ: giá tăng thì cầu giảm nên kỳ vọng hệ số của giá âm; quảng cáo tăng thì doanh thu tăng nên kỳ vọng dương.</p>
+  </div>
+</section>
+
+<!-- ========== 04 ========== -->
+<section id="cd4">
+  <div class="sec-no">Chuyên đề 04</div>
+  <h2>Ước lượng và kiểm định hệ số hồi quy</h2>
+  <p>Đây là chuyên đề dài nhất và ra thi nhiều nhất. Bước đầu tiên luôn là xác định dạng hàm để quy đổi: tuyến tính và log–log dùng \(\beta_j\); log–lin dùng \(100\beta_j\); lin–log dùng \(\beta_j/100\). X thay đổi a đơn vị (hoặc a%) thì nhân thêm a.</p>
+
+  <h3>Ước lượng khoảng cho một hệ số</h3>
+  <p class="flabel">Hai phía</p>
+  <div class="math">\[\hat\beta_j - se(\hat\beta_j)\,t_{\alpha/2}^{(n-k)} \le \beta_j \le \hat\beta_j + se(\hat\beta_j)\,t_{\alpha/2}^{(n-k)}\]</div>
+  <p class="flabel">Bên trái (chặn trên)</p>
+  <div class="math">\[\beta_j \le \hat\beta_j + se(\hat\beta_j)\,t_{\alpha}^{(n-k)}\]</div>
+  <p class="flabel">Bên phải (chặn dưới)</p>
+  <div class="math">\[\beta_j \ge \hat\beta_j - se(\hat\beta_j)\,t_{\alpha}^{(n-k)}\]</div>
+  <div class="tbl"><table>
+    <thead><tr><th>Câu hỏi</th><th>\(\hat\beta_j \gt 0\) (Y tăng)</th><th>\(\hat\beta_j \lt 0\) (Y giảm)</th></tr></thead>
+    <tbody>
+      <tr><td>Thay đổi <b>tối đa</b></td><td>Chặn trên: \(\beta_j \le \dots\)</td><td>Chặn dưới: \(\beta_j \ge \dots\) (giảm nhiều nhất)</td></tr>
+      <tr><td>Thay đổi <b>tối thiểu</b></td><td>Chặn dưới: \(\beta_j \ge \dots\)</td><td>Chặn trên: \(\beta_j \le \dots\)</td></tr>
+      <tr><td>Biến động <b>trong khoảng</b></td><td colspan="2">Khoảng hai phía, dùng \(t_{\alpha/2}\)</td></tr>
+    </tbody>
+  </table></div>
+  <p>Với biến giả, câu hỏi "Y của nhóm D = 1 cao hơn (thấp hơn) nhóm D = 0 tối đa, tối thiểu hay trong khoảng nào" dùng đúng các công thức trên cho hệ số của D. Nếu Y ở dạng log thì nhân kết quả với 100 để ra %.</p>
+  <div class="box example"><b>Ví dụ · một hệ số</b>
+    <p>\(\widehat{\ln Y} = 1.3 + 0.045X\), \(se = 0.012\), \(n = 28\), \(k = 3\), \(\alpha = 5\%\). Khi X tăng 2 đơn vị thì Y tăng <b>tối đa</b> bao nhiêu %?</p>
+    <div class="ans"><p>Dạng log–lin, \(\hat\beta \gt 0\), hỏi tối đa nên dùng chặn trên: \(\beta \le 0.045 + 0.012 \times t_{0.05}^{(25)} = 0.045 + 0.012 \times 1.708 = 0.0655\). Đổi sang %: X tăng 2 thì Y tăng tối đa \(2 \times 100 \times 0.0655 \approx 13.1\%\).</p></div>
+  </div>
+
+  <h3>Ước lượng tổ hợp hai hệ số</h3>
+  <p>Khi \(X_j\) thay đổi a và \(X_k\) thay đổi b cùng lúc: cùng chiều thì đặt dấu +, ngược chiều thì đặt dấu −. Hiệp phương sai lấy từ ma trận hiệp phương sai đề cho.</p>
+  <div class="math">\[se(a\hat\beta_j + b\hat\beta_k) = \sqrt{a^2 se^2(\hat\beta_j) + b^2 se^2(\hat\beta_k) + 2ab\,\mathrm{cov}(\hat\beta_j, \hat\beta_k)}\]</div>
+  <div class="box example"><b>Ví dụ · hai hệ số</b>
+    <p>\(\hat\beta_2 = 2.5\), \(\hat\beta_3 = -1.2\), \(se(\hat\beta_2) = 0.4\), \(se(\hat\beta_3) = 0.3\), \(\mathrm{cov} = -0.05\), \(n = 30\), \(k = 3\). Khi \(X_2\) tăng 2 và \(X_3\) tăng 1 thì Y biến động trong khoảng nào (95%)?</p>
+    <div class="ans">
+      <p>Ước lượng điểm: \(2(2.5) + 1(-1.2) = 3.8\).</p>
+      <p>\(se = \sqrt{4(0.16) + 1(0.09) + 2 \cdot 2 \cdot 1 \cdot (-0.05)} = \sqrt{0.53} = 0.728\); \(t_{0.025}^{(27)} = 2.052\).</p>
+      <p>Khoảng: \(3.8 \pm 0.728 \times 2.052\), tức Y tăng từ 2.306 đến 5.294 đơn vị.</p>
+    </div>
+  </div>
+
+  <h3>Kiểm định hệ số</h3>
+  <div class="math">\[T = \frac{\hat\beta_j - \beta_j^*}{se(\hat\beta_j)} \sim T(n-k) \qquad T = \frac{(a\hat\beta_j + b\hat\beta_k) - c}{se(a\hat\beta_j + b\hat\beta_k)} \sim T(n-k)\]</div>
+  <div class="tbl"><table>
+    <thead><tr><th>Cặp giả thuyết</th><th>Miền bác bỏ</th></tr></thead>
+    <tbody>
+      <tr><td>\(H_0: \beta_j \le \beta^*;\ H_1: \beta_j \gt \beta^*\)</td><td>\(t_{qs} \gt t_{\alpha}^{(n-k)}\)</td></tr>
+      <tr><td>\(H_0: \beta_j \ge \beta^*;\ H_1: \beta_j \lt \beta^*\)</td><td>\(t_{qs} \lt -t_{\alpha}^{(n-k)}\)</td></tr>
+      <tr><td>\(H_0: \beta_j = \beta^*;\ H_1: \beta_j \ne \beta^*\)</td><td>\(|t_{qs}| \gt t_{\alpha/2}^{(n-k)}\)</td></tr>
+    </tbody>
+  </table></div>
+  <p>Cụm từ trong đề quyết định dấu của giả thuyết. Xem bảng đầy đủ ở <a href="#tra-nhanh">Bảng tra nhanh</a>. Một số dạng đặc biệt:</p>
+  <ul>
+    <li><b>Hàng hóa</b> (\(Q_A = \beta_1 + \beta_2 P_A + \beta_3 P_B + \beta_4 TN\)): B thay thế cho A khi \(\beta_3 \gt 0\), bổ sung khi \(\beta_3 \lt 0\); A thông thường khi \(\beta_4 \gt 0\), thứ cấp khi \(\beta_4 \lt 0\).</li>
+    <li><b>Hiệu suất theo quy mô</b> (Cobb–Douglas \(\ln Q = \beta_1 + \beta_2 \ln K + \beta_3 \ln L\)): \(\beta_2 + \beta_3 = 1\) không đổi, \(\gt 1\) tăng, \(\lt 1\) giảm. Đây là kiểm định tổ hợp với \(a = b = 1,\ c = 1\).</li>
+    <li><b>Co giãn</b> (log–log): \(\beta_j = 0\) không co giãn; \(|\beta_j| \gt 1\) co giãn nhiều; \(=1\) co giãn đơn vị; \(\lt 1\) co giãn ít.</li>
+  </ul>
+</section>
+
+<!-- ========== 05 ========== -->
+<section id="cd5">
+  <div class="sec-no">Chuyên đề 05</div>
+  <h2>Kiểm định mô hình: phù hợp, thu hẹp, mở rộng</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Dạng</th><th>Nhận ra khi</th><th>Thống kê</th></tr></thead>
+    <tbody>
+      <tr><td><b>Sự phù hợp</b><br>\(H_0: R^2 = 0\)</td><td>"Mô hình có phù hợp không?", hoặc ý kiến "tất cả các biến độc lập đều không ảnh hưởng"</td><td>\(F = \dfrac{R^2/(k-1)}{(1-R^2)/(n-k)} \sim F(k-1,\ n-k)\)</td></tr>
+      <tr><td><b>Thu hẹp</b> (bỏ m biến)<br>\(H_0\): các hệ số bị bỏ đều = 0</td><td>Đề cho thêm một mô hình <i>ít biến hơn</i> mô hình gốc</td><td>\(F = \dfrac{(RSS_B - RSS)/m}{RSS/(n-k)} = \dfrac{(R^2 - R_B^2)/m}{(1 - R^2)/(n-k)}\)<br>\(\sim F(m,\ n-k)\), k của mô hình gốc</td></tr>
+      <tr><td><b>Mở rộng</b> (thêm m biến)<br>\(H_0\): các hệ số thêm vào đều = 0</td><td>Đề cho thêm một mô hình <i>nhiều biến hơn</i></td><td>\(F = \dfrac{(RSS - RSS_L)/m}{RSS_L/(n-k_L)} \sim F(m,\ n-k_L)\), \(k_L\) của mô hình lớn</td></tr>
+    </tbody>
+  </table></div>
+  <p>Mẹo: dù thu hẹp hay mở rộng, mẫu số luôn lấy từ <b>mô hình lớn</b>. Dạng dùng \(R^2\) chỉ đúng khi hai mô hình có cùng biến phụ thuộc. Bác bỏ \(H_0\) nghĩa là các biến đang xét có ý nghĩa, nên giữ lại (thu hẹp) hoặc nên thêm vào (mở rộng).</p>
+  <div class="box example"><b>Ví dụ · thu hẹp</b>
+    <p>\(n = 30\). Mô hình gốc có 4 biến độc lập, \(R^2 = 0.82\). Bỏ \(X_4, X_5\) thì \(R_B^2 = 0.76\). Có nên bỏ hai biến này không (\(\alpha = 5\%\))?</p>
+    <div class="ans"><p>\(F = \dfrac{(0.82 - 0.76)/2}{0.18/25} = 4.167 \gt F_{0.05}^{(2,25)} = 3.385\). Bác bỏ \(H_0: \beta_4 = \beta_5 = 0\), nên <b>không</b> bỏ \(X_4, X_5\).</p></div>
+  </div>
+</section>
+
+<!-- ========== 06 ========== -->
+<section id="cd6">
+  <div class="sec-no">Chuyên đề 06</div>
+  <h2>Phương sai sai số ngẫu nhiên \(\sigma^2\)</h2>
+  <p>Đề hỏi giá trị hoặc khoảng ("tối đa là bao nhiêu", "biến động trong khoảng nào") thì <b>ước lượng</b>. Đề đưa ra một con số cụ thể ("có thể bằng 40 không") thì <b>kiểm định</b>. Quy ước: \(\chi^2_\alpha(n-k)\) là giá trị có diện tích bên phải bằng \(\alpha\).</p>
+  <p class="flabel">Tối đa</p>
+  <div class="math">\[\sigma^2 \le \frac{(n-k)\hat\sigma^2}{\chi^2_{1-\alpha}(n-k)}\]</div>
+  <p class="flabel">Tối thiểu</p>
+  <div class="math">\[\sigma^2 \ge \frac{(n-k)\hat\sigma^2}{\chi^2_{\alpha}(n-k)}\]</div>
+  <p class="flabel">Hai phía</p>
+  <div class="math">\[\frac{(n-k)\hat\sigma^2}{\chi^2_{\alpha/2}(n-k)} \le \sigma^2 \le \frac{(n-k)\hat\sigma^2}{\chi^2_{1-\alpha/2}(n-k)}\]</div>
+  <p>Tử số chính là RSS. Nếu đề không cho RSS thì tính \(RSS = (1 - R^2)\,TSS\) hoặc \(\hat\sigma^2 = (1 - \bar R^2)\,SD^2(Y)\).</p>
+  <p><b>Kiểm định</b> \(H_0: \sigma^2 = \sigma_0^2\) (hoặc \(\le, \ge\)): \(\chi^2 = \dfrac{(n-k)\hat\sigma^2}{\sigma_0^2} \sim \chi^2(n-k)\). Bác bỏ khi \(\chi^2 \gt \chi^2_\alpha\) (H₁: lớn hơn), \(\chi^2 \lt \chi^2_{1-\alpha}\) (H₁: nhỏ hơn), hoặc nằm ngoài \([\chi^2_{1-\alpha/2},\ \chi^2_{\alpha/2}]\) (H₁: khác).</p>
+  <div class="box example"><b>Ví dụ</b>
+    <p>\(n = 25\), \(k = 3\), \(RSS = 44\). Với \(\alpha = 5\%\), \(\sigma^2\) tối đa là bao nhiêu?</p>
+    <div class="ans"><p>\(\sigma^2 \le 44 / \chi^2_{0.95}(22) = 44 / 12.338 = 3.566\). (Khoảng hai phía 95%: từ \(44/36.781 = 1.196\) đến \(44/10.982 = 4.007\).)</p></div>
+  </div>
+  <div class="box trap"><b>Hay sai</b><p>Chặn <i>trên</i> dùng giá trị \(\chi^2\) <i>nhỏ</i> (\(\chi^2_{1-\alpha}\)) vì nó nằm ở mẫu số. Đảo ngược là sai cả bài.</p></div>
+</section>
+
+<!-- ========== 07 ========== -->
+<section id="cd7">
+  <div class="sec-no">Chuyên đề 07</div>
+  <h2>Các khuyết tật của mô hình</h2>
+  <p>Cả bốn khuyết tật đều được phát hiện bằng một <b>hồi quy phụ</b>. Nhìn vào dạng hồi quy phụ đề cho là biết đang kiểm định gì. Trừ khi đề cho t của một hệ số, các kiểm định ở đây đều dùng F hoặc \(\chi^2\) phía phải, với \(k_1\) là số hệ số của hồi quy phụ.</p>
+  <div class="math">\[F = \frac{R_1^2/(k_1-1)}{(1-R_1^2)/(n-k_1)} \sim F(k_1-1,\ n-k_1) \qquad \chi^2 = nR_1^2 \sim \chi^2(k_1-1)\]</div>
+
+  <h3>7.1 Đa cộng tuyến</h3>
+  <p><b>Bản chất:</b> các biến độc lập có quan hệ tuyến tính với nhau. <b>Hậu quả:</b> OLS vẫn BLUE nhưng phương sai lớn, t nhỏ, dấu hệ số có thể sai, ước lượng nhạy với số liệu. Đa cộng tuyến hoàn hảo thì không ước lượng được.</p>
+  <ul>
+    <li><b>Hồi quy phụ:</b> hồi quy một biến độc lập theo các biến độc lập còn lại, ví dụ \(X_2 = \alpha_1 + \alpha_2 X_3 + \alpha_3 D + v\). Kiểm định F với \(H_0: R_1^2 = 0\); bác bỏ nghĩa là có đa cộng tuyến.</li>
+    <li><b>VIF</b> \(= 1/(1 - R_j^2)\); lớn hơn 10 là nghiêm trọng.</li>
+    <li><b>Độ đo Theil:</b> hồi quy Y lần lượt bỏ từng biến \(X_j\) để được \(R_{-j}^2\). Khi đó \(m = R^2 - \sum_j (R^2 - R_{-j}^2)\). m ≈ 0 thì không có đa cộng tuyến; m ≈ \(R^2\) thì gần như hoàn hảo; ở giữa thì có.</li>
+  </ul>
+  <div class="box example"><b>Ví dụ · Theil</b>
+    <p>\(R^2 = 0.80\) (Y theo \(X_2, X_3\)). Y chỉ theo \(X_3\): \(R^2 = 0.60\). Y chỉ theo \(X_2\): \(R^2 = 0.55\).</p>
+    <div class="ans"><p>\(m = 0.80 - [(0.80 - 0.60) + (0.80 - 0.55)] = 0.35\). m khác 0 rõ rệt nên mô hình có đa cộng tuyến.</p></div>
+  </div>
+  <p><b>Khắc phục:</b> bỏ bớt biến (cẩn thận bỏ sót biến), tăng cỡ mẫu, dùng thông tin tiên nghiệm, lấy sai phân.</p>
+
+  <h3>7.2 Phương sai sai số thay đổi</h3>
+  <p><b>Bản chất:</b> \(Var(u_i) = \sigma_i^2\) khác nhau theo quan sát. <b>Hậu quả:</b> OLS không chệch nhưng không hiệu quả; se thông thường sai nên t, F không đáng tin.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Phương pháp</th><th>Hồi quy phụ</th><th>Kiểm định</th></tr></thead>
+    <tbody>
+      <tr><td>White (có tích chéo)</td><td>\(e^2\) theo \(X_2, X_3, X_2^2, X_3^2, X_2X_3\)</td><td>F hoặc \(nR_1^2 \sim \chi^2(5)\); không tích chéo thì \(\chi^2(4)\)</td></tr>
+      <tr><td>Dựa trên biến phụ thuộc</td><td>\(e^2 = \alpha_1 + \alpha_2 \hat Y^2 + v\)</td><td>\(k_1 = 2\): F(1, n−2), \(nR_1^2 \sim \chi^2(1)\), hoặc t của \(\alpha_2\)</td></tr>
+      <tr><td>Park</td><td>\(\ln e^2\) theo \(\ln X_j\)</td><td>F (hoặc t nếu chỉ có một biến)</td></tr>
+      <tr><td>Glejser</td><td>\(|e|\) theo \(X_j\)</td><td>F (hoặc t nếu chỉ có một biến)</td></tr>
+    </tbody>
+  </table></div>
+  <p>\(H_0\): phương sai sai số không đổi. <b>Khắc phục:</b> sai số chuẩn vững White; WLS: nếu \(\sigma_i^2 = \sigma^2 X_i\) thì chia hai vế cho \(\sqrt{X_i}\), nếu \(\sigma_i^2 = \sigma^2 X_i^2\) thì chia cho \(X_i\); hoặc lấy log biến.</p>
+
+  <h3>7.3 Tự tương quan</h3>
+  <p><b>Durbin–Watson</b> (chỉ bậc 1): \(d = \dfrac{\sum_{t=2}^{n}(e_t - e_{t-1})^2}{\sum e_t^2} \approx 2(1 - \hat\rho)\). Tra \(d_L, d_U\) theo \(n\) và \(k' = k - 1\).</p>
+  <div class="zone" role="img" aria-label="Năm vùng của thống kê Durbin–Watson">
+    <div class="z-yes"><b>TTQ dương</b><small>0 → d_L</small></div>
+    <div class="z-no"><b>Không kết luận</b><small>d_L → d_U</small></div>
+    <div><b>Không có TTQ</b><small>d_U → 4−d_U</small></div>
+    <div class="z-no"><b>Không kết luận</b><small>4−d_U → 4−d_L</small></div>
+    <div class="z-yes"><b>TTQ âm</b><small>4−d_L → 4</small></div>
+  </div>
+  <p>DW chỉ dùng khi mô hình có hệ số chặn và vế phải không có \(Y_{t-1}\).</p>
+  <p><b>Breusch–Godfrey</b> (bậc p): hồi quy \(e_t\) theo các biến độc lập gốc và \(e_{t-1}, \dots, e_{t-p}\), được \(R_1^2\). \(H_0\): không có tự tương quan bậc p.</p>
+  <div class="math">\[\chi^2 = (n-p)R_1^2 \sim \chi^2(p) \qquad F = \frac{(R_1^2 - R_2^2)/p}{(1 - R_1^2)/(n-k-p)} \sim F(p,\ n-k-p)\]</div>
+  <p>Giáo trình dùng \((n-p)R_1^2\); Eviews in ra "Obs*R-squared" kèm Prob. Chi-Square(p). Đọc bảng thì chỉ cần so Prob với α. <b>Hậu quả</b> giống phương sai thay đổi; với tự tương quan dương, se thường bị ước lượng thấp nên t bị phóng đại. <b>Khắc phục:</b> phương trình sai phân tổng quát \(Y_t - \rho Y_{t-1} = \beta_1(1-\rho) + \beta_2(X_t - \rho X_{t-1}) + \varepsilon_t\), với \(\hat\rho \approx 1 - d/2\).</p>
+
+  <h3>7.4 Bỏ sót biến (dạng hàm sai)</h3>
+  <p><b>Hậu quả:</b> bỏ sót biến thích hợp có tương quan với biến trong mô hình thì ước lượng bị <b>chệch và không vững</b>. Ngược lại, thừa biến chỉ làm mất hiệu quả. \(H_0\): mô hình không bỏ sót biến.</p>
+  <ul>
+    <li><b>Ramsey RESET:</b> hồi quy Y theo các X gốc cộng thêm \(\hat Y^2, \dots, \hat Y^p\) (thêm \(p - 1\) biến), được \(R_1^2\).
+      \[F = \frac{(R_1^2 - R^2)/(p-1)}{(1 - R_1^2)/(n-k-p+1)} \sim F(p-1,\ n-k-p+1)\]</li>
+    <li><b>Nhân tử Lagrange:</b> hồi quy <i>phần dư</i> e theo các X gốc và \(\hat Y^2, \dots, \hat Y^p\). \(\chi^2 = nR_1^2 \sim \chi^2(p-1)\).</li>
+  </ul>
+</section>
+
+<!-- ========== 08 ========== -->
+<section id="cd8">
+  <div class="sec-no">Chuyên đề 08</div>
+  <h2>Kiểm định phân phối chuẩn của sai số</h2>
+  <p>Đề cho hệ số bất đối xứng S (skewness) và hệ số nhọn K (kurtosis) của phần dư thì dùng Jarque–Bera. \(H_0\): sai số có phân phối chuẩn.</p>
+  <div class="math">\[JB = n\left[\frac{S^2}{6} + \frac{(K - 3)^2}{24}\right] \sim \chi^2(2) \qquad W_\alpha = \{JB \gt \chi^2_\alpha(2)\}\]</div>
+  <div class="box example"><b>Ví dụ</b>
+    <p>\(n = 20\), \(S = -0.4\), \(K = 2.6\), \(\alpha = 5\%\).</p>
+    <div class="ans"><p>\(JB = 20\left[\dfrac{0.16}{6} + \dfrac{0.16}{24}\right] = 0.667 \lt 5.991\). Chưa bác bỏ \(H_0\): sai số có phân phối chuẩn.</p></div>
+  </div>
+  <p>Phân phối chuẩn chỉ cần để t, F chính xác khi mẫu nhỏ. Khi n lớn, t và F vẫn dùng được gần đúng.</p>
+</section>
+
+<!-- ========== 09 ========== -->
+<section id="cd9">
+  <div class="sec-no">Chuyên đề 09</div>
+  <h2>Đề xuất mô hình</h2>
+  <p>Mọi câu đề xuất đều trình bày ba bước: (1) ký hiệu, tên gọi và đơn vị của từng biến; (2) viết mô hình; (3) dấu kỳ vọng của từng hệ số, kèm lý do kinh tế.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Yêu cầu của đề</th><th>Mô hình đề xuất</th></tr></thead>
+    <tbody>
+      <tr><td>Cho sẵn các nhân tố</td><td>Tuyến tính theo các nhân tố đó, ghi dấu kỳ vọng</td></tr>
+      <tr><td>Y cận biên theo X <b>không đổi</b></td><td>Tuyến tính: \(Y = \beta_1 + \beta_2 X + u\)</td></tr>
+      <tr><td>Y cận biên theo X <b>giảm dần</b></td><td>Thêm \(X^2\): \(Y = \beta_1 + \beta_2 X + \beta_3 X^2 + u\), kỳ vọng \(\beta_2 \gt 0,\ \beta_3 \lt 0\)</td></tr>
+      <tr><td>Hệ số co giãn <b>không đổi</b></td><td>Log–log: \(\ln Y = \beta_1 + \beta_2 \ln X_2 + \beta_3 \ln X_3 + u\)</td></tr>
+      <tr><td>Hai nhóm/thời kỳ có Y khác nhau</td><td>Thêm biến giả D, kiểm định t cho hệ số của D</td></tr>
+      <tr><td>Thêm nhân tố mới</td><td>Mở rộng mô hình, kiểm định F mở rộng (chuyên đề 05)</td></tr>
+      <tr><td>Tác động của X khác nhau giữa hai nhóm</td><td>Thêm biến tương tác \(X \cdot D\) (hoặc \(\ln X \cdot D\))</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Chứng minh hệ số co giãn không đổi trong log–log</h3>
+  <p>Từ \(\ln Y = \beta_1 + \beta_2 \ln X_2 + \beta_3 \ln X_3 + u\) suy ra \(Y = e^{\beta_1} X_2^{\beta_2} X_3^{\beta_3} e^{u}\). Do đó</p>
+  <div class="math">\[E_{X_2}^{Y} = \frac{\partial Y}{\partial X_2}\cdot\frac{X_2}{Y} = \frac{\beta_2 e^{\beta_1} X_2^{\beta_2 - 1} X_3^{\beta_3} e^{u} \cdot X_2}{e^{\beta_1} X_2^{\beta_2} X_3^{\beta_3} e^{u}} = \beta_2\]</div>
+  <p>Đây là hằng số, không phụ thuộc X. Tương tự \(E_{X_3}^{Y} = \beta_3\).</p>
+</section>
+
+<!-- ========== Bài tập SBT ========== -->
+<section id="sbt">
+  <div class="sec-no">Luyện tự luận</div>
+  <h2>Bài tập sách bài tập theo từng dạng</h2>
+  <p>Hai tài liệu ôn tập đều giải mẫu các bài dưới đây trong sách bài tập (SBT). Học xong lý thuyết một dạng thì tự làm bài tương ứng trước, sau đó mới so với lời giải.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Dạng bài</th><th>Bài trong SBT (ý)</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#cd2">02</a> · Tính RSS, TSS, ESS, \(R^2\)</td><td>2.1 (3) · 2.4 (2, 4) · 3.1 (7)</td></tr>
+      <tr><td><a href="#cd3">03</a> · Viết hàm hồi quy, ý nghĩa hệ số</td><td>2.1 (1) tuyến tính · 2.2 (1) log–lin · 3.6 (1) log–log · 4.1 (1) biến giả · 4.2 (1) tương tác</td></tr>
+      <tr><td><a href="#cd4">04</a> · Ước lượng một hệ số</td><td>2.1 (2, 4) · 2.3 (3)</td></tr>
+      <tr><td><a href="#cd4">04</a> · Ước lượng tổ hợp hai hệ số</td><td>3.3 (3) · 3.4 (4)</td></tr>
+      <tr><td><a href="#cd4">04</a> · Kiểm định một hệ số</td><td>2.1 (7) · 2.2 (6) · 2.3 (6, 7) · 2.4 (5) · 2.5 (5) · 3.3 (7) · 3.6 (4, 5) · 3.7 (3) · 3.8 (2)</td></tr>
+      <tr><td><a href="#cd4">04</a> · Kiểm định với biến giả, biến tương tác</td><td>4.1 (8) · 4.4 (2) · 4.6 (3, 4)</td></tr>
+      <tr><td><a href="#cd4">04</a> · Kiểm định tổ hợp hai hệ số</td><td>3.1 (3) · 3.2 (6) · 3.3 (8) · 3.5 (8) · 3.6 (6)</td></tr>
+      <tr><td><a href="#cd5">05</a> · Phù hợp / thu hẹp / mở rộng</td><td>Phù hợp: 2.3 (8), 3.3 (5) · Thu hẹp: 4.5 (4) · Mở rộng: 3.1 (11)</td></tr>
+      <tr><td><a href="#cd6">06</a> · Phương sai sai số \(\sigma^2\)</td><td>Ước lượng: 2.1 (5), 2.2 (5), 2.4 (7) · Kiểm định: 2.3 (4), 3.1 (6)</td></tr>
+      <tr><td><a href="#cd7">07</a> · Đa cộng tuyến</td><td>Hồi quy phụ: 5.1 (2), 5.2 (2) · Theil: 5.1 (1), 5.2 (3)</td></tr>
+      <tr><td><a href="#cd7">07</a> · Phương sai sai số thay đổi</td><td>White: 6.1 (1), 6.2 (1) · Biến phụ thuộc: 6.1 (2), 6.2 (2) · Park: 6.3 (1), 6.4 (2) · Glejser: 6.3 (2), 6.4 (3)</td></tr>
+      <tr><td><a href="#cd7">07</a> · Tự tương quan</td><td>Durbin–Watson: 7.1 (1), 7.3 (1) · Breusch–Godfrey: 7.1 (2), 7.2 (2)</td></tr>
+      <tr><td><a href="#cd7">07</a> · Bỏ sót biến</td><td>Ramsey: 8.1 (2), 8.3 (2) · Lagrange: 8.1 (1), 8.3 (3)</td></tr>
+      <tr><td><a href="#cd8">08</a> · Jarque–Bera</td><td>8.1 (3)</td></tr>
+      <tr><td><a href="#cd9">09</a> · Đề xuất mô hình</td><td>Các câu tự luận trong đề thi (SBT không có bài riêng)</td></tr>
+    </tbody>
+  </table></div>
+  <div class="box recog"><b>Gợi ý lịch ôn</b>
+    <ul>
+      <li>Đi theo thứ tự chuyên đề 02 → 09; chuyên đề 04 và 07 nhiều dạng nhất nên dành gấp đôi thời gian.</li>
+      <li>Mỗi dạng: đọc khung lý thuyết ở trên, làm 1–2 bài SBT, rồi làm câu trắc nghiệm cùng chủ đề trên <a href="luyen-de.html">trang luyện đề</a>.</li>
+      <li>Trước ngày thi: xem lại <a href="#tra-nhanh">Bảng tra nhanh</a> và làm lại các câu ở mục "Câu làm sai".</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ========== Bảng tra nhanh ========== -->
+<section id="tra-nhanh">
+  <div class="sec-no">Ôn trước giờ thi</div>
+  <h2>Bảng tra nhanh</h2>
+  <h3>Cụm từ trong đề → cặp giả thuyết</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Đề nói</th><th>H₁ (điều cần chứng minh)</th><th>Đề nói</th><th>H₁</th></tr></thead>
+    <tbody>
+      <tr><td>có ảnh hưởng, có ý nghĩa thống kê, thay đổi, có co giãn</td><td>\(\beta_j \ne 0\)</td><td>tích cực, tăng, hàng thay thế, hàng thông thường</td><td>\(\beta_j \gt 0\)</td></tr>
+      <tr><td>tiêu cực, giảm, hàng bổ sung, hàng thứ cấp</td><td>\(\beta_j \lt 0\)</td><td>co giãn nhiều / ít</td><td>\(\beta_j \gt 1\) / \(\beta_j \lt 1\)</td></tr>
+      <tr><td>hiệu suất tăng / giảm theo quy mô</td><td>\(\beta_2 + \beta_3 \gt 1\) / \(\lt 1\)</td><td>hiệu suất thay đổi theo quy mô</td><td>\(\beta_2 + \beta_3 \ne 1\)</td></tr>
+      <tr><td>"chưa thực sự tích cực", "không tăng"</td><td>là H₀: \(\beta_j \le 0\), nên H₁: \(\beta_j \gt 0\)</td><td>"chưa thực sự tiêu cực", "không giảm"</td><td>là H₀: \(\beta_j \ge 0\), nên H₁: \(\beta_j \lt 0\)</td></tr>
+      <tr><td>tối đa c</td><td>H₀: \(\le c\), H₁: \(\gt c\)</td><td>ít nhất, tối thiểu c</td><td>H₀: \(\ge c\), H₁: \(\lt c\)</td></tr>
+    </tbody>
+  </table></div>
+  <p>Khi ý kiến của đề nằm ở \(H_0\) (ví dụ "tối đa", "không tăng"): bác bỏ \(H_0\) nghĩa là <i>bác bỏ ý kiến</i>.</p>
+
+  <h3>Hồi quy phụ đề cho → đang kiểm định gì</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Dạng hồi quy phụ</th><th>Phương pháp</th><th>Khuyết tật</th></tr></thead>
+    <tbody>
+      <tr><td>\(X_j\) theo các X còn lại</td><td>Hồi quy phụ, VIF</td><td>Đa cộng tuyến</td></tr>
+      <tr><td>Nhiều hồi quy Y, mỗi lần bỏ một X</td><td>Độ đo Theil</td><td>Đa cộng tuyến</td></tr>
+      <tr><td>\(e^2\) theo X, \(X^2\), tích chéo</td><td>White</td><td>Phương sai thay đổi</td></tr>
+      <tr><td>\(e^2\) theo \(\hat Y^2\)</td><td>Dựa trên biến phụ thuộc</td><td>Phương sai thay đổi</td></tr>
+      <tr><td>\(\ln e^2\) theo \(\ln X\)</td><td>Park</td><td>Phương sai thay đổi</td></tr>
+      <tr><td>\(|e|\) theo X</td><td>Glejser</td><td>Phương sai thay đổi</td></tr>
+      <tr><td>Chỉ có thống kê d</td><td>Durbin–Watson</td><td>Tự tương quan bậc 1</td></tr>
+      <tr><td>e theo X và \(e_{t-1}, \dots, e_{t-p}\)</td><td>Breusch–Godfrey</td><td>Tự tương quan bậc p</td></tr>
+      <tr><td><b>Y</b> theo X và \(\hat Y^2, \dots, \hat Y^p\)</td><td>Ramsey RESET</td><td>Bỏ sót biến</td></tr>
+      <tr><td><b>e</b> theo X và \(\hat Y^2, \dots, \hat Y^p\)</td><td>Nhân tử Lagrange</td><td>Bỏ sót biến</td></tr>
+      <tr><td>Cho S và K của phần dư</td><td>Jarque–Bera</td><td>Phân phối không chuẩn</td></tr>
+    </tbody>
+  </table></div>
+  <p>Nếu đề chỉ cho hệ số góc và sai số chuẩn của hồi quy phụ thì dùng \(T = \hat\alpha / se(\hat\alpha)\).</p>
+</section>
+
+      <p class="foot">Tổng hợp và viết lại từ hai tài liệu ôn tập Kinh tế lượng (bản đầy đủ và bản in, cùng 9 chuyên đề về mô hình hồi quy). Số liệu trong ví dụ là tự đặt; giá trị tới hạn đã được tính kiểm tra.</p>
+    </article>
+  </div>
+</div>
+
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] },
+  svg: { fontCache: "global" },
+  options: { enableMenu: false }
+};
+</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+
+</html>

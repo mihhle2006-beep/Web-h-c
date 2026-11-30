@@ -1,0 +1,1007 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>html{-webkit-text-size-adjust:100%}body{margin:0}[hidden]{display:none!important}img{max-width:100%}
+.cta.alt{background:transparent;color:var(--accent);border:1px solid var(--accent)}</style>
+<title>Luyện đề Kinh tế lượng</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Lexend:wght@500;600;700&family=Roboto+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: exam desk — question map rail on the left, one question sheet on the right; stacks on phones */
+:root {
+  --bg: #eef2f6;
+  --paper: #ffffff;
+  --ink: #142030;
+  --muted: #5a6779;
+  --line: #d7dee8;
+  --accent: #0e5e6f;
+  --accent-soft: #e2f0f2;
+  --mark: #d98a1c;
+  --good: #1b8752;
+  --good-soft: #e3f4ea;
+  --bad: #c2412f;
+  --bad-soft: #fbe9e6;
+  --font-display: "Lexend", "Be Vietnam Pro", system-ui, sans-serif;
+  --font-body: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Roboto Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d141b; --paper: #151e28; --ink: #e5eaf0; --muted: #98a4b3; --line: #2a3644;
+    --accent: #5cc0cf; --accent-soft: #15323a; --mark: #f0b052;
+    --good: #4cc48a; --good-soft: #133325; --bad: #f07a69; --bad-soft: #3a1b18;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d141b; --paper: #151e28; --ink: #e5eaf0; --muted: #98a4b3; --line: #2a3644;
+  --accent: #5cc0cf; --accent-soft: #15323a; --mark: #f0b052;
+  --good: #4cc48a; --good-soft: #133325; --bad: #f07a69; --bad-soft: #3a1b18;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font: 15px/1.6 var(--font-body);
+}
+.wrap {
+  max-width: 1100px; margin: 0 auto;
+  padding-block: 28px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 22px;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* header */
+.top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 28px; }
+.eyebrow { font: 500 12px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+h1 { font: 700 clamp(26px, 4vw, 34px)/1.15 var(--font-display); margin: 8px 0 6px; text-wrap: balance; letter-spacing: -.01em; }
+.sub { margin: 0; color: var(--muted); max-width: 60ch; }
+.guide-link { display: inline-block; margin-top: 10px; color: var(--accent); font-weight: 500; text-underline-offset: 3px; }
+.stats { display: flex; gap: 22px; }
+.stat { display: grid; gap: 2px; }
+.stat b { font: 600 24px/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.stat span { font-size: 12px; color: var(--muted); letter-spacing: .03em; }
+.stat.good b { color: var(--good); }
+.stat.bad b { color: var(--bad); }
+
+/* topic chips */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  border: 1px solid var(--line); background: var(--paper);
+  padding: 7px 14px; border-radius: 999px; font-size: 14px;
+  display: inline-flex; gap: 8px; align-items: center;
+}
+.chip small { color: var(--muted); font: 500 12px var(--font-mono); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+.chip[aria-pressed="true"] small { color: inherit; opacity: .8; }
+
+/* main grid */
+.layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 22px; align-items: start; }
+@media (max-width: 820px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .rail { order: 2; }
+}
+.rail {
+  position: sticky; top: calc(env(safe-area-inset-top, 0px) + 16px);
+  display: grid; gap: 14px;
+}
+@media (max-width: 820px) { .rail { position: static; } }
+.rail h2 { font: 600 13px/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 0; }
+.map { display: grid; grid-template-columns: repeat(auto-fill, minmax(38px, 1fr)); gap: 6px; position: relative; max-height: min(52vh, 440px); overflow-y: auto; padding: 3px; }
+.cell {
+  height: 38px; border-radius: 8px; border: 1px solid var(--line); background: var(--paper);
+  font: 500 13px var(--font-mono); font-variant-numeric: tabular-nums;
+}
+.cell.right { background: var(--good-soft); border-color: var(--good); color: var(--good); }
+.cell.wrong { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+.cell.current { outline: 2px solid var(--mark); outline-offset: 1px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--muted); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; border: 1px solid var(--line); background: var(--paper); }
+.legend .lg-r { background: var(--good-soft); border-color: var(--good); }
+.legend .lg-w { background: var(--bad-soft); border-color: var(--bad); }
+.reset {
+  justify-self: start; background: none; border: 1px solid var(--line);
+  border-radius: 8px; padding: 6px 12px; font-size: 13px; color: var(--muted);
+}
+.reset.armed { border-color: var(--bad); color: var(--bad); }
+.keys { font-size: 12px; color: var(--muted); margin: 0; }
+kbd { font: 500 11px var(--font-mono); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; background: var(--paper); }
+
+/* question sheet */
+.sheet {
+  background: var(--paper); border: 1px solid var(--line); border-radius: 16px;
+  padding: clamp(18px, 3.5vw, 32px); display: grid; gap: 20px; min-width: 0;
+}
+.qhead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+.qno { font: 600 14px var(--font-mono); font-variant-numeric: tabular-nums; color: var(--muted); }
+.qno b { color: var(--ink); font-size: 20px; font-family: var(--font-display); }
+.tag { font-size: 12px; font-weight: 500; color: var(--accent); background: var(--accent-soft); padding: 4px 10px; border-radius: 999px; }
+.qtext { font-size: 17px; line-height: 1.7; max-width: 70ch; min-width: 0; }
+.qtext p { margin: 0 0 8px; }
+.qtext p:last-child { margin-bottom: 0; }
+
+.ev { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; max-width: 560px; }
+.ev table { border-collapse: collapse; width: 100%; font: 13px/1.5 var(--font-mono); font-variant-numeric: tabular-nums; }
+.ev caption { text-align: left; font-weight: 500; padding: 8px 12px; background: var(--accent-soft); color: var(--accent); }
+.ev td, .ev th { padding: 6px 12px; border-top: 1px solid var(--line); white-space: nowrap; }
+.ev th { font-weight: 500; color: var(--muted); text-align: left; }
+.ev td:not(:first-child), .ev th:not(:first-child) { text-align: right; }
+
+.opts { display: grid; gap: 10px; list-style: none; padding: 0; margin: 0; }
+.opt {
+  width: 100%; text-align: left; display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; align-items: center;
+  background: var(--paper); border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 14px;
+  transition: border-color .15s, background-color .15s;
+}
+.opt:hover:not(:disabled) { border-color: var(--accent); }
+.opt:disabled { cursor: default; }
+.opt .L {
+  width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+  font: 600 14px var(--font-display); background: var(--bg); color: var(--muted);
+}
+.opt .T { min-width: 0; overflow-x: auto; overflow-y: hidden; }
+.opt.is-right { border-color: var(--good); background: var(--good-soft); }
+.opt.is-right .L { background: var(--good); color: var(--paper); }
+.opt.is-wrong { border-color: var(--bad); background: var(--bad-soft); }
+.opt.is-wrong .L { background: var(--bad); color: var(--paper); }
+.opt.dim { opacity: .6; }
+
+.explain { border-radius: 12px; background: var(--bg); padding: 16px 18px; display: grid; gap: 8px; }
+.verdict { font: 600 15px var(--font-display); }
+.verdict.ok { color: var(--good); }
+.verdict.no { color: var(--bad); }
+.explain .body { line-height: 1.7; min-width: 0; overflow-x: auto; }
+.retry { justify-self: start; background: none; border: none; padding: 0; color: var(--accent); font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+
+.nav { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.btn { border-radius: 10px; padding: 10px 18px; border: 1px solid var(--line); background: var(--paper); font-weight: 500; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+.btn:disabled { opacity: .4; cursor: default; }
+.empty { color: var(--muted); text-align: center; padding: 40px 0; }
+
+.foot { font-size: 12px; color: var(--muted); }
+mjx-container { max-width: 100%; }
+mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
+@media (prefers-reduced-motion: reduce) { .opt { transition: none; } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div class="eyebrow">Trắc nghiệm · có lời giải</div>
+      <h1>Luyện đề Kinh tế lượng</h1>
+      <p class="sub">430 câu theo đủ các dạng trong đề thi: viết mô hình, đọc bảng Eviews, kiểm định t và F, khoảng tin cậy, tổ hợp hệ số, phương sai sai số, biến giả, các khuyết tật của mô hình. Chọn đáp án để xem giải thích ngay.</p>
+      <a class="guide-link" href="so-tay.html">Ôn lý thuyết trong Sổ tay Kinh tế lượng →</a>
+    </div>
+    <div class="stats" aria-live="polite">
+      <div class="stat"><b id="sDone">0/0</b><span>Đã làm</span></div>
+      <div class="stat good"><b id="sRight">0</b><span>Đúng</span></div>
+      <div class="stat bad"><b id="sWrong">0</b><span>Sai</span></div>
+    </div>
+  </header>
+
+  <nav class="chips" id="chips" aria-label="Lọc theo chủ đề"></nav>
+
+  <div class="layout">
+    <aside class="rail">
+      <h2>Danh sách câu</h2>
+      <div class="map" id="map"></div>
+      <div class="legend"><span><i></i>Chưa làm</span><span><i class="lg-r"></i>Đúng</span><span><i class="lg-w"></i>Sai</span></div>
+      <p class="keys"><kbd>A</kbd>–<kbd>D</kbd> chọn đáp án · <kbd>←</kbd> <kbd>→</kbd> chuyển câu</p>
+      <button class="reset" id="reset" type="button">Xóa kết quả, làm lại từ đầu</button>
+      <p class="keys" id="loadNote" hidden>Không tải được phần câu hỏi mở rộng, đang hiển thị 72 câu cơ bản. Tải lại trang để thử lại.</p>
+    </aside>
+
+    <main class="sheet" id="sheet"></main>
+  </div>
+
+  <p class="foot">Câu hỏi được biên soạn lại theo các dạng bài trong tài liệu ôn thi; số liệu là ví dụ. Giá trị tới hạn đã được kiểm tra lại bằng tính toán.</p>
+</div>
+
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] },
+  svg: { fontCache: "global" },
+  options: { enableMenu: false },
+  startup: { typeset: false, ready() { MathJax.startup.defaultReady(); MathJax.startup.promise.then(() => window.renderMath && window.renderMath()); } }
+};
+</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+
+<script>
+const R = String.raw;
+const TOPICS = {
+  mh: "Mô hình & hệ số",
+  ev: "Đọc bảng Eviews",
+  t: "Kiểm định t & khoảng tin cậy",
+  th: "Tổ hợp hai hệ số",
+  f: "Kiểm định F & R²",
+  s2: "Phương sai sai số σ²",
+  d: "Biến giả",
+  kt: "Khuyết tật mô hình"
+};
+
+// q: đề, o: 4 phương án, a: chỉ số đáp án đúng (0–3), e: giải thích, tb: bảng kết quả Eviews (tùy chọn)
+// 72 câu viết tay ở đây; ~360 câu sinh thêm nằm trong ngan-hang.json (tạo bằng tools/tao-ngan-hang.js)
+let QS = [
+/* ---------- Mô hình & hệ số ---------- */
+{ id: "mh1", t: "mh",
+  q: R`Mô hình nào dưới đây là <b>mô hình hồi quy tổng thể</b> (PRF) của \(Y\) theo \(X_2, X_3\)?`,
+  o: [R`\(Y_i = \beta_1 + \beta_2 X_{2i} + \beta_3 X_{3i} + u_i\)`,
+      R`\(\hat{Y}_i = \hat\beta_1 + \hat\beta_2 X_{2i} + \hat\beta_3 X_{3i} + e_i\)`,
+      R`\(Y_i = \hat\beta_1 + \hat\beta_2 X_{2i} + \hat\beta_3 X_{3i} + e_i\)`,
+      R`\(E(Y_i \mid X) = \beta_1 + \beta_2 X_{2i} + \beta_3 X_{3i} + u_i\)`],
+  a: 0,
+  e: R`PRF dùng tham số thật \(\beta_j\) (không có dấu mũ) và sai số ngẫu nhiên \(u_i\). Phương án C là mô hình hồi quy <i>mẫu</i>. B sai vì \(\hat Y_i\) đã là giá trị ước lượng nên không cộng thêm phần dư. D sai vì kỳ vọng có điều kiện \(E(Y_i \mid X)\) không chứa sai số.` },
+
+{ id: "mh2", t: "mh",
+  q: R`Với mẫu \(n = 30\) quan sát, hàm hồi quy mẫu nào được viết <b>đúng</b>?`,
+  o: [R`\(\hat{Y}_i = \beta_1 + \beta_2 X_i\)`,
+      R`\(Y_i = \hat\beta_1 + \hat\beta_2 X_i\)`,
+      R`\(\hat{Y}_i = \hat\beta_1 + \hat\beta_2 X_i\)`,
+      R`\(\hat{Y}_i = \hat\beta_1 + \hat\beta_2 X_i + u_i\)`],
+  a: 2,
+  e: R`Hàm hồi quy mẫu có hai cách viết đúng: \(\hat Y_i = \hat\beta_1 + \hat\beta_2 X_i\) hoặc \(Y_i = \hat\beta_1 + \hat\beta_2 X_i + e_i\). A dùng tham số tổng thể. B thiếu phần dư \(e_i\). D vừa có \(\hat Y_i\) vừa có sai số tổng thể \(u_i\).` },
+
+{ id: "mh3", t: "mh",
+  q: R`Ước lượng hàm cầu: \(\widehat{\ln Q_i} = 3.12 - 0.85\ln P_i + 1.24\ln I_i\), với Q là lượng cầu, P là giá, I là thu nhập. Hệ số \(-0.85\) có ý nghĩa gì?`,
+  o: [`Giá tăng 1 đơn vị thì lượng cầu giảm trung bình 0.85 đơn vị (I không đổi)`,
+      `Giá tăng 1% thì lượng cầu giảm trung bình 0.85% (I không đổi)`,
+      `Giá tăng 1% thì lượng cầu giảm trung bình 85% (I không đổi)`,
+      `Giá tăng 1 đơn vị thì lượng cầu giảm trung bình 85% (I không đổi)`],
+  a: 1,
+  e: R`Trong mô hình log–log, hệ số là <b>hệ số co giãn</b>: \(\beta_2 = \dfrac{\partial \ln Q}{\partial \ln P} = \dfrac{\%\Delta Q}{\%\Delta P}\). Giá tăng 1% thì lượng cầu giảm 0.85% khi thu nhập không đổi. Vì \(|-0.85| \lt 1\) nên cầu kém co giãn theo giá.` },
+
+{ id: "mh4", t: "mh",
+  q: R`\(\widehat{\ln W_i} = 1.62 + 0.072\,EDU_i\), với W là tiền lương (triệu đồng/tháng), EDU là số năm đi học. Nhận định nào đúng?`,
+  o: [`Đi học thêm 1 năm, lương tăng trung bình 0.072 triệu đồng`,
+      `Đi học thêm 1 năm, lương tăng trung bình 72%`,
+      `Số năm đi học tăng 1%, lương tăng trung bình 0.072%`,
+      `Đi học thêm 1 năm, lương tăng trung bình khoảng 7.2%`],
+  a: 3,
+  e: R`Mô hình log–lin: \(100\cdot\beta_2\) là phần trăm thay đổi của Y khi X tăng 1 đơn vị. Đi học thêm 1 năm làm lương tăng khoảng 7.2%. Tính chính xác: \(e^{0.072} - 1 \approx 7.47\%\).` },
+
+{ id: "mh5", t: "mh",
+  q: R`\(\hat{Y}_i = 12.5 + 25\ln X_i\). Khi X tăng 1% thì Y thay đổi trung bình bao nhiêu?`,
+  o: [`Tăng 25 đơn vị`, `Tăng 0.25 đơn vị`, `Tăng 25%`, `Tăng 0.25%`],
+  a: 1,
+  e: R`Mô hình lin–log: X tăng 1% thì \(\Delta Y \approx \beta_2 / 100\). Vậy Y tăng khoảng \(25/100 = 0.25\) đơn vị.` },
+
+{ id: "mh6", t: "mh",
+  q: R`Hồi quy tuyến tính \(\hat Y_i = 20 + 0.6X_i\) với \(\bar X = 40\). Hệ số co giãn của Y theo X tại điểm trung bình bằng bao nhiêu?`,
+  o: [`0.60`, `1.20`, `0.33`, `0.55`],
+  a: 3,
+  e: R`Đường hồi quy OLS đi qua điểm trung bình nên \(\bar Y = 20 + 0.6 \cdot 40 = 44\). Co giãn tại trung bình: \(E = \hat\beta_2 \cdot \dfrac{\bar X}{\bar Y} = 0.6 \cdot \dfrac{40}{44} \approx 0.55\).` },
+
+{ id: "mh7", t: "mh",
+  q: R`Mô hình có hệ số chặn, ước lượng bằng OLS. Tính chất nào <b>không</b> luôn đúng?`,
+  o: [R`\(\sum e_i = 0\)`, R`\(\sum e_i X_i = 0\)`, R`\(\sum e_i^2 = 0\)`, R`\(\overline{\hat Y} = \bar Y\)`],
+  a: 2,
+  e: R`Ba tính chất còn lại là hệ quả trực tiếp của điều kiện bậc nhất khi cực tiểu hóa tổng bình phương phần dư. \(\sum e_i^2\) chính là RSS, chỉ bằng 0 khi mọi điểm nằm đúng trên đường hồi quy (\(R^2 = 1\)).` },
+
+{ id: "mh8", t: "mh",
+  q: R`Mô hình có 3 biến độc lập và hệ số chặn, ước lượng từ \(n = 25\) quan sát, \(RSS = 168\). Ước lượng phương sai sai số \(\hat\sigma^2\) bằng:`,
+  o: [`6.72`, `7.64`, `8.00`, `7.30`],
+  a: 2,
+  e: R`\(\hat\sigma^2 = \dfrac{RSS}{n-k}\), với k là số hệ số kể cả hệ số chặn: \(k = 4\). Vậy \(\hat\sigma^2 = 168/21 = 8\). Đáp án 6.72 là chia nhầm cho n.` },
+
+/* ---------- Kiểm định t & khoảng tin cậy ---------- */
+{ id: "t1", t: "t",
+  q: R`Cho kết quả ước lượng (\(n = 24\), \(\alpha = 5\%\)):
+  \[\widehat{CPI}_t = 2.31 + 0.512\,GROW_t + 1.84\,M2_t - 0.36\,UN_t\]
+  với \(se(\hat\beta_3) = 0.62\). Tốc độ tăng cung tiền M2 có tác động đến CPI không?`,
+  o: [R`\(t_{qs} = 2.968 \gt t_{0.05}^{(20)} = 1.725\): M2 có tác động`,
+      R`\(t_{qs} = 2.968 \gt t_{0.025}^{(24)} = 2.064\): M2 có tác động`,
+      R`\(t_{qs} = 2.968 \gt t_{0.025}^{(20)} = 2.086\): M2 có tác động`,
+      R`\(t_{qs} = 0.337 \lt t_{0.025}^{(20)} = 2.086\): M2 không có tác động`],
+  a: 2,
+  e: R`Kiểm định hai phía \(H_0: \beta_3 = 0\), \(H_1: \beta_3 \ne 0\). \(t_{qs} = \hat\beta_3 / se(\hat\beta_3) = 1.84/0.62 = 2.968\). Bậc tự do \(n - k = 24 - 4 = 20\), giá trị tới hạn \(t_{\alpha/2}^{(n-k)} = t_{0.025}^{(20)} = 2.086\). Vì \(|t_{qs}| \gt 2.086\) nên bác bỏ H₀. A dùng \(\alpha\) thay cho \(\alpha/2\); B sai bậc tự do; D lấy se chia hệ số.` },
+
+{ id: "t2", t: "t",
+  q: R`Mô hình \(Y_i = \beta_1 + \beta_2 X_i + u_i\). Để kiểm định ý kiến "khi X tăng 1 đơn vị thì Y tăng <b>nhiều hơn 2</b> đơn vị", cặp giả thuyết đúng là:`,
+  o: [R`\(H_0: \beta_2 \le 2;\ \ H_1: \beta_2 \gt 2\)`,
+      R`\(H_0: \beta_2 \gt 2;\ \ H_1: \beta_2 \le 2\)`,
+      R`\(H_0: \beta_2 = 2;\ \ H_1: \beta_2 \ne 2\)`,
+      R`\(H_0: \beta_2 \ge 2;\ \ H_1: \beta_2 \lt 2\)`],
+  a: 0,
+  e: R`Nhận định cần chứng minh (dấu \(\gt\) hoặc \(\lt\)) đặt ở \(H_1\); \(H_0\) luôn chứa dấu bằng. Vậy \(H_0: \beta_2 \le 2\), \(H_1: \beta_2 \gt 2\), kiểm định phía phải: bác bỏ H₀ khi \(t_{qs} \gt t_{\alpha}^{(n-k)}\).` },
+
+{ id: "t3", t: "t",
+  q: R`Hàm tiêu dùng \(C_t = \beta_1 + \beta_2 Y_t + u_t\). Kiểm định nhận định "khuynh hướng tiêu dùng cận biên (MPC) <b>nhỏ hơn 0.8</b>" dùng cặp giả thuyết:`,
+  o: [R`\(H_0: \beta_2 = 0.8;\ \ H_1: \beta_2 \ne 0.8\)`,
+      R`\(H_0: \beta_2 \le 0.8;\ \ H_1: \beta_2 \gt 0.8\)`,
+      R`\(H_0: \beta_2 \ge 0.8;\ \ H_1: \beta_2 \lt 0.8\)`,
+      R`\(H_0: \beta_2 \lt 0.8;\ \ H_1: \beta_2 \ge 0.8\)`],
+  a: 2,
+  e: R`MPC chính là \(\beta_2\). Nhận định "nhỏ hơn 0.8" đặt ở \(H_1: \beta_2 \lt 0.8\), nên \(H_0: \beta_2 \ge 0.8\). Bác bỏ H₀ khi \(t_{qs} \lt -t_{\alpha}^{(n-k)}\).` },
+
+{ id: "t4", t: "t",
+  q: R`\(n = 30\), mô hình có 2 biến độc lập, \(\hat\beta_2 = 0.92\), \(se(\hat\beta_2) = 0.05\). Với \(\alpha = 5\%\), kiểm định \(H_0: \beta_2 = 1\); \(H_1: \beta_2 \ne 1\). Kết luận nào đúng?`,
+  o: [R`\(t_{qs} = 18.4\): bác bỏ H₀`,
+      R`\(t_{qs} = -1.6\); \(|t_{qs}| \lt t_{0.025}^{(27)} = 2.052\): chưa bác bỏ H₀`,
+      R`\(t_{qs} = -1.6\); \(|t_{qs}| \lt t_{0.025}^{(28)} = 2.048\): chưa bác bỏ H₀`,
+      R`\(t_{qs} = -0.08\): chưa bác bỏ H₀`],
+  a: 1,
+  e: R`\(t_{qs} = \dfrac{\hat\beta_2 - 1}{se(\hat\beta_2)} = \dfrac{0.92 - 1}{0.05} = -1.6\). Bậc tự do \(n - k = 30 - 3 = 27\). Vì \(1.6 \lt 2.052\) nên chưa bác bỏ H₀: có thể coi \(\beta_2 = 1\). A quên trừ giá trị giả thuyết, C sai bậc tự do, D quên chia cho sai số chuẩn.` },
+
+{ id: "t5", t: "t",
+  q: R`\(n = 21\), mô hình có 2 biến độc lập, \(\hat\beta_3 = 0.74\), \(se(\hat\beta_3) = 0.10\). Với \(\alpha = 5\%\), kiểm định \(H_0: \beta_3 \le 0.5\); \(H_1: \beta_3 \gt 0.5\). Kết luận:`,
+  o: [R`\(t_{qs} = 7.4\): bác bỏ H₀`,
+      R`\(t_{qs} = 2.4 \lt t_{0.005}^{(18)} = 2.878\): chưa bác bỏ H₀`,
+      R`\(t_{qs} = 2.4 \gt t_{0.05}^{(18)} = 1.734\): bác bỏ H₀, \(\beta_3 \gt 0.5\)`,
+      R`\(t_{qs} = -2.4\): chưa bác bỏ H₀`],
+  a: 2,
+  e: R`Kiểm định phía phải: bác bỏ H₀ khi \(t_{qs} \gt t_{\alpha}^{(n-k)}\). \(t_{qs} = (0.74 - 0.5)/0.10 = 2.4\), bậc tự do \(21 - 3 = 18\), \(t_{0.05}^{(18)} = 1.734\). Vì 2.4 > 1.734 nên kết luận \(\beta_3 \gt 0.5\). Kiểm định một phía dùng \(\alpha\), không chia đôi.` },
+
+{ id: "t6", t: "t",
+  q: R`\(n = 26\), mô hình \(\ln IM_t = \beta_1 + \beta_2\ln GDP_t + \beta_3\ln ER_t + u_t\). Khoảng tin cậy đối xứng cho mức thay đổi (%) của nhập khẩu IM khi GDP tăng 1% là:`,
+  o: [R`\(\hat\beta_2 - se(\hat\beta_2)\,t_{0.05}^{(23)} \le \beta_2 \le \hat\beta_2 + se(\hat\beta_2)\,t_{0.05}^{(23)}\)`,
+      R`\(\hat\beta_2 - se(\hat\beta_2)\,t_{0.025}^{(25)} \le \beta_2 \le \hat\beta_2 + se(\hat\beta_2)\,t_{0.025}^{(25)}\)`,
+      R`\(\hat\beta_2 - t_{0.025}^{(23)} \le \beta_2 \le \hat\beta_2 + t_{0.025}^{(23)}\)`,
+      R`\(\hat\beta_2 - se(\hat\beta_2)\,t_{0.025}^{(23)} \le \beta_2 \le \hat\beta_2 + se(\hat\beta_2)\,t_{0.025}^{(23)}\)`],
+  a: 3,
+  e: R`Khoảng tin cậy đối xứng mức \(1 - \alpha\): \(\hat\beta_2 \pm se(\hat\beta_2)\,t_{\alpha/2}^{(n-k)}\), với \(n - k = 26 - 3 = 23\). Trong mô hình log–log, \(\beta_2\) chính là % thay đổi của IM khi GDP tăng 1%.` },
+
+{ id: "t7", t: "t",
+  q: R`\(\hat\beta_2 = 1.25\), \(se(\hat\beta_2) = 0.30\), \(n - k = 22\), \(t_{0.025}^{(22)} = 2.074\). Khoảng tin cậy 95% của \(\beta_2\) là:`,
+  o: [`(0.950; 1.550)`, `(0.735; 1.765)`, `(0.628; 1.872)`, `(0.404; 2.096)`],
+  a: 2,
+  e: R`\(1.25 \pm 0.30 \times 2.074 = 1.25 \pm 0.622\), được (0.628; 1.872). A quên nhân giá trị tới hạn. B dùng \(t_{0.05}^{(22)} = 1.717\), là khoảng 90%. D dùng \(t_{0.005}^{(22)} = 2.819\), là khoảng 99%.` },
+
+{ id: "t8", t: "t",
+  q: R`Muốn ước lượng <b>mức tăng tối đa</b> của Y khi \(X_2\) tăng 1 đơn vị (các yếu tố khác không đổi), dùng khoảng tin cậy nào?`,
+  o: [R`\(\beta_2 \ge \hat\beta_2 - se(\hat\beta_2)\,t_{\alpha}^{(n-k)}\)`,
+      R`\(\beta_2 \le \hat\beta_2 + se(\hat\beta_2)\,t_{\alpha}^{(n-k)}\)`,
+      R`\(\beta_2 \le \hat\beta_2 + se(\hat\beta_2)\,t_{\alpha/2}^{(n-k)}\)`,
+      R`\(\hat\beta_2 \pm se(\hat\beta_2)\,t_{\alpha/2}^{(n-k)}\)`],
+  a: 1,
+  e: R`"Tối đa" nghĩa là cần chặn trên: \(\beta_2 \le \hat\beta_2 + se(\hat\beta_2)\,t_{\alpha}^{(n-k)}\). Khoảng một phía dùng \(t_\alpha\), không dùng \(t_{\alpha/2}\). Nếu hỏi "tối thiểu" thì dùng phương án A.` },
+
+{ id: "t9", t: "t",
+  q: R`Bảng kết quả Eviews cho biến \(X_3\): Coefficient = 0.418, Prob. = 0.0312. Nhận định nào đúng?`,
+  o: [R`\(X_3\) có ý nghĩa thống kê ở cả mức 1% và 5%`,
+      R`\(X_3\) có ý nghĩa ở mức 5% nhưng không có ý nghĩa ở mức 1%`,
+      R`\(X_3\) không có ý nghĩa ở mức 5%`,
+      `Cần biết thêm sai số chuẩn mới kết luận được`],
+  a: 1,
+  e: R`Bác bỏ \(H_0: \beta_3 = 0\) khi p-value < α. Vì 0.0312 < 0.05 nên có ý nghĩa ở mức 5%; vì 0.0312 > 0.01 nên không có ý nghĩa ở mức 1%. Prob. trong Eviews là p-value của kiểm định hai phía.` },
+
+/* ---------- Kiểm định F & R² ---------- */
+{ id: "f1", t: "f",
+  q: R`\(n = 30\), mô hình \(Y = \beta_1 + \beta_2X_2 + \beta_3X_3 + \beta_4X_4 + u\) có \(F_{qs} = 18.6\). Với \(\alpha = 5\%\), kiểm định sự phù hợp của mô hình:`,
+  o: [R`\(H_0: R^2 = 0;\ H_1: R^2 \gt 0\). \(F_{qs} \gt F_{0.05}^{(4,26)} = 2.74\): mô hình phù hợp`,
+      R`\(H_0: R^2 = 0;\ H_1: R^2 \gt 0\). \(F_{qs} \gt F_{0.05}^{(3,26)} = 2.98\): mô hình phù hợp`,
+      R`\(H_0: R^2 \gt 0;\ H_1: R^2 = 0\). \(F_{qs} \gt F_{0.05}^{(3,26)} = 2.98\): mô hình không phù hợp`,
+      R`\(H_0: R^2 = 0;\ H_1: R^2 \gt 0\). \(F_{qs} \gt F_{0.025}^{(3,26)} = 3.67\): mô hình phù hợp`],
+  a: 1,
+  e: R`\(H_0: \beta_2 = \beta_3 = \beta_4 = 0\), tương đương \(R^2 = 0\). Bậc tự do của F là \((k - 1,\ n - k) = (3,\ 26)\). Kiểm định F luôn là phía phải với \(\alpha\), không chia đôi. Vì 18.6 > 2.98 nên bác bỏ H₀: mô hình phù hợp.` },
+
+{ id: "f2", t: "f",
+  q: R`\(n = 28\), mô hình có 2 biến độc lập, \(R^2 = 0.62\). Giá trị F quan sát bằng:`,
+  o: [`13.60`, `22.84`, `20.39`, `40.79`],
+  a: 2,
+  e: R`\(F = \dfrac{R^2/(k-1)}{(1 - R^2)/(n-k)} = \dfrac{0.62/2}{0.38/25} = 20.39\), với \(k = 3\) (2 biến độc lập + hệ số chặn). 22.84 là chia nhầm cho n thay vì \(n - k\).` },
+
+{ id: "f3", t: "f",
+  q: R`\(n = 25\), mô hình có 4 biến độc lập, \(R^2 = 0.75\). Hệ số xác định hiệu chỉnh \(\bar R^2\) bằng:`,
+  o: [`0.700`, `0.714`, `0.740`, `0.750`],
+  a: 0,
+  e: R`\(\bar R^2 = 1 - (1 - R^2)\dfrac{n-1}{n-k} = 1 - 0.25 \cdot \dfrac{24}{20} = 0.70\), với \(k = 5\) hệ số (kể cả hệ số chặn). 0.714 là kết quả khi quên đếm hệ số chặn.` },
+
+{ id: "f4", t: "f",
+  q: R`Một mô hình có \(TSS = 500\) và \(RSS = 120\). Hệ số xác định \(R^2\) bằng:`,
+  o: [`0.24`, `0.316`, `4.17`, `0.76`],
+  a: 3,
+  e: R`\(R^2 = \dfrac{ESS}{TSS} = 1 - \dfrac{RSS}{TSS} = 1 - \dfrac{120}{500} = 0.76\). Các biến độc lập giải thích 76% sự biến động của Y.` },
+
+{ id: "f5", t: "f",
+  q: `Thêm một biến độc lập mới vào mô hình (cùng bộ số liệu). Nhận định nào <b>luôn</b> đúng?`,
+  o: [R`\(\bar R^2\) không giảm`, `Biến mới chắc chắn có ý nghĩa thống kê`, R`\(R^2\) không giảm`, R`\(R^2\) chắc chắn tăng mạnh`],
+  a: 2,
+  e: R`Thêm biến thì RSS không tăng nên \(R^2\) không giảm (có thể đứng yên). \(\bar R^2\) đã điều chỉnh theo bậc tự do nên có thể giảm nếu biến mới đóng góp quá ít. Vì thế khi so sánh các mô hình có số biến khác nhau nên dùng \(\bar R^2\).` },
+
+{ id: "f6", t: "f",
+  q: R`\(n = 40\). Mô hình đầy đủ có 4 biến độc lập, \(RSS_U = 240\). Bỏ hai biến \(X_4, X_5\) thì \(RSS_R = 300\). Với \(\alpha = 5\%\) (\(F_{0.05}^{(2,35)} = 3.27\)), kết luận:`,
+  o: [R`\(F_{qs} = 4.38 \gt 3.27\): nên bỏ \(X_4, X_5\)`,
+      R`\(F_{qs} = 2.19 \lt 3.27\): nên bỏ \(X_4, X_5\)`,
+      R`\(F_{qs} = 0.25\): nên bỏ \(X_4, X_5\)`,
+      R`\(F_{qs} = 4.38 \gt 3.27\): \(X_4, X_5\) có ý nghĩa đồng thời, không nên bỏ`],
+  a: 3,
+  e: R`\(F = \dfrac{(RSS_R - RSS_U)/m}{RSS_U/(n-k)} = \dfrac{(300 - 240)/2}{240/35} = 4.38\), với \(m = 2\) ràng buộc và \(k = 5\). Vì F > 3.27 nên bác bỏ \(H_0: \beta_4 = \beta_5 = 0\): hai biến có ý nghĩa đồng thời, cần giữ lại.` },
+
+{ id: "f7", t: "f",
+  q: R`Kiểm định ràng buộc trên mô hình \(Y = \beta_1 + \beta_2X_2 + \beta_3X_3 + \beta_4X_4 + u\) cho kết quả dưới đây. Với \(\alpha = 5\%\), kết luận nào đúng?`,
+  tb: { title: "Wald Test — C(3)=0, C(4)=0", head: ["Test Statistic", "Value", "df", "Probability"],
+        rows: [["F-statistic", "1.8432", "(2, 22)", "0.1819"], ["Chi-square", "3.6864", "2", "0.1583"]] },
+  o: [R`Bác bỏ H₀: \(X_3\) và \(X_4\) có ý nghĩa đồng thời`,
+      R`Chưa bác bỏ \(H_0: \beta_3 = \beta_4 = 0\): có thể bỏ \(X_3, X_4\)`,
+      R`\(X_3\) có ý nghĩa nhưng \(X_4\) không có ý nghĩa`,
+      `Mô hình không phù hợp`],
+  a: 1,
+  e: R`Prob = 0.1819 > 0.05 nên chưa bác bỏ \(H_0: \beta_3 = \beta_4 = 0\). Hai biến không có ý nghĩa đồng thời, nên có thể dùng mô hình rút gọn. Kiểm định Wald chỉ kết luận cho cả cặp, không kết luận riêng từng biến.` },
+
+/* ---------- Phương sai sai số σ² ---------- */
+{ id: "s1", t: "s2",
+  q: R`Công thức ước lượng phương sai sai số ngẫu nhiên <b>tối đa</b> (độ tin cậy \(1 - \alpha\)) là:`,
+  o: [R`\(\sigma^2 \le \dfrac{(n-k)\hat\sigma^2}{\chi^2_{1-\alpha}(n-k)}\)`,
+      R`\(\sigma^2 \le \dfrac{(n-k)\hat\sigma^2}{\chi^2_{\alpha}(n-k)}\)`,
+      R`\(\sigma^2 \ge \dfrac{(n-k)\hat\sigma^2}{\chi^2_{1-\alpha}(n-k)}\)`,
+      R`\(\sigma^2 \le \dfrac{(n-1)\hat\sigma^2}{\chi^2_{1-\alpha}(n-1)}\)`],
+  a: 0,
+  e: R`Thống kê \(\dfrac{(n-k)\hat\sigma^2}{\sigma^2} \sim \chi^2(n-k)\). "Tối đa" là khoảng tin cậy chặn trên. Vì \(\sigma^2\) đứng ở mẫu số nên chặn trên ứng với giá trị \(\chi^2\) <b>nhỏ</b>, tức \(\chi^2_{1-\alpha}\) (diện tích bên phải bằng \(1 - \alpha\)). Bậc tự do là \(n - k\), không phải \(n - 1\).` },
+
+{ id: "s2", t: "s2",
+  q: R`Công thức ước lượng phương sai sai số ngẫu nhiên <b>tối thiểu</b> (độ tin cậy \(1 - \alpha\)) là:`,
+  o: [R`\(\sigma^2 \ge \dfrac{(n-k)\hat\sigma^2}{\chi^2_{1-\alpha}(n-k)}\)`,
+      R`\(\sigma^2 \le \dfrac{(n-k)\hat\sigma^2}{\chi^2_{\alpha}(n-k)}\)`,
+      R`\(\sigma^2 \ge \dfrac{(n-k)\hat\sigma^2}{\chi^2_{\alpha}(n-k)}\)`,
+      R`\(\sigma^2 \ge \dfrac{RSS}{\chi^2_{\alpha/2}(n-k)}\)`],
+  a: 2,
+  e: R`Chặn dưới dùng giá trị \(\chi^2\) <b>lớn</b> \(\chi^2_\alpha\) ở mẫu số. Khoảng một phía dùng \(\alpha\), không dùng \(\alpha/2\). Vì \((n-k)\hat\sigma^2 = RSS\) nên D chỉ sai ở chỗ dùng \(\alpha/2\).` },
+
+{ id: "s3", t: "s2",
+  q: R`Khoảng tin cậy <b>hai phía</b> mức \(1 - \alpha\) cho \(\sigma^2\) là:`,
+  o: [R`\(\dfrac{(n-k)\hat\sigma^2}{\chi^2_{1-\alpha/2}(n-k)} \le \sigma^2 \le \dfrac{(n-k)\hat\sigma^2}{\chi^2_{\alpha/2}(n-k)}\)`,
+      R`\(\dfrac{(n-k)\hat\sigma^2}{\chi^2_{\alpha/2}(n-k)} \le \sigma^2 \le \dfrac{(n-k)\hat\sigma^2}{\chi^2_{1-\alpha/2}(n-k)}\)`,
+      R`\(\hat\sigma^2 - \chi^2_{\alpha/2}(n-k) \le \sigma^2 \le \hat\sigma^2 + \chi^2_{\alpha/2}(n-k)\)`,
+      R`\(\dfrac{(n-k)\hat\sigma^2}{\chi^2_{\alpha}(n-k)} \le \sigma^2 \le \dfrac{(n-k)\hat\sigma^2}{\chi^2_{1-\alpha}(n-k)}\)`],
+  a: 1,
+  e: R`Cận dưới chia cho giá trị \(\chi^2\) lớn (\(\chi^2_{\alpha/2}\)), cận trên chia cho giá trị nhỏ (\(\chi^2_{1-\alpha/2}\)). A đảo hai cận nên cận dưới lại lớn hơn cận trên. D là khoảng mức \(1 - 2\alpha\). Khoảng cho \(\sigma^2\) không đối xứng quanh \(\hat\sigma^2\) vì phân phối \(\chi^2\) lệch phải.` },
+
+{ id: "s4", t: "s2",
+  q: R`\(n = 25\), mô hình có 2 biến độc lập, \(RSS = 44\). Với \(\alpha = 5\%\) (\(\chi^2_{0.05}(22) = 33.924\), \(\chi^2_{0.95}(22) = 12.338\)), phương sai sai số ngẫu nhiên <b>tối đa</b> là:`,
+  o: [`1.297`, `3.566`, `2.000`, `4.007`],
+  a: 1,
+  e: R`\(k = 3\), \(n - k = 22\), tử số \((n-k)\hat\sigma^2 = RSS = 44\). Tối đa: \(\sigma^2 \le 44/\chi^2_{0.95}(22) = 44/12.338 = 3.566\). 1.297 là chặn <i>dưới</i> (chia cho 33.924); 2.000 là ước lượng điểm \(\hat\sigma^2 = 44/22\); 4.007 là cận trên của khoảng hai phía 95%.` },
+
+{ id: "s5", t: "s2",
+  q: R`\(n = 30\), mô hình có 3 biến độc lập, Eviews báo S.E. of regression = 1.5. Với \(\alpha = 5\%\) (\(\chi^2_{0.05}(26) = 38.885\), \(\chi^2_{0.95}(26) = 15.379\)), phương sai sai số <b>tối thiểu</b> là:`,
+  o: [`1.003`, `3.804`, `1.533`, `1.504`],
+  a: 3,
+  e: R`S.E. of regression là \(\hat\sigma\), nên \(\hat\sigma^2 = 2.25\) và \(RSS = (30 - 4) \times 2.25 = 58.5\). Tối thiểu: \(\sigma^2 \ge 58.5/38.885 = 1.504\). A quên bình phương \(\hat\sigma\); B chia cho \(\chi^2_{0.95}\) (đó là chặn trên); C dùng \(n - 1\) thay cho \(n - k\).` },
+
+{ id: "s6", t: "s2",
+  q: R`Bảng Eviews không có S.E. of regression nhưng có Adjusted R-squared = 0.75 và S.D. dependent var = 4. Ước lượng \(\hat\sigma^2\) bằng:`,
+  o: [`4`, `1`, `12`, `3`],
+  a: 0,
+  e: R`Từ \(\bar R^2 = 1 - \hat\sigma^2/SD^2(Y)\) suy ra \(\hat\sigma^2 = (1 - \bar R^2)\,SD^2(Y) = 0.25 \times 16 = 4\). Đáp án 1 là quên bình phương \(SD(Y)\); 12 là lấy \(\bar R^2\) thay cho \(1 - \bar R^2\).` },
+
+{ id: "s7", t: "s2",
+  q: R`\(n = 20\), hồi quy đơn (\(k = 2\)), \(RSS = 36\). Khoảng tin cậy hai phía 90% cho \(\sigma^2\) là (\(\chi^2_{0.05}(18) = 28.869\), \(\chi^2_{0.95}(18) = 9.390\)):`,
+  o: [`(1.000; 3.000)`, `(0.069; 0.213)`, `(1.247; 3.834)`, `(1.247; +∞)`],
+  a: 2,
+  e: R`Hai phía với \(\alpha = 10\%\) nên dùng \(\alpha/2 = 0.05\): \(36/28.869 = 1.247 \le \sigma^2 \le 36/9.390 = 3.834\). B chia \(\hat\sigma^2 = 2\) thay vì RSS (quên nhân \(n - k\)). D chỉ là khoảng một phía.` },
+
+{ id: "s8", t: "s2",
+  q: R`\(n = 32\), hồi quy đơn, \(\hat\sigma^2 = 48\). Với \(\alpha = 5\%\), có thể cho rằng phương sai sai số ngẫu nhiên <b>bằng 40</b> không? (\(\chi^2_{0.025}(30) = 46.979\), \(\chi^2_{0.975}(30) = 16.791\))`,
+  o: [R`\(\chi^2_{qs} = 1.2\): bác bỏ H₀`,
+      R`\(\chi^2_{qs} = 36 \gt 16.791\): bác bỏ H₀, \(\sigma^2\) khác 40`,
+      R`\(\chi^2_{qs} = 37.2\) với bậc tự do 31: chưa bác bỏ H₀`,
+      R`\(16.791 \lt \chi^2_{qs} = 36 \lt 46.979\): chưa bác bỏ H₀, \(\sigma^2\) có thể bằng 40`],
+  a: 3,
+  e: R`\(H_0: \sigma^2 = 40\), \(H_1: \sigma^2 \ne 40\). \(\chi^2 = \dfrac{(n-k)\hat\sigma^2}{\sigma_0^2} = \dfrac{30 \times 48}{40} = 36\). Hai phía: bác bỏ khi \(\chi^2 \gt 46.979\) hoặc \(\chi^2 \lt 16.791\). 36 nằm giữa nên chưa bác bỏ H₀. A quên nhân \(n - k\); B chỉ so với một cận và so sai chiều; C dùng \(n - 1\).` },
+
+{ id: "s9", t: "s2",
+  q: R`Có ý kiến cho rằng phương sai sai số ngẫu nhiên <b>tối đa là 1.5</b>. Mô hình có \(n = 40\), \(k = 3\), \(\hat\sigma^2 = 2.3\). Với \(\alpha = 5\%\) (\(\chi^2_{0.05}(37) = 52.192\), \(\chi^2_{0.95}(37) = 24.075\)), kết luận:`,
+  o: [R`\(\chi^2_{qs} = 56.73 \gt 52.192\): bác bỏ H₀, ý kiến không có cơ sở`,
+      R`\(\chi^2_{qs} = 56.73 \gt 24.075\): chưa bác bỏ H₀, ý kiến đúng`,
+      R`\(\chi^2_{qs} = 1.53\): chưa bác bỏ H₀, ý kiến đúng`,
+      R`\(\chi^2_{qs} = 24.13 \lt 52.192\): chưa bác bỏ H₀, ý kiến đúng`],
+  a: 0,
+  e: R`"Tối đa là 1.5" nghĩa là \(H_0: \sigma^2 \le 1.5\), \(H_1: \sigma^2 \gt 1.5\). \(\chi^2 = 37 \times 2.3/1.5 = 56.73\). Kiểm định phía phải: bác bỏ khi \(\chi^2 \gt \chi^2_{0.05}(37) = 52.192\). Ý kiến nằm ở H₀ nên bác bỏ H₀ chính là bác bỏ ý kiến. C quên nhân \(n - k\); D đảo ngược tỉ số.` },
+
+{ id: "s10", t: "s2",
+  q: R`Kiểm định ý kiến "phương sai sai số ngẫu nhiên <b>ít nhất là 5</b>". Cặp giả thuyết và miền bác bỏ là:`,
+  o: [R`\(H_0: \sigma^2 \le 5;\ H_1: \sigma^2 \gt 5\); bác bỏ khi \(\chi^2 \gt \chi^2_{\alpha}(n-k)\)`,
+      R`\(H_0: \sigma^2 \ge 5;\ H_1: \sigma^2 \lt 5\); bác bỏ khi \(\chi^2 \lt \chi^2_{1-\alpha}(n-k)\)`,
+      R`\(H_0: \sigma^2 \ge 5;\ H_1: \sigma^2 \lt 5\); bác bỏ khi \(\chi^2 \gt \chi^2_{\alpha}(n-k)\)`,
+      R`\(H_0: \sigma^2 = 5;\ H_1: \sigma^2 \ne 5\); bác bỏ khi \(\chi^2 \gt \chi^2_{\alpha/2}(n-k)\)`],
+  a: 1,
+  e: R`"Ít nhất là 5" là \(\sigma^2 \ge 5\), có dấu bằng nên đặt ở \(H_0\). \(H_1: \sigma^2 \lt 5\) là phía trái, nên bác bỏ khi \(\chi^2\) quan sát nhỏ hơn giá trị tới hạn bên trái \(\chi^2_{1-\alpha}(n-k)\).` },
+
+{ id: "s11", t: "s2",
+  q: `Câu hỏi nào dưới đây cần <b>kiểm định</b> (không phải ước lượng) phương sai sai số ngẫu nhiên?`,
+  o: [`Phương sai sai số ngẫu nhiên tối đa là bao nhiêu?`,
+      `Phương sai sai số ngẫu nhiên biến động trong khoảng nào?`,
+      `Có thể cho rằng phương sai sai số ngẫu nhiên bằng 40 hay không?`,
+      `Phương sai sai số ngẫu nhiên tối thiểu là bao nhiêu?`],
+  a: 2,
+  e: R`Đề hỏi một giá trị hoặc một khoảng thì làm <b>ước lượng</b>. Đề đưa ra một con số cụ thể để xác nhận hay bác bỏ ("có thể bằng…", "cho rằng tối đa là…") thì làm <b>kiểm định</b> với \(\chi^2 = (n-k)\hat\sigma^2/\sigma_0^2\).` },
+
+{ id: "s12", t: "s2",
+  q: R`Eviews báo S.E. of regression = 0.9 với \(n = 22\), \(k = 2\). Nhận định nào đúng?`,
+  o: [R`\(\hat\sigma^2 = 0.9\)`, R`\(RSS = 18\)`, R`\(\hat\sigma = 0.81\)`, R`\(\hat\sigma^2 = 0.81\) và \(RSS = 16.2\)`],
+  a: 3,
+  e: R`S.E. of regression là độ lệch chuẩn \(\hat\sigma\), không phải phương sai. Vậy \(\hat\sigma^2 = 0.9^2 = 0.81\) và \(RSS = (n-k)\hat\sigma^2 = 20 \times 0.81 = 16.2\). Đáp án 18 là nhân \(n - k\) với \(\hat\sigma\) chưa bình phương.` },
+
+/* ---------- Biến giả ---------- */
+{ id: "d1", t: "d",
+  q: `Mô hình doanh số theo quý có hệ số chặn. Để đưa yếu tố mùa vụ (4 quý) vào mô hình cần bao nhiêu biến giả?`,
+  o: [`4`, `3`, `2`, `1`],
+  a: 1,
+  e: R`Biến định tính có m phạm trù thì dùng \(m - 1\) biến giả khi mô hình có hệ số chặn. Dùng đủ 4 biến sẽ rơi vào <b>bẫy biến giả</b>: tổng 4 biến giả luôn bằng 1, trùng với cột hệ số chặn, gây đa cộng tuyến hoàn hảo.` },
+
+{ id: "d2", t: "d",
+  q: R`\(\hat W_i = 5.2 + 1.8\,D_i\), với W là lương (triệu đồng), \(D = 1\) nếu là nam, \(D = 0\) nếu là nữ. Nhận định nào đúng?`,
+  o: [`Lương trung bình của nam là 1.8 triệu đồng`,
+      `Lương trung bình của nữ là 7.0 triệu đồng`,
+      `Lương trung bình của nam cao hơn nữ 1.8%`,
+      `Lương trung bình của nam cao hơn nữ 1.8 triệu đồng`],
+  a: 3,
+  e: R`Nữ (\(D = 0\)): \(\hat W = 5.2\). Nam (\(D = 1\)): \(\hat W = 5.2 + 1.8 = 7.0\). Hệ số của biến giả là chênh lệch trung bình giữa nhóm \(D = 1\) và nhóm cơ sở \(D = 0\).` },
+
+{ id: "d3", t: "d",
+  q: R`Nghiên cứu tăng trưởng GDP theo quý (TGDP), TM2 là tốc độ tăng cung tiền, \(D = 1\) trong giai đoạn khủng hoảng, \(D = 0\) giai đoạn bình thường:
+  \[TGDP_t = \beta_1 + \beta_2 TM2_t + \beta_3 D_t + \beta_4 D_t \cdot TM2_t + u_t\]
+  Để kiểm định "tác động của TM2 đến TGDP khác nhau giữa hai giai đoạn", cặp giả thuyết là:`,
+  o: [R`\(H_0: \beta_2 = 0;\ \ H_1: \beta_2 \ne 0\)`,
+      R`\(H_0: \beta_3 = 0;\ \ H_1: \beta_3 \ne 0\)`,
+      R`\(H_0: \beta_4 = 0;\ \ H_1: \beta_4 \ne 0\)`,
+      R`\(H_0: \beta_2 = \beta_4;\ \ H_1: \beta_2 \ne \beta_4\)`],
+  a: 2,
+  e: R`Hệ số góc của TM2 là \(\beta_2\) khi \(D = 0\) và \(\beta_2 + \beta_4\) khi \(D = 1\). Hai tác động khác nhau khi và chỉ khi \(\beta_4 \ne 0\). \(\beta_3\) chỉ đo chênh lệch hệ số chặn giữa hai giai đoạn.` },
+
+{ id: "d4", t: "d",
+  q: R`\(Y_t = \beta_1 + \beta_2 X_t + \beta_3 D_t + \beta_4 D_t X_t + u_t\). Khi \(D = 1\), X tăng 1 đơn vị thì Y thay đổi trung bình:`,
+  o: [R`\(\beta_2\)`, R`\(\beta_4\)`, R`\(\beta_2 + \beta_3 + \beta_4\)`, R`\(\beta_2 + \beta_4\)`],
+  a: 3,
+  e: R`Thay \(D = 1\): \(Y_t = (\beta_1 + \beta_3) + (\beta_2 + \beta_4)X_t + u_t\). Hệ số góc là \(\beta_2 + \beta_4\). \(\beta_3\) chỉ làm dịch chuyển hệ số chặn, không ảnh hưởng độ dốc.` },
+
+{ id: "d5", t: "d",
+  q: R`\(\widehat{\ln W_i} = 1.50 + 0.12\,URBAN_i\), với \(URBAN = 1\) nếu sống ở thành thị. Nhận định nào đúng?`,
+  o: [`Lương ở thành thị cao hơn nông thôn khoảng 12%`,
+      `Lương ở thành thị cao hơn nông thôn 0.12 triệu đồng`,
+      `Lương ở thành thị bằng 12% lương ở nông thôn`,
+      `Lương ở nông thôn cao hơn thành thị 12%`],
+  a: 0,
+  e: R`Biến phụ thuộc dạng log nên chênh lệch phần trăm xấp xỉ \(100\beta = 12\%\). Tính chính xác: \(e^{0.12} - 1 \approx 12.75\%\).` },
+
+{ id: "d6", t: "d",
+  q: R`Nghiên cứu chi tiêu theo 3 vùng Bắc, Trung, Nam: \(CT_i = \beta_1 + \beta_2 TN_i + \beta_3 D_{1i} + \beta_4 D_{2i} + u_i\), với \(D_1 = 1\) nếu ở miền Bắc, \(D_2 = 1\) nếu ở miền Trung. \(\beta_4\) phản ánh điều gì?`,
+  o: [`Chênh lệch chi tiêu trung bình giữa miền Trung và miền Bắc`,
+      `Chi tiêu trung bình của miền Trung`,
+      `Chênh lệch chi tiêu trung bình giữa miền Trung và miền Nam, khi thu nhập như nhau`,
+      `Chênh lệch chi tiêu trung bình giữa miền Nam và miền Bắc`],
+  a: 2,
+  e: R`Miền Nam là nhóm cơ sở (\(D_1 = D_2 = 0\)). Mỗi hệ số biến giả so sánh nhóm của nó với nhóm cơ sở khi TN không đổi. Chênh lệch Trung – Bắc là \(\beta_4 - \beta_3\).` },
+
+/* ---------- Khuyết tật mô hình ---------- */
+{ id: "kt1", t: "kt",
+  q: R`Phần dư của mô hình (\(n = 40\)) có hệ số bất đối xứng \(S = 0.3\) và hệ số nhọn \(K = 4.2\). Với \(\alpha = 5\%\) (\(\chi^2_{0.05}(2) = 5.991\)), kiểm định Jarque–Bera cho kết luận:`,
+  o: [R`\(JB = 30.0 \gt 5.991\): sai số ngẫu nhiên không có phân phối chuẩn`,
+      R`\(JB = 3.0 \lt 5.991\): sai số ngẫu nhiên có phân phối chuẩn`,
+      R`\(JB = 3.0 \lt 5.991\): sai số ngẫu nhiên không có phân phối chuẩn`,
+      R`\(JB = 0.075\): sai số ngẫu nhiên có phân phối chuẩn`],
+  a: 1,
+  e: R`\(JB = n\left[\dfrac{S^2}{6} + \dfrac{(K-3)^2}{24}\right] = 40\left[\dfrac{0.09}{6} + \dfrac{1.44}{24}\right] = 3.0\). \(H_0\): sai số có phân phối chuẩn. Vì 3.0 < 5.991 nên chưa bác bỏ H₀. A quên trừ 3 ở hệ số nhọn; D quên nhân n.` },
+
+{ id: "kt2", t: "kt",
+  q: R`Biểu đồ phần dư trong Eviews báo: Jarque–Bera = 6.842, Probability = 0.0327. Với \(\alpha = 5\%\):`,
+  o: [`Sai số ngẫu nhiên có phân phối chuẩn`,
+      `Mô hình có phương sai sai số thay đổi`,
+      `Mô hình có tự tương quan`,
+      `Sai số ngẫu nhiên không có phân phối chuẩn`],
+  a: 3,
+  e: R`p-value = 0.0327 < 0.05 nên bác bỏ \(H_0\) (sai số phân phối chuẩn). Với mẫu nhỏ, khi đó các kiểm định t và F không còn chính xác.` },
+
+{ id: "kt3", t: "kt",
+  q: R`Kết quả kiểm định Ramsey RESET (\(\alpha = 5\%\)) như dưới đây. Kết luận về mô hình gốc:`,
+  tb: { title: "Ramsey RESET Test", head: ["", "Value", "df", "Probability"],
+        rows: [["t-statistic", "2.4518", "26", "0.0212"], ["F-statistic", "6.0113", "(1, 26)", "0.0212"]] },
+  o: [`Mô hình gốc có phương sai sai số thay đổi`,
+      `Mô hình gốc không bỏ sót biến thích hợp`,
+      `Mô hình gốc có tự tương quan`,
+      `Mô hình gốc bỏ sót biến thích hợp (dạng hàm chưa đúng)`],
+  a: 3,
+  e: R`RESET kiểm định \(H_0\): mô hình không bỏ sót biến, dạng hàm đúng. Prob = 0.0212 < 0.05 nên bác bỏ H₀. Chú ý \(t^2 = 2.4518^2 = 6.0113 = F\) vì chỉ thêm một biến \(\hat Y^2\).` },
+
+{ id: "kt4", t: "kt",
+  q: R`Mô hình gốc \(Y_i = \beta_1 + \beta_2 X_{2i} + \beta_3 X_{3i} + u_i\). Kiểm định RESET với một biến bổ sung dùng hồi quy phụ nào?`,
+  o: [R`\(e_i^2 = \alpha_1 + \alpha_2 X_{2i} + \alpha_3 X_{3i} + v_i\)`,
+      R`\(Y_i = \alpha_1 + \alpha_2 X_{2i} + \alpha_3 X_{3i} + \alpha_4 \hat Y_i^2 + v_i\)`,
+      R`\(e_i = \alpha_1 + \alpha_2 X_{2i} + \alpha_3 X_{3i} + \rho\, e_{i-1} + v_i\)`,
+      R`\(X_{2i} = \alpha_1 + \alpha_2 X_{3i} + v_i\)`],
+  a: 1,
+  e: R`RESET thêm lũy thừa của giá trị ước lượng (\(\hat Y^2, \hat Y^3, \dots\)) rồi kiểm định các hệ số đó bằng 0. A là hồi quy phụ của kiểm định phương sai thay đổi, C của Breusch–Godfrey, D của kiểm tra đa cộng tuyến.` },
+
+{ id: "kt5", t: "kt",
+  q: R`Mô hình ước lượng từ \(n = 30\) quan sát. Kết quả kiểm định White (\(\alpha = 5\%\)):`,
+  tb: { title: "Heteroskedasticity Test: White", head: null,
+        rows: [["F-statistic", "4.3139", "Prob. F(5,24)", "0.0061"], ["Obs*R-squared", "14.2000", "Prob. Chi-Square(5)", "0.0144"]] },
+  o: [`Mô hình có phương sai sai số thay đổi`,
+      `Mô hình có phương sai sai số không đổi`,
+      `Mô hình có tự tương quan bậc 5`,
+      `Sai số ngẫu nhiên không có phân phối chuẩn`],
+  a: 0,
+  e: R`\(H_0\): phương sai sai số không đổi. \(nR^2 = 14.2\), Prob Chi-Square(5) = 0.0144 < 0.05 (Prob F cũng < 0.05) nên bác bỏ H₀: mô hình có phương sai sai số thay đổi.` },
+
+{ id: "kt6", t: "kt",
+  q: R`Mô hình \(Y = \beta_1 + \beta_2X_2 + \beta_3X_3 + u\). Kiểm định White <b>có tích chéo</b> thì hồi quy phụ của \(e^2\) có bao nhiêu biến độc lập (không kể hệ số chặn)?`,
+  o: [`2`, `4`, `5`, `6`],
+  a: 2,
+  e: R`Hồi quy \(e^2\) theo \(X_2, X_3, X_2^2, X_3^2, X_2X_3\): 5 biến, nên \(nR^2 \sim \chi^2(5)\). Không có tích chéo thì còn 4 biến.` },
+
+{ id: "kt7", t: "kt",
+  q: `Khi mô hình có phương sai sai số thay đổi, ước lượng OLS:`,
+  o: [`Bị chệch và không vững`,
+      `Vẫn là ước lượng tuyến tính không chệch tốt nhất (BLUE)`,
+      `Vẫn không chệch nhưng không còn hiệu quả; kiểm định t, F không đáng tin`,
+      `Không tính được`],
+  a: 2,
+  e: `Phương sai thay đổi không ảnh hưởng đến tính không chệch, nhưng vi phạm giả thiết Gauss–Markov nên OLS không còn có phương sai nhỏ nhất. Công thức sai số chuẩn thông thường bị sai, dẫn đến t và F sai. Cách khắc phục: sai số chuẩn vững (White), WLS/GLS, hoặc lấy log biến.` },
+
+{ id: "kt8", t: "kt",
+  q: R`Kiểm định Breusch–Godfrey <b>bậc 2</b> cho mô hình \(Y_t = \beta_1 + \beta_2X_t + u_t\) dùng hồi quy phụ nào?`,
+  o: [R`\(e_t^2 = \alpha_1 + \alpha_2X_t + \alpha_3X_t^2 + v_t\)`,
+      R`\(e_t = \rho_1 e_{t-1} + \rho_2 e_{t-1}^2 + v_t\)`,
+      R`\(e_t = \alpha_1 + \alpha_2X_t + \rho_1 e_{t-1} + \rho_2 e_{t-2} + v_t\)`,
+      R`\(Y_t = \alpha_1 + \alpha_2X_t + \alpha_3\hat Y_t^2 + \alpha_4\hat Y_t^3 + v_t\)`],
+  a: 2,
+  e: R`BG hồi quy phần dư theo các biến độc lập gốc và p độ trễ của phần dư. \(H_0: \rho_1 = \rho_2 = 0\) (không có tự tương quan đến bậc 2). Giáo trình dùng \((n - p)R^2 \sim \chi^2(p)\); Eviews in ra Obs*R-squared kèm Prob. Chi-Square(2). D là hồi quy phụ của RESET.` },
+
+{ id: "kt9", t: "kt",
+  q: R`Mô hình \(\widehat{XK}_t = \hat\beta_1 + \hat\beta_2 ER_t + \hat\beta_3 GDP_t + \hat\beta_4 CPI_t\) ước lượng với \(n = 25\). Kết quả kiểm định (\(\alpha = 5\%\)):`,
+  tb: { title: "Breusch-Godfrey Serial Correlation LM Test", head: null,
+        rows: [["F-statistic", "4.4706", "Prob. F(2,19)", "0.0256"], ["Obs*R-squared", "8.0000", "Prob. Chi-Square(2)", "0.0183"]] },
+  o: [`Mô hình không có tự tương quan`,
+      `Mô hình có tự tương quan (đến bậc 2)`,
+      `Mô hình có phương sai sai số thay đổi`,
+      `Chưa đủ thông tin để kết luận`],
+  a: 1,
+  e: R`\(H_0\): không có tự tương quan đến bậc 2. Prob Chi-Square(2) = 0.0183 < 0.05 (Prob F = 0.0256 < 0.05) nên bác bỏ H₀. Bậc của kiểm định đọc ở số trong ngoặc: Chi-Square(2), F(2, 19).` },
+
+{ id: "kt10", t: "kt",
+  q: R`\(n = 25\), mô hình có 3 biến độc lập, thống kê Durbin–Watson \(d = 2.02\). Tra bảng với \(\alpha = 5\%\): \(d_L = 1.123\), \(d_U = 1.654\). Kết luận:`,
+  o: [`Có tự tương quan dương bậc 1`, `Có tự tương quan âm bậc 1`, `Không kết luận được`, `Không có tự tương quan bậc 1`],
+  a: 3,
+  e: R`Vùng không có tự tương quan: \(d_U \lt d \lt 4 - d_U\), tức \(1.654 \lt d \lt 2.346\). \(d = 2.02\) nằm trong vùng này. Có thể kiểm tra nhanh: \(\hat\rho \approx 1 - d/2 \approx -0.01\), gần 0.` },
+
+{ id: "kt11", t: "kt",
+  q: R`Tra bảng Durbin–Watson được \(d_L = 1.123\), \(d_U = 1.654\). Thống kê \(d = 1.40\). Kết luận:`,
+  o: [`Có tự tương quan dương`, `Không có tự tương quan`, `Không kết luận được`, `Có tự tương quan âm`],
+  a: 2,
+  e: R`\(d_L \lt d \lt d_U\) (\(1.123 \lt 1.40 \lt 1.654\)) là vùng không xác định của kiểm định DW. Khi đó nên dùng kiểm định Breusch–Godfrey.` },
+
+{ id: "kt12", t: "kt",
+  q: R`Hồi quy phụ \(X_2\) theo các biến độc lập còn lại có \(R_2^2 = 0.92\). Hệ số phóng đại phương sai VIF của \(X_2\) và kết luận:`,
+  o: [R`\(VIF = 1.09\): không có đa cộng tuyến`,
+      R`\(VIF = 0.08\): không có đa cộng tuyến`,
+      R`\(VIF = 8.0\): đa cộng tuyến nhẹ`,
+      R`\(VIF = 12.5 \gt 10\): đa cộng tuyến cao`],
+  a: 3,
+  e: R`\(VIF_j = \dfrac{1}{1 - R_j^2} = \dfrac{1}{0.08} = 12.5\). Quy tắc thực hành: VIF > 10 là dấu hiệu đa cộng tuyến cao.` },
+
+{ id: "kt13", t: "kt",
+  q: `Dấu hiệu nào gợi ý mô hình có đa cộng tuyến cao?`,
+  o: [R`\(R^2\) rất thấp nhưng nhiều hệ số có ý nghĩa`,
+      R`\(R^2\) cao, kiểm định F có ý nghĩa nhưng nhiều hệ số có t không có ý nghĩa`,
+      `Thống kê Durbin–Watson gần 2`,
+      `Phần dư không có phân phối chuẩn`],
+  a: 1,
+  e: `Đa cộng tuyến làm sai số chuẩn của các hệ số lớn lên nên t nhỏ, dù cả mô hình vẫn phù hợp (R² và F cao). Dấu của hệ số cũng có thể trái với lý thuyết kinh tế.` },
+
+{ id: "kt14", t: "kt",
+  q: R`Mô hình \(Y_t = \beta_1 + \beta_2 X_t + u_t\) có tự tương quan bậc 1: \(u_t = \rho u_{t-1} + \varepsilon_t\) với \(\rho\) đã biết. Cách khắc phục phù hợp là ước lượng mô hình:`,
+  o: [R`\(\dfrac{Y_t}{X_t} = \dfrac{\beta_1}{X_t} + \beta_2 + \dfrac{u_t}{X_t}\)`,
+      R`\(Y_t - \rho Y_{t-1} = \beta_1(1 - \rho) + \beta_2(X_t - \rho X_{t-1}) + \varepsilon_t\)`,
+      R`\(\ln Y_t = \beta_1 + \beta_2 \ln X_t + u_t\)`,
+      R`\(Y_t = \beta_1 + \beta_2 X_t + \beta_3 \hat Y_t^2 + u_t\)`],
+  a: 1,
+  e: R`Lấy phương trình tại t trừ \(\rho\) lần phương trình tại \(t - 1\) (phương trình sai phân tổng quát) thì sai số mới là \(\varepsilon_t\), không còn tự tương quan. A là cách khắc phục phương sai thay đổi khi \(\sigma_i^2\) tỉ lệ với \(X_i^2\).` },
+
+{ id: "kt15", t: "kt",
+  q: `Mô hình có đa cộng tuyến cao nhưng <b>không hoàn hảo</b>. Nhận định nào đúng về ước lượng OLS?`,
+  o: [`Vẫn là ước lượng tuyến tính không chệch tốt nhất (BLUE), nhưng phương sai các hệ số lớn`,
+      `Bị chệch`,
+      `Không tính được`,
+      `R² luôn rất thấp`],
+  a: 0,
+  e: R`Đa cộng tuyến không hoàn hảo không vi phạm giả thiết Gauss–Markov nên OLS vẫn BLUE. Vấn đề nằm ở phương sai: \(Var(\hat\beta_j) = \dfrac{\sigma^2}{\sum (X_{ji} - \bar X_j)^2 (1 - R_j^2)}\) lớn khi \(R_j^2\) gần 1. Hệ quả là khoảng tin cậy rộng, t nhỏ, và ước lượng nhạy với thay đổi nhỏ của số liệu.` },
+
+{ id: "kt16", t: "kt",
+  q: R`Mô hình \(Y_i = \beta_1 + \beta_2X_{2i} + \beta_3X_{3i} + u_i\). Trong mẫu luôn có \(X_{3i} = 2X_{2i} + 5\). Khi đó:`,
+  o: [`Ước lượng được nhưng các hệ số bị chệch`,
+      `Mô hình chỉ có phương sai sai số thay đổi`,
+      R`Không ước lượng được riêng \(\beta_2\) và \(\beta_3\) bằng OLS`,
+      R`\(R^2 = 0\)`],
+  a: 2,
+  e: R`Đây là đa cộng tuyến <b>hoàn hảo</b>: OLS không có nghiệm duy nhất. Thay \(X_3\) vào: \(Y = (\beta_1 + 5\beta_3) + (\beta_2 + 2\beta_3)X_2 + u\), nên chỉ ước lượng được tổ hợp \(\beta_2 + 2\beta_3\), không tách riêng được từng hệ số.` },
+
+{ id: "kt17", t: "kt",
+  q: R`\(n = 30\). Để kiểm tra đa cộng tuyến, hồi quy phụ \(X_{2i} = \alpha_1 + \alpha_2X_{3i} + \alpha_3X_{4i} + v_i\) cho \(R^2 = 0.35\). Với \(\alpha = 5\%\) (\(F_{0.05}^{(2,27)} = 3.35\)), kết luận:`,
+  o: [R`\(F_{qs} = 7.27 \gt 3.35\): mô hình gốc có đa cộng tuyến`,
+      R`\(F_{qs} = 7.27 \gt 3.35\): mô hình gốc không có đa cộng tuyến`,
+      R`\(F_{qs} = 0.54 \lt 3.35\): mô hình gốc không có đa cộng tuyến`,
+      R`\(F_{qs} = 13.46 \gt 3.35\): mô hình gốc có đa cộng tuyến`],
+  a: 0,
+  e: R`\(H_0\): \(X_2\) không phụ thuộc tuyến tính vào \(X_3, X_4\). \(F = \dfrac{0.35/2}{0.65/27} = 7.27\); hồi quy phụ có 3 hệ số nên bậc tự do là (2, 27). Vì 7.27 > 3.35 nên bác bỏ H₀: có đa cộng tuyến. Kiểm định này chỉ cho biết có hay không. Muốn biết mức độ thì xem \(VIF = 1/(1 - 0.35) \approx 1.54\), tức là chưa nghiêm trọng. D sai bậc tự do.` },
+
+{ id: "kt18", t: "kt",
+  q: `Biện pháp nào <b>không</b> dùng để khắc phục đa cộng tuyến?`,
+  o: [`Bỏ bớt một trong các biến có tương quan cao`,
+      `Tăng kích thước mẫu`,
+      `Sử dụng thông tin tiên nghiệm về quan hệ giữa các hệ số`,
+      `Dùng sai số chuẩn vững của White`],
+  a: 3,
+  e: `Sai số chuẩn vững White dùng cho phương sai sai số thay đổi; nó không làm giảm tương quan giữa các biến độc lập. Ba cách còn lại đều giúp giảm phương sai ước lượng khi có đa cộng tuyến. Khi bỏ biến cần cẩn thận để không bỏ sót biến thích hợp, vì khi đó ước lượng sẽ bị chệch.` },
+
+{ id: "kt19", t: "kt",
+  q: `Kiểm định Park về phương sai sai số thay đổi dùng hồi quy phụ nào?`,
+  o: [R`\(\ln e_i^2 = \alpha_1 + \alpha_2 \ln X_i + v_i\)`,
+      R`\(|e_i| = \alpha_1 + \alpha_2 X_i + v_i\)`,
+      R`\(e_i = \alpha_1 + \alpha_2 X_i + \rho\, e_{i-1} + v_i\)`,
+      R`\(Y_i = \alpha_1 + \alpha_2 X_i + \alpha_3 \hat Y_i^2 + v_i\)`],
+  a: 0,
+  e: R`Park giả định \(\sigma_i^2 = \sigma^2 X_i^{\alpha_2} e^{v_i}\), lấy log hai vế rồi kiểm định \(H_0: \alpha_2 = 0\). B là kiểm định Glejser, C là Breusch–Godfrey, D là RESET.` },
+
+{ id: "kt20", t: "kt",
+  q: R`\(n = 40\). Hồi quy phụ \(e_i^2 = \alpha_1 + \alpha_2 \hat Y_i^2 + v_i\) có \(R^2 = 0.18\). Với \(\alpha = 5\%\) (\(\chi^2_{0.05}(1) = 3.841\)), kết luận:`,
+  o: [R`\(nR^2 = 0.18 \lt 3.841\): phương sai sai số không đổi`,
+      R`\(nR^2 = 7.2 \gt 3.841\): phương sai sai số thay đổi`,
+      R`\(nR^2 = 7.2 \gt 3.841\): mô hình có tự tương quan`,
+      R`\(nR^2 = 7.2 \lt \chi^2_{0.05}(39) = 54.57\): phương sai sai số không đổi`],
+  a: 1,
+  e: R`Kiểm định dựa trên biến phụ thuộc: \(H_0: \alpha_2 = 0\) (phương sai không đổi). \(nR^2 = 40 \times 0.18 = 7.2\) có phân phối \(\chi^2(1)\) vì hồi quy phụ chỉ có 1 biến. 7.2 > 3.841 nên bác bỏ H₀. D sai bậc tự do: bậc tự do bằng số biến của hồi quy phụ, không phải \(n - 1\).` },
+
+{ id: "kt21", t: "kt",
+  q: R`Mô hình \(Y_i = \beta_1 + \beta_2 X_i + u_i\) có \(Var(u_i) = \sigma^2 X_i\) với \(X_i \gt 0\). Để khắc phục phương sai thay đổi, chia hai vế cho:`,
+  o: [R`\(\sqrt{X_i}\)`, R`\(X_i\)`, R`\(X_i^2\)`, R`\(\hat Y_i^2\)`],
+  a: 0,
+  e: R`Chia cho \(\sqrt{X_i}\): \(\dfrac{Y_i}{\sqrt{X_i}} = \beta_1\dfrac{1}{\sqrt{X_i}} + \beta_2\sqrt{X_i} + \dfrac{u_i}{\sqrt{X_i}}\). Khi đó \(Var\!\left(\dfrac{u_i}{\sqrt{X_i}}\right) = \dfrac{\sigma^2 X_i}{X_i} = \sigma^2\), không đổi. Nếu \(Var(u_i) = \sigma^2 X_i^2\) thì chia cho \(X_i\). Mô hình sau khi biến đổi không có hệ số chặn.` },
+
+{ id: "kt22", t: "kt",
+  q: R`\(n = 25\), mô hình có 3 biến độc lập, thống kê Durbin–Watson \(d = 0.95\). Tra bảng với \(\alpha = 5\%\): \(d_L = 1.123\), \(d_U = 1.654\). Kết luận:`,
+  o: [`Có tự tương quan dương bậc 1`, `Không có tự tương quan bậc 1`, `Có tự tương quan âm bậc 1`, `Không kết luận được`],
+  a: 0,
+  e: R`\(0 \lt d = 0.95 \lt d_L = 1.123\) nên bác bỏ H₀: có tự tương quan dương bậc 1. Ước lượng \(\hat\rho \approx 1 - d/2 = 0.525\).` },
+
+{ id: "kt23", t: "kt",
+  q: R`Tra bảng Durbin–Watson được \(d_L = 1.123\), \(d_U = 1.654\). Thống kê \(d = 3.10\). Kết luận:`,
+  o: [`Có tự tương quan dương`, `Không có tự tương quan`, `Không kết luận được`, `Có tự tương quan âm`],
+  a: 3,
+  e: R`Các ngưỡng phía phải: \(4 - d_U = 2.346\) và \(4 - d_L = 2.877\). \(d = 3.10 \gt 2.877\) nên có tự tương quan âm. Năm vùng của d theo thứ tự từ 0 đến 4: tự tương quan dương \([0, d_L]\); không kết luận \([d_L, d_U]\); không có tự tương quan \([d_U, 4 - d_U]\); không kết luận \([4 - d_U, 4 - d_L]\); tự tương quan âm \([4 - d_L, 4]\).` },
+
+{ id: "kt24", t: "kt",
+  q: `Trường hợp nào <b>không</b> dùng được thống kê Durbin–Watson để kiểm định tự tương quan?`,
+  o: [`Mẫu có 30 quan sát`,
+      `Mô hình có 3 biến độc lập`,
+      R`Mô hình có biến trễ của biến phụ thuộc \(Y_{t-1}\) làm biến độc lập`,
+      `Số liệu là chuỗi thời gian theo quý`],
+  a: 2,
+  e: R`Điều kiện dùng d: mô hình có hệ số chặn, chỉ kiểm định tự tương quan bậc 1, và vế phải không có biến trễ của Y. Khi có \(Y_{t-1}\), d bị kéo về gần 2 nên dễ kết luận sai. Khi đó dùng thống kê h của Durbin hoặc kiểm định Breusch–Godfrey.` },
+
+{ id: "kt25", t: "kt",
+  q: R`Thống kê Durbin–Watson \(d = 0.60\). Hệ số tự tương quan bậc 1 \(\hat\rho\) xấp xỉ bằng:`,
+  o: [`0.70`, `0.30`, `1.40`, `−0.70`],
+  a: 0,
+  e: R`\(d \approx 2(1 - \hat\rho)\) nên \(\hat\rho \approx 1 - d/2 = 1 - 0.30 = 0.70\). Giá trị này dùng để lập phương trình sai phân tổng quát khi khắc phục tự tương quan.` },
+
+{ id: "kt26", t: "kt",
+  q: `Mô hình có tự tương quan dương nhưng vẫn ước lượng bằng OLS với công thức sai số chuẩn thông thường. Hệ quả là:`,
+  o: [`Các hệ số ước lượng bị chệch`,
+      `Hệ số vẫn không chệch, nhưng sai số chuẩn thường bị ước lượng thấp nên t bị phóng đại`,
+      `R² luôn rất thấp`,
+      `Không ảnh hưởng gì đến các kiểm định`],
+  a: 1,
+  e: `Tự tương quan không làm chệch ước lượng (khi vế phải không có biến trễ của Y), nhưng OLS không còn hiệu quả. Với tự tương quan dương, sai số chuẩn tính theo công thức thông thường thường nhỏ hơn thực tế, nên t lớn và dễ kết luận nhầm là biến có ý nghĩa. Cách khắc phục: sai số chuẩn Newey–West, GLS hoặc phương trình sai phân tổng quát.` },
+
+{ id: "kt27", t: "kt",
+  q: R`Mô hình đúng là \(Y = \beta_1 + \beta_2X_2 + \beta_3X_3 + u\) với \(\beta_3 \ne 0\), nhưng lại hồi quy Y chỉ theo \(X_2\). Biết \(X_2\) và \(X_3\) có tương quan. Ước lượng của \(\beta_2\):`,
+  o: [`Bị chệch và không vững`, `Không chệch nhưng không hiệu quả`, `Không chệch và vững`, `Không chệch, phương sai bằng 0`],
+  a: 0,
+  e: R`Bỏ sót biến thích hợp có tương quan với biến trong mô hình gây chệch: \(E(\tilde\beta_2) = \beta_2 + \beta_3 b_{32}\), với \(b_{32}\) là hệ số góc khi hồi quy \(X_3\) theo \(X_2\). Độ chệch không giảm khi n tăng. Kiểm định RESET hoặc kiểm định thêm biến giúp phát hiện lỗi này.` },
+
+{ id: "kt28", t: "kt",
+  q: `Đưa thêm vào mô hình một biến <b>không cần thiết</b> (hệ số thật bằng 0). Ước lượng các hệ số còn lại:`,
+  o: [`Bị chệch`, `Bị chệch và không vững`, `Có phương sai nhỏ hơn`, `Vẫn không chệch nhưng phương sai thường lớn hơn`],
+  a: 3,
+  e: `Thừa biến không gây chệch, nhưng mất bậc tự do. Nếu biến thừa tương quan với các biến khác thì phương sai các ước lượng tăng, làm ước lượng kém hiệu quả. Ngược lại, thiếu biến thích hợp mới là lỗi gây chệch.` },
+
+{ id: "kt29", t: "kt",
+  q: R`Sai số ngẫu nhiên không có phân phối chuẩn nhưng cỡ mẫu rất lớn (\(n = 2000\)). Nhận định nào đúng?`,
+  o: [`Ước lượng OLS bị chệch`, `Không thể dùng phương pháp OLS`, `Kiểm định t và F vẫn dùng được gần đúng`, `Mô hình chắc chắn có phương sai thay đổi`],
+  a: 2,
+  e: `Giả thiết phân phối chuẩn chỉ cần để t và F có phân phối chính xác khi mẫu nhỏ; không có nó OLS vẫn là BLUE. Khi n lớn, theo định lý giới hạn trung tâm, các ước lượng xấp xỉ phân phối chuẩn nên t, F vẫn dùng được gần đúng.` },
+
+{ id: "kt30", t: "kt",
+  q: R`Mô hình \(Y = \beta_1 + \beta_2X_2 + \beta_3X_3 + u\), \(n = 40\). Kiểm định White <b>không có tích chéo</b> cho kết quả dưới đây (\(\alpha = 5\%\)):`,
+  tb: { title: "Heteroskedasticity Test: White", head: null,
+        rows: [["F-statistic", "1.5806", "Prob. F(4,35)", "0.2011"], ["Obs*R-squared", "6.1200", "Prob. Chi-Square(4)", "0.1904"]] },
+  o: [`Mô hình có phương sai sai số thay đổi`, `Mô hình có phương sai sai số không đổi`, `Mô hình có tự tương quan bậc 4`, `Mô hình bỏ sót 4 biến`],
+  a: 1,
+  e: R`Không có tích chéo thì hồi quy phụ của \(e^2\) gồm \(X_2, X_3, X_2^2, X_3^2\): 4 biến, nên dùng \(\chi^2(4)\) và F(4, 35). Prob = 0.1904 > 0.05 nên chưa bác bỏ H₀: phương sai sai số không đổi.` }
+];
+
+/* ---------- state ---------- */
+const KEY = "ktl-luyende-v1";
+let answers = {};
+try { answers = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (_) { answers = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(answers)); } catch (_) {} };
+
+let filter = "all";
+let list = QS.slice();
+let pos = 0;
+let byId = Object.fromEntries(QS.map(q => [q.id, q]));
+const isRight = id => answers[id] === byId[id].a;
+const LET = ["A", "B", "C", "D"];
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function buildList() {
+  if (filter === "all") list = QS.slice();
+  else if (filter === "wrong") list = QS.filter(q => q.id in answers && !isRight(q.id));
+  else list = QS.filter(q => q.t === filter);
+  pos = Math.min(pos, Math.max(0, list.length - 1));
+}
+
+function renderChips() {
+  const wrongCount = QS.filter(q => q.id in answers && !isRight(q.id)).length;
+  const items = [["all", "Tất cả", QS.length], ...Object.entries(TOPICS).map(([k, v]) => [k, v, QS.filter(q => q.t === k).length]), ["wrong", "Câu làm sai", wrongCount]];
+  $("#chips").innerHTML = items.map(([k, label, n]) =>
+    `<button class="chip" type="button" data-f="${k}" aria-pressed="${filter === k}">${label}<small>${n}</small></button>`).join("");
+}
+
+function renderStats() {
+  const done = QS.filter(q => q.id in answers).length;
+  const right = QS.filter(q => q.id in answers && isRight(q.id)).length;
+  $("#sDone").textContent = `${done}/${QS.length}`;
+  $("#sRight").textContent = right;
+  $("#sWrong").textContent = done - right;
+}
+
+function renderMap() {
+  $("#map").innerHTML = list.map((q, i) => {
+    const st = q.id in answers ? (isRight(q.id) ? " right" : " wrong") : "";
+    return `<button class="cell${st}${i === pos ? " current" : ""}" type="button" data-i="${i}" aria-label="Câu ${i + 1}">${i + 1}</button>`;
+  }).join("");
+  // giữ ô đang làm trong tầm nhìn của danh sách (chỉ cuộn khung danh sách, không cuộn cả trang)
+  const map = $("#map"), cur = map.querySelector(".current");
+  if (cur && (cur.offsetTop < map.scrollTop || cur.offsetTop + cur.offsetHeight > map.scrollTop + map.clientHeight)) {
+    map.scrollTop = cur.offsetTop - map.clientHeight / 2;
+  }
+}
+
+function tableHTML(tb) {
+  const head = tb.head ? `<tr>${tb.head.map(h => `<th>${esc(h)}</th>`).join("")}</tr>` : "";
+  const rows = tb.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("");
+  return `<div class="ev"><table><caption>${esc(tb.title)}</caption>${head}${rows}</table></div>`;
+}
+
+function renderSheet() {
+  const sheet = $("#sheet");
+  if (!list.length) {
+    sheet.innerHTML = `<p class="empty">${filter === "wrong" ? "Chưa có câu nào làm sai. Làm thêm vài câu rồi quay lại đây để ôn." : "Không có câu hỏi."}</p>`;
+    return;
+  }
+  const q = list[pos];
+  const chosen = answers[q.id];
+  const done = chosen !== undefined;
+  const opts = q.o.map((text, i) => {
+    let cls = "opt";
+    if (done) {
+      if (i === q.a) cls += " is-right";
+      else if (i === chosen) cls += " is-wrong";
+      else cls += " dim";
+    }
+    return `<li><button class="${cls}" type="button" data-o="${i}" ${done ? "disabled" : ""}><span class="L">${LET[i]}</span><span class="T">${text}</span></button></li>`;
+  }).join("");
+  const explain = done ? `
+    <section class="explain" aria-live="polite">
+      <div class="verdict ${chosen === q.a ? "ok" : "no"}">${chosen === q.a ? "Chính xác." : `Chưa đúng. Đáp án đúng là ${LET[q.a]}.`}</div>
+      <div class="body">${q.e}</div>
+      <button class="retry" type="button" data-retry>Làm lại câu này</button>
+    </section>` : "";
+  sheet.innerHTML = `
+    <div class="qhead">
+      <span class="qno"><b>Câu ${pos + 1}</b> / ${list.length}</span>
+      <span class="tag">${TOPICS[q.t]}</span>
+    </div>
+    <div class="qtext"><p>${q.q}</p></div>
+    ${q.tb ? tableHTML(q.tb) : ""}
+    <ol class="opts">${opts}</ol>
+    ${explain}
+    <div class="nav">
+      <button class="btn" type="button" data-nav="-1" ${pos === 0 ? "disabled" : ""}>← Câu trước</button>
+      <button class="btn primary" type="button" data-nav="1" ${pos >= list.length - 1 ? "disabled" : ""}>Câu tiếp →</button>
+    </div>`;
+  window.renderMath();
+}
+
+window.renderMath = function () {
+  const M = window.MathJax;
+  if (!M || !M.typesetPromise) return;
+  const el = $("#sheet");
+  if (M.typesetClear) M.typesetClear([el]);
+  M.typesetPromise([el]).catch(() => {});
+};
+
+function renderAll() { renderChips(); renderStats(); renderMap(); renderSheet(); }
+
+function choose(i) {
+  const q = list[pos];
+  if (!q || q.id in answers) return;
+  answers[q.id] = i; save();
+  renderChips(); renderStats(); renderMap(); renderSheet();
+}
+function go(d) {
+  const n = pos + d;
+  if (n < 0 || n >= list.length) return;
+  pos = n; renderMap(); renderSheet();
+  $("#sheet").scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+}
+
+/* ---------- events ---------- */
+$("#chips").addEventListener("click", e => {
+  const b = e.target.closest("[data-f]"); if (!b) return;
+  filter = b.dataset.f; pos = 0; buildList(); renderAll();
+});
+$("#map").addEventListener("click", e => {
+  const b = e.target.closest("[data-i]"); if (!b) return;
+  pos = +b.dataset.i; renderMap(); renderSheet();
+});
+$("#sheet").addEventListener("click", e => {
+  const o = e.target.closest("[data-o]");
+  if (o) return choose(+o.dataset.o);
+  const n = e.target.closest("[data-nav]");
+  if (n) return go(+n.dataset.nav);
+  if (e.target.closest("[data-retry]")) {
+    delete answers[list[pos].id]; save();
+    renderChips(); renderStats(); renderMap(); renderSheet();
+  }
+});
+document.addEventListener("keydown", e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key.toLowerCase();
+  const idx = { a: 0, b: 1, c: 2, d: 3, "1": 0, "2": 1, "3": 2, "4": 3 }[k];
+  if (idx !== undefined) { choose(idx); return; }
+  if (e.key === "ArrowRight") go(1);
+  if (e.key === "ArrowLeft") go(-1);
+});
+let armTimer;
+$("#reset").addEventListener("click", e => {
+  const b = e.currentTarget;
+  if (!b.classList.contains("armed")) {
+    b.classList.add("armed"); b.textContent = "Bấm lần nữa để xóa hết kết quả";
+    clearTimeout(armTimer);
+    armTimer = setTimeout(() => { b.classList.remove("armed"); b.textContent = "Xóa kết quả, làm lại từ đầu"; }, 3500);
+    return;
+  }
+  clearTimeout(armTimer);
+  answers = {}; save(); filter = "all"; pos = 0; buildList(); renderAll();
+  b.classList.remove("armed"); b.textContent = "Đã xóa kết quả";
+  setTimeout(() => { b.textContent = "Xóa kết quả, làm lại từ đầu"; }, 1800);
+});
+
+// self-check: every question has 4 options and a valid answer index
+console.assert(QS.every(q => q.o.length === 4 && q.a >= 0 && q.a < 4), "Dữ liệu câu hỏi lỗi");
+
+buildList(); renderAll();
+
+// Nạp phần câu hỏi sinh thêm; nếu lỗi vẫn dùng được 72 câu sẵn có
+fetch("ngan-hang.json")
+  .then(r => r.ok ? r.json() : Promise.reject(new Error(String(r.status))))
+  .then(extra => {
+    const order = Object.keys(TOPICS);
+    QS = QS.concat(extra.filter(q => TOPICS[q.t] && !byId[q.id]))
+      .map((q, i) => [q, i])
+      .sort((x, y) => order.indexOf(x[0].t) - order.indexOf(y[0].t) || x[1] - y[1])
+      .map(x => x[0]);
+    byId = Object.fromEntries(QS.map(q => [q.id, q]));
+    const curId = list[pos] && list[pos].id;
+    buildList();
+    const k = list.findIndex(q => q.id === curId);
+    if (k >= 0) pos = k;
+    renderAll();
+  })
+  .catch(() => { $("#loadNote").hidden = false; });
+</script>
+
+</html>
