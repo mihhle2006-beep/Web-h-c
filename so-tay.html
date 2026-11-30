@@ -116,19 +116,27 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 .tn a { text-decoration: none; }
 .tn a:focus-visible { outline: 2px solid #9fdcb8; outline-offset: 2px; }
 .tn-home { color: #fff; font-weight: 800; font-size: 16px; padding: 6px 2px; }
-.tn-subj { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; min-width: 0; flex: 1 1 auto; }
-.tn-subj::-webkit-scrollbar { display: none; }
-.tn-s { color: #cfe9da; padding: 7px 12px; border-radius: 999px; white-space: nowrap; }
-.tn-s:hover { color: #fff; background: rgba(255, 255, 255, .08); }
-.tn-s[aria-current] { background: #fff; color: #0f3b29; }
+.tn-pick { position: relative; }
+.tn-pick summary { list-style: none; cursor: pointer; color: #fff; background: rgba(255, 255, 255, .1); padding: 7px 14px; border-radius: 999px; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; }
+.tn-pick summary::-webkit-details-marker { display: none; }
+.tn-pick summary::after { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); }
+.tn-pick[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+.tn-pick summary:hover { background: rgba(255, 255, 255, .16); }
+.tn-pick summary:focus-visible { outline: 2px solid #9fdcb8; outline-offset: 2px; }
+.tn-k { color: #9fdcb8; font-weight: 600; }
+.tn-menu { position: absolute; top: calc(100% + 8px); left: 0; z-index: 40; width: min(320px, calc(100vw - 32px)); max-height: min(70vh, 480px); overflow-y: auto; background: #fff; color: #13201a; border-radius: 12px; box-shadow: 0 12px 32px rgba(0, 0, 0, .22); padding: 10px; display: grid; gap: 6px; }
+.tn-menu input { font: 400 15px "Noto Sans", system-ui, sans-serif; padding: 8px 10px; border: 1px solid #d5e4db; border-radius: 8px; width: 100%; color: #13201a; background: #f6faf7; }
+.tn-g p { margin: 6px 8px 2px; font-size: 12px; font-weight: 700; color: #5a6a61; text-transform: uppercase; letter-spacing: .05em; }
+.tn-g a { display: block; padding: 8px 10px; border-radius: 8px; color: #13201a; font-weight: 600; }
+.tn-g a:hover { background: #eef5f1; }
+.tn-g a[aria-current] { background: #d4f0df; color: #0f3b29; }
+.tn-g a:focus-visible { outline-color: #1e7b4c; }
 .tn-func { display: flex; gap: 2px; background: rgba(255, 255, 255, .08); border-radius: 999px; padding: 3px; }
 .tn-f { color: #cfe9da; padding: 6px 13px; border-radius: 999px; white-space: nowrap; }
 .tn-f:hover { color: #fff; }
 .tn-f[aria-current] { background: #9fdcb8; color: #0f3b29; }
-@media (max-width: 859px) {
-  .tn-subj { order: 3; flex-basis: 100%; }
-  .tn-func { margin-left: auto; }
-}
+.tn-func { margin-left: auto; }
+@media (max-width: 520px) { .tn-func { margin-left: 0; } }
 @media (min-width: 860px) {
   .tn { position: sticky; top: env(safe-area-inset-top, 0px); }
   .rail { top: calc(env(safe-area-inset-top, 0px) + 72px); }
@@ -137,7 +145,12 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 }
 @media print { .tn { display: none; } }
 </style>
-<nav class="tn" aria-label="Chuyển môn và chức năng"><div class="tn-in"><a class="tn-home" href="index.html">Ôn thi</a><div class="tn-subj"><a class="tn-s" href="so-tay.html" aria-current="page">Kinh tế lượng</a><a class="tn-s" href="so-tay-equity.html">Equity</a><a class="tn-s" href="so-tay-fixed-income.html">Fixed Income</a><a class="tn-s" href="so-tay-derivatives.html">Derivatives</a><a class="tn-s" href="so-tay-alternatives.html">Alternatives</a></div><div class="tn-func"><a class="tn-f" href="so-tay.html" aria-current="page">Sổ tay</a><a class="tn-f" href="luyen-de.html">Luyện đề</a><a class="tn-f" href="so-tay-kinh-te-luong.pdf" download>PDF</a></div></div></nav>
+<nav class="tn" aria-label="Chuyển môn và chức năng"><div class="tn-in"><a class="tn-home" href="index.html">Góc ôn thi</a><details class="tn-pick"><summary>Kinh tế lượng</summary><div class="tn-menu"><input type="search" placeholder="Tìm môn…" aria-label="Tìm môn"><div class="tn-g"><p>Kinh tế lượng</p><a href="so-tay.html" aria-current="page" data-ten="kinh tế lượng kinh tế lượng kinh tế lượng">Kinh tế lượng</a></div><div class="tn-g"><p>CFA Level I</p><a href="so-tay-equity.html" data-ten="equity equity cfa level i">Equity</a><a href="so-tay-fixed-income.html" data-ten="fixed income fixed income cfa level i">Fixed Income</a><a href="so-tay-derivatives.html" data-ten="derivatives derivatives cfa level i">Derivatives</a><a href="so-tay-alternatives.html" data-ten="alternative investments alternatives cfa level i">Alternatives</a></div></div></details><div class="tn-func"><a class="tn-f" href="so-tay.html" aria-current="page">Sổ tay</a><a class="tn-f" href="luyen-de.html">Luyện đề</a><a class="tn-f" href="so-tay-kinh-te-luong.pdf" download>PDF</a></div></div></nav>
+<script>(()=>{const d=document.querySelector(".tn-pick");if(!d)return;const f=d.querySelector("input");
+f.addEventListener("input",()=>{const q=f.value.trim().toLowerCase();d.querySelectorAll(".tn-g").forEach(g=>{let any=false;g.querySelectorAll("a").forEach(a=>{const ok=!q||a.dataset.ten.includes(q);a.hidden=!ok;any=any||ok;});g.hidden=!any;});});
+d.addEventListener("toggle",()=>{if(d.open&&matchMedia("(hover: hover)").matches)setTimeout(()=>f.focus(),0);});
+document.addEventListener("click",e=>{if(d.open&&!d.contains(e.target))d.open=false;});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&d.open){d.open=false;d.querySelector("summary").focus();}});})();</script>
 <script>try{localStorage.setItem("on-thi-gan-day",JSON.stringify({href:location.pathname.split("/").pop()||"index.html",title:document.title}))}catch(_){}</script>
 <header class="band">
   <div class="in">

@@ -96,7 +96,26 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
   a { color: inherit; text-decoration: none; }
   html { scroll-behavior: auto; }
 }
+.vt { margin: -10px 0 0; font-size: 16px; font-weight: 600; color: var(--muted); }
+.vn { font-style: italic; color: #3f5247; border-left: 3px solid #c3e0cd; padding: 2px 0 2px 12px; }
 .drill{margin:-4px 0 2px;display:flex;flex-wrap:wrap;gap:6px}.drill a{display:inline-block;font-weight:600;font-size:14px;padding:6px 12px;border-radius:999px;background:var(--green-soft);color:var(--green-dark);text-decoration:none}.drill a:hover{background:#d5ecdd}@media print{.drill{display:none}}
+.fig { margin: 4px 0; display: grid; gap: 6px; min-width: 0; }
+.fig .svg { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 6px; }
+.fig svg { display: block; width: 100%; min-width: 420px; height: auto; }
+.fig figcaption { font-size: 14px; color: var(--muted); }
+.fig svg text { font: 12px "Noto Sans", system-ui, sans-serif; fill: #3f5247; }
+.fig svg .lab { font-weight: 600; }
+.fig svg .note { font-size: 11.5px; fill: #3f5247; }
+.fig svg .bt { font-weight: 700; fill: #155a38; }
+.fig .gr { stroke: #e6efe9; } .fig .ax { stroke: #8aa595; stroke-width: 1.2; }
+.fig .ref { stroke: #9fb3a6; stroke-dasharray: 5 4; }
+.fig .s1, .fig .s2, .fig .s3 { fill: none; stroke-width: 2.6; stroke-linejoin: round; }
+.fig .s1 { stroke: #1f7a4d; } .fig .s2 { stroke: #c27c12; } .fig .s3 { stroke: #2f68ad; }
+.fig .dash { stroke-dasharray: 7 5; }
+.fig .pt { fill: #1f7a4d; } .fig .lgbg { fill: #fff; opacity: .9; }
+.fig .bx { fill: #ecf6f0; stroke: #8cc4a3; } .fig .bx2 { fill: #f4f8f5; stroke: #b9d4c3; } .fig .bx3 { fill: #fdf3e6; stroke: #e3b46b; }
+.fig .arw { stroke: #5a7a66; stroke-width: 1.6; } .fig .ahd { fill: #5a7a66; }
+@media print { .fig .svg { border: none; padding: 0; } .fig svg { min-width: 0; } .fig { break-inside: avoid; } }
 </style>
 
 
@@ -106,19 +125,27 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 .tn a { text-decoration: none; }
 .tn a:focus-visible { outline: 2px solid #9fdcb8; outline-offset: 2px; }
 .tn-home { color: #fff; font-weight: 800; font-size: 16px; padding: 6px 2px; }
-.tn-subj { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; min-width: 0; flex: 1 1 auto; }
-.tn-subj::-webkit-scrollbar { display: none; }
-.tn-s { color: #cfe9da; padding: 7px 12px; border-radius: 999px; white-space: nowrap; }
-.tn-s:hover { color: #fff; background: rgba(255, 255, 255, .08); }
-.tn-s[aria-current] { background: #fff; color: #0f3b29; }
+.tn-pick { position: relative; }
+.tn-pick summary { list-style: none; cursor: pointer; color: #fff; background: rgba(255, 255, 255, .1); padding: 7px 14px; border-radius: 999px; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; }
+.tn-pick summary::-webkit-details-marker { display: none; }
+.tn-pick summary::after { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); }
+.tn-pick[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+.tn-pick summary:hover { background: rgba(255, 255, 255, .16); }
+.tn-pick summary:focus-visible { outline: 2px solid #9fdcb8; outline-offset: 2px; }
+.tn-k { color: #9fdcb8; font-weight: 600; }
+.tn-menu { position: absolute; top: calc(100% + 8px); left: 0; z-index: 40; width: min(320px, calc(100vw - 32px)); max-height: min(70vh, 480px); overflow-y: auto; background: #fff; color: #13201a; border-radius: 12px; box-shadow: 0 12px 32px rgba(0, 0, 0, .22); padding: 10px; display: grid; gap: 6px; }
+.tn-menu input { font: 400 15px "Noto Sans", system-ui, sans-serif; padding: 8px 10px; border: 1px solid #d5e4db; border-radius: 8px; width: 100%; color: #13201a; background: #f6faf7; }
+.tn-g p { margin: 6px 8px 2px; font-size: 12px; font-weight: 700; color: #5a6a61; text-transform: uppercase; letter-spacing: .05em; }
+.tn-g a { display: block; padding: 8px 10px; border-radius: 8px; color: #13201a; font-weight: 600; }
+.tn-g a:hover { background: #eef5f1; }
+.tn-g a[aria-current] { background: #d4f0df; color: #0f3b29; }
+.tn-g a:focus-visible { outline-color: #1e7b4c; }
 .tn-func { display: flex; gap: 2px; background: rgba(255, 255, 255, .08); border-radius: 999px; padding: 3px; }
 .tn-f { color: #cfe9da; padding: 6px 13px; border-radius: 999px; white-space: nowrap; }
 .tn-f:hover { color: #fff; }
 .tn-f[aria-current] { background: #9fdcb8; color: #0f3b29; }
-@media (max-width: 859px) {
-  .tn-subj { order: 3; flex-basis: 100%; }
-  .tn-func { margin-left: auto; }
-}
+.tn-func { margin-left: auto; }
+@media (max-width: 520px) { .tn-func { margin-left: 0; } }
 @media (min-width: 860px) {
   .tn { position: sticky; top: env(safe-area-inset-top, 0px); }
   .rail { top: calc(env(safe-area-inset-top, 0px) + 72px); }
@@ -127,7 +154,12 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 }
 @media print { .tn { display: none; } }
 </style>
-<nav class="tn" aria-label="Chuyển môn và chức năng"><div class="tn-in"><a class="tn-home" href="index.html">Ôn thi</a><div class="tn-subj"><a class="tn-s" href="so-tay.html">Kinh tế lượng</a><a class="tn-s" href="so-tay-equity.html" aria-current="page">Equity</a><a class="tn-s" href="so-tay-fixed-income.html">Fixed Income</a><a class="tn-s" href="so-tay-derivatives.html">Derivatives</a><a class="tn-s" href="so-tay-alternatives.html">Alternatives</a></div><div class="tn-func"><a class="tn-f" href="so-tay-equity.html" aria-current="page">Sổ tay</a><a class="tn-f" href="luyen-de-equity.html">Luyện đề</a><a class="tn-f" href="so-tay-equity.pdf" download>PDF</a></div></div></nav>
+<nav class="tn" aria-label="Chuyển môn và chức năng"><div class="tn-in"><a class="tn-home" href="index.html">Góc ôn thi</a><details class="tn-pick"><summary><span class="tn-k">CFA Level I</span>Equity</summary><div class="tn-menu"><input type="search" placeholder="Tìm môn…" aria-label="Tìm môn"><div class="tn-g"><p>Kinh tế lượng</p><a href="so-tay.html" data-ten="kinh tế lượng kinh tế lượng kinh tế lượng">Kinh tế lượng</a></div><div class="tn-g"><p>CFA Level I</p><a href="so-tay-equity.html" aria-current="page" data-ten="equity equity cfa level i">Equity</a><a href="so-tay-fixed-income.html" data-ten="fixed income fixed income cfa level i">Fixed Income</a><a href="so-tay-derivatives.html" data-ten="derivatives derivatives cfa level i">Derivatives</a><a href="so-tay-alternatives.html" data-ten="alternative investments alternatives cfa level i">Alternatives</a></div></div></details><div class="tn-func"><a class="tn-f" href="so-tay-equity.html" aria-current="page">Sổ tay</a><a class="tn-f" href="luyen-de-equity.html">Luyện đề</a><a class="tn-f" href="so-tay-equity.pdf" download>PDF</a></div></div></nav>
+<script>(()=>{const d=document.querySelector(".tn-pick");if(!d)return;const f=d.querySelector("input");
+f.addEventListener("input",()=>{const q=f.value.trim().toLowerCase();d.querySelectorAll(".tn-g").forEach(g=>{let any=false;g.querySelectorAll("a").forEach(a=>{const ok=!q||a.dataset.ten.includes(q);a.hidden=!ok;any=any||ok;});g.hidden=!any;});});
+d.addEventListener("toggle",()=>{if(d.open&&matchMedia("(hover: hover)").matches)setTimeout(()=>f.focus(),0);});
+document.addEventListener("click",e=>{if(d.open&&!d.contains(e.target))d.open=false;});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&d.open){d.open=false;d.querySelector("summary").focus();}});})();</script>
 <script>try{localStorage.setItem("on-thi-gan-day",JSON.stringify({href:location.pathname.split("/").pop()||"index.html",title:document.title}))}catch(_){}</script>
 <header class="band">
   <div class="in">
@@ -163,77 +195,93 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
   <p class="part">Reading 39</p>
   <h2>LM1. Equity Instrument Features</h2>
   <p class="drill"><a href="luyen-de-equity.html#LM1">Luyện 5 câu của LM1</a></p>
+  <h3>1. What common equity is</h3>
   <ul>
-    <li>Cổ phiếu là <b>residual claim</b>: cổ đông được trả sau cùng khi thanh lý, nhưng hưởng toàn bộ phần lợi nhuận còn lại. Cổ phiếu không có kỳ hạn (perpetual), cổ tức không phải nghĩa vụ hợp đồng.</li>
-    <li>Quyền của cổ đông phổ thông: biểu quyết, nhận cổ tức, quyền ưu tiên mua cổ phiếu mới (preemptive right), chuyển đổi (nếu có), nhận phần còn lại khi thanh lý. Các quyền này ghi trong bản cáo bạch.</li>
-    <li><b>Preference shares</b> được trả cổ tức và thanh lý trước cổ phiếu phổ thông, thường không có quyền biểu quyết, cổ tức cố định.</li>
+    <li>Common shares are a <b>residual claim</b> (quyền đòi phần còn lại): shareholders are paid last in liquidation but keep all profit left after creditors and preferred shareholders.</li>
+    <li>Equity is <b>perpetual</b> (không kỳ hạn) and dividends are not a contractual obligation; the board decides whether to pay them.</li>
+    <li>Shareholder rights (quyền cổ đông): voting, dividends, preemptive rights to buy new shares, a claim on residual assets in liquidation. They are set out in the prospectus and articles.</li>
   </ul>
+  <h3>2. Preference shares</h3>
+  <p>Preference shares (cổ phiếu ưu đãi) rank ahead of common shares for dividends and in liquidation, usually pay a fixed dividend and usually carry no vote.</p>
   <div class="tbl"><table>
-    <thead><tr><th>Loại cổ phiếu ưu đãi</th><th>Đặc điểm</th></tr></thead>
+    <thead><tr><th>Feature</th><th>What it means</th><th>Effect on required return</th></tr></thead>
     <tbody>
-      <tr><td>Cumulative</td><td>Cổ tức chưa trả được cộng dồn, phải trả hết trước khi chia cho cổ phiếu phổ thông</td></tr>
-      <tr><td>Participating</td><td>Nhận thêm cổ tức khi lợi nhuận vượt ngưỡng, nhận thêm khi thanh lý</td></tr>
-      <tr><td>Convertible</td><td>Đổi được sang cổ phiếu phổ thông theo tỷ lệ định trước</td></tr>
-      <tr><td>Callable</td><td>Công ty được mua lại theo giá định trước: bất lợi cho nhà đầu tư, lợi suất đòi hỏi cao hơn</td></tr>
-      <tr><td>Putable</td><td>Nhà đầu tư được bán lại cho công ty: có lợi cho nhà đầu tư, lợi suất đòi hỏi thấp hơn</td></tr>
+      <tr><td>Cumulative (cộng dồn)</td><td>Unpaid dividends accrue and must be paid before any common dividend</td><td>Lower (safer for the holder)</td></tr>
+      <tr><td>Participating (tham gia)</td><td>Extra dividend when profit exceeds a threshold; extra claim in liquidation</td><td>Lower</td></tr>
+      <tr><td>Convertible (chuyển đổi)</td><td>Holder may convert into common shares at a set ratio</td><td>Lower (option belongs to the holder)</td></tr>
+      <tr><td>Callable (mua lại)</td><td>Issuer may redeem at a set price</td><td>Higher (option belongs to the issuer)</td></tr>
+      <tr><td>Putable (bán lại)</td><td>Holder may sell back to the issuer at a set price</td><td>Lower</td></tr>
     </tbody>
   </table></div>
+  <h3>3. Private equity</h3>
   <ul>
-    <li>Private equity: venture capital (công ty mới), growth equity (công ty đang mở rộng), buyout (LBO, MBO), tình huống đặc biệt như PIPE (nhà đầu tư tư nhân mua cổ phần của công ty đã niêm yết).</li>
-    <li>So với cổ phiếu niêm yết, private equity kém thanh khoản, ít công bố thông tin, định giá khó hơn, nhưng nhà đầu tư có nhiều quyền kiểm soát hơn.</li>
+    <li>Forms: venture capital (new firms), growth equity (expanding firms), buyouts (LBO, MBO), special situations such as a PIPE (private investment in public equity).</li>
+    <li>Compared with public equity: illiquid, less disclosure, harder to value, but investors usually get more control over management.</li>
   </ul>
-  <div class="box trap">
-    <b>Lỗi hay gặp</b>
-    <ul>
-      <li>Quyền chọn thuộc về công ty (callable) làm giá thấp hơn; quyền chọn thuộc về nhà đầu tư (putable, convertible) làm giá cao hơn.</li>
-    </ul>
-  </div>
+  <div class="box trap"><b>Exam point</b><p>An embedded option that belongs to the issuer (callable) raises the required return and lowers the price; an option that belongs to the investor (putable, convertible) does the opposite.</p></div>
+  <p class="vn">VN: Quyền chọn thuộc về bên nào thì bên đó có lợi. Cổ phiếu ưu đãi callable có giá thấp hơn, putable và convertible có giá cao hơn cổ phiếu ưu đãi thường.</p>
 </section>
 
 <section id="lm2">
   <p class="part">Reading 40</p>
   <h2>LM2. Equity Jurisdictions, Classes and Voting</h2>
   <p class="drill"><a href="luyen-de-equity.html#LM2">Luyện 5 câu của LM2</a></p>
-  <h3>Đầu tư cổ phiếu nước ngoài</h3>
+  <h3>1. Investing in foreign shares</h3>
   <ul>
-    <li>Mua trực tiếp trên sàn nước ngoài (chịu rủi ro tỷ giá, thủ tục, quy định khác), hoặc gián tiếp qua <b>depository receipts</b>.</li>
-    <li>ADR giao dịch tại Mỹ bằng USD; GDR giao dịch ngoài nước phát hành và ngoài Mỹ.</li>
-    <li>DR <b>sponsored</b>: công ty phát hành tham gia, người giữ DR có quyền biểu quyết, công bố thông tin đầy đủ hơn. DR <b>unsponsored</b>: chỉ ngân hàng lưu ký làm, quyền biểu quyết nằm ở ngân hàng lưu ký.</li>
+    <li>Direct investing: buy on the foreign exchange in the local currency (currency risk, local rules, settlement differences).</li>
+    <li>Depository receipts (chứng chỉ lưu ký) trade like domestic shares: ADRs in the US, GDRs outside both the issuer's country and the US.</li>
   </ul>
-  <h3>Nhiều loại cổ phiếu và biểu quyết</h3>
+  <div class="tbl"><table>
+    <thead><tr><th></th><th>Sponsored DR</th><th>Unsponsored DR</th></tr></thead>
+    <tbody>
+      <tr><td>Issuer involvement</td><td>Issuer takes part and pays costs</td><td>Depository bank acts alone</td></tr>
+      <tr><td>Voting rights (quyền biểu quyết)</td><td>DR holders</td><td>Depository bank</td></tr>
+      <tr><td>Disclosure</td><td>Fuller, often exchange-listed</td><td>Limited, usually OTC</td></tr>
+    </tbody>
+  </table></div>
+  <h3>2. Share classes and voting</h3>
   <ul>
-    <li>Cấu trúc hai loại cổ phiếu (dual-class) tách quyền sở hữu kinh tế khỏi quyền kiểm soát: nhóm sáng lập giữ cổ phiếu có nhiều phiếu bầu trên mỗi cổ phiếu.</li>
-    <li>Biểu quyết thường qua proxy (ủy quyền). Thông báo họp và các vấn đề cần biểu quyết nằm trong proxy statement.</li>
-    <li>Người có tên trong danh sách tại <b>record date</b> mới có quyền biểu quyết. Cổ phiếu giữ qua công ty lưu ký (custodian) thì custodian chuyển phiếu bầu theo chỉ thị của nhà đầu tư.</li>
-    <li>Biểu quyết thường (statutory) và biểu quyết dồn phiếu (cumulative voting): dồn phiếu giúp cổ đông thiểu số dễ bầu được người vào hội đồng quản trị hơn.</li>
+    <li>Dual-class structures (hai loại cổ phiếu) separate economic ownership from control: founders hold the class with more votes per share.</li>
+    <li>Voting is usually by proxy (ủy quyền); the meeting agenda is in the proxy statement. Shares held through a custodian are voted on the investor's instruction.</li>
+    <li>Only holders on the <b>record date</b> (ngày chốt danh sách) may vote.</li>
+    <li>Statutory voting: one vote per share per director seat. Cumulative voting (bầu dồn phiếu): votes can be concentrated on one candidate, which helps minority shareholders win a board seat.</li>
   </ul>
-  <div class="box trap">
-    <b>Lỗi hay gặp</b>
-    <ul>
-      <li>Bán cổ phiếu sau record date vẫn được biểu quyết ở cuộc họp.</li>
-      <li>Nhầm sponsored với unsponsored khi hỏi ai giữ quyền biểu quyết.</li>
-    </ul>
-  </div>
+  <div class="box trap"><b>Exam point</b><p>A shareholder who sells after the record date still votes at the meeting.</p></div>
+  <p class="vn">VN: DR sponsored thì người giữ DR được biểu quyết; unsponsored thì ngân hàng lưu ký giữ quyền biểu quyết. Bán cổ phiếu sau ngày chốt danh sách vẫn được biểu quyết.</p>
 </section>
 
 <section id="lm3">
   <p class="part">Reading 41</p>
   <h2>LM3. Equity Issuance and Trading</h2>
   <p class="drill"><a href="luyen-de-equity.html#LM3">Luyện 5 câu của LM3</a></p>
+  <h3>1. Ways to list</h3>
   <ul>
-    <li>Ngoài IPO còn có: <b>direct listing</b> (niêm yết cổ phiếu sẵn có, không huy động vốn mới, không cần bảo lãnh), <b>SPAC</b> (công ty vỏ niêm yết, huy động tiền trước rồi sáp nhập với công ty tư nhân), <b>back-door listing</b> (sáp nhập ngược vào công ty đã niêm yết).</li>
-    <li>Sau khi niêm yết, công ty có thể phát hành thêm (secondary offering), phát hành quyền mua cho cổ đông hiện hữu (rights offering) hoặc phát hành riêng lẻ.</li>
-    <li>Đo thanh khoản: free float, turnover = khối lượng bình quân ngày / float, độ sâu (khối lượng có sẵn ở các mức giá), độ rộng (số người mua bán), khả năng phục hồi giá (resiliency), chênh lệch giá mua – bán.</li>
-    <li>Chỉ số: broad-based, ngành (sector), chủ đề (theme), trọng số khác (equal-weighted, factor), nhiều thị trường.</li>
+    <li><b>IPO</b>: new shares sold to the public through underwriters.</li>
+    <li><b>Direct listing</b> (niêm yết trực tiếp): existing shares start trading; no new capital is raised and no underwriter is needed.</li>
+    <li><b>SPAC</b>: a shell company lists, raises cash, then merges with a private firm.</li>
+    <li><b>Back-door listing</b> (niêm yết cửa sau): a private firm merges into a company that is already listed.</li>
+    <li>After listing: secondary offerings, rights offerings to existing shareholders, private placements.</li>
   </ul>
-  <p class="flabel">Công thức</p>
-  <div class="math">\[\text{Float} = \text{Shares outstanding} - \text{Restricted shares} \qquad \text{Turnover} = \frac{\text{ADV}}{\text{Float}}\]</div>
+  <h3>2. Liquidity measures</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Measure</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td>Float (cổ phiếu tự do chuyển nhượng)</td><td>Shares outstanding minus restricted shares</td></tr>
+      <tr><td>Turnover</td><td>Average daily volume ÷ float</td></tr>
+      <tr><td>Depth (độ sâu)</td><td>Volume available at each price</td></tr>
+      <tr><td>Breadth (độ rộng)</td><td>Number of buyers and sellers</td></tr>
+      <tr><td>Resiliency (khả năng phục hồi)</td><td>How quickly prices recover after a large trade</td></tr>
+    </tbody>
+  </table></div>
   <div class="math">\[\text{Days to liquidate} = \frac{\text{Position}}{\text{ADV} \times \text{max \% of ADV}} \qquad \text{Bid–ask spread \%} = \frac{\text{Ask} - \text{Bid}}{\text{Ask}} \qquad \text{VWAP} = \frac{\sum P_i V_i}{\sum V_i}\]</div>
-  <div class="box example">
-    <b>Ví dụ</b>
-    <p>Quỹ nắm 600,000 cổ phiếu. ADV là 150,000, quỹ chỉ bán tối đa 20% ADV mỗi ngày.</p>
-    <p class="ans">Mỗi ngày bán được \(150{,}000 \times 20\% = 30{,}000\) cổ phiếu, cần \(600{,}000 / 30{,}000 = 20\) ngày. Nếu kết quả lẻ thì luôn làm tròn lên.</p>
+  <ul>
+    <li>Index types: broad-based, sector, theme, alternatively weighted (equal-weight, factor), multi-market.</li>
+  </ul>
+  <div class="box example"><b>Worked example: days to liquidate</b>
+    <p>A fund holds 600,000 shares. ADV is 150,000 shares and the fund will trade at most 20% of ADV per day.</p>
+    <p class="ans">Daily sale \(= 150{,}000 \times 20\% = 30{,}000\). Days \(= 600{,}000 / 30{,}000 = 20\). Always round up when the result is not a whole number.</p>
   </div>
+  <p class="vn">VN: Direct listing không huy động vốn mới. Số ngày bán hết vị thế luôn làm tròn lên.</p>
 </section>
 
 <section id="lm4">
@@ -241,17 +289,16 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
   <h2>LM4. Sources of Equity Returns</h2>
   <p class="drill"><a href="luyen-de-equity.html#LM4">Luyện 6 câu của LM4</a></p>
   <ul>
-    <li>Công ty trả lại tiền cho cổ đông bằng cổ tức tiền mặt hoặc mua lại cổ phiếu (repurchase). Stock dividend và stock split chỉ chia nhỏ cổ phiếu, không tạo giá trị.</li>
-    <li>Thứ tự các ngày: công bố (declaration), <b>ex-dividend</b>, chốt danh sách (record), thanh toán. Muốn nhận cổ tức phải mua trước ngày ex-dividend. Vào ngày ex-dividend giá thường giảm khoảng bằng cổ tức.</li>
-    <li>Không có thuế và mua lại theo giá thị trường thì trả cổ tức hay mua lại cổ phiếu đều không làm thay đổi tài sản của cổ đông.</li>
-    <li>Tổng lợi nhuận = thay đổi giá + cổ tức. Viết lại: \(P_0 = (P_1 + D_1)/(1 + r)\), nền tảng của mô hình chiết khấu dòng tiền.</li>
+    <li>Companies return cash through cash dividends or share repurchases (mua lại cổ phiếu). Stock dividends and stock splits only divide the pie; firm value does not change.</li>
+    <li>With no taxes and a repurchase at market price, a dividend and a repurchase of the same size leave shareholder wealth unchanged.</li>
+    <li>Dividend dates in order: declaration, <b>ex-dividend</b> (ngày giao dịch không hưởng quyền), record, payment. Buy before the ex-dividend date to receive the dividend; the price usually drops by about the dividend on that day.</li>
   </ul>
-  <p class="flabel">Công thức</p>
-  <div class="math">\[R_{\text{price}} = \frac{P_1 - P_0}{P_0} \qquad R_{\text{total}} = \frac{P_1 - P_0 + D}{P_0} \qquad \text{Shares repurchased} = \frac{\text{Cash}}{\text{Price}}\]</div>
-  <div class="box example">
-    <b>Ví dụ</b>
-    <p>Mua cổ phiếu giá 40, nhận cổ tức 1.20, cuối năm bán giá 43.</p>
-    <p class="ans">Lợi nhuận giá \(= 3/40 = 7.5\%\). Tổng lợi nhuận \(= (43 - 40 + 1.2)/40 = 10.5\%\).</p>
+  <figure class="fig"><div class="svg"><svg viewBox="0 0 560 150" role="img" aria-label="Dividend dates"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahd"/></marker></defs><line class="ax" x1="20" x2="540" y1="70" y2="70"/><circle class="pt" cx="60" cy="70" r="6"/><text x="60" y="50" text-anchor="middle" class="bt">Declaration</text><text x="60" y="96" text-anchor="middle" class="note">board announces</text><circle class="pt" cx="210" cy="70" r="6"/><text x="210" y="50" text-anchor="middle" class="bt">Ex-dividend</text><text x="210" y="96" text-anchor="middle" class="note">buy before this day</text><circle class="pt" cx="350" cy="70" r="6"/><text x="350" y="50" text-anchor="middle" class="bt">Record</text><text x="350" y="96" text-anchor="middle" class="note">holders listed</text><circle class="pt" cx="490" cy="70" r="6"/><text x="490" y="50" text-anchor="middle" class="bt">Payment</text><text x="490" y="96" text-anchor="middle" class="note">cash paid</text><text x="210" y="122" text-anchor="middle" class="note">price drops by about the dividend</text></svg></div><figcaption>Dividend dates in order.</figcaption></figure>
+  <div class="math">\[R_{\text{price}} = \frac{P_1 - P_0}{P_0} \qquad R_{\text{total}} = \frac{P_1 - P_0 + D}{P_0} \qquad P_0 = \frac{P_1 + D_1}{1 + r}\]</div>
+  <p class="vn">VN: Viết lại công thức tổng lợi nhuận thành \(P_0 = (P_1 + D_1)/(1 + r)\) chính là bước đầu của mô hình chiết khấu dòng tiền.</p>
+  <div class="box example"><b>Worked example: total return</b>
+    <p>Buy at 40, receive a dividend of 1.20, sell at 43 one year later.</p>
+    <p class="ans">Price return \(= 3/40 = 7.5\%\). Total return \(= (43 - 40 + 1.2)/40 = 10.5\%\).</p>
   </div>
 </section>
 
@@ -260,51 +307,56 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
   <h2>LM5. Introduction to Equity Valuation</h2>
   <p class="drill"><a href="luyen-de-equity.html#LM5">Luyện 5 câu của LM5</a></p>
   <ul>
-    <li>So giá thị trường với giá trị nội tại (intrinsic value): giá thấp hơn thì định giá thấp (undervalued), cao hơn thì định giá cao.</li>
-    <li>Ba thước đo quan sát được: giá trị sổ sách, vốn hóa, giá trị doanh nghiệp (EV).</li>
-    <li>Ba cách tiếp cận: mô hình hiện giá (DDM, FCFE, FCFF, residual income), định giá tương đối (bội số), định giá dựa trên tài sản (hợp với công ty thanh lý, tài nguyên, tài sản hữu hình).</li>
-    <li>Kế toán "clean surplus": vốn chủ chỉ thay đổi qua lợi nhuận ròng và giao dịch với cổ đông. Các khoản đi thẳng vào vốn chủ (như chênh lệch tỷ giá) cần điều chỉnh khi dùng residual income.</li>
+    <li>Compare market price with intrinsic value (giá trị nội tại): price below value means undervalued, above means overvalued.</li>
+    <li>Three observable measures: book value, market capitalisation, enterprise value.</li>
+    <li>Three approaches: present value models (DDM, FCFE, FCFF, residual income), relative valuation (multiples), asset-based valuation (best for firms being liquidated or holding mainly tangible assets).</li>
+    <li>Clean surplus accounting: book value changes only through net income and transactions with shareholders. Items that bypass the income statement (such as FX translation gains) need an adjustment.</li>
   </ul>
-  <div class="math">\[BV = \text{Share capital} + \text{APIC} + RE - \text{Treasury stock} \qquad EV = MV_{\text{equity}} + MV_{\text{pref}} + MV_{\text{debt}} - \text{Cash}\]</div>
+  <div class="math">\[BV = \text{Share capital} + \text{APIC} + RE - \text{Treasury stock} \qquad EV = MV_{\text{equity}} + MV_{\text{pref}} + MV_{\text{debt}} - \text{Cash \& ST inv.}\]</div>
   <div class="math">\[RI_t = EPS_t - r_e \times BVPS_{t-1}\]</div>
+  <div class="box example"><b>Worked example: enterprise value</b>
+    <p>Market cap 500, preferred stock 50, debt 200, cash and short-term investments 80 (all in millions).</p>
+    <p class="ans">\(EV = 500 + 50 + 200 - 80 = 670\) million.</p>
+  </div>
+  <p class="vn">VN: Giá thị trường thấp hơn giá trị nội tại là cổ phiếu đang bị định giá thấp. EV cộng nợ và cổ phiếu ưu đãi, trừ tiền mặt.</p>
 </section>
 
 <section id="lm6">
   <p class="part">Reading 44</p>
   <h2>LM6. Discounted Cash Flow (DCF) and Growth Models</h2>
   <p class="drill"><a href="luyen-de-equity.html#LM6">Luyện 14 câu của LM6</a></p>
+  <h3>1. Matching the cash flow and the rate</h3>
   <div class="tbl"><table>
-    <thead><tr><th>Dòng tiền</th><th>Chiết khấu bằng</th><th>Khi nào dùng</th></tr></thead>
+    <thead><tr><th>Cash flow</th><th>Discount at</th><th>Use when</th></tr></thead>
     <tbody>
-      <tr><td>Cổ tức</td><td>\(r_e\)</td><td>Trả cổ tức ổn định, gắn với lợi nhuận; góc nhìn cổ đông thiểu số</td></tr>
-      <tr><td>FCFE</td><td>\(r_e\)</td><td>Không trả cổ tức hoặc cổ tức khác xa khả năng chi trả; góc nhìn cổ đông kiểm soát</td></tr>
-      <tr><td>FCFF</td><td>WACC</td><td>Đòn bẩy cao hoặc đang thay đổi, FCFE âm; ra giá trị doanh nghiệp rồi trừ nợ</td></tr>
+      <tr><td>Dividends</td><td>\(r_e\)</td><td>Stable dividends linked to earnings; minority shareholder view</td></tr>
+      <tr><td>FCFE</td><td>\(r_e\)</td><td>No dividends, or dividends far from capacity to pay; control view</td></tr>
+      <tr><td>FCFF</td><td>WACC</td><td>High or changing leverage, negative FCFE; gives firm value, subtract debt</td></tr>
     </tbody>
   </table></div>
   <div class="math">\[FCFE = NI + NCC - \Delta WC - \text{CapEx} + \text{Net borrowing} \qquad FCFF = CFO + \text{Int}(1 - t) - \text{CapEx}\]</div>
-  <p class="flabel">Gordon (cần \(g &lt; r\)) và tăng trưởng bền vững</p>
+  <h3>2. Dividend discount models</h3>
+  <p class="flabel">Gordon growth (requires \(g &lt; r\)) and sustainable growth</p>
   <div class="math">\[V_0 = \frac{D_1}{r - g} = \frac{D_0(1 + g)}{r - g} \qquad g = b \times ROE\]</div>
-  <p class="flabel">Hai giai đoạn</p>
+  <p class="flabel">Two-stage model</p>
   <div class="math">\[V_0 = \sum_{t=1}^{n} \frac{D_t}{(1 + r)^t} + \frac{1}{(1 + r)^n} \cdot \frac{D_{n+1}}{r - g_L}\]</div>
-  <p class="flabel">Cổ phiếu ưu đãi không kỳ hạn</p>
+  <p class="flabel">Perpetual preferred share</p>
   <div class="math">\[V_0 = \frac{D_p}{r_p}\]</div>
   <ul>
-    <li>Gordon hợp với công ty trưởng thành. Công ty đang tăng trưởng nhanh dùng mô hình hai hoặc ba giai đoạn. Giá trị cuối kỳ thường chiếm phần lớn tổng giá trị, nên phải kiểm tra g có hợp lý không.</li>
-    <li>Cổ phiếu ưu đãi: callable làm lợi suất đòi hỏi cao hơn, giá thấp hơn; putable, convertible làm lợi suất đòi hỏi thấp hơn, giá cao hơn.</li>
+    <li>Gordon fits mature firms; use two- or three-stage models for firms moving from high to stable growth. The terminal value usually dominates, so check that g is realistic.</li>
   </ul>
-  <div class="box example">
-    <b>Ví dụ (hai giai đoạn)</b>
-    <p>\(D_0 = 1.00\), tăng 15% trong 2 năm, sau đó tăng đều 5%. Lợi suất đòi hỏi 10%.</p>
+  <div class="box example"><b>Worked example: two-stage DDM</b>
+    <p>\(D_0 = 1.00\), dividends grow 15% for two years, then 5% forever. Required return 10%.</p>
     <p class="ans">\(D_1 = 1.15\), \(D_2 = 1.3225\), \(D_3 = 1.3886\). \(P_2 = 1.3886/0.05 = 27.77\). \(V_0 = \dfrac{1.15}{1.10} + \dfrac{1.3225 + 27.77}{1.10^2} = 25.09\).</p>
   </div>
-  <div class="box trap">
-    <b>Lỗi hay gặp</b>
+  <div class="box trap"><b>Exam point</b>
     <ul>
-      <li>Đề cho cổ tức vừa trả (\(D_0\)) thì phải nhân \(1 + g\) để ra \(D_1\).</li>
-      <li>Giá trị cuối kỳ tính ở năm n phải chiết khấu n năm, không phải n + 1.</li>
-      <li>FCFF đã sau thuế và chiết khấu bằng WACC, không dùng lại \(r_e\) hay thuế suất.</li>
+      <li>"Just paid" means \(D_0\): multiply by \(1 + g\) to get \(D_1\).</li>
+      <li>A terminal value at year n is discounted n periods, not n + 1.</li>
+      <li>FCFF is already after tax and is discounted at WACC; the cost of equity and tax rate given in the question are distractors.</li>
     </ul>
   </div>
+  <p class="vn">VN: Đề cho cổ tức "vừa trả" là \(D_0\), "sắp trả" hoặc "năm tới" là \(D_1\).</p>
 </section>
 
 <section id="lm7">
@@ -312,13 +364,13 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
   <h2>LM7. Relative Value Equity Valuation Approaches</h2>
   <p class="drill"><a href="luyen-de-equity.html#LM7">Luyện 14 câu của LM7</a></p>
   <ul>
-    <li>Mọi bội số "justified" đều là mô hình Gordon viết lại. Leading P/E dùng \(E_1\), trailing P/E dùng \(E_0\).</li>
-    <li>PEG = P/E chia tốc độ tăng trưởng (tính bằng số %). PEG cao hơn nhóm so sánh gợi ý cổ phiếu đang đắt.</li>
-    <li><b>PVGO</b> tách giá thành giá trị tài sản hiện có \((E_1/r)\) và giá trị cơ hội tăng trưởng. PVGO âm: công ty tái đầu tư vào dự án NPV âm.</li>
-    <li>Nhóm so sánh chọn theo ngành hoặc theo đặc điểm. Hạn chế: công ty đa ngành, khác giai đoạn phát triển, khác chuẩn mực kế toán. Mọi ngưỡng lọc tùy ý đều có thể loại nhầm cổ phiếu tốt.</li>
+    <li>Every justified multiple is the Gordon growth model rearranged. Leading P/E uses \(E_1\); trailing P/E uses \(E_0\).</li>
+    <li>PEG = P/E ÷ growth rate in percent. A PEG above peers suggests the stock is expensive.</li>
+    <li><b>PVGO</b> (giá trị cơ hội tăng trưởng) splits price into assets in place \((E_1/r)\) and growth. Negative PVGO means the firm reinvests in negative-NPV projects.</li>
+    <li>Peer groups: industry-based or factor-based. Limits: multi-industry firms, different life-cycle stages, different accounting standards.</li>
   </ul>
   <div class="tbl"><table>
-    <thead><tr><th>Bội số</th><th>Công thức justified</th></tr></thead>
+    <thead><tr><th>Multiple</th><th>Justified value</th></tr></thead>
     <tbody>
       <tr><td>Leading P/E</td><td>\(\dfrac{P_0}{E_1} = \dfrac{1 - b}{r - g}\)</td></tr>
       <tr><td>Trailing P/E</td><td>\(\dfrac{P_0}{E_0} = \dfrac{(1 - b)(1 + g)}{r - g}\)</td></tr>
@@ -329,11 +381,12 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
       <tr><td>PVGO</td><td>\(P_0 = \dfrac{E_1}{r} + PVGO\)</td></tr>
     </tbody>
   </table></div>
-  <div class="box example">
-    <b>Ví dụ</b>
-    <p>Tỷ lệ chi trả 40%, g = 6%, r = 10%. Cổ phiếu khác có \(P_0 = 50\), \(E_1 = 4\), r = 10%.</p>
-    <p class="ans">Leading P/E \(= 0.40/0.04 = 10\), trailing P/E \(= 0.40 \times 1.06/0.04 = 10.6\). Cổ phiếu thứ hai: \(PVGO = 50 - 4/0.10 = 10\), tức 20% giá đến từ cơ hội tăng trưởng.</p>
+  <div class="box example"><b>Worked example: justified P/E and PVGO</b>
+    <p>Payout 40%, g = 6%, r = 10%. A second stock has \(P_0 = 50\), \(E_1 = 4\), r = 10%.</p>
+    <p class="ans">Leading P/E \(= 0.40/0.04 = 10\); trailing P/E \(= 0.40 \times 1.06/0.04 = 10.6\). Second stock: \(PVGO = 50 - 4/0.10 = 10\), so 20% of the price comes from growth.</p>
   </div>
+  <div class="box trap"><b>Exam point</b><p>When earnings are expected to grow, trailing P/E is higher than leading P/E.</p></div>
+  <p class="vn">VN: Mọi bội số hợp lý đều suy ra từ mô hình Gordon. PVGO âm nghĩa là công ty đang đầu tư vào dự án làm mất giá trị.</p>
 </section>
 
 <section id="lm8">
@@ -341,17 +394,18 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
   <h2>LM8. Financial Statement Forecasting</h2>
   <p class="drill"><a href="luyen-de-equity.html#LM8">Luyện 5 câu của LM8</a></p>
   <ul>
-    <li>Thứ tự: doanh thu (bottom-up theo sản phẩm, khu vực; hoặc top-down từ GDP, thị phần), chi phí, tài sản hoạt động, cuối cùng là nguồn tài trợ.</li>
-    <li>Chi phí biến đổi theo doanh thu, chi phí cố định theo kế hoạch; capex gắn với tăng trưởng doanh thu và khấu hao.</li>
-    <li>Nhu cầu vốn bổ sung \(= \Delta\) tài sản hoạt động \(- \Delta\) nợ không chịu lãi \(- \Delta\) lợi nhuận giữ lại; khoản thiếu được bù bằng vay hoặc phát hành cổ phiếu.</li>
-    <li>Công ty khởi nghiệp định giá bằng <b>VC method</b>. Mô hình phải hợp với giai đoạn phát triển; dùng kịch bản tốt, cơ sở, xấu để ra một khoảng giá trị.</li>
+    <li>Forecast in order: revenue (bottom-up by product or region, or top-down from GDP and market share), then expenses, operating assets, and financing last.</li>
+    <li>Variable costs follow revenue; fixed costs follow plans; capex follows growth and depreciation.</li>
+    <li>Fit the model to the life-cycle stage and use bull, base and bear scenarios to get a range of values.</li>
   </ul>
+  <div class="math">\[\text{Financing needed} = \Delta\text{Operating assets} - \Delta\text{Non-debt liabilities} - \Delta RE\]</div>
+  <p class="flabel">Venture capital method (start-ups)</p>
   <div class="math">\[\text{ROI multiple} = (1 + r)^N \qquad \text{Post-money} = \frac{\text{Exit value}}{\text{ROI multiple}} \qquad \text{VC ownership} = \frac{\text{Investment}}{\text{Post-money}}\]</div>
-  <div class="box example">
-    <b>Ví dụ</b>
-    <p>Quỹ VC góp 3 triệu USD, sau 4 năm doanh thu dự kiến 20 triệu, P/S lúc thoái vốn 3 lần, lợi suất đòi hỏi 40%.</p>
-    <p class="ans">Giá trị thoái vốn 60 triệu, bội số ROI \(= 1.4^4 = 3.84\), post-money \(= 60/3.84 = 15.62\) triệu, quỹ cần sở hữu \(3/15.62 = 19.2\%\). Pre-money \(= 15.62 - 3 = 12.62\) triệu.</p>
+  <div class="box example"><b>Worked example: VC method</b>
+    <p>A VC invests $3 million. In 4 years revenue is expected to be $20 million and exit P/S is 3×. Required return 40%.</p>
+    <p class="ans">Exit value \(= 60\). ROI multiple \(= 1.4^4 = 3.84\). Post-money \(= 60/3.84 = 15.62\). Required ownership \(= 3/15.62 = 19.2\%\); pre-money \(= 12.62\).</p>
   </div>
+  <p class="vn">VN: Dự phóng theo thứ tự doanh thu, chi phí, tài sản, nguồn vốn. Lợi suất đòi hỏi của quỹ VC càng cao thì quỹ càng cần nắm tỷ lệ sở hữu lớn hơn.</p>
 </section>
 
 <section id="lm9">
@@ -359,18 +413,20 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
   <h2>LM9. Industry and Competitive Analysis</h2>
   <p class="drill"><a href="luyen-de-equity.html#LM9">Luyện 6 câu của LM9</a></p>
   <ul>
-    <li>Năm bước: phân loại ngành, khảo sát ngành (quy mô, tăng trưởng, ROIC, mức tập trung), Five Forces, PESTLE, chiến lược của công ty.</li>
-    <li>Phân loại theo sản phẩm (GICS, ICB) hoặc theo độ nhạy với chu kỳ. Ngành chu kỳ hay phi chu kỳ là theo <b>độ nhạy của lợi nhuận</b>, không phải biến động giá cổ phiếu.</li>
-    <li>Vòng đời ngành: khởi đầu, tăng trưởng, tái cấu trúc (shakeout), trưởng thành, suy thoái.</li>
-    <li>HHI \(= \sum s_i^2\) (thị phần tính bằng %). Trên 1,800 là tập trung cao. Hai công ty thị phần \(s_1, s_2\) sáp nhập làm HHI tăng \(2 s_1 s_2\).</li>
-    <li>Five Forces: đe dọa gia nhập, sản phẩm thay thế, sức mạnh người mua, sức mạnh nhà cung cấp, cạnh tranh nội bộ. Lực lượng càng mạnh thì ROIC càng khó vượt WACC. Lợi thế bền vững (moat) bảo vệ lợi nhuận.</li>
-    <li>PESTLE xét yếu tố bên ngoài: chính trị, kinh tế, xã hội, công nghệ, pháp lý, môi trường.</li>
+    <li>Five steps: classify the industry, survey it (size, growth, ROIC, concentration), apply Porter's five forces, apply PESTLE, then assess company strategy.</li>
+    <li>Cyclical vs non-cyclical is about the sensitivity of <b>earnings</b> to the business cycle, not share-price volatility.</li>
+    <li>Life cycle (vòng đời ngành): embryonic, growth, shakeout, mature, decline.</li>
+    <li>Five forces: threat of entrants, threat of substitutes, buyer power, supplier power, rivalry. Strong forces push industry ROIC toward WACC; a moat (lợi thế cạnh tranh bền vững) protects profit.</li>
+    <li>PESTLE covers external influences: political, economic, social, technological, legal, environmental.</li>
   </ul>
-  <div class="box example">
-    <b>Ví dụ</b>
-    <p>Bốn công ty có thị phần 40%, 30%, 20%, 10%. Hai công ty nhỏ nhất sáp nhập.</p>
-    <p class="ans">HHI \(= 40^2 + 30^2 + 20^2 + 10^2 = 3{,}000\), sau sáp nhập tăng \(2 \times 20 \times 10 = 400\) thành 3,400.</p>
+  <figure class="fig"><div class="svg"><svg viewBox="0 0 560 300" role="img" aria-label="Industry sales theo Time"><line class="gr" x1="58" x2="542" y1="254.0" y2="254.0"/><text x="50" y="258.0" text-anchor="end"></text><line class="gr" x1="58" x2="542" y1="146.7" y2="146.7"/><text x="50" y="150.7" text-anchor="end"></text><line class="gr" x1="58" x2="542" y1="39.5" y2="39.5"/><text x="50" y="43.5" text-anchor="end"></text><line class="ax" x1="58" x2="542" y1="254" y2="254"/><line class="ax" x1="58" x2="58" y1="18" y2="254"/><text x="300" y="292" text-anchor="middle" class="lab">Time</text><text transform="translate(14 136) rotate(-90)" text-anchor="middle" class="lab">Industry sales</text><line class="ref" y1="18" y2="254" x1="169.3" x2="169.3"/><text x="174.3" y="30" class="note"></text><line class="ref" y1="18" y2="254" x1="266.1" x2="266.1"/><text x="271.1" y="30" class="note"></text><line class="ref" y1="18" y2="254" x1="333.9" x2="333.9"/><text x="338.9" y="30" class="note"></text><line class="ref" y1="18" y2="254" x1="411.3" x2="411.3"/><text x="416.3" y="30" class="note"></text><path class="s1" d="M58.0,253.6 L62.8,253.6 L67.7,253.5 L72.5,253.4 L77.4,253.3 L82.2,253.2 L87.0,253.1 L91.9,252.9 L96.7,252.7 L101.6,252.5 L106.4,252.2 L111.2,251.9 L116.1,251.6 L120.9,251.2 L125.8,250.7 L130.6,250.1 L135.4,249.5 L140.3,248.7 L145.1,247.8 L150.0,246.8 L154.8,245.6 L159.6,244.2 L164.5,242.6 L169.3,240.7 L174.2,238.6 L179.0,236.2 L183.8,233.4 L188.7,230.2 L193.5,226.6 L198.4,222.5 L203.2,218.0 L208.0,212.9 L212.9,207.3 L217.7,201.2 L222.6,194.6 L227.4,187.5 L232.2,179.9 L237.1,172.0 L241.9,163.7 L246.8,155.3 L251.6,146.7 L256.4,138.2 L261.3,129.7 L266.1,121.5 L271.0,113.5 L275.8,106.0 L280.6,98.9 L285.5,92.2 L290.3,86.1 L295.2,80.5 L300.0,75.5 L304.8,70.9 L309.7,66.9 L314.5,63.3 L319.4,60.1 L324.2,57.3 L329.0,54.8 L333.9,52.7 L338.7,50.9 L343.6,49.2 L348.4,47.9 L353.2,46.7 L358.1,45.6 L362.9,44.7 L367.8,44.0 L372.6,43.3 L377.4,42.8 L382.3,42.3 L387.1,41.9 L392.0,41.5 L396.8,41.2 L401.6,40.9 L406.5,40.7 L411.3,45.2 L416.2,49.8 L421.0,54.4 L425.8,58.9 L430.7,63.6 L435.5,68.2 L440.4,72.8 L445.2,77.5 L450.0,82.2 L454.9,86.9 L459.7,91.5 L464.6,96.2 L469.4,100.9 L474.2,105.6 L479.1,110.3 L483.9,115.0 L488.8,119.7 L493.6,124.5 L498.4,129.2 L503.3,133.9 L508.1,138.6 L513.0,143.3 L517.8,148.0 L522.6,152.7 L527.5,157.5 L532.3,162.2 L537.2,166.9 L542.0,171.6"/><text x="116.1" y="30.9" text-anchor="middle" class="note">Embryonic</text><text x="217.7" y="30.9" text-anchor="middle" class="note">Growth</text><text x="300.0" y="30.9" text-anchor="middle" class="note">Shakeout</text><text x="367.8" y="30.9" text-anchor="middle" class="note">Mature</text><text x="483.9" y="30.9" text-anchor="middle" class="note">Decline</text></svg></div><figcaption>Industry life cycle.</figcaption></figure>
+  <div class="math">\[HHI = \sum_i s_i^2 \qquad \Delta HHI_{\text{merger}} = 2 s_1 s_2\]</div>
+  <p>Shares are in percent; an HHI above 1,800 indicates a highly concentrated market.</p>
+  <div class="box example"><b>Worked example: HHI after a merger</b>
+    <p>Four firms have shares of 40%, 30%, 20% and 10%. The two smallest merge.</p>
+    <p class="ans">\(HHI = 1{,}600 + 900 + 400 + 100 = 3{,}000\). The merger adds \(2 \times 20 \times 10 = 400\), giving 3,400.</p>
   </div>
+  <p class="vn">VN: Ngành chu kỳ là ngành có lợi nhuận nhạy với chu kỳ kinh tế, không phải ngành có giá cổ phiếu biến động mạnh.</p>
 </section>
 
 <section id="lm10">
@@ -378,18 +434,17 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
   <h2>LM10. Company Analysis: Past, Present, and Future</h2>
   <p class="drill"><a href="luyen-de-equity.html#LM10">Luyện 9 câu của LM10</a></p>
   <ul>
-    <li>Chiến lược chung: dẫn đầu chi phí, khác biệt hóa, tập trung. Tránh "kẹt ở giữa".</li>
-    <li>Quy mô thị trường: TAM, phần phục vụ được (serviceable = TAM × mức phù hợp công nghệ × phạm vi địa lý), phần giành được (obtainable).</li>
-    <li>Lợi nhuận hoạt động \(= Q(P - VC) - FC\). DOL = lãi gộp đóng góp / EBIT; DFL = %Δ lợi nhuận ròng / %Δ lợi nhuận hoạt động.</li>
-    <li>Chu kỳ chuyển đổi tiền mặt CCC = DIO + DSO − DPO. CCC ngắn (thậm chí âm) là tốt, CCC kéo dài là dấu hiệu cảnh báo sớm.</li>
-    <li>Tăng trưởng chỉ tạo giá trị khi ROIC &gt; WACC. Doanh thu và chi phí hoạt động tăng cùng tốc độ thì biên lợi nhuận hoạt động không đổi.</li>
+    <li>Generic strategies: cost leadership, differentiation, focus. Avoid being stuck in the middle.</li>
+    <li>Market sizing: TAM, serviceable market (TAM × technology fit × geographic reach), obtainable market.</li>
+    <li>Operating leverage magnifies changes in sales; a lengthening cash conversion cycle is an early warning sign.</li>
+    <li>Growth creates value only if ROIC &gt; WACC. If revenue and operating costs grow at the same rate, operating margin does not change.</li>
   </ul>
-  <div class="math">\[DOL = \frac{Q(P - VC)}{Q(P - VC) - FC} \qquad CCC = DIO + DSO - DPO \qquad ROIC = \frac{NOPAT}{\text{Avg invested capital}}\]</div>
-  <div class="box example">
-    <b>Ví dụ</b>
-    <p>DIO 45 ngày, DSO 30 ngày, DPO 40 ngày.</p>
-    <p class="ans">Chu kỳ hoạt động \(= 45 + 30 = 75\) ngày, CCC \(= 75 - 40 = 35\) ngày.</p>
+  <div class="math">\[\text{Operating profit} = Q(P - VC) - FC \qquad DOL = \frac{Q(P - VC)}{Q(P - VC) - FC} \qquad CCC = DIO + DSO - DPO\]</div>
+  <div class="box example"><b>Worked example: DOL and CCC</b>
+    <p>(a) 10,000 units at $50, variable cost $30, fixed costs $120,000. (b) DIO 45 days, DSO 30 days, DPO 40 days.</p>
+    <p class="ans">(a) Contribution \(= 200{,}000\), EBIT \(= 80{,}000\), \(DOL = 2.5\): a 1% rise in sales lifts EBIT by about 2.5%. (b) Operating cycle \(= 75\) days, CCC \(= 35\) days.</p>
   </div>
+  <p class="vn">VN: Chu kỳ chuyển đổi tiền mặt càng ngắn càng tốt, kéo dài là dấu hiệu cảnh báo. Tăng trưởng chỉ tạo giá trị khi ROIC lớn hơn WACC.</p>
 </section>
 
 <section id="lm11">
@@ -397,13 +452,14 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
   <h2>LM11. Equity Analyst Research Reports</h2>
   <p class="drill"><a href="luyen-de-equity.html#LM11">Luyện 5 câu của LM11</a></p>
   <ul>
-    <li>Báo cáo gồm: trang đầu (tóm tắt, khuyến nghị, giá mục tiêu), luận điểm đầu tư, phân tích công ty và ngành, dự phóng, định giá, rủi ro, công bố thông tin. Trang đầu viết sau cùng nhưng được đọc đầu tiên.</li>
-    <li>Sell-side (công ty môi giới) và buy-side (quỹ) chỉ ai làm báo cáo, không phải khuyến nghị mua hay bán.</li>
-    <li>Các nhà phân tích ra giá mục tiêu khác nhau là bình thường. Từ giá mục tiêu có thể suy ngược tốc độ tăng trưởng ngầm định để kiểm tra giả định.</li>
-    <li>Doanh thu, biên lợi nhuận, capex và giá trị cuối kỳ ảnh hưởng giá trị nhiều nhất; cơ cấu tài trợ ảnh hưởng ít nhất.</li>
-    <li>Báo cáo tốt: có luận điểm rõ, nêu rủi ro và kịch bản xấu, tách sự kiện khỏi ý kiến, công bố xung đột lợi ích.</li>
+    <li>Typical parts: front page (summary, recommendation, price target), investment thesis, company and industry analysis, forecasts, valuation, risks, disclosures. The front page is written last but read first.</li>
+    <li>Sell-side (brokers) and buy-side (asset managers) describe who produces the research, not the recommendation.</li>
+    <li>Divergent price targets are normal. Back out the growth rate implied by a price target to expose the key assumption.</li>
+    <li>Revenue growth, margins, capex and the terminal value drive value most; financing assumptions matter least.</li>
+    <li>A good report separates facts from opinions, covers risks and a bear case, and discloses conflicts of interest.</li>
   </ul>
-  <div class="math">\[\text{Giá mục tiêu} \times \text{Số cổ phiếu} = \frac{FCFE_1}{1 + r_e} + \frac{FCFE_2/(r_e - g)}{1 + r_e} \;\Rightarrow\; \text{giải ra } g\]</div>
+  <div class="math">\[\text{Target price} \times \text{Shares} = \frac{FCFE_1}{1 + r_e} + \frac{FCFE_2/(r_e - g)}{1 + r_e} \;\Rightarrow\; \text{solve for } g\]</div>
+  <p class="vn">VN: Sell-side, buy-side chỉ ai viết báo cáo, không nói khuyến nghị là mua hay bán.</p>
 </section>
 
 <section id="lm12">
@@ -411,27 +467,22 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
   <h2>LM12. CAPM, Market Model and Factor-Based Models</h2>
   <p class="drill"><a href="luyen-de-equity.html#LM12">Luyện 13 câu của LM12</a></p>
   <ul>
-    <li>CAPM: \(E(R_i) = R_f + \beta_i \,[E(R_m) - R_f]\). Tại cùng thời điểm, các công ty trong nước chỉ khác nhau ở beta.</li>
-    <li>Beta ước lượng từ market model \(R_i = \alpha + \beta R_m + \varepsilon\), hoặc \(\beta = \rho_{i,m}\,\sigma_i / \sigma_m\). Beta có xu hướng quay về 1: \(\beta_{adj} = \tfrac{2}{3}\beta_{raw} + \tfrac{1}{3}\).</li>
-    <li>Công ty chưa niêm yết: bỏ đòn bẩy beta của nhóm so sánh bằng D/E của chúng, rồi gắn lại bằng D/E của chính công ty.</li>
-    <li>MRP theo lịch sử hoặc theo kỳ vọng \(E(R_m) = D_1/P_0 + g\). MRP lịch sử cao bất thường làm chi phí vốn cao, giá trị bị đánh giá thấp.</li>
-    <li>Thị trường mới nổi: cộng phần bù rủi ro quốc gia CRP vào MRP trước khi nhân beta.</li>
-    <li>Bốn nhân tố: thị trường, quy mô (SMB), giá trị (HML), xu hướng (UMD). Beta nhân tố có trung bình khoảng 0. APT: \(E(R_i) = R_f + \sum \beta_{i,k} \lambda_k\).</li>
+    <li>CAPM: \(E(R_i) = R_f + \beta_i [E(R_m) - R_f]\). At a point in time, domestic firms differ only in beta.</li>
+    <li>Beta from the market model \(R_i = \alpha + \beta R_m + \varepsilon\), or \(\beta = \rho_{i,m}\sigma_i/\sigma_m\). Adjusted beta pulls toward 1: \(\beta_{adj} = \tfrac{2}{3}\beta_{raw} + \tfrac{1}{3}\).</li>
+    <li>Private firms: unlever the comparables' beta with their D/E, then relever with the firm's own D/E.</li>
+    <li>MRP: historical, or forward-looking \(E(R_m) = D_1/P_0 + g\). An unusually high historical MRP biases values downward.</li>
+    <li>Emerging markets: add a country risk premium (phần bù rủi ro quốc gia) to the MRP before multiplying by beta.</li>
+    <li>Four-factor model: market, size (SMB), value (HML), momentum (UMD). Factor betas average about zero. APT: \(E(R_i) = R_f + \sum_k \beta_{i,k}\lambda_k\).</li>
   </ul>
+  <figure class="fig"><div class="svg"><svg viewBox="0 0 560 300" role="img" aria-label="Expected return (%) theo Beta"><line class="gr" x1="58" x2="542" y1="254.0" y2="254.0"/><text x="50" y="258.0" text-anchor="end">0</text><line class="gr" x1="58" x2="542" y1="203.4" y2="203.4"/><text x="50" y="207.4" text-anchor="end">3</text><line class="gr" x1="58" x2="542" y1="152.9" y2="152.9"/><text x="50" y="156.9" text-anchor="end">6</text><line class="gr" x1="58" x2="542" y1="102.3" y2="102.3"/><text x="50" y="106.3" text-anchor="end">9</text><line class="gr" x1="58" x2="542" y1="51.7" y2="51.7"/><text x="50" y="55.7" text-anchor="end">12</text><line class="gr" y1="18" y2="254" x1="58.0" x2="58.0"/><text x="58.0" y="272" text-anchor="middle">0</text><line class="gr" y1="18" y2="254" x1="179.0" x2="179.0"/><text x="179.0" y="272" text-anchor="middle">0.5</text><line class="gr" y1="18" y2="254" x1="300.0" x2="300.0"/><text x="300.0" y="272" text-anchor="middle">1</text><line class="gr" y1="18" y2="254" x1="421.0" x2="421.0"/><text x="421.0" y="272" text-anchor="middle">1.5</text><line class="gr" y1="18" y2="254" x1="542.0" x2="542.0"/><text x="542.0" y="272" text-anchor="middle">2</text><line class="ax" x1="58" x2="542" y1="254" y2="254"/><line class="ax" x1="58" x2="58" y1="18" y2="254"/><text x="300" y="292" text-anchor="middle" class="lab">Beta</text><text transform="translate(14 136) rotate(-90)" text-anchor="middle" class="lab">Expected return (%)</text><path class="s1" d="M58.0,203.4 L542.0,34.9"/><circle class="pt" cx="58.0" cy="203.4" r="4"/><text x="68.0" y="221.4" text-anchor="start" class="note">Rf = 3%</text><circle class="pt" cx="300.0" cy="119.1" r="4"/><text x="308.0" y="133.1" text-anchor="start" class="note">Market: β = 1, 8%</text><circle class="pt" cx="396.8" cy="51.7" r="4"/><text x="388.8" y="43.7" text-anchor="end" class="note">Above the SML: undervalued</text></svg></div><figcaption>Security market line with Rf = 3% and MRP = 5%.</figcaption></figure>
   <div class="math">\[\beta_U = \frac{\beta_{\text{comps}}}{1 + (1 - t)\,D/E} \qquad \beta_L = \beta_U\,[1 + (1 - t_{\text{firm}})(D/E)_{\text{firm}}]\]</div>
   <div class="math">\[CRP = \text{Sovereign spread} \times \frac{\sigma_{\text{equity}}}{\sigma_{\text{debt}}} \qquad E(R_i) = R_f + \beta_i\,(MRP + CRP)\]</div>
-  <div class="box example">
-    <b>Ví dụ</b>
-    <p>Beta trung bình nhóm so sánh 1.30, D/E nhóm 0.6, thuế 25%. Công ty có D/E = 1.0. \(R_f = 3\%\), MRP 5%, chênh lệch lợi suất trái phiếu chính phủ 2.5%, \(\sigma_{\text{equity}}/\sigma_{\text{debt}} = 1.4\).</p>
-    <p class="ans">\(\beta_U = 1.30/(1 + 0.75 \times 0.6) = 0.897\), \(\beta_L = 0.897 \times 1.75 = 1.569\). CRP \(= 3.5\%\). Chi phí vốn \(= 3\% + 1.569 \times 8.5\% = 16.3\%\).</p>
+  <div class="box example"><b>Worked example: relevered beta with a CRP</b>
+    <p>Comparables: beta 1.30, D/E 0.6, tax 25%. Target D/E 1.0. \(R_f = 3\%\), MRP 5%, sovereign spread 2.5%, \(\sigma_{\text{equity}}/\sigma_{\text{debt}} = 1.4\).</p>
+    <p class="ans">\(\beta_U = 1.30/1.45 = 0.897\); \(\beta_L = 0.897 \times 1.75 = 1.569\). CRP \(= 3.5\%\). Cost of equity \(= 3\% + 1.569 \times 8.5\% = 16.3\%\).</p>
   </div>
-  <div class="box trap">
-    <b>Lỗi hay gặp</b>
-    <ul>
-      <li>Bỏ đòn bẩy bằng D/E của nhóm so sánh, gắn lại bằng D/E của công ty, không làm ngược.</li>
-      <li>CRP cộng vào MRP rồi mới nhân beta.</li>
-    </ul>
-  </div>
+  <div class="box trap"><b>Exam point</b><p>Unlever with the comparables' D/E, relever with the subject firm's D/E. Add the CRP to the MRP before multiplying by beta.</p></div>
+  <p class="vn">VN: Bỏ đòn bẩy bằng D/E của nhóm so sánh, gắn lại bằng D/E của công ty. Phần bù rủi ro quốc gia cộng vào MRP rồi mới nhân beta.</p>
 </section>
 
       <p class="foot">Tổng hợp từ bộ tài liệu ôn CFA Level I chương trình 2027. Số liệu trong các ví dụ là tự đặt.</p>

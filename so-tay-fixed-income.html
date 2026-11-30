@@ -96,7 +96,26 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
   a { color: inherit; text-decoration: none; }
   html { scroll-behavior: auto; }
 }
+.vt { margin: -10px 0 0; font-size: 16px; font-weight: 600; color: var(--muted); }
+.vn { font-style: italic; color: #3f5247; border-left: 3px solid #c3e0cd; padding: 2px 0 2px 12px; }
 .drill{margin:-4px 0 2px;display:flex;flex-wrap:wrap;gap:6px}.drill a{display:inline-block;font-weight:600;font-size:14px;padding:6px 12px;border-radius:999px;background:var(--green-soft);color:var(--green-dark);text-decoration:none}.drill a:hover{background:#d5ecdd}@media print{.drill{display:none}}
+.fig { margin: 4px 0; display: grid; gap: 6px; min-width: 0; }
+.fig .svg { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 6px; }
+.fig svg { display: block; width: 100%; min-width: 420px; height: auto; }
+.fig figcaption { font-size: 14px; color: var(--muted); }
+.fig svg text { font: 12px "Noto Sans", system-ui, sans-serif; fill: #3f5247; }
+.fig svg .lab { font-weight: 600; }
+.fig svg .note { font-size: 11.5px; fill: #3f5247; }
+.fig svg .bt { font-weight: 700; fill: #155a38; }
+.fig .gr { stroke: #e6efe9; } .fig .ax { stroke: #8aa595; stroke-width: 1.2; }
+.fig .ref { stroke: #9fb3a6; stroke-dasharray: 5 4; }
+.fig .s1, .fig .s2, .fig .s3 { fill: none; stroke-width: 2.6; stroke-linejoin: round; }
+.fig .s1 { stroke: #1f7a4d; } .fig .s2 { stroke: #c27c12; } .fig .s3 { stroke: #2f68ad; }
+.fig .dash { stroke-dasharray: 7 5; }
+.fig .pt { fill: #1f7a4d; } .fig .lgbg { fill: #fff; opacity: .9; }
+.fig .bx { fill: #ecf6f0; stroke: #8cc4a3; } .fig .bx2 { fill: #f4f8f5; stroke: #b9d4c3; } .fig .bx3 { fill: #fdf3e6; stroke: #e3b46b; }
+.fig .arw { stroke: #5a7a66; stroke-width: 1.6; } .fig .ahd { fill: #5a7a66; }
+@media print { .fig .svg { border: none; padding: 0; } .fig svg { min-width: 0; } .fig { break-inside: avoid; } }
 </style>
 
 
@@ -106,19 +125,27 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 .tn a { text-decoration: none; }
 .tn a:focus-visible { outline: 2px solid #9fdcb8; outline-offset: 2px; }
 .tn-home { color: #fff; font-weight: 800; font-size: 16px; padding: 6px 2px; }
-.tn-subj { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; min-width: 0; flex: 1 1 auto; }
-.tn-subj::-webkit-scrollbar { display: none; }
-.tn-s { color: #cfe9da; padding: 7px 12px; border-radius: 999px; white-space: nowrap; }
-.tn-s:hover { color: #fff; background: rgba(255, 255, 255, .08); }
-.tn-s[aria-current] { background: #fff; color: #0f3b29; }
+.tn-pick { position: relative; }
+.tn-pick summary { list-style: none; cursor: pointer; color: #fff; background: rgba(255, 255, 255, .1); padding: 7px 14px; border-radius: 999px; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; }
+.tn-pick summary::-webkit-details-marker { display: none; }
+.tn-pick summary::after { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); }
+.tn-pick[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+.tn-pick summary:hover { background: rgba(255, 255, 255, .16); }
+.tn-pick summary:focus-visible { outline: 2px solid #9fdcb8; outline-offset: 2px; }
+.tn-k { color: #9fdcb8; font-weight: 600; }
+.tn-menu { position: absolute; top: calc(100% + 8px); left: 0; z-index: 40; width: min(320px, calc(100vw - 32px)); max-height: min(70vh, 480px); overflow-y: auto; background: #fff; color: #13201a; border-radius: 12px; box-shadow: 0 12px 32px rgba(0, 0, 0, .22); padding: 10px; display: grid; gap: 6px; }
+.tn-menu input { font: 400 15px "Noto Sans", system-ui, sans-serif; padding: 8px 10px; border: 1px solid #d5e4db; border-radius: 8px; width: 100%; color: #13201a; background: #f6faf7; }
+.tn-g p { margin: 6px 8px 2px; font-size: 12px; font-weight: 700; color: #5a6a61; text-transform: uppercase; letter-spacing: .05em; }
+.tn-g a { display: block; padding: 8px 10px; border-radius: 8px; color: #13201a; font-weight: 600; }
+.tn-g a:hover { background: #eef5f1; }
+.tn-g a[aria-current] { background: #d4f0df; color: #0f3b29; }
+.tn-g a:focus-visible { outline-color: #1e7b4c; }
 .tn-func { display: flex; gap: 2px; background: rgba(255, 255, 255, .08); border-radius: 999px; padding: 3px; }
 .tn-f { color: #cfe9da; padding: 6px 13px; border-radius: 999px; white-space: nowrap; }
 .tn-f:hover { color: #fff; }
 .tn-f[aria-current] { background: #9fdcb8; color: #0f3b29; }
-@media (max-width: 859px) {
-  .tn-subj { order: 3; flex-basis: 100%; }
-  .tn-func { margin-left: auto; }
-}
+.tn-func { margin-left: auto; }
+@media (max-width: 520px) { .tn-func { margin-left: 0; } }
 @media (min-width: 860px) {
   .tn { position: sticky; top: env(safe-area-inset-top, 0px); }
   .rail { top: calc(env(safe-area-inset-top, 0px) + 72px); }
@@ -127,7 +154,12 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 }
 @media print { .tn { display: none; } }
 </style>
-<nav class="tn" aria-label="Chuyển môn và chức năng"><div class="tn-in"><a class="tn-home" href="index.html">Ôn thi</a><div class="tn-subj"><a class="tn-s" href="so-tay.html">Kinh tế lượng</a><a class="tn-s" href="so-tay-equity.html">Equity</a><a class="tn-s" href="so-tay-fixed-income.html" aria-current="page">Fixed Income</a><a class="tn-s" href="so-tay-derivatives.html">Derivatives</a><a class="tn-s" href="so-tay-alternatives.html">Alternatives</a></div><div class="tn-func"><a class="tn-f" href="so-tay-fixed-income.html" aria-current="page">Sổ tay</a><a class="tn-f" href="luyen-de-fixed-income.html">Luyện đề</a><a class="tn-f" href="so-tay-fixed-income.pdf" download>PDF</a></div></div></nav>
+<nav class="tn" aria-label="Chuyển môn và chức năng"><div class="tn-in"><a class="tn-home" href="index.html">Góc ôn thi</a><details class="tn-pick"><summary><span class="tn-k">CFA Level I</span>Fixed Income</summary><div class="tn-menu"><input type="search" placeholder="Tìm môn…" aria-label="Tìm môn"><div class="tn-g"><p>Kinh tế lượng</p><a href="so-tay.html" data-ten="kinh tế lượng kinh tế lượng kinh tế lượng">Kinh tế lượng</a></div><div class="tn-g"><p>CFA Level I</p><a href="so-tay-equity.html" data-ten="equity equity cfa level i">Equity</a><a href="so-tay-fixed-income.html" aria-current="page" data-ten="fixed income fixed income cfa level i">Fixed Income</a><a href="so-tay-derivatives.html" data-ten="derivatives derivatives cfa level i">Derivatives</a><a href="so-tay-alternatives.html" data-ten="alternative investments alternatives cfa level i">Alternatives</a></div></div></details><div class="tn-func"><a class="tn-f" href="so-tay-fixed-income.html" aria-current="page">Sổ tay</a><a class="tn-f" href="luyen-de-fixed-income.html">Luyện đề</a><a class="tn-f" href="so-tay-fixed-income.pdf" download>PDF</a></div></div></nav>
+<script>(()=>{const d=document.querySelector(".tn-pick");if(!d)return;const f=d.querySelector("input");
+f.addEventListener("input",()=>{const q=f.value.trim().toLowerCase();d.querySelectorAll(".tn-g").forEach(g=>{let any=false;g.querySelectorAll("a").forEach(a=>{const ok=!q||a.dataset.ten.includes(q);a.hidden=!ok;any=any||ok;});g.hidden=!any;});});
+d.addEventListener("toggle",()=>{if(d.open&&matchMedia("(hover: hover)").matches)setTimeout(()=>f.focus(),0);});
+document.addEventListener("click",e=>{if(d.open&&!d.contains(e.target))d.open=false;});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&d.open){d.open=false;d.querySelector("summary").focus();}});})();</script>
 <script>try{localStorage.setItem("on-thi-gan-day",JSON.stringify({href:location.pathname.split("/").pop()||"index.html",title:document.title}))}catch(_){}</script>
 <header class="band">
   <div class="in">
@@ -171,32 +203,44 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
   <h2>LM1. Fixed-Income Instrument Features</h2>
   <p class="drill"><a href="luyen-de-fixed-income.html#LM1">Luyện 5 câu của LM1</a></p>
   <ul>
-    <li>Một trái phiếu được xác định bởi: tổ chức phát hành, kỳ hạn, mệnh giá, lãi coupon và tần suất trả, đồng tiền, thứ tự ưu tiên (seniority), các điều khoản kèm theo.</li>
-    <li>Tổ chức phát hành: chính phủ, chính quyền địa phương, tổ chức siêu quốc gia, doanh nghiệp, SPE (chứng khoán hóa).</li>
-    <li><b>Indenture</b> là hợp đồng pháp lý, có <b>trustee</b> giám sát thay người giữ trái phiếu (trustee không bảo lãnh thanh toán).</li>
-    <li>Covenant khẳng định (affirmative): việc phải làm, như trả lãi đúng hạn, giữ bảo hiểm tài sản, tuân thủ pháp luật. Covenant hạn chế (negative): việc không được làm, như cầm cố tài sản đã cam kết, vay thêm vượt ngưỡng, bán tài sản chính.</li>
-    <li>Nguồn trả nợ: chính phủ trả bằng thuế, doanh nghiệp bằng dòng tiền hoạt động, ABS bằng dòng tiền của nhóm tài sản đảm bảo.</li>
-    <li>Trái phiếu có bảo đảm (secured) có quyền với tài sản cụ thể; không bảo đảm (unsecured, debenture) chỉ có quyền đòi chung.</li>
+    <li>A bond is defined by its issuer, maturity, par value, coupon rate and frequency, currency, seniority (thứ tự ưu tiên) and contingency provisions.</li>
+    <li>Issuers: sovereigns, non-sovereign governments, supranationals, corporations, and special purpose entities in securitisations.</li>
+    <li>The <b>indenture</b> (hợp đồng phát hành) is the legal contract; a <b>trustee</b> monitors compliance for bondholders but does not guarantee payment.</li>
+    <li>Secured bonds have a claim on specific assets; unsecured bonds (debentures) have a general claim.</li>
+    <li>Source of repayment: sovereigns pay from taxes, corporations from operating cash flow, ABS from the cash flows of the asset pool.</li>
   </ul>
+  <div class="tbl"><table>
+    <thead><tr><th>Covenant</th><th>Meaning</th><th>Examples</th></tr></thead>
+    <tbody>
+      <tr><td>Affirmative (khẳng định)</td><td>What the issuer must do</td><td>Pay on time, maintain insurance, comply with laws</td></tr>
+      <tr><td>Negative (hạn chế)</td><td>What the issuer must not do</td><td>No pledging of assets already pledged, limits on extra debt, no sale of key assets</td></tr>
+    </tbody>
+  </table></div>
+  <p class="vn">VN: Covenant khẳng định là việc phải làm, covenant hạn chế là việc không được làm. Trustee giám sát thay người giữ trái phiếu, không bảo lãnh trả nợ.</p>
 </section>
 
 <section id="lm2">
   <p class="part">Reading 52</p>
   <h2>LM2. Fixed-Income Cash Flows and Types</h2>
   <p class="drill"><a href="luyen-de-fixed-income.html#LM2">Luyện 5 câu của LM2</a></p>
+  <h3>1. Principal repayment</h3>
   <ul>
-    <li>Trả gốc: bullet (trả hết cuối kỳ), amortizing toàn phần, amortizing một phần kèm khoản balloon. Sinking fund buộc công ty mua lại dần trái phiếu: giảm rủi ro tín dụng nhưng nhà đầu tư chịu rủi ro tái đầu tư.</li>
-    <li>Lãi coupon: cố định; thả nổi (FRN = MRR + quoted margin, có thể có trần, sàn); step-up; credit-linked (tăng khi hạng tín nhiệm giảm); PIK (trả lãi bằng thêm trái phiếu); deferred coupon; gắn chỉ số lạm phát; zero-coupon.</li>
-    <li>Quyền chọn kèm theo: <b>callable</b> có lợi cho người phát hành nên lợi suất cao hơn; <b>putable</b> và <b>convertible</b> có lợi cho nhà đầu tư nên lợi suất thấp hơn. Kiểu call: American, European, Bermudan; make-whole call trả theo hiện giá nên ít bất lợi cho nhà đầu tư.</li>
-    <li>Domestic bond; foreign bond (phát hành ở nước khác bằng đồng tiền nước đó); Eurobond (đồng tiền khác với nước phát hành, ít bị quản lý); global bond (phát hành đồng thời ở nhiều thị trường).</li>
-    <li>Thuế: trái phiếu phát hành dưới mệnh giá (OID) có phần chiết khấu được phân bổ dần vào thu nhập chịu thuế; phần premium có thể được khấu trừ dần.</li>
+    <li>Bullet (trả gốc một lần), fully amortising, partially amortising with a balloon payment.</li>
+    <li>A sinking fund retires part of the issue over time: lower credit risk, but reinvestment risk for investors.</li>
   </ul>
-  <div class="box trap">
-    <b>Lỗi hay gặp</b>
-    <ul>
-      <li>Quyền chọn thuộc về ai thì bên đó có lợi: callable làm lợi suất cao hơn, putable làm lợi suất thấp hơn.</li>
-    </ul>
-  </div>
+  <h3>2. Coupon structures</h3>
+  <ul>
+    <li>Fixed; floating (FRN coupon = MRR + quoted margin, possibly with a cap or floor); step-up; credit-linked (coupon rises if the rating falls); payment-in-kind (interest paid in more bonds); deferred coupon; index-linked; zero-coupon.</li>
+  </ul>
+  <h3>3. Embedded options and bond types</h3>
+  <ul>
+    <li><b>Callable</b> bonds favour the issuer, so they offer a higher yield. Call styles: American, European, Bermudan; a make-whole call pays the PV of remaining cash flows.</li>
+    <li><b>Putable</b> and <b>convertible</b> bonds favour the investor, so they offer a lower yield.</li>
+    <li>Domestic bond; foreign bond (issued in another country in that country's currency); Eurobond (currency differs from the country of issue, lightly regulated); global bond (issued in several markets at once).</li>
+    <li>Tax: an original issue discount is accreted into taxable income over the bond's life.</li>
+  </ul>
+  <div class="box trap"><b>Exam point</b><p>Whoever owns the option benefits: callable bonds yield more, putable and convertible bonds yield less than otherwise identical option-free bonds.</p></div>
+  <p class="vn">VN: Sinking fund giảm rủi ro tín dụng nhưng tăng rủi ro tái đầu tư. Eurobond phát hành bằng đồng tiền khác với nước nơi phát hành.</p>
 </section>
 
 <section id="lm3">
@@ -204,11 +248,12 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
   <h2>LM3. Fixed-Income Issuance and Trading</h2>
   <p class="drill"><a href="luyen-de-fixed-income.html#LM3">Luyện 5 câu của LM3</a></p>
   <ul>
-    <li>Thị trường chia theo tổ chức phát hành, chất lượng tín dụng (investment grade từ BBB−/Baa3 trở lên, high yield dưới mức đó), kỳ hạn, đồng tiền, khu vực (phát triển, mới nổi).</li>
-    <li>Chỉ số trái phiếu (ví dụ Global Aggregate) có rất nhiều thành phần, thay đổi nhanh hơn chỉ số cổ phiếu, khó sao chép đúng.</li>
-    <li>Sơ cấp: bảo lãnh chắc chắn (underwritten), cố gắng tối đa (best efforts), đấu giá, shelf registration (một hồ sơ, phát hành nhiều đợt), hoặc phát hành riêng lẻ (private placement) cho ít nhà đầu tư đủ điều kiện.</li>
-    <li>Thứ cấp chủ yếu giao dịch OTC qua dealer. Thanh khoản đo bằng chênh lệch giá mua – bán; trái phiếu mới phát hành, quy mô lớn thì thanh khoản tốt hơn.</li>
+    <li>Markets are segmented by issuer type, credit quality (investment grade = BBB−/Baa3 or better; high yield below), maturity, currency and region.</li>
+    <li>Bond indexes (e.g., a global aggregate index) hold far more issues and turn over faster than equity indexes, so they are hard to replicate exactly.</li>
+    <li>Primary market: underwritten offering, best-efforts offering, auction, shelf registration (one filing, several issues over time), or a private placement to a few qualified investors.</li>
+    <li>Secondary market: mostly OTC dealer trading; liquidity is measured by the bid–offer spread.</li>
   </ul>
+  <p class="vn">VN: Best efforts nghĩa là ngân hàng chỉ bán hộ, không cam kết số tiền thu được; underwritten là ngân hàng mua hết rồi bán lại và chịu rủi ro giá.</p>
 </section>
 
 <section id="lm4">
@@ -216,20 +261,20 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
   <h2>LM4. Fixed-Income Markets for Corporate Issuers</h2>
   <p class="drill"><a href="luyen-de-fixed-income.html#LM4">Luyện 6 câu của LM4</a></p>
   <ul>
-    <li>Vay ngắn hạn: vay ngân hàng, hạn mức tín dụng (committed, uncommitted), commercial paper (cần backup line để trả khi không đảo nợ được), ABCP.</li>
-    <li>Ngân hàng huy động bằng tiền gửi, vay liên ngân hàng, vay ngân hàng trung ương, chứng chỉ tiền gửi và repo.</li>
-    <li>Doanh nghiệp investment grade phát hành nhiều kỳ hạn rải đều, ít covenant. Doanh nghiệp high yield vay ngắn hơn, có tài sản đảm bảo, nhiều covenant hơn, hay có quyền call.</li>
+    <li>Short-term funding: bank loans, committed and uncommitted lines of credit, commercial paper (needs backup lines in case it cannot be rolled over), ABCP.</li>
+    <li>Banks fund with deposits, interbank loans, central bank funds, certificates of deposit and repos.</li>
+    <li>Investment-grade issuers ladder maturities with few covenants; high-yield issuers borrow shorter, secured, with more covenants and often call features.</li>
   </ul>
-  <p class="flabel">Repo</p>
+  <p class="flabel">Repurchase agreements (repo)</p>
   <div class="math">\[\text{Initial margin} = \frac{\text{Security price}}{\text{Purchase price}} \qquad \text{Haircut} = 1 - \frac{1}{\text{Initial margin}} \qquad \text{Repurchase price} = PP\Big(1 + r_{repo}\frac{\text{Days}}{360}\Big)\]</div>
   <ul>
-    <li>Lãi suất repo cao hơn khi kỳ hạn dài hơn, tài sản đảm bảo kém hoặc không giao cho bên cho vay. Tài sản đảm bảo tốt hoặc khan hiếm làm lãi suất repo thấp hơn.</li>
+    <li>The repo rate is higher for longer terms, weaker collateral, or collateral not delivered to the lender; it is lower for high-quality or scarce collateral.</li>
   </ul>
-  <div class="box example">
-    <b>Ví dụ</b>
-    <p>Trái phiếu trị giá 102 được dùng làm tài sản đảm bảo để vay 100 trong 30 ngày, lãi suất repo 3%.</p>
-    <p class="ans">Initial margin \(= 1.02\), haircut \(= 1 - 1/1.02 = 1.96\%\). Giá mua lại \(= 100 \times (1 + 0.03 \times 30/360) = 100.25\).</p>
+  <div class="box example"><b>Worked example: repo</b>
+    <p>Collateral worth 102 is used to borrow 100 for 30 days at a repo rate of 3%.</p>
+    <p class="ans">Initial margin \(= 1.02\); haircut \(= 1 - 1/1.02 = 1.96\%\). Repurchase price \(= 100 \times (1 + 0.03 \times 30/360) = 100.25\).</p>
   </div>
+  <p class="vn">VN: Haircut = 1 − 1/initial margin. Tài sản đảm bảo càng tốt thì lãi suất repo càng thấp.</p>
 </section>
 
 <section id="lm5">
@@ -237,11 +282,12 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
   <h2>LM5. Fixed-Income Markets for Government Issuers</h2>
   <p class="drill"><a href="luyen-de-fixed-income.html#LM5">Luyện 5 câu của LM5</a></p>
   <ul>
-    <li>Chính phủ trả nợ bằng thuế và có thể in tiền nội tệ, nên nợ nội tệ rủi ro vỡ nợ thấp (nhưng có rủi ro lạm phát). Nợ ngoại tệ thì không in được.</li>
-    <li>Không phải chính phủ trung ương: cơ quan nhà nước (agency), chính quyền địa phương, tổ chức siêu quốc gia (World Bank). Địa phương phát hành general obligation bond (trả bằng thuế) hoặc revenue bond (trả bằng dòng tiền dự án, rủi ro cao hơn).</li>
-    <li>Trái phiếu chính phủ bán qua đấu thầu với primary dealer (đấu giá một giá hoặc nhiều giá).</li>
-    <li>Trái phiếu <b>on-the-run</b> (mới phát hành nhất ở mỗi kỳ hạn) thanh khoản cao nhất, làm chuẩn cho lợi suất khác; off-the-run thanh khoản kém hơn.</li>
+    <li>Sovereigns repay from taxes and can print their own currency, so local-currency debt has low default risk (but inflation risk). Foreign-currency debt cannot be printed away.</li>
+    <li>Non-sovereign issuers: agencies, local governments, supranationals (e.g., the World Bank). Local governments issue general obligation bonds (backed by taxes) and revenue bonds (backed by project cash flow, riskier).</li>
+    <li>Government bonds are sold by auction through primary dealers (single-price or multiple-price).</li>
+    <li><b>On-the-run</b> issues (mới phát hành nhất ở mỗi kỳ hạn) are the most liquid and serve as benchmarks; off-the-run issues are less liquid.</li>
   </ul>
+  <p class="vn">VN: Chính phủ in được nội tệ nên nợ nội tệ ít rủi ro vỡ nợ hơn nợ ngoại tệ. Revenue bond rủi ro hơn general obligation bond.</p>
 </section>
 
 <section id="lm6">
@@ -250,46 +296,46 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
   <p class="drill"><a href="luyen-de-fixed-income.html#LM6">Luyện 18 câu của LM6</a></p>
   <div class="math">\[PV = \sum_{t=1}^{N} \frac{PMT}{(1 + r)^t} + \frac{FV}{(1 + r)^N}\]</div>
   <ul>
-    <li>YTM là IRR của trái phiếu. Coupon &gt; YTM thì premium, coupon &lt; YTM thì discount. Nếu lợi suất không đổi, giá dần về mệnh giá khi gần đáo hạn.</li>
-    <li>Quan hệ giá – lợi suất ngược chiều và lồi. Kỳ hạn dài hơn, coupon thấp hơn thì giá nhạy hơn.</li>
-    <li>Giữa hai kỳ trả lãi: full price = flat price + lãi dồn tích (AI). Doanh nghiệp tính ngày 30/360, chính phủ actual/actual.</li>
-    <li><b>Matrix pricing</b>: ước lượng lợi suất trái phiếu ít giao dịch bằng nội suy tuyến tính lợi suất của trái phiếu tương tự; trái phiếu mới phát hành dùng lợi suất chuẩn cộng spread nội suy.</li>
+    <li>YTM is the bond's IRR. Coupon &gt; YTM → premium; coupon &lt; YTM → discount. At a constant yield the price is pulled to par as maturity approaches.</li>
+    <li>The price–yield relation is inverse and convex. Longer maturity and lower coupon mean greater price sensitivity.</li>
+    <li>Between coupon dates: full price = flat price + accrued interest (lãi dồn tích). Corporates use 30/360; governments use actual/actual.</li>
+    <li><b>Matrix pricing</b> estimates the yield of an illiquid or new bond by linear interpolation between comparable bonds.</li>
   </ul>
   <div class="math">\[PV^{\text{Full}} = PV \times (1 + r)^{t/T} \qquad AI = \frac{t}{T} \times PMT \qquad PV^{\text{Flat}} = PV^{\text{Full}} - AI\]</div>
-  <div class="box example">
-    <b>Ví dụ</b>
-    <p>Trái phiếu doanh nghiệp 5 năm, coupon 6% trả nửa năm, YTM 5%. Đã qua 60 ngày của kỳ 180 ngày.</p>
-    <p class="ans">Giá tại ngày trả lãi gần nhất (N = 10, PMT = 3, r = 2.5%) \(= 104.376\). Full price \(= 104.376 \times 1.025^{60/180} = 105.239\). AI \(= 60/180 \times 3 = 1.000\). Flat price \(= 104.239\).</p>
+  <figure class="fig"><div class="svg"><svg viewBox="0 0 560 300" role="img" aria-label="Price per 100 of par theo Yield to maturity (%)"><line class="gr" x1="58" x2="542" y1="254.0" y2="254.0"/><text x="50" y="258.0" text-anchor="end">60</text><line class="gr" x1="58" x2="542" y1="186.6" y2="186.6"/><text x="50" y="190.6" text-anchor="end">80</text><line class="gr" x1="58" x2="542" y1="119.1" y2="119.1"/><text x="50" y="123.1" text-anchor="end">100</text><line class="gr" x1="58" x2="542" y1="51.7" y2="51.7"/><text x="50" y="55.7" text-anchor="end">120</text><line class="gr" y1="18" y2="254" x1="58.0" x2="58.0"/><text x="58.0" y="272" text-anchor="middle">1</text><line class="gr" y1="18" y2="254" x1="179.0" x2="179.0"/><text x="179.0" y="272" text-anchor="middle">3</text><line class="gr" y1="18" y2="254" x1="300.0" x2="300.0"/><text x="300.0" y="272" text-anchor="middle">5</text><line class="gr" y1="18" y2="254" x1="421.0" x2="421.0"/><text x="421.0" y="272" text-anchor="middle">7</text><line class="gr" y1="18" y2="254" x1="542.0" x2="542.0"/><text x="542.0" y="272" text-anchor="middle">9</text><line class="ax" x1="58" x2="542" y1="254" y2="254"/><line class="ax" x1="58" x2="58" y1="18" y2="254"/><text x="300" y="292" text-anchor="middle" class="lab">Yield to maturity (%)</text><text transform="translate(14 136) rotate(-90)" text-anchor="middle" class="lab">Price per 100 of par</text><line class="ref" x1="58" x2="542" y1="119.1" y2="119.1"/><text x="538" y="113.1" text-anchor="end" class="note">Par</text><path class="s1" d="M58.0,23.3 L66.1,28.3 L74.1,33.1 L82.2,37.9 L90.3,42.6 L98.3,47.2 L106.4,51.8 L114.5,56.3 L122.5,60.8 L130.6,65.2 L138.7,69.5 L146.7,73.8 L154.8,78.0 L162.9,82.2 L170.9,86.3 L179.0,90.4 L187.1,94.4 L195.1,98.3 L203.2,102.2 L211.3,106.1 L219.3,109.9 L227.4,113.6 L235.5,117.3 L243.5,121.0 L251.6,124.6 L259.7,128.1 L267.7,131.6 L275.8,135.1 L283.9,138.5 L291.9,141.9 L300.0,145.2 L308.1,148.5 L316.1,151.7 L324.2,154.9 L332.3,158.0 L340.3,161.2 L348.4,164.2 L356.5,167.3 L364.5,170.3 L372.6,173.2 L380.7,176.1 L388.7,179.0 L396.8,181.9 L404.9,184.7 L412.9,187.4 L421.0,190.2 L429.1,192.9 L437.1,195.6 L445.2,198.2 L453.3,200.8 L461.3,203.4 L469.4,205.9 L477.5,208.4 L485.5,210.9 L493.6,213.3 L501.7,215.7 L509.7,218.1 L517.8,220.4 L525.9,222.8 L533.9,225.1 L542.0,227.3"/><circle class="pt" cx="239.5" cy="119.1" r="4"/><text x="229.5" y="137.1" text-anchor="end" class="note">Coupon = YTM: price = par</text><circle class="pt" cx="300.0" cy="145.2" r="4"/><text x="310.0" y="135.2" text-anchor="start" class="note">YTM 5%: 92.28 (discount)</text></svg></div><figcaption>Price–yield curve of a 10-year 4% annual-coupon bond: inverse and convex.</figcaption></figure>
+  <figure class="fig"><div class="svg"><svg viewBox="0 0 560 300" role="img" aria-label="Price per 100 of par theo Years since purchase (10-year bonds, yield unchanged)"><line class="gr" x1="58" x2="542" y1="254.0" y2="254.0"/><text x="50" y="258.0" text-anchor="end">80</text><line class="gr" x1="58" x2="542" y1="195.0" y2="195.0"/><text x="50" y="199.0" text-anchor="end">90</text><line class="gr" x1="58" x2="542" y1="136.0" y2="136.0"/><text x="50" y="140.0" text-anchor="end">100</text><line class="gr" x1="58" x2="542" y1="77.0" y2="77.0"/><text x="50" y="81.0" text-anchor="end">110</text><line class="gr" x1="58" x2="542" y1="18.0" y2="18.0"/><text x="50" y="22.0" text-anchor="end">120</text><line class="gr" y1="18" y2="254" x1="58.0" x2="58.0"/><text x="58.0" y="272" text-anchor="middle">0</text><line class="gr" y1="18" y2="254" x1="154.8" x2="154.8"/><text x="154.8" y="272" text-anchor="middle">2</text><line class="gr" y1="18" y2="254" x1="251.6" x2="251.6"/><text x="251.6" y="272" text-anchor="middle">4</text><line class="gr" y1="18" y2="254" x1="348.4" x2="348.4"/><text x="348.4" y="272" text-anchor="middle">6</text><line class="gr" y1="18" y2="254" x1="445.2" x2="445.2"/><text x="445.2" y="272" text-anchor="middle">8</text><line class="gr" y1="18" y2="254" x1="542.0" x2="542.0"/><text x="542.0" y="272" text-anchor="middle">10</text><line class="ax" x1="58" x2="542" y1="254" y2="254"/><line class="ax" x1="58" x2="58" y1="18" y2="254"/><text x="300" y="292" text-anchor="middle" class="lab">Years since purchase (10-year bonds, yield unchanged)</text><text transform="translate(14 136) rotate(-90)" text-anchor="middle" class="lab">Price per 100 of par</text><line class="ref" x1="58" x2="542" y1="136.0" y2="136.0"/><text x="538" y="130.0" text-anchor="end" class="note"></text><path class="s1" d="M58.0,40.3 L106.4,48.3 L154.8,56.6 L203.2,65.2 L251.6,74.1 L300.0,83.5 L348.4,93.2 L396.8,103.3 L445.2,113.7 L493.6,124.7 L542.0,136.0"/><path class="s2" d="M58.0,231.7 L106.4,223.7 L154.8,215.4 L203.2,206.8 L251.6,197.9 L300.0,188.5 L348.4,178.8 L396.8,168.7 L445.2,158.3 L493.6,147.3 L542.0,136.0"/><rect x="300" y="21" width="240" height="17" rx="3" class="lgbg"/><line class="s1" x1="306" x2="330" y1="29" y2="29"/><text x="336" y="33">6% coupon, YTM 4% (premium)</text><rect x="300" y="39" width="240" height="17" rx="3" class="lgbg"/><line class="s2" x1="306" x2="330" y1="47" y2="47"/><text x="336" y="51">2% coupon, YTM 4% (discount)</text></svg></div><figcaption>Constant-yield price trajectory: premium and discount bonds converge to par at maturity.</figcaption></figure>
+  <div class="box example"><b>Worked example: full and flat price</b>
+    <p>5-year corporate bond, 6% semiannual coupon, YTM 5%, settlement 60 days into a 180-day period.</p>
+    <p class="ans">Price at the last coupon date (N = 10, PMT = 3, r = 2.5%) \(= 104.376\). Full price \(= 104.376 \times 1.025^{60/180} = 105.239\). AI \(= 60/180 \times 3 = 1.000\). Flat price \(= 104.239\).</p>
   </div>
-  <div class="box trap">
-    <b>Lỗi hay gặp</b>
-    <ul>
-      <li>Trái phiếu trả nửa năm: chia đôi coupon và lợi suất, nhân đôi số kỳ.</li>
-    </ul>
-  </div>
+  <div class="box trap"><b>Exam point</b><p>Semiannual bonds: halve the coupon and the yield, double the number of periods.</p></div>
+  <p class="vn">VN: Coupon cao hơn YTM thì giá trên mệnh giá. Full price = flat price + lãi dồn tích.</p>
 </section>
 
 <section id="lm7">
   <p class="part">Reading 57</p>
   <h2>LM7. Yield and Yield Spread Measures for Fixed-Rate Bonds</h2>
   <p class="drill"><a href="luyen-de-fixed-income.html#LM7">Luyện 14 câu của LM7</a></p>
-  <div class="math">\[\Big(1 + \frac{APR_m}{m}\Big)^m = \Big(1 + \frac{APR_n}{n}\Big)^n \qquad \text{Current yield} = \frac{\text{Coupon năm}}{\text{Flat price}}\]</div>
+  <div class="math">\[\Big(1 + \frac{APR_m}{m}\Big)^m = \Big(1 + \frac{APR_n}{n}\Big)^n \qquad \text{Current yield} = \frac{\text{Annual coupon}}{\text{Flat price}}\]</div>
   <ul>
-    <li>Simple yield = (coupon ± phân bổ đều premium/discount) / flat price. Yield-to-call; yield-to-worst là thấp nhất trong các lợi suất đến ngày mua lại và đáo hạn. Street convention bỏ qua ngày nghỉ, true yield tính đúng ngày thanh toán thực tế.</li>
-    <li><b>G-spread</b> so với lợi suất trái phiếu chính phủ cùng kỳ hạn; <b>I-spread</b> so với lãi suất swap; <b>Z-spread</b> cộng đều vào cả đường spot; <b>OAS</b> = Z-spread − giá trị quyền chọn. Trái phiếu callable có OAS &lt; Z-spread.</li>
-    <li>Lợi suất chuẩn phản ánh yếu tố vĩ mô (lạm phát, tăng trưởng thực); spread phản ánh rủi ro tín dụng, thanh khoản, thuế của từng trái phiếu.</li>
+    <li>Simple yield = (coupon ± straight-line amortisation of the discount or premium) ÷ flat price. Yield-to-call; yield-to-worst is the lowest of the yields to each call date and to maturity. Street convention ignores weekends and holidays; true yield uses actual payment dates.</li>
+    <li>The benchmark yield reflects macro factors (expected inflation, real growth); the spread reflects issuer-specific credit, liquidity and tax factors.</li>
   </ul>
-  <div class="box example">
-    <b>Ví dụ</b>
-    <p>Lãi suất 6% danh nghĩa ghép lãi nửa năm.</p>
-    <p class="ans">Tương đương trả hằng năm: \(1.03^2 - 1 = 6.09\%\). Tương đương ghép lãi theo quý: \(4 \times (1.03^{1/2} - 1) = 5.96\%\).</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Spread</th><th>Measured against</th></tr></thead>
+    <tbody>
+      <tr><td>G-spread</td><td>Government bond yield of the same maturity</td></tr>
+      <tr><td>I-spread</td><td>Swap rate of the same maturity</td></tr>
+      <tr><td>Z-spread</td><td>Constant spread over every point of the government spot curve</td></tr>
+      <tr><td>OAS</td><td>Z-spread minus the value of the embedded option; for a callable bond OAS &lt; Z-spread</td></tr>
+    </tbody>
+  </table></div>
+  <div class="box example"><b>Worked example: periodicity</b>
+    <p>A 6% yield stated on a semiannual bond basis.</p>
+    <p class="ans">Annual-pay equivalent \(= 1.03^2 - 1 = 6.09\%\). Quarterly equivalent \(= 4 \times (1.03^{1/2} - 1) = 5.96\%\).</p>
   </div>
-  <div class="box trap">
-    <b>Lỗi hay gặp</b>
-    <ul>
-      <li>Current yield và simple yield dùng flat price, không dùng full price.</li>
-    </ul>
-  </div>
+  <div class="box trap"><b>Exam point</b><p>Current yield and simple yield use the flat price; duration and percentage price changes apply to the full price.</p></div>
+  <p class="vn">VN: OAS = Z-spread trừ giá trị quyền chọn; trái phiếu callable có OAS nhỏ hơn Z-spread.</p>
 </section>
 
 <section id="lm8">
@@ -297,17 +343,17 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
   <h2>LM8. Yield and Yield Spread Measures for Floating-Rate Instruments</h2>
   <p class="drill"><a href="luyen-de-fixed-income.html#LM8">Luyện 9 câu của LM8</a></p>
   <ul>
-    <li>FRN trả coupon theo MRR + quoted margin (QM), chiết khấu theo MRR + discount margin (DM). QM = DM: giá bằng mệnh giá tại ngày điều chỉnh lãi; QM &gt; DM: premium; QM &lt; DM: discount.</li>
-    <li>Discount rate (DR) chia cho mệnh giá (T-bill, commercial paper, banker's acceptance). Add-on rate (AOR) chia cho số tiền đầu tư (CD, repo, lãi suất tham chiếu).</li>
-    <li>So sánh các công cụ thì quy về bond equivalent yield: add-on rate trên năm 365 ngày. Không ghép lãi lãi suất thị trường tiền tệ.</li>
+    <li>An FRN pays MRR + quoted margin (QM) and is discounted at MRR + discount margin (DM). QM = DM → par on a reset date; QM &gt; DM → premium; QM &lt; DM → discount.</li>
+    <li>Discount rate (DR) divides by face value (T-bills, commercial paper, banker's acceptances). Add-on rate (AOR) divides by the amount invested (CDs, repos, reference rates).</li>
+    <li>Convert to a bond equivalent yield (an add-on rate on a 365-day year) before comparing. Money market rates are not compounded.</li>
   </ul>
   <div class="math">\[PV = \sum_{t=1}^{N} \frac{(MRR + QM) \times FV/m}{\big(1 + \frac{MRR + DM}{m}\big)^t} + \frac{FV}{\big(1 + \frac{MRR + DM}{m}\big)^N}\]</div>
   <div class="math">\[DR:\; PV = FV\Big(1 - \frac{\text{Days}}{\text{Year}} DR\Big) \qquad AOR:\; PV = \frac{FV}{1 + \frac{\text{Days}}{\text{Year}} AOR}\]</div>
-  <div class="box example">
-    <b>Ví dụ</b>
-    <p>T-bill 90 ngày, discount rate 4%, mệnh giá 100.</p>
-    <p class="ans">\(PV = 100 \times (1 - 0.25 \times 0.04) = 99.00\). AOR (năm 360) \(= \dfrac{360}{90} \times \dfrac{1}{99} = 4.04\%\). BEY \(= \dfrac{365}{90} \times \dfrac{1}{99} = 4.10\%\).</p>
+  <div class="box example"><b>Worked example: T-bill</b>
+    <p>90-day T-bill quoted at a 4% discount rate, face value 100.</p>
+    <p class="ans">\(PV = 100 \times (1 - 0.25 \times 0.04) = 99.00\). AOR (360-day) \(= \dfrac{360}{90} \times \dfrac{1}{99} = 4.04\%\). BEY \(= \dfrac{365}{90} \times \dfrac{1}{99} = 4.10\%\).</p>
   </div>
+  <p class="vn">VN: Discount rate chia cho mệnh giá, add-on rate chia cho số tiền đầu tư. QM thấp hơn DM thì FRN giao dịch dưới mệnh giá.</p>
 </section>
 
 <section id="lm9">
@@ -315,17 +361,18 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
   <h2>LM9. The Term Structure of Interest Rates: Spot, Par, and Forward Curves</h2>
   <p class="drill"><a href="luyen-de-fixed-income.html#LM9">Luyện 10 câu của LM9</a></p>
   <ul>
-    <li><b>Spot rate</b> (lợi suất zero-coupon) chiết khấu từng dòng tiền tại đúng thời điểm của nó, không cần giả định tái đầu tư như YTM.</li>
-    <li><b>Par rate</b> là coupon làm trái phiếu có giá đúng bằng mệnh giá khi chiết khấu bằng các spot rate.</li>
-    <li><b>Forward rate</b> là lãi suất hòa vốn giữa đầu tư ngắn rồi tái đầu tư và đầu tư dài ngay từ đầu. "2y3y" là kỳ hạn 3 năm bắt đầu sau 2 năm, nối \(S_2\) với \(S_5\).</li>
-    <li>Đường cong dốc lên: forward &gt; spot &gt; par. Đường cong đảo ngược: forward &lt; spot &lt; par.</li>
+    <li><b>Spot rates</b> (zero-coupon yields) discount each cash flow at its own maturity; no reinvestment assumption is needed.</li>
+    <li>The <b>par rate</b> is the coupon that prices a bond at par when discounted with spot rates.</li>
+    <li><b>Forward rates</b> are breakeven rates linking short and long spot rates. "2y3y" is a 3-year rate starting in 2 years; it links \(S_2\) and \(S_5\).</li>
+    <li>Upward-sloping curve: forward &gt; spot &gt; par. Inverted curve: forward &lt; spot &lt; par.</li>
   </ul>
   <div class="math">\[PV = \sum_{t=1}^{N} \frac{PMT}{(1 + z_t)^t} + \frac{FV}{(1 + z_N)^N} \qquad (1 + z_{A+B})^{A+B} = (1 + z_A)^A\,(1 + f_{A,B})^B\]</div>
-  <div class="box example">
-    <b>Ví dụ</b>
-    <p>Spot rate 1 năm 3%, 2 năm 4%. Tính forward 1y1y và giá trái phiếu 2 năm coupon 5% trả hằng năm.</p>
-    <p class="ans">\(f_{1,1} = 1.04^2/1.03 - 1 = 5.01\%\). Giá \(= 5/1.03 + 105/1.04^2 = 101.93\).</p>
+  <figure class="fig"><div class="svg"><svg viewBox="0 0 560 300" role="img" aria-label="Rate (%) theo Maturity (years)"><line class="gr" x1="58" x2="542" y1="254.0" y2="254.0"/><text x="50" y="258.0" text-anchor="end">2</text><line class="gr" x1="58" x2="542" y1="186.6" y2="186.6"/><text x="50" y="190.6" text-anchor="end">3</text><line class="gr" x1="58" x2="542" y1="119.1" y2="119.1"/><text x="50" y="123.1" text-anchor="end">4</text><line class="gr" x1="58" x2="542" y1="51.7" y2="51.7"/><text x="50" y="55.7" text-anchor="end">5</text><line class="gr" y1="18" y2="254" x1="58.0" x2="58.0"/><text x="58.0" y="272" text-anchor="middle">1</text><line class="gr" y1="18" y2="254" x1="111.8" x2="111.8"/><text x="111.8" y="272" text-anchor="middle">2</text><line class="gr" y1="18" y2="254" x1="165.6" x2="165.6"/><text x="165.6" y="272" text-anchor="middle">3</text><line class="gr" y1="18" y2="254" x1="219.3" x2="219.3"/><text x="219.3" y="272" text-anchor="middle">4</text><line class="gr" y1="18" y2="254" x1="273.1" x2="273.1"/><text x="273.1" y="272" text-anchor="middle">5</text><line class="gr" y1="18" y2="254" x1="326.9" x2="326.9"/><text x="326.9" y="272" text-anchor="middle">6</text><line class="gr" y1="18" y2="254" x1="380.7" x2="380.7"/><text x="380.7" y="272" text-anchor="middle">7</text><line class="gr" y1="18" y2="254" x1="434.4" x2="434.4"/><text x="434.4" y="272" text-anchor="middle">8</text><line class="gr" y1="18" y2="254" x1="488.2" x2="488.2"/><text x="488.2" y="272" text-anchor="middle">9</text><line class="gr" y1="18" y2="254" x1="542.0" x2="542.0"/><text x="542.0" y="272" text-anchor="middle">10</text><line class="ax" x1="58" x2="542" y1="254" y2="254"/><line class="ax" x1="58" x2="58" y1="18" y2="254"/><text x="300" y="292" text-anchor="middle" class="lab">Maturity (years)</text><text transform="translate(14 136) rotate(-90)" text-anchor="middle" class="lab">Rate (%)</text><path class="s2" d="M58.0,209.3 L111.8,139.4 L165.6,92.7 L219.3,62.3 L273.1,43.4 L326.9,32.4 L380.7,26.7 L434.4,24.4 L488.2,24.4 L542.0,25.7"/><path class="s1" d="M58.0,209.3 L111.8,174.4 L165.6,147.3 L219.3,126.1 L273.1,109.7 L326.9,96.9 L380.7,86.9 L434.4,79.1 L488.2,73.0 L542.0,68.3"/><path class="s3" d="M58.0,209.3 L111.8,175.0 L165.6,148.6 L219.3,128.5 L273.1,113.0 L326.9,101.1 L380.7,92.0 L434.4,84.9 L488.2,79.5 L542.0,75.3"/><rect x="70" y="21" width="177" height="17" rx="3" class="lgbg"/><line class="s2" x1="76" x2="100" y1="29" y2="29"/><text x="106" y="33">1-year forward rate</text><rect x="70" y="39" width="177" height="17" rx="3" class="lgbg"/><line class="s1" x1="76" x2="100" y1="47" y2="47"/><text x="106" y="51">Spot rate</text><rect x="70" y="57" width="177" height="17" rx="3" class="lgbg"/><line class="s3" x1="76" x2="100" y1="65" y2="65"/><text x="106" y="69">Par rate</text></svg></div><figcaption>Upward-sloping curve: forward rate &gt; spot rate &gt; par rate.</figcaption></figure>
+  <div class="box example"><b>Worked example: forward rate and spot pricing</b>
+    <p>1-year spot rate 3%, 2-year spot rate 4%. Find the 1y1y forward rate and the price of a 2-year 5% annual-coupon bond.</p>
+    <p class="ans">\(f_{1,1} = 1.04^2/1.03 - 1 = 5.01\%\). Price \(= 5/1.03 + 105/1.04^2 = 101.93\).</p>
   </div>
+  <p class="vn">VN: Đường cong dốc lên thì forward > spot > par. Ký hiệu 2y3y là kỳ hạn 3 năm bắt đầu sau 2 năm.</p>
 </section>
 
 <section id="lm10">
@@ -333,17 +380,17 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
   <h2>LM10. Interest Rate Risk and Return</h2>
   <p class="drill"><a href="luyen-de-fixed-income.html#LM10">Luyện 6 câu của LM10</a></p>
   <ul>
-    <li>Lợi nhuận trái phiếu gồm coupon, thu nhập tái đầu tư coupon và lãi/lỗ vốn khi bán.</li>
-    <li>Lãi suất tăng: thu nhập tái đầu tư tăng nhưng giá giảm. Lãi suất giảm thì ngược lại.</li>
-    <li>Nếu lãi suất không đổi suốt thời gian nắm giữ, lợi suất thực hiện (horizon yield) đúng bằng YTM lúc mua. Nắm giữ đến đáo hạn thì chỉ còn rủi ro tái đầu tư.</li>
-    <li>Duration gap = MacDur − kỳ nắm giữ. Gap dương: rủi ro giá chiếm ưu thế, sợ lãi suất tăng. Gap âm: rủi ro tái đầu tư chiếm ưu thế, sợ lãi suất giảm. Kỳ nắm giữ bằng MacDur thì hai rủi ro bù nhau (immunized).</li>
+    <li>Sources of return: coupons, reinvestment income on coupons, capital gain or loss on sale.</li>
+    <li>Rates up: more reinvestment income, lower price. Rates down: the reverse.</li>
+    <li>If rates do not change, the horizon yield equals the YTM at purchase. A buy-and-hold investor faces only reinvestment risk.</li>
+    <li>Duration gap = Macaulay duration − investment horizon. Positive gap: price risk dominates, hurt by rising rates. Negative gap: reinvestment risk dominates, hurt by falling rates. Horizon = MacDur → immunised.</li>
   </ul>
-  <div class="math">\[\text{Horizon yield} = \Big(\frac{\text{FV coupons tái đầu tư} + \text{Giá bán}}{\text{Giá mua}}\Big)^{1/H} - 1\]</div>
-  <div class="box example">
-    <b>Ví dụ</b>
-    <p>Trái phiếu 3 năm, coupon 5% trả hằng năm, mua với YTM 6% (giá 97.327), bán sau 2 năm, lãi suất giữ nguyên 6%.</p>
-    <p class="ans">Coupon tái đầu tư: \(5 \times 1.06 + 5 = 10.30\). Giá bán \(= 105/1.06 = 99.057\). Horizon yield \(= \big((10.30 + 99.057)/97.327\big)^{1/2} - 1 = 6.00\%\), đúng bằng YTM. MacDur 2.857 &gt; 2 năm nên gap dương: nếu lãi suất tăng thì lợi suất thực hiện sẽ thấp hơn 6%.</p>
+  <div class="math">\[\text{Horizon yield} = \Big(\frac{\text{FV of reinvested coupons} + \text{Sale price}}{\text{Purchase price}}\Big)^{1/H} - 1\]</div>
+  <div class="box example"><b>Worked example: horizon yield</b>
+    <p>A 3-year 5% annual bond bought at a 6% YTM (price 97.327) and sold after 2 years; rates stay at 6%.</p>
+    <p class="ans">Reinvested coupons \(= 5 \times 1.06 + 5 = 10.30\); sale price \(= 105/1.06 = 99.057\). Horizon yield \(= ((10.30 + 99.057)/97.327)^{1/2} - 1 = 6.00\%\). MacDur 2.857 &gt; 2 years, so the gap is positive: rising rates would lower the realised yield.</p>
   </div>
+  <p class="vn">VN: Gap dương thì sợ lãi suất tăng (rủi ro giá), gap âm thì sợ lãi suất giảm (rủi ro tái đầu tư).</p>
 </section>
 
 <section id="lm11">
@@ -352,17 +399,17 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
   <p class="drill"><a href="luyen-de-fixed-income.html#LM11">Luyện 13 câu của LM11</a></p>
   <div class="math">\[ModDur = \frac{MacDur}{1 + r} \qquad ApproxModDur = \frac{PV_{-} - PV_{+}}{2 \times \Delta y \times PV_0} \qquad MoneyDur = ModDur \times PV^{\text{Full}}\]</div>
   <ul>
-    <li>MacDur là thời gian trung bình có trọng số (theo hiện giá) của các dòng tiền. ModDur là % thay đổi giá khi lợi suất đổi 1 điểm %: \(\%\Delta P \approx -ModDur \times \Delta y\).</li>
-    <li>PVBP là mức thay đổi giá bằng tiền khi lợi suất đổi 1 bp: PVBP \(= (PV_- - PV_+)/2\) hoặc MoneyDur × 0.0001.</li>
-    <li>Duration tăng khi kỳ hạn dài hơn, giảm khi coupon cao hơn hoặc lợi suất cao hơn (ngoại lệ: trái phiếu discount kỳ hạn rất dài).</li>
-    <li>Zero-coupon: MacDur = T. Perpetuity: \((1 + r)/r\). FRN: MacDur xấp xỉ thời gian đến lần điều chỉnh lãi tiếp theo.</li>
-    <li>Trái phiếu trả nửa năm: duration tính theo kỳ chia 2 để ra số năm.</li>
+    <li>Macaulay duration is the PV-weighted average time to the cash flows. Modified duration gives the % price change for a 1-point yield change: \(\%\Delta P \approx -ModDur \times \Delta y\).</li>
+    <li>PVBP is the money change in price for a 1 bp yield change: \((PV_- - PV_+)/2\), or money duration × 0.0001.</li>
+    <li>Duration rises with maturity and falls with higher coupon or higher yield (long-dated discount bonds can be an exception).</li>
+    <li>Zero: MacDur = T. Perpetuity: \((1 + r)/r\). FRN: about the time to the next reset.</li>
+    <li>Semiannual bonds: divide duration in periods by 2 to annualise.</li>
   </ul>
-  <div class="box example">
-    <b>Ví dụ</b>
-    <p>Trái phiếu 3 năm, coupon 5% trả hằng năm, YTM 6%.</p>
-    <p class="ans">Giá 97.327, MacDur \(= 2.857\), ModDur \(= 2.857/1.06 = 2.696\). Lợi suất tăng 20 bp thì giá giảm khoảng \(2.696 \times 0.2\% = 0.54\%\).</p>
+  <div class="box example"><b>Worked example: duration</b>
+    <p>3-year 5% annual-coupon bond, YTM 6%.</p>
+    <p class="ans">Price 97.327, MacDur \(= 2.857\), ModDur \(= 2.857/1.06 = 2.696\). A 20 bp rise in yield lowers the price by about \(2.696 \times 0.2\% = 0.54\%\).</p>
   </div>
+  <p class="vn">VN: ModDur cho biết % thay đổi giá khi lợi suất đổi 1 điểm %. Coupon càng cao thì duration càng ngắn.</p>
 </section>
 
 <section id="lm12">
@@ -371,15 +418,17 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
   <p class="drill"><a href="luyen-de-fixed-income.html#LM12">Luyện 8 câu của LM12</a></p>
   <div class="math">\[\%\Delta PV^{\text{Full}} \approx -ModDur \times \Delta y + \tfrac{1}{2} \times Convexity \times (\Delta y)^2 \qquad ApproxCon = \frac{PV_{-} + PV_{+} - 2PV_0}{(\Delta y)^2 \times PV_0}\]</div>
   <ul>
-    <li>Với trái phiếu không có quyền chọn, số hạng convexity luôn cộng vào: lợi suất giảm thì giá tăng nhiều hơn duration dự báo, lợi suất tăng thì giá giảm ít hơn.</li>
-    <li>Convexity cao hơn có lợi cho người nắm giữ. Convexity tăng theo kỳ hạn, giảm khi coupon và lợi suất cao. Trái phiếu trả nửa năm: convexity theo kỳ chia 4.</li>
-    <li>Duration và convexity của danh mục là trung bình theo tỷ trọng giá trị thị trường; chỉ đúng khi đường lãi suất dịch chuyển song song.</li>
+    <li>For option-free bonds the convexity term is always added: prices rise more than duration predicts when yields fall and fall less when yields rise.</li>
+    <li>More convexity is valuable to the holder. Convexity rises with maturity and falls with coupon and yield. Semiannual bonds: divide convexity in periods by 4.</li>
+    <li>Portfolio duration and convexity are market-value-weighted averages; this assumes a parallel shift of the yield curve.</li>
   </ul>
-  <div class="box example">
-    <b>Ví dụ</b>
-    <p>Trái phiếu 10 năm coupon 4%, YTM 5%, giá 92.278; tại YTM 4.5% giá 96.044, tại 5.5% giá 88.694.</p>
-    <p class="ans">ApproxModDur \(= (96.044 - 88.694)/(2 \times 0.005 \times 92.278) = 7.97\). ApproxCon \(= (96.044 + 88.694 - 184.556)/(0.005^2 \times 92.278) = 78.3\). Lợi suất tăng 100 bp: \(\%\Delta P \approx -7.97\% + \tfrac{1}{2} \times 78.3 \times 0.01^2 = -7.58\%\).</p>
+  <figure class="fig"><div class="svg"><svg viewBox="0 0 560 300" role="img" aria-label="Price theo Yield (%)"><line class="gr" x1="58" x2="542" y1="254.0" y2="254.0"/><text x="50" y="258.0" text-anchor="end">70</text><line class="gr" x1="58" x2="542" y1="211.1" y2="211.1"/><text x="50" y="215.1" text-anchor="end">80</text><line class="gr" x1="58" x2="542" y1="168.2" y2="168.2"/><text x="50" y="172.2" text-anchor="end">90</text><line class="gr" x1="58" x2="542" y1="125.3" y2="125.3"/><text x="50" y="129.3" text-anchor="end">100</text><line class="gr" x1="58" x2="542" y1="82.4" y2="82.4"/><text x="50" y="86.4" text-anchor="end">110</text><line class="gr" x1="58" x2="542" y1="39.5" y2="39.5"/><text x="50" y="43.5" text-anchor="end">120</text><line class="gr" y1="18" y2="254" x1="58.0" x2="58.0"/><text x="58.0" y="272" text-anchor="middle">2</text><line class="gr" y1="18" y2="254" x1="219.3" x2="219.3"/><text x="219.3" y="272" text-anchor="middle">4</text><line class="gr" y1="18" y2="254" x1="380.7" x2="380.7"/><text x="380.7" y="272" text-anchor="middle">6</text><line class="gr" y1="18" y2="254" x1="542.0" x2="542.0"/><text x="542.0" y="272" text-anchor="middle">8</text><line class="ax" x1="58" x2="542" y1="254" y2="254"/><line class="ax" x1="58" x2="58" y1="18" y2="254"/><text x="300" y="292" text-anchor="middle" class="lab">Yield (%)</text><text transform="translate(14 136) rotate(-90)" text-anchor="middle" class="lab">Price</text><path class="s1" d="M58.0,48.2 L66.1,52.4 L74.1,56.6 L82.2,60.8 L90.3,64.9 L98.3,68.9 L106.4,73.0 L114.5,77.0 L122.5,80.9 L130.6,84.8 L138.7,88.7 L146.7,92.5 L154.8,96.3 L162.9,100.0 L170.9,103.8 L179.0,107.4 L187.1,111.1 L195.1,114.7 L203.2,118.2 L211.3,121.8 L219.3,125.3 L227.4,128.7 L235.5,132.2 L243.5,135.6 L251.6,138.9 L259.7,142.2 L267.7,145.5 L275.8,148.8 L283.9,152.0 L291.9,155.2 L300.0,158.4 L308.1,161.5 L316.1,164.6 L324.2,167.7 L332.3,170.8 L340.3,173.8 L348.4,176.8 L356.5,179.7 L364.5,182.7 L372.6,185.6 L380.7,188.4 L388.7,191.3 L396.8,194.1 L404.9,196.9 L412.9,199.7 L421.0,202.4 L429.1,205.1 L437.1,207.8 L445.2,210.4 L453.3,213.1 L461.3,215.7 L469.4,218.3 L477.5,220.8 L485.5,223.4 L493.6,225.9 L501.7,228.4 L509.7,230.8 L517.8,233.3 L525.9,235.7 L533.9,238.1 L542.0,240.4"/><path class="s2 dash" d="M58.0,63.8 L66.1,67.0 L74.1,70.1 L82.2,73.3 L90.3,76.4 L98.3,79.6 L106.4,82.7 L114.5,85.9 L122.5,89.1 L130.6,92.2 L138.7,95.4 L146.7,98.5 L154.8,101.7 L162.9,104.8 L170.9,108.0 L179.0,111.1 L187.1,114.3 L195.1,117.4 L203.2,120.6 L211.3,123.7 L219.3,126.9 L227.4,130.0 L235.5,133.2 L243.5,136.3 L251.6,139.5 L259.7,142.6 L267.7,145.8 L275.8,148.9 L283.9,152.1 L291.9,155.3 L300.0,158.4 L308.1,161.6 L316.1,164.7 L324.2,167.9 L332.3,171.0 L340.3,174.2 L348.4,177.3 L356.5,180.5 L364.5,183.6 L372.6,186.8 L380.7,189.9 L388.7,193.1 L396.8,196.2 L404.9,199.4 L412.9,202.5 L421.0,205.7 L429.1,208.8 L437.1,212.0 L445.2,215.1 L453.3,218.3 L461.3,221.5 L469.4,224.6 L477.5,227.8 L485.5,230.9 L493.6,234.1 L501.7,237.2 L509.7,240.4 L517.8,243.5 L525.9,246.7 L533.9,249.8 L542.0,253.0"/><circle class="pt" cx="300.0" cy="158.4" r="4"/><text x="310.0" y="148.4" text-anchor="start" class="note">ModDur 7.96</text><text x="82.2" y="232.5" text-anchor="start" class="note">Gap = convexity: actual price is always above the tangent</text><rect x="70" y="21" width="233" height="17" rx="3" class="lgbg"/><line class="s1" x1="76" x2="100" y1="29" y2="29"/><text x="106" y="33">Actual price</text><rect x="70" y="39" width="233" height="17" rx="3" class="lgbg"/><line class="s2 dash" x1="76" x2="100" y1="47" y2="47"/><text x="106" y="51">Duration estimate (tangent)</text></svg></div><figcaption>Duration is the tangent line; the convexity term closes the gap to the actual price.</figcaption></figure>
+  <div class="box example"><b>Worked example: approximate duration and convexity</b>
+    <p>10-year 4% bond at a 5% YTM is priced at 92.278; at 4.5% it is 96.044 and at 5.5% it is 88.694.</p>
+    <p class="ans">ApproxModDur \(= (96.044 - 88.694)/(2 \times 0.005 \times 92.278) = 7.97\). ApproxCon \(= (96.044 + 88.694 - 184.556)/(0.005^2 \times 92.278) = 78.3\). For +100 bp: \(\%\Delta P \approx -7.97\% + \tfrac{1}{2} \times 78.3 \times 0.01^2 = -7.58\%\).</p>
   </div>
+  <div class="box trap"><b>Exam point</b><p>The convexity adjustment is positive whether yields rise or fall (for option-free bonds).</p></div>
+  <p class="vn">VN: Với trái phiếu không có quyền chọn, số hạng convexity luôn được cộng vào, dù lợi suất tăng hay giảm.</p>
 </section>
 
 <section id="lm13">
@@ -387,18 +436,15 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
   <h2>LM13. Curve-Based and Empirical Fixed-Income Risk Measures</h2>
   <p class="drill"><a href="luyen-de-fixed-income.html#LM13">Luyện 5 câu của LM13</a></p>
   <ul>
-    <li>Trái phiếu có quyền chọn phải dùng <b>effective duration</b> và effective convexity: dịch chuyển đường lãi suất chuẩn rồi định giá lại bằng mô hình, vì dòng tiền thay đổi theo lãi suất.</li>
-    <li>Callable: lãi suất thấp thì giá bị chặn trên gần giá mua lại, convexity âm. Putable: lãi suất cao thì giá có sàn, convexity dương và lớn hơn. Cả hai có effective duration thấp hơn trái phiếu thường.</li>
-    <li><b>Key rate duration</b> đo độ nhạy với từng kỳ hạn trên đường cong; tổng bằng effective duration. Dùng để đo rủi ro khi đường cong dịch chuyển không song song.</li>
-    <li>Empirical duration ước lượng từ dữ liệu giá thực tế. Khi khủng hoảng, spread tín dụng tăng lúc lợi suất chính phủ giảm, nên empirical duration của trái phiếu rủi ro thấp hơn duration lý thuyết.</li>
+    <li>Bonds with embedded options need <b>effective duration</b> and effective convexity: shift the benchmark curve and reprice with a model, because cash flows change with rates.</li>
+    <li>Callable bonds: at low yields the price is capped near the call price, giving negative convexity. Putable bonds: at high yields the price has a floor; convexity is positive and larger. Both have lower effective duration than the option-free bond.</li>
+    <li><b>Key rate durations</b> measure sensitivity to each maturity on the curve and sum to effective duration; they capture non-parallel shifts.</li>
+    <li>Empirical duration is estimated from actual price data. In a flight to quality, spreads widen as government yields fall, so risky bonds show lower empirical than analytical duration.</li>
   </ul>
+  <figure class="fig"><div class="svg"><svg viewBox="0 0 560 300" role="img" aria-label="Price theo Yield (%)"><line class="gr" x1="58" x2="542" y1="254.0" y2="254.0"/><text x="50" y="258.0" text-anchor="end">70</text><line class="gr" x1="58" x2="542" y1="191.1" y2="191.1"/><text x="50" y="195.1" text-anchor="end">90</text><line class="gr" x1="58" x2="542" y1="128.1" y2="128.1"/><text x="50" y="132.1" text-anchor="end">110</text><line class="gr" x1="58" x2="542" y1="65.2" y2="65.2"/><text x="50" y="69.2" text-anchor="end">130</text><line class="gr" y1="18" y2="254" x1="58.0" x2="58.0"/><text x="58.0" y="272" text-anchor="middle">1</text><line class="gr" y1="18" y2="254" x1="179.0" x2="179.0"/><text x="179.0" y="272" text-anchor="middle">3</text><line class="gr" y1="18" y2="254" x1="300.0" x2="300.0"/><text x="300.0" y="272" text-anchor="middle">5</text><line class="gr" y1="18" y2="254" x1="421.0" x2="421.0"/><text x="421.0" y="272" text-anchor="middle">7</text><line class="gr" y1="18" y2="254" x1="542.0" x2="542.0"/><text x="542.0" y="272" text-anchor="middle">9</text><line class="ax" x1="58" x2="542" y1="254" y2="254"/><line class="ax" x1="58" x2="58" y1="18" y2="254"/><text x="300" y="292" text-anchor="middle" class="lab">Yield (%)</text><text transform="translate(14 136) rotate(-90)" text-anchor="middle" class="lab">Price</text><path class="s2" d="M58.0,153.3 L66.1,153.3 L74.1,153.3 L82.2,153.3 L90.3,153.3 L98.3,153.3 L106.4,153.3 L114.5,153.3 L122.5,153.3 L130.6,153.3 L138.7,153.3 L146.7,153.3 L154.8,153.3 L162.9,153.3 L170.9,153.3 L179.0,153.3 L187.1,153.3 L195.1,153.3 L203.2,153.3 L211.3,153.3 L219.3,153.3 L227.4,153.3 L235.5,153.4 L243.5,153.5 L251.6,153.6 L259.7,153.9 L267.7,154.4 L275.8,155.3 L283.9,156.7 L291.9,158.5 L300.0,160.9 L308.1,163.5 L316.1,166.4 L324.2,169.3 L332.3,172.3 L340.3,175.4 L348.4,178.3 L356.5,181.3 L364.5,184.2 L372.6,187.1 L380.7,190.0 L388.7,192.8 L396.8,195.6 L404.9,198.4 L412.9,201.1 L421.0,203.8 L429.1,206.5 L437.1,209.1 L445.2,211.7 L453.3,214.2 L461.3,216.8 L469.4,219.3 L477.5,221.7 L485.5,224.2 L493.6,226.6 L501.7,228.9 L509.7,231.3 L517.8,233.6 L525.9,235.9 L533.9,238.1 L542.0,240.4"/><path class="s3" d="M58.0,40.4 L66.1,45.2 L74.1,49.9 L82.2,54.6 L90.3,59.2 L98.3,63.7 L106.4,68.2 L114.5,72.6 L122.5,77.0 L130.6,81.3 L138.7,85.5 L146.7,89.7 L154.8,93.8 L162.9,97.9 L170.9,101.9 L179.0,105.9 L187.1,109.8 L195.1,113.7 L203.2,117.5 L211.3,121.3 L219.3,125.0 L227.4,128.7 L235.5,132.3 L243.5,135.9 L251.6,139.4 L259.7,142.9 L267.7,146.3 L275.8,149.7 L283.9,153.0 L291.9,156.2 L300.0,159.4 L308.1,162.4 L316.1,165.3 L324.2,167.8 L332.3,170.1 L340.3,171.8 L348.4,173.1 L356.5,174.0 L364.5,174.5 L372.6,174.9 L380.7,175.1 L388.7,175.2 L396.8,175.2 L404.9,175.3 L412.9,175.3 L421.0,175.3 L429.1,175.3 L437.1,175.3 L445.2,175.3 L453.3,175.3 L461.3,175.3 L469.4,175.3 L477.5,175.3 L485.5,175.3 L493.6,175.3 L501.7,175.3 L509.7,175.3 L517.8,175.3 L525.9,175.3 L533.9,175.3 L542.0,175.3"/><path class="s1 dash" d="M58.0,40.4 L66.1,45.2 L74.1,49.9 L82.2,54.6 L90.3,59.2 L98.3,63.7 L106.4,68.2 L114.5,72.6 L122.5,77.0 L130.6,81.3 L138.7,85.5 L146.7,89.7 L154.8,93.8 L162.9,97.9 L170.9,101.9 L179.0,105.9 L187.1,109.8 L195.1,113.7 L203.2,117.5 L211.3,121.3 L219.3,125.0 L227.4,128.7 L235.5,132.3 L243.5,135.9 L251.6,139.4 L259.7,142.9 L267.7,146.3 L275.8,149.7 L283.9,153.0 L291.9,156.3 L300.0,159.6 L308.1,162.8 L316.1,166.0 L324.2,169.1 L332.3,172.2 L340.3,175.3 L348.4,178.3 L356.5,181.3 L364.5,184.2 L372.6,187.1 L380.7,190.0 L388.7,192.8 L396.8,195.6 L404.9,198.4 L412.9,201.1 L421.0,203.8 L429.1,206.5 L437.1,209.1 L445.2,211.7 L453.3,214.2 L461.3,216.8 L469.4,219.3 L477.5,221.7 L485.5,224.2 L493.6,226.6 L501.7,228.9 L509.7,231.3 L517.8,233.6 L525.9,235.9 L533.9,238.1 L542.0,240.4"/><text x="82.2" y="172.2" text-anchor="start" class="note">Price capped near the call price:</text><text x="82.2" y="191.1" text-anchor="start" class="note">negative convexity</text><text x="378.6" y="162.7" text-anchor="start" class="note">Price floor (put)</text><rect x="391" y="21" width="149" height="17" rx="3" class="lgbg"/><line class="s2" x1="397" x2="421" y1="29" y2="29"/><text x="427" y="33">Callable at 102</text><rect x="391" y="39" width="149" height="17" rx="3" class="lgbg"/><line class="s3" x1="397" x2="421" y1="47" y2="47"/><text x="427" y="51">Putable at 95</text><rect x="391" y="57" width="149" height="17" rx="3" class="lgbg"/><line class="s1 dash" x1="397" x2="421" y1="65" y2="65"/><text x="427" y="69">Option-free</text></svg></div><figcaption>Callable bonds show negative convexity at low yields; putable bonds have a price floor.</figcaption></figure>
   <div class="math">\[EffDur = \frac{PV_{-} - PV_{+}}{2 \times \Delta\text{Curve} \times PV_0} \qquad EffCon = \frac{PV_{-} + PV_{+} - 2PV_0}{(\Delta\text{Curve})^2 \times PV_0}\]</div>
-  <div class="box trap">
-    <b>Lỗi hay gặp</b>
-    <ul>
-      <li>Dùng yield duration cho trái phiếu callable là sai, phải dùng effective duration.</li>
-    </ul>
-  </div>
+  <div class="box trap"><b>Exam point</b><p>Use effective (curve) duration, not yield duration, for callable and putable bonds.</p></div>
+  <p class="vn">VN: Trái phiếu có quyền chọn phải dùng effective duration. Trái phiếu callable có convexity âm khi lãi suất thấp.</p>
 </section>
 
 <section id="lm14">
@@ -407,16 +453,16 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
   <p class="drill"><a href="luyen-de-fixed-income.html#LM14">Luyện 10 câu của LM14</a></p>
   <div class="math">\[LGD = EE \times (1 - RR) \qquad EL = POD \times LGD \qquad \%\Delta PV \approx -ModDur \times \Delta\text{Spread} + \tfrac{1}{2} Convexity\,(\Delta\text{Spread})^2\]</div>
   <ul>
-    <li>Rủi ro tín dụng gồm xác suất vỡ nợ (POD) và tổn thất khi vỡ nợ (LGD). Spread hợp lý xấp xỉ POD × LGD.</li>
-    <li>Các chữ C: capacity (khả năng trả), capital, collateral, covenants, character. Thêm yếu tố từ trên xuống: điều kiện kinh tế, quốc gia, tiền tệ.</li>
-    <li>Investment grade từ BBB−/Baa3 trở lên. Hạng của tổ chức phát hành thường bằng hạng nợ senior unsecured. Notching rộng hơn với tổ chức hạng thấp. Hạng tín nhiệm thường đi sau giá thị trường.</li>
-    <li>Spread nới rộng khi suy thoái, high yield nới mạnh hơn. Liquidity spread = bid yield − offer yield.</li>
+    <li>Credit risk combines the probability of default (POD) and loss given default (LGD). A fair spread is roughly POD × LGD.</li>
+    <li>Cs of credit: capacity, capital, collateral, covenants, character; plus top-down conditions, country and currency.</li>
+    <li>Ratings: investment grade is BBB−/Baa3 or better. The issuer rating usually applies to senior unsecured debt. Notching is wider for lower-rated issuers. Ratings tend to lag market prices.</li>
+    <li>Spreads widen in contractions, more for high yield. Liquidity spread = bid yield − offer yield.</li>
   </ul>
-  <div class="box example">
-    <b>Ví dụ</b>
-    <p>POD 2%, dư nợ khi vỡ nợ 100, tỷ lệ thu hồi 40%. Trái phiếu có ModDur 6, spread tăng 50 bp.</p>
-    <p class="ans">LGD \(= 60\), EL \(= 0.02 \times 60 = 1.2\). Giá giảm khoảng \(6 \times 0.5\% = 3\%\).</p>
+  <div class="box example"><b>Worked example: expected loss and spread change</b>
+    <p>POD 2%, exposure 100, recovery 40%. The bond has a modified duration of 6 and its spread widens 50 bp.</p>
+    <p class="ans">LGD \(= 60\); EL \(= 0.02 \times 60 = 1.2\). Price change \(\approx -6 \times 0.5\% = -3\%\).</p>
   </div>
+  <p class="vn">VN: Tổn thất kỳ vọng = xác suất vỡ nợ × tổn thất khi vỡ nợ. Hạng tín nhiệm thường thay đổi chậm hơn giá thị trường.</p>
 </section>
 
 <section id="lm15">
@@ -424,11 +470,12 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
   <h2>LM15. Credit Analysis for Government Issuers</h2>
   <p class="drill"><a href="luyen-de-fixed-income.html#LM15">Luyện 5 câu của LM15</a></p>
   <ul>
-    <li>Định tính: thể chế (pháp quyền, minh bạch), độ linh hoạt tài khóa, tiền tệ (ngân hàng trung ương độc lập, đồng tiền dự trữ), kinh tế, vị thế đối ngoại.</li>
-    <li>Định lượng: nợ/GDP, lãi/thu ngân sách, tăng trưởng và ổn định kinh tế, ổn định bên ngoài (dự trữ ngoại hối, nợ nước ngoài, cán cân vãng lai).</li>
-    <li>Nợ nội tệ thường an toàn hơn nợ ngoại tệ vì chính phủ có thể in tiền; hạng tín nhiệm nội tệ thường cao hơn ngoại tệ.</li>
-    <li>Không phải chính phủ trung ương: general obligation bond dựa vào thuế địa phương; revenue bond dựa vào dòng tiền dự án, xem DSCR = NOI / nghĩa vụ trả nợ.</li>
+    <li>Qualitative: institutions (rule of law, transparency), fiscal flexibility, monetary flexibility (independent central bank, reserve currency), economic flexibility, external status.</li>
+    <li>Quantitative: debt/GDP, interest/revenue, growth and stability, external stability (reserves, foreign debt, current account).</li>
+    <li>Local-currency ratings are usually equal to or higher than foreign-currency ratings.</li>
+    <li>Non-sovereign: general obligation bonds rely on taxes; revenue bonds rely on project cash flow, assessed with DSCR = NOI ÷ debt service.</li>
   </ul>
+  <p class="vn">VN: Nợ/GDP, lãi/thu ngân sách dùng cho quốc gia; Debt/EBITDA, EBIT/lãi vay dùng cho doanh nghiệp.</p>
 </section>
 
 <section id="lm16">
@@ -436,20 +483,20 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
   <h2>LM16. Credit Analysis for Corporate Issuers</h2>
   <p class="drill"><a href="luyen-de-fixed-income.html#LM16">Luyện 5 câu của LM16</a></p>
   <ul>
-    <li>Định tính: quản trị, mô hình kinh doanh, cạnh tranh trong ngành, rủi ro kinh doanh, chính sách tài chính.</li>
-    <li>Định lượng: sinh lời (EBIT margin), khả năng trả lãi (EBIT/lãi vay), đòn bẩy (Debt/EBITDA, RCF/net debt). Debt/EBITDA cao hoặc coverage thấp là dấu hiệu xấu.</li>
-    <li>Thứ tự ưu tiên quyết định tỷ lệ thu hồi: senior secured cao nhất, rồi senior unsecured, subordinated. Hạng của từng trái phiếu được nâng hoặc hạ bậc (notching) từ hạng của tổ chức phát hành.</li>
-    <li>Cấu trúc công ty mẹ – con: chủ nợ công ty mẹ đứng sau chủ nợ công ty con với tài sản của công ty con (structural subordination).</li>
+    <li>Qualitative: governance, business model, industry competition, business risk, financial policy.</li>
+    <li>Seniority drives recovery: senior secured highest, then senior unsecured, then subordinated. Issue ratings are notched from the issuer rating.</li>
+    <li>Structural subordination: creditors of a holding company rank behind a subsidiary's own creditors for the subsidiary's assets.</li>
   </ul>
   <div class="tbl"><table>
-    <thead><tr><th>Tỷ số</th><th>Công thức</th><th>Tốt khi</th></tr></thead>
+    <thead><tr><th>Ratio</th><th>Formula</th><th>Better when</th></tr></thead>
     <tbody>
-      <tr><td>EBIT margin</td><td>EBIT / Revenue</td><td>Cao</td></tr>
-      <tr><td>Coverage</td><td>EBIT / Interest expense</td><td>Cao</td></tr>
-      <tr><td>Leverage</td><td>Debt / EBITDA</td><td>Thấp</td></tr>
-      <tr><td>Leverage</td><td>RCF / Net debt</td><td>Cao</td></tr>
+      <tr><td>Profitability</td><td>EBIT ÷ revenue</td><td>Higher</td></tr>
+      <tr><td>Coverage</td><td>EBIT ÷ interest expense</td><td>Higher</td></tr>
+      <tr><td>Leverage</td><td>Debt ÷ EBITDA</td><td>Lower</td></tr>
+      <tr><td>Leverage</td><td>Retained cash flow ÷ net debt</td><td>Higher</td></tr>
     </tbody>
   </table></div>
+  <p class="vn">VN: Nợ có bảo đảm được thu hồi nhiều nhất khi vỡ nợ. Debt/EBITDA tăng là tín dụng xấu đi.</p>
 </section>
 
 <section id="lm17">
@@ -457,11 +504,13 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
   <h2>LM17. Fixed-Income Securitization</h2>
   <p class="drill"><a href="luyen-de-fixed-income.html#LM17">Luyện 5 câu của LM17</a></p>
   <ul>
-    <li>Ngân hàng (originator) bán khoản vay cho <b>SPE</b> tách biệt về phá sản; SPE phát hành ABS; servicer thu nợ; trustee giám sát.</li>
-    <li>ABS không có quan hệ thứ tự ưu tiên với trái phiếu của chính ngân hàng gốc.</li>
-    <li>Lợi ích: ngân hàng giải phóng vốn để cho vay thêm; tài sản kém thanh khoản thành chứng khoán giao dịch được; nhà đầu tư chọn được mức rủi ro phù hợp. Rủi ro tín dụng chỉ được chuyển đi, không biến mất.</li>
-    <li>Thanh toán theo thác nước (waterfall): tranche senior nhận trước, tranche junior chịu lỗ trước (subordination) và đổi lại có lợi suất cao hơn.</li>
+    <li>The originator sells loans to a bankruptcy-remote <b>SPE</b> (pháp nhân tách biệt về phá sản), which issues ABS; a servicer collects payments; a trustee protects investors.</li>
+    <li>ABS have no seniority relationship with the originator's own bonds.</li>
+    <li>Benefits: banks free up capital for new lending; illiquid loans become tradable securities; investors choose their risk level. Credit risk is transferred, not removed.</li>
+    <li>Payment waterfall: senior tranches are paid first; junior tranches absorb losses first and earn higher yields.</li>
   </ul>
+  <figure class="fig"><div class="svg"><svg viewBox="0 0 560 270" role="img" aria-label="Securitization structure"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahd"/></marker></defs><rect class="bx" x="10" y="30" width="120" height="56" rx="8"/><text x="70.0" y="53.0" text-anchor="middle" class="bt">Originator</text><text x="70.0" y="71.0" text-anchor="middle" class="note">sells loans</text><rect class="bx" x="190" y="30" width="130" height="56" rx="8"/><text x="255.0" y="53.0" text-anchor="middle" class="bt">SPE</text><text x="255.0" y="71.0" text-anchor="middle" class="note">bankruptcy remote</text><line class="arw" x1="130" y1="58" x2="188" y2="58" marker-end="url(#ah)"/><text x="159.0" y="52.0" text-anchor="middle" class="note">loans</text><rect class="bx" x="190" y="160" width="130" height="46" rx="8"/><text x="255.0" y="178.0" text-anchor="middle" class="bt">Servicer</text><text x="255.0" y="196.0" text-anchor="middle" class="note">collects payments</text><line class="arw" x1="255" y1="158" x2="255" y2="88" marker-end="url(#ah)"/><rect class="bx" x="390" y="12" width="160" height="64" rx="8"/><text x="470.0" y="39.0" text-anchor="middle" class="bt">Senior tranche</text><text x="470.0" y="57.0" text-anchor="middle" class="note">paid first, lowest yield</text><line class="arw" x1="320" y1="58" x2="388" y2="44" marker-end="url(#ah)"/><rect class="bx2" x="390" y="94" width="160" height="64" rx="8"/><text x="470.0" y="126.0" text-anchor="middle" class="bt">Mezzanine tranche</text><line class="arw" x1="320" y1="58" x2="388" y2="126" marker-end="url(#ah)"/><rect class="bx3" x="390" y="176" width="160" height="64" rx="8"/><text x="470.0" y="203.0" text-anchor="middle" class="bt">Junior / equity</text><text x="470.0" y="221.0" text-anchor="middle" class="note">absorbs losses first</text><line class="arw" x1="320" y1="58" x2="388" y2="208" marker-end="url(#ah)"/><text x="280" y="262" text-anchor="middle" class="note">Cash flows are paid top-down; losses are absorbed bottom-up.</text></svg></div><figcaption>Securitization: loans move to a bankruptcy-remote SPE, which issues tranches paid in order of seniority.</figcaption></figure>
+  <p class="vn">VN: SPE tách biệt về phá sản với ngân hàng gốc. Tranche thấp nhất chịu lỗ trước.</p>
 </section>
 
 <section id="lm18">
@@ -469,11 +518,12 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
   <h2>LM18. Asset-Backed Security (ABS) Instrument and Market Features</h2>
   <p class="drill"><a href="luyen-de-fixed-income.html#LM18">Luyện 5 câu của LM18</a></p>
   <ul>
-    <li>Tăng cường tín dụng nội bộ: subordination, overcollateralization, excess spread, quỹ dự phòng. Bên ngoài: bảo lãnh, thư tín dụng của bên thứ ba.</li>
-    <li><b>Covered bond</b> nằm trên bảng cân đối ngân hàng, nhà đầu tư có quyền đòi cả ngân hàng lẫn nhóm tài sản (dual recourse); tài sản xấu phải được thay thế (dynamic pool). ABS thì không.</li>
-    <li>ABS thẻ tín dụng: giai đoạn revolving (tiền gốc thu được dùng mua khoản phải thu mới, nhà đầu tư chỉ nhận lãi) rồi giai đoạn amortizing. Có điều khoản trả sớm khi danh mục xấu đi.</li>
-    <li>ABS ô tô, khoản vay sinh viên: nhóm tài sản amortizing. CDO/CLO: nhóm tài sản (khoản vay doanh nghiệp) được quản lý chủ động.</li>
+    <li>Internal credit enhancement: subordination, overcollateralisation, excess spread, reserve accounts. External: third-party guarantees, letters of credit.</li>
+    <li><b>Covered bonds</b> stay on the issuing bank's balance sheet with dual recourse (bank and cover pool); weak assets must be replaced (dynamic pool). ABS do not.</li>
+    <li>Credit card ABS: a revolving period (principal collected buys new receivables, investors receive only interest), then an amortising period; early amortisation triggers protect investors.</li>
+    <li>Auto and student loan ABS have amortising pools; CDOs/CLOs hold actively managed pools of corporate loans.</li>
   </ul>
+  <p class="vn">VN: Overcollateralization, excess spread, subordination là tăng cường tín dụng nội bộ; thư tín dụng là tăng cường bên ngoài.</p>
 </section>
 
 <section id="lm19">
@@ -481,20 +531,20 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
   <h2>LM19. Mortgage-Backed Security (MBS) Instrument and Market Features</h2>
   <p class="drill"><a href="luyen-de-fixed-income.html#LM19">Luyện 5 câu của LM19</a></p>
   <ul>
-    <li>Rủi ro trả trước: lãi suất giảm thì người vay trả sớm, nhà đầu tư nhận tiền sớm và tái đầu tư lãi thấp (<b>contraction risk</b>); lãi suất tăng thì trả chậm lại (<b>extension risk</b>).</li>
-    <li>Chất lượng khoản vay: LTV = khoản vay / giá trị nhà, DTI = nghĩa vụ trả nợ tháng / thu nhập tháng. Recourse loan cho phép đòi tài sản khác của người vay. Prime và subprime.</li>
-    <li>RMBS agency (có bảo lãnh của cơ quan nhà nước) và non-agency (cần tăng cường tín dụng). Pass-through: lãi suất chuyển cho nhà đầu tư = WAC − phí.</li>
-    <li>CMO phân lại rủi ro trả trước: sequential (tranche ngắn nhận gốc trước, ít extension risk), PAC và support (support hấp thụ rủi ro trả trước cho PAC). Strip: IO và PO.</li>
-    <li>CMBS: bảo vệ khỏi trả trước ở cấp khoản vay (lockout, defeasance, phí phạt, yield maintenance) và cấp cấu trúc. Chỉ số chính: DSC và LTV. Rủi ro balloon khi người vay không tái cấp vốn được lúc đáo hạn.</li>
+    <li>Prepayment risk: falling rates speed up prepayments (<b>contraction risk</b>); rising rates slow them (<b>extension risk</b>).</li>
+    <li>Loan quality: LTV = loan ÷ property value; DTI = monthly debt payments ÷ monthly gross income. Recourse loans let the lender claim other assets. Prime vs subprime.</li>
+    <li>Agency RMBS carry a government-agency guarantee; non-agency RMBS need credit enhancement. Pass-through rate = WAC − fees.</li>
+    <li>CMOs redistribute prepayment risk: sequential tranches (short tranche paid first, less extension risk); PAC and support tranches (support absorbs prepayment risk for the PAC); IO and PO strips.</li>
+    <li>CMBS: call protection at the loan level (lockouts, defeasance, prepayment penalties, yield maintenance) and the structure level; key metrics DSC and LTV; balloon risk at maturity.</li>
   </ul>
   <div class="math">\[WAC = \sum w_i \times \text{rate}_i \qquad WAM = \sum w_i \times \text{months}_i \qquad \text{Pass-through rate} = WAC - \text{Fees}\]</div>
-  <div class="box trap">
-    <b>Lỗi hay gặp</b>
+  <div class="box trap"><b>Exam point</b>
     <ul>
-      <li>Lãi suất giảm thì PO có lợi, IO bị thiệt.</li>
-      <li>Trong CMO sequential, tranche ngắn ít extension risk hơn nhưng vẫn chịu contraction risk.</li>
+      <li>Falling rates help the PO strip and hurt the IO strip.</li>
+      <li>In a sequential CMO the short tranche has less extension risk but still faces contraction risk.</li>
     </ul>
   </div>
+  <p class="vn">VN: Lãi suất giảm thì người vay trả trước nhiều, nhà đầu tư chịu contraction risk; lãi suất tăng thì chịu extension risk.</p>
 </section>
 
       <p class="foot">Tổng hợp từ bộ tài liệu ôn CFA Level I chương trình 2027. Số liệu trong các ví dụ là tự đặt.</p>

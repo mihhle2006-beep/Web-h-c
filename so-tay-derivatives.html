@@ -96,7 +96,26 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
   a { color: inherit; text-decoration: none; }
   html { scroll-behavior: auto; }
 }
+.vt { margin: -10px 0 0; font-size: 16px; font-weight: 600; color: var(--muted); }
+.vn { font-style: italic; color: #3f5247; border-left: 3px solid #c3e0cd; padding: 2px 0 2px 12px; }
 .drill{margin:-4px 0 2px;display:flex;flex-wrap:wrap;gap:6px}.drill a{display:inline-block;font-weight:600;font-size:14px;padding:6px 12px;border-radius:999px;background:var(--green-soft);color:var(--green-dark);text-decoration:none}.drill a:hover{background:#d5ecdd}@media print{.drill{display:none}}
+.fig { margin: 4px 0; display: grid; gap: 6px; min-width: 0; }
+.fig .svg { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 6px; }
+.fig svg { display: block; width: 100%; min-width: 420px; height: auto; }
+.fig figcaption { font-size: 14px; color: var(--muted); }
+.fig svg text { font: 12px "Noto Sans", system-ui, sans-serif; fill: #3f5247; }
+.fig svg .lab { font-weight: 600; }
+.fig svg .note { font-size: 11.5px; fill: #3f5247; }
+.fig svg .bt { font-weight: 700; fill: #155a38; }
+.fig .gr { stroke: #e6efe9; } .fig .ax { stroke: #8aa595; stroke-width: 1.2; }
+.fig .ref { stroke: #9fb3a6; stroke-dasharray: 5 4; }
+.fig .s1, .fig .s2, .fig .s3 { fill: none; stroke-width: 2.6; stroke-linejoin: round; }
+.fig .s1 { stroke: #1f7a4d; } .fig .s2 { stroke: #c27c12; } .fig .s3 { stroke: #2f68ad; }
+.fig .dash { stroke-dasharray: 7 5; }
+.fig .pt { fill: #1f7a4d; } .fig .lgbg { fill: #fff; opacity: .9; }
+.fig .bx { fill: #ecf6f0; stroke: #8cc4a3; } .fig .bx2 { fill: #f4f8f5; stroke: #b9d4c3; } .fig .bx3 { fill: #fdf3e6; stroke: #e3b46b; }
+.fig .arw { stroke: #5a7a66; stroke-width: 1.6; } .fig .ahd { fill: #5a7a66; }
+@media print { .fig .svg { border: none; padding: 0; } .fig svg { min-width: 0; } .fig { break-inside: avoid; } }
 </style>
 
 
@@ -106,19 +125,27 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 .tn a { text-decoration: none; }
 .tn a:focus-visible { outline: 2px solid #9fdcb8; outline-offset: 2px; }
 .tn-home { color: #fff; font-weight: 800; font-size: 16px; padding: 6px 2px; }
-.tn-subj { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; min-width: 0; flex: 1 1 auto; }
-.tn-subj::-webkit-scrollbar { display: none; }
-.tn-s { color: #cfe9da; padding: 7px 12px; border-radius: 999px; white-space: nowrap; }
-.tn-s:hover { color: #fff; background: rgba(255, 255, 255, .08); }
-.tn-s[aria-current] { background: #fff; color: #0f3b29; }
+.tn-pick { position: relative; }
+.tn-pick summary { list-style: none; cursor: pointer; color: #fff; background: rgba(255, 255, 255, .1); padding: 7px 14px; border-radius: 999px; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; }
+.tn-pick summary::-webkit-details-marker { display: none; }
+.tn-pick summary::after { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); }
+.tn-pick[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+.tn-pick summary:hover { background: rgba(255, 255, 255, .16); }
+.tn-pick summary:focus-visible { outline: 2px solid #9fdcb8; outline-offset: 2px; }
+.tn-k { color: #9fdcb8; font-weight: 600; }
+.tn-menu { position: absolute; top: calc(100% + 8px); left: 0; z-index: 40; width: min(320px, calc(100vw - 32px)); max-height: min(70vh, 480px); overflow-y: auto; background: #fff; color: #13201a; border-radius: 12px; box-shadow: 0 12px 32px rgba(0, 0, 0, .22); padding: 10px; display: grid; gap: 6px; }
+.tn-menu input { font: 400 15px "Noto Sans", system-ui, sans-serif; padding: 8px 10px; border: 1px solid #d5e4db; border-radius: 8px; width: 100%; color: #13201a; background: #f6faf7; }
+.tn-g p { margin: 6px 8px 2px; font-size: 12px; font-weight: 700; color: #5a6a61; text-transform: uppercase; letter-spacing: .05em; }
+.tn-g a { display: block; padding: 8px 10px; border-radius: 8px; color: #13201a; font-weight: 600; }
+.tn-g a:hover { background: #eef5f1; }
+.tn-g a[aria-current] { background: #d4f0df; color: #0f3b29; }
+.tn-g a:focus-visible { outline-color: #1e7b4c; }
 .tn-func { display: flex; gap: 2px; background: rgba(255, 255, 255, .08); border-radius: 999px; padding: 3px; }
 .tn-f { color: #cfe9da; padding: 6px 13px; border-radius: 999px; white-space: nowrap; }
 .tn-f:hover { color: #fff; }
 .tn-f[aria-current] { background: #9fdcb8; color: #0f3b29; }
-@media (max-width: 859px) {
-  .tn-subj { order: 3; flex-basis: 100%; }
-  .tn-func { margin-left: auto; }
-}
+.tn-func { margin-left: auto; }
+@media (max-width: 520px) { .tn-func { margin-left: 0; } }
 @media (min-width: 860px) {
   .tn { position: sticky; top: env(safe-area-inset-top, 0px); }
   .rail { top: calc(env(safe-area-inset-top, 0px) + 72px); }
@@ -127,7 +154,12 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 }
 @media print { .tn { display: none; } }
 </style>
-<nav class="tn" aria-label="Chuyển môn và chức năng"><div class="tn-in"><a class="tn-home" href="index.html">Ôn thi</a><div class="tn-subj"><a class="tn-s" href="so-tay.html">Kinh tế lượng</a><a class="tn-s" href="so-tay-equity.html">Equity</a><a class="tn-s" href="so-tay-fixed-income.html">Fixed Income</a><a class="tn-s" href="so-tay-derivatives.html" aria-current="page">Derivatives</a><a class="tn-s" href="so-tay-alternatives.html">Alternatives</a></div><div class="tn-func"><a class="tn-f" href="so-tay-derivatives.html" aria-current="page">Sổ tay</a><a class="tn-f" href="luyen-de-derivatives.html">Luyện đề</a><a class="tn-f" href="so-tay-derivatives.pdf" download>PDF</a></div></div></nav>
+<nav class="tn" aria-label="Chuyển môn và chức năng"><div class="tn-in"><a class="tn-home" href="index.html">Góc ôn thi</a><details class="tn-pick"><summary><span class="tn-k">CFA Level I</span>Derivatives</summary><div class="tn-menu"><input type="search" placeholder="Tìm môn…" aria-label="Tìm môn"><div class="tn-g"><p>Kinh tế lượng</p><a href="so-tay.html" data-ten="kinh tế lượng kinh tế lượng kinh tế lượng">Kinh tế lượng</a></div><div class="tn-g"><p>CFA Level I</p><a href="so-tay-equity.html" data-ten="equity equity cfa level i">Equity</a><a href="so-tay-fixed-income.html" data-ten="fixed income fixed income cfa level i">Fixed Income</a><a href="so-tay-derivatives.html" aria-current="page" data-ten="derivatives derivatives cfa level i">Derivatives</a><a href="so-tay-alternatives.html" data-ten="alternative investments alternatives cfa level i">Alternatives</a></div></div></details><div class="tn-func"><a class="tn-f" href="so-tay-derivatives.html" aria-current="page">Sổ tay</a><a class="tn-f" href="luyen-de-derivatives.html">Luyện đề</a><a class="tn-f" href="so-tay-derivatives.pdf" download>PDF</a></div></div></nav>
+<script>(()=>{const d=document.querySelector(".tn-pick");if(!d)return;const f=d.querySelector("input");
+f.addEventListener("input",()=>{const q=f.value.trim().toLowerCase();d.querySelectorAll(".tn-g").forEach(g=>{let any=false;g.querySelectorAll("a").forEach(a=>{const ok=!q||a.dataset.ten.includes(q);a.hidden=!ok;any=any||ok;});g.hidden=!any;});});
+d.addEventListener("toggle",()=>{if(d.open&&matchMedia("(hover: hover)").matches)setTimeout(()=>f.focus(),0);});
+document.addEventListener("click",e=>{if(d.open&&!d.contains(e.target))d.open=false;});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&d.open){d.open=false;d.querySelector("summary").focus();}});})();</script>
 <script>try{localStorage.setItem("on-thi-gan-day",JSON.stringify({href:location.pathname.split("/").pop()||"index.html",title:document.title}))}catch(_){}</script>
 <header class="band">
   <div class="in">
@@ -162,42 +194,57 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
   <h2>LM1. Derivative Instrument and Derivative Market Features</h2>
   <p class="drill"><a href="luyen-de-derivatives.html#LM1">Luyện 5 câu của LM1</a></p>
   <ul>
-    <li>Giá trị phái sinh đến từ tài sản cơ sở (cổ phiếu, trái phiếu, lãi suất, tiền tệ, hàng hóa, tín dụng). Giá forward/futures được đặt sao cho giá trị hợp đồng bằng 0 lúc ký.</li>
-    <li><b>Sàn giao dịch</b>: hợp đồng chuẩn hóa, minh bạch, có clearinghouse đứng giữa hai bên (novation) và ký quỹ hằng ngày, nên rủi ro đối tác rất thấp.</li>
-    <li><b>OTC</b>: thiết kế riêng theo nhu cầu, kém minh bạch, có rủi ro đối tác. Quy định bù trừ tập trung (central clearing) đưa nhiều hợp đồng OTC chuẩn qua clearinghouse, giảm rủi ro đối tác.</li>
+    <li>A derivative's value comes from an underlying (equity, bond, rate, currency, commodity, credit). Forward and futures prices are set so the contract is worth zero at initiation.</li>
+    <li><b>Exchange-traded</b>: standardised, transparent, with a clearinghouse as counterparty to both sides (novation) and daily margining, so counterparty risk is very low.</li>
+    <li><b>OTC</b>: customised, less transparent, with counterparty credit risk. The central clearing mandate moves many standard OTC contracts through clearinghouses.</li>
   </ul>
-  <div class="box trap">
-    <b>Lỗi hay gặp</b>
-    <ul>
-      <li>Câu hỏi "least accurate" hay cài: "phái sinh trên sàn có rủi ro đối tác cao". Sai, vì clearinghouse bảo đảm thực hiện.</li>
-    </ul>
-  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Feature</th><th>Exchange-traded</th><th>OTC</th></tr></thead>
+    <tbody>
+      <tr><td>Terms (điều khoản)</td><td>Standardised</td><td>Customised</td></tr>
+      <tr><td>Counterparty risk (rủi ro đối tác)</td><td>Very low (clearinghouse)</td><td>Present, reduced by central clearing</td></tr>
+      <tr><td>Transparency</td><td>High</td><td>Lower</td></tr>
+      <tr><td>Liquidity</td><td>Usually higher</td><td>Lower</td></tr>
+    </tbody>
+  </table></div>
+  <div class="box trap"><b>Exam point</b><p>"Exchange-traded derivatives have high counterparty risk" is a favourite least-accurate statement.</p></div>
+  <p class="vn">VN: Phái sinh trên sàn có clearinghouse đứng giữa nên rủi ro đối tác rất thấp; OTC linh hoạt nhưng có rủi ro đối tác.</p>
 </section>
 
 <section id="lm2">
   <p class="part">Reading 71</p>
   <h2>LM2. Forward Commitment and Contingent Claim Features and Instruments</h2>
   <p class="drill"><a href="luyen-de-derivatives.html#LM2">Luyện 12 câu của LM2</a></p>
-  <ul>
-    <li><b>Forward commitment</b> (forward, futures, swap): payoff tuyến tính, cả hai bên đều có nghĩa vụ và đều có thể vỡ nợ.</li>
-    <li>Futures là forward chuẩn hóa, đánh giá lại hằng ngày (mark-to-market). Số dư ký quỹ xuống dưới mức duy trì thì phải nộp thêm để <b>về lại mức ban đầu</b>.</li>
-    <li><b>Contingent claim</b> (quyền chọn, CDS): payoff bất đối xứng; bên mua trả phí từ đầu nên chỉ bên bán (short) có thể vỡ nợ.</li>
-    <li>Payoff không tính phí quyền chọn. Lợi nhuận = payoff − phí (bên mua) hoặc + phí (bên bán).</li>
-    <li>CDS: bên mua bảo vệ trả phí định kỳ, bên bán bồi thường khi sự kiện tín dụng xảy ra.</li>
-  </ul>
   <div class="tbl"><table>
-    <thead><tr><th></th><th>Payoff lúc đáo hạn</th><th>Hòa vốn</th><th>Lãi tối đa (bên mua)</th><th>Lỗ tối đa (bên mua)</th></tr></thead>
+    <thead><tr><th></th><th>Forward commitment</th><th>Contingent claim</th></tr></thead>
     <tbody>
-      <tr><th>Forward (long)</th><td>\(S_T - F_0(T)\)</td><td>\(F_0(T)\)</td><td>Không giới hạn</td><td>\(F_0(T)\)</td></tr>
-      <tr><th>Call</th><td>\(\max(0, S_T - X)\)</td><td>\(X + c_0\)</td><td>Không giới hạn</td><td>\(c_0\)</td></tr>
-      <tr><th>Put</th><td>\(\max(0, X - S_T)\)</td><td>\(X - p_0\)</td><td>\(X - p_0\)</td><td>\(p_0\)</td></tr>
+      <tr><td>Instruments</td><td>Forwards, futures, swaps</td><td>Options, credit default swaps</td></tr>
+      <tr><td>Payoff</td><td>Linear, symmetric</td><td>Non-linear, asymmetric</td></tr>
+      <tr><td>Initial cost</td><td>None (value zero at initiation)</td><td>Buyer pays a premium</td></tr>
+      <tr><td>Who can default</td><td>Either party</td><td>Only the short (writer)</td></tr>
     </tbody>
   </table></div>
-  <div class="box example">
-    <b>Ví dụ</b>
-    <p>(a) Mua call X = 50 giá 3, lúc đáo hạn S = 56. (b) Ký quỹ ban đầu 2,000, duy trì 1,500, số dư còn 1,300.</p>
-    <p class="ans">(a) Payoff 6, lợi nhuận 3, hòa vốn ở 53. (b) Bị gọi ký quỹ, phải nộp \(2{,}000 - 1{,}300 = 700\), không phải 200.</p>
+  <ul>
+    <li>Futures are standardised forwards with daily mark-to-market. Initial margin (ký quỹ ban đầu), maintenance margin (ký quỹ duy trì); a margin call restores the balance to the <b>initial</b> margin.</li>
+    <li>Payoff ignores the premium; profit = payoff − premium (long) or premium − payoff (short).</li>
+  </ul>
+  <div class="tbl"><table>
+    <thead><tr><th></th><th>Payoff at expiration</th><th>Breakeven</th><th>Max gain (long)</th><th>Max loss (long)</th></tr></thead>
+    <tbody>
+      <tr><th>Long forward</th><td>\(S_T - F_0(T)\)</td><td>\(F_0(T)\)</td><td>Unlimited</td><td>\(F_0(T)\)</td></tr>
+      <tr><th>Long call</th><td>\(\max(0, S_T - X)\)</td><td>\(X + c_0\)</td><td>Unlimited</td><td>\(c_0\)</td></tr>
+      <tr><th>Long put</th><td>\(\max(0, X - S_T)\)</td><td>\(X - p_0\)</td><td>\(X - p_0\)</td><td>\(p_0\)</td></tr>
+    </tbody>
+  </table></div>
+  <figure class="fig"><div class="svg"><svg viewBox="0 0 560 300" role="img" aria-label="Payoff theo Underlying price at expiration, S(T)"><line class="gr" x1="58" x2="542" y1="243.3" y2="243.3"/><text x="50" y="247.3" text-anchor="end">-20</text><line class="gr" x1="58" x2="542" y1="189.6" y2="189.6"/><text x="50" y="193.6" text-anchor="end">-10</text><line class="gr" x1="58" x2="542" y1="136.0" y2="136.0"/><text x="50" y="140.0" text-anchor="end">0</text><line class="gr" x1="58" x2="542" y1="82.4" y2="82.4"/><text x="50" y="86.4" text-anchor="end">10</text><line class="gr" x1="58" x2="542" y1="28.7" y2="28.7"/><text x="50" y="32.7" text-anchor="end">20</text><line class="gr" y1="18" y2="254" x1="58.0" x2="58.0"/><text x="58.0" y="272" text-anchor="middle">30</text><line class="gr" y1="18" y2="254" x1="179.0" x2="179.0"/><text x="179.0" y="272" text-anchor="middle">40</text><line class="gr" y1="18" y2="254" x1="300.0" x2="300.0"/><text x="300.0" y="272" text-anchor="middle">50</text><line class="gr" y1="18" y2="254" x1="421.0" x2="421.0"/><text x="421.0" y="272" text-anchor="middle">60</text><line class="gr" y1="18" y2="254" x1="542.0" x2="542.0"/><text x="542.0" y="272" text-anchor="middle">70</text><line class="ax" x1="58" x2="542" y1="254" y2="254"/><line class="ax" x1="58" x2="58" y1="18" y2="254"/><text x="300" y="292" text-anchor="middle" class="lab">Underlying price at expiration, S(T)</text><text transform="translate(14 136) rotate(-90)" text-anchor="middle" class="lab">Payoff</text><line class="ref" x1="58" x2="542" y1="136.0" y2="136.0"/><text x="538" y="130.0" text-anchor="end" class="note"></text><line class="ref" y1="18" y2="254" x1="300.0" x2="300.0"/><text x="305.0" y="30" class="note"></text><path class="s1" d="M58.0,243.3 L542.0,28.7"/><path class="s2" d="M58.0,28.7 L542.0,243.3"/><text x="312.1" y="227.2" text-anchor="start" class="note">F₀(T) = 50</text><rect x="232.5" y="21" width="135" height="17" rx="3" class="lgbg"/><line class="s1" x1="238.5" x2="262.5" y1="29" y2="29"/><text x="268.5" y="33">Long forward</text><rect x="232.5" y="39" width="135" height="17" rx="3" class="lgbg"/><line class="s2" x1="238.5" x2="262.5" y1="47" y2="47"/><text x="268.5" y="51">Short forward</text></svg></div><figcaption>Forward payoffs at expiration are linear and symmetric.</figcaption></figure>
+  <figure class="fig"><div class="svg"><svg viewBox="0 0 560 300" role="img" aria-label="Long call theo Underlying price at expiration"><line class="gr" x1="58" x2="542" y1="245.6" y2="245.6"/><text x="50" y="249.6" text-anchor="end">-5</text><line class="gr" x1="58" x2="542" y1="203.4" y2="203.4"/><text x="50" y="207.4" text-anchor="end">0</text><line class="gr" x1="58" x2="542" y1="161.3" y2="161.3"/><text x="50" y="165.3" text-anchor="end">5</text><line class="gr" x1="58" x2="542" y1="119.1" y2="119.1"/><text x="50" y="123.1" text-anchor="end">10</text><line class="gr" x1="58" x2="542" y1="77.0" y2="77.0"/><text x="50" y="81.0" text-anchor="end">15</text><line class="gr" x1="58" x2="542" y1="34.9" y2="34.9"/><text x="50" y="38.9" text-anchor="end">20</text><line class="gr" y1="18" y2="254" x1="58.0" x2="58.0"/><text x="58.0" y="272" text-anchor="middle">30</text><line class="gr" y1="18" y2="254" x1="179.0" x2="179.0"/><text x="179.0" y="272" text-anchor="middle">40</text><line class="gr" y1="18" y2="254" x1="300.0" x2="300.0"/><text x="300.0" y="272" text-anchor="middle">50</text><line class="gr" y1="18" y2="254" x1="421.0" x2="421.0"/><text x="421.0" y="272" text-anchor="middle">60</text><line class="gr" y1="18" y2="254" x1="542.0" x2="542.0"/><text x="542.0" y="272" text-anchor="middle">70</text><line class="ax" x1="58" x2="542" y1="254" y2="254"/><line class="ax" x1="58" x2="58" y1="18" y2="254"/><text x="300" y="292" text-anchor="middle" class="lab">Underlying price at expiration</text><text transform="translate(14 136) rotate(-90)" text-anchor="middle" class="lab">Long call</text><line class="ref" x1="58" x2="542" y1="203.4" y2="203.4"/><text x="538" y="197.4" text-anchor="end" class="note"></text><path class="s1" d="M58.0,203.4 L64.0,203.4 L70.1,203.4 L76.2,203.4 L82.2,203.4 L88.2,203.4 L94.3,203.4 L100.3,203.4 L106.4,203.4 L112.5,203.4 L118.5,203.4 L124.6,203.4 L130.6,203.4 L136.7,203.4 L142.7,203.4 L148.8,203.4 L154.8,203.4 L160.8,203.4 L166.9,203.4 L172.9,203.4 L179.0,203.4 L185.1,203.4 L191.1,203.4 L197.1,203.4 L203.2,203.4 L209.2,203.4 L215.3,203.4 L221.4,203.4 L227.4,203.4 L233.4,203.4 L239.5,203.4 L245.6,203.4 L251.6,203.4 L257.6,203.4 L263.7,203.4 L269.8,203.4 L275.8,203.4 L281.9,203.4 L287.9,203.4 L293.9,203.4 L300.0,203.4 L306.0,199.2 L312.1,195.0 L318.1,190.8 L324.2,186.6 L330.2,182.4 L336.3,178.1 L342.4,173.9 L348.4,169.7 L354.5,165.5 L360.5,161.3 L366.5,157.1 L372.6,152.9 L378.6,148.6 L384.7,144.4 L390.8,140.2 L396.8,136.0 L402.9,131.8 L408.9,127.6 L415.0,123.4 L421.0,119.1 L427.0,114.9 L433.1,110.7 L439.1,106.5 L445.2,102.3 L451.2,98.1 L457.3,93.9 L463.4,89.6 L469.4,85.4 L475.5,81.2 L481.5,77.0 L487.5,72.8 L493.6,68.6 L499.6,64.4 L505.7,60.1 L511.8,55.9 L517.8,51.7 L523.9,47.5 L529.9,43.3 L536.0,39.1 L542.0,34.9"/><path class="s2 dash" d="M58.0,228.7 L64.0,228.7 L70.1,228.7 L76.2,228.7 L82.2,228.7 L88.2,228.7 L94.3,228.7 L100.3,228.7 L106.4,228.7 L112.5,228.7 L118.5,228.7 L124.6,228.7 L130.6,228.7 L136.7,228.7 L142.7,228.7 L148.8,228.7 L154.8,228.7 L160.8,228.7 L166.9,228.7 L172.9,228.7 L179.0,228.7 L185.1,228.7 L191.1,228.7 L197.1,228.7 L203.2,228.7 L209.2,228.7 L215.3,228.7 L221.4,228.7 L227.4,228.7 L233.4,228.7 L239.5,228.7 L245.6,228.7 L251.6,228.7 L257.6,228.7 L263.7,228.7 L269.8,228.7 L275.8,228.7 L281.9,228.7 L287.9,228.7 L293.9,228.7 L300.0,228.7 L306.0,224.5 L312.1,220.3 L318.1,216.1 L324.2,211.9 L330.2,207.6 L336.3,203.4 L342.4,199.2 L348.4,195.0 L354.5,190.8 L360.5,186.6 L366.5,182.4 L372.6,178.1 L378.6,173.9 L384.7,169.7 L390.8,165.5 L396.8,161.3 L402.9,157.1 L408.9,152.9 L415.0,148.6 L421.0,144.4 L427.0,140.2 L433.1,136.0 L439.1,131.8 L445.2,127.6 L451.2,123.4 L457.3,119.1 L463.4,114.9 L469.4,110.7 L475.5,106.5 L481.5,102.3 L487.5,98.1 L493.6,93.9 L499.6,89.6 L505.7,85.4 L511.8,81.2 L517.8,77.0 L523.9,72.8 L529.9,68.6 L536.0,64.4 L542.0,60.1"/><circle class="pt" cx="336.3" cy="203.4" r="4"/><text x="342.3" y="195.4" text-anchor="start" class="note">Breakeven 53</text><rect x="70" y="21" width="191" height="17" rx="3" class="lgbg"/><line class="s1" x1="76" x2="100" y1="29" y2="29"/><text x="106" y="33">Payoff max(0, S − 50)</text><rect x="70" y="39" width="191" height="17" rx="3" class="lgbg"/><line class="s2 dash" x1="76" x2="100" y1="47" y2="47"/><text x="106" y="51">Profit (premium 3)</text></svg></div><figcaption>Long call (X = 50, premium 3): payoff ignores the premium, profit subtracts it.</figcaption></figure>
+  <figure class="fig"><div class="svg"><svg viewBox="0 0 560 300" role="img" aria-label="Long put theo Underlying price at expiration"><line class="gr" x1="58" x2="542" y1="245.6" y2="245.6"/><text x="50" y="249.6" text-anchor="end">-5</text><line class="gr" x1="58" x2="542" y1="203.4" y2="203.4"/><text x="50" y="207.4" text-anchor="end">0</text><line class="gr" x1="58" x2="542" y1="161.3" y2="161.3"/><text x="50" y="165.3" text-anchor="end">5</text><line class="gr" x1="58" x2="542" y1="119.1" y2="119.1"/><text x="50" y="123.1" text-anchor="end">10</text><line class="gr" x1="58" x2="542" y1="77.0" y2="77.0"/><text x="50" y="81.0" text-anchor="end">15</text><line class="gr" x1="58" x2="542" y1="34.9" y2="34.9"/><text x="50" y="38.9" text-anchor="end">20</text><line class="gr" y1="18" y2="254" x1="58.0" x2="58.0"/><text x="58.0" y="272" text-anchor="middle">30</text><line class="gr" y1="18" y2="254" x1="179.0" x2="179.0"/><text x="179.0" y="272" text-anchor="middle">40</text><line class="gr" y1="18" y2="254" x1="300.0" x2="300.0"/><text x="300.0" y="272" text-anchor="middle">50</text><line class="gr" y1="18" y2="254" x1="421.0" x2="421.0"/><text x="421.0" y="272" text-anchor="middle">60</text><line class="gr" y1="18" y2="254" x1="542.0" x2="542.0"/><text x="542.0" y="272" text-anchor="middle">70</text><line class="ax" x1="58" x2="542" y1="254" y2="254"/><line class="ax" x1="58" x2="58" y1="18" y2="254"/><text x="300" y="292" text-anchor="middle" class="lab">Underlying price at expiration</text><text transform="translate(14 136) rotate(-90)" text-anchor="middle" class="lab">Long put</text><line class="ref" x1="58" x2="542" y1="203.4" y2="203.4"/><text x="538" y="197.4" text-anchor="end" class="note"></text><path class="s1" d="M58.0,34.9 L64.0,39.1 L70.1,43.3 L76.2,47.5 L82.2,51.7 L88.2,55.9 L94.3,60.1 L100.3,64.4 L106.4,68.6 L112.5,72.8 L118.5,77.0 L124.6,81.2 L130.6,85.4 L136.7,89.6 L142.7,93.9 L148.8,98.1 L154.8,102.3 L160.8,106.5 L166.9,110.7 L172.9,114.9 L179.0,119.1 L185.1,123.4 L191.1,127.6 L197.1,131.8 L203.2,136.0 L209.2,140.2 L215.3,144.4 L221.4,148.6 L227.4,152.9 L233.4,157.1 L239.5,161.3 L245.6,165.5 L251.6,169.7 L257.6,173.9 L263.7,178.1 L269.8,182.4 L275.8,186.6 L281.9,190.8 L287.9,195.0 L293.9,199.2 L300.0,203.4 L306.0,203.4 L312.1,203.4 L318.1,203.4 L324.2,203.4 L330.2,203.4 L336.3,203.4 L342.4,203.4 L348.4,203.4 L354.5,203.4 L360.5,203.4 L366.5,203.4 L372.6,203.4 L378.6,203.4 L384.7,203.4 L390.8,203.4 L396.8,203.4 L402.9,203.4 L408.9,203.4 L415.0,203.4 L421.0,203.4 L427.0,203.4 L433.1,203.4 L439.1,203.4 L445.2,203.4 L451.2,203.4 L457.3,203.4 L463.4,203.4 L469.4,203.4 L475.5,203.4 L481.5,203.4 L487.5,203.4 L493.6,203.4 L499.6,203.4 L505.7,203.4 L511.8,203.4 L517.8,203.4 L523.9,203.4 L529.9,203.4 L536.0,203.4 L542.0,203.4"/><path class="s2 dash" d="M58.0,51.7 L64.0,55.9 L70.1,60.1 L76.2,64.4 L82.2,68.6 L88.2,72.8 L94.3,77.0 L100.3,81.2 L106.4,85.4 L112.5,89.6 L118.5,93.9 L124.6,98.1 L130.6,102.3 L136.7,106.5 L142.7,110.7 L148.8,114.9 L154.8,119.1 L160.8,123.4 L166.9,127.6 L172.9,131.8 L179.0,136.0 L185.1,140.2 L191.1,144.4 L197.1,148.6 L203.2,152.9 L209.2,157.1 L215.3,161.3 L221.4,165.5 L227.4,169.7 L233.4,173.9 L239.5,178.1 L245.6,182.4 L251.6,186.6 L257.6,190.8 L263.7,195.0 L269.8,199.2 L275.8,203.4 L281.9,207.6 L287.9,211.9 L293.9,216.1 L300.0,220.3 L306.0,220.3 L312.1,220.3 L318.1,220.3 L324.2,220.3 L330.2,220.3 L336.3,220.3 L342.4,220.3 L348.4,220.3 L354.5,220.3 L360.5,220.3 L366.5,220.3 L372.6,220.3 L378.6,220.3 L384.7,220.3 L390.8,220.3 L396.8,220.3 L402.9,220.3 L408.9,220.3 L415.0,220.3 L421.0,220.3 L427.0,220.3 L433.1,220.3 L439.1,220.3 L445.2,220.3 L451.2,220.3 L457.3,220.3 L463.4,220.3 L469.4,220.3 L475.5,220.3 L481.5,220.3 L487.5,220.3 L493.6,220.3 L499.6,220.3 L505.7,220.3 L511.8,220.3 L517.8,220.3 L523.9,220.3 L529.9,220.3 L536.0,220.3 L542.0,220.3"/><circle class="pt" cx="275.8" cy="203.4" r="4"/><text x="269.8" y="219.4" text-anchor="end" class="note">Breakeven 48</text><rect x="349" y="21" width="191" height="17" rx="3" class="lgbg"/><line class="s1" x1="355" x2="379" y1="29" y2="29"/><text x="385" y="33">Payoff max(0, 50 − S)</text><rect x="349" y="39" width="191" height="17" rx="3" class="lgbg"/><line class="s2 dash" x1="355" x2="379" y1="47" y2="47"/><text x="385" y="51">Profit (premium 2)</text></svg></div><figcaption>Long put (X = 50, premium 2).</figcaption></figure>
+  <div class="box example"><b>Worked example: option profit and margin call</b>
+    <p>(a) Buy a call with X = 50 for 3; at expiration S = 56. (b) Initial margin 2,000, maintenance 1,500, balance falls to 1,300.</p>
+    <p class="ans">(a) Payoff 6, profit 3, breakeven 53. (b) Margin call: deposit \(2{,}000 - 1{,}300 = 700\), not 200.</p>
   </div>
+  <figure class="fig"><div class="svg"><svg viewBox="0 0 560 300" role="img" aria-label="Margin balance ($) theo Trading day"><line class="gr" x1="58" x2="542" y1="254.0" y2="254.0"/><text x="50" y="258.0" text-anchor="end">1,000</text><line class="gr" x1="58" x2="542" y1="169.7" y2="169.7"/><text x="50" y="173.7" text-anchor="end">1,500</text><line class="gr" x1="58" x2="542" y1="85.4" y2="85.4"/><text x="50" y="89.4" text-anchor="end">2,000</text><line class="gr" y1="18" y2="254" x1="58.0" x2="58.0"/><text x="58.0" y="272" text-anchor="middle">0</text><line class="gr" y1="18" y2="254" x1="179.0" x2="179.0"/><text x="179.0" y="272" text-anchor="middle">1</text><line class="gr" y1="18" y2="254" x1="300.0" x2="300.0"/><text x="300.0" y="272" text-anchor="middle">2</text><line class="gr" y1="18" y2="254" x1="421.0" x2="421.0"/><text x="421.0" y="272" text-anchor="middle">3</text><line class="gr" y1="18" y2="254" x1="542.0" x2="542.0"/><text x="542.0" y="272" text-anchor="middle">4</text><line class="ax" x1="58" x2="542" y1="254" y2="254"/><line class="ax" x1="58" x2="58" y1="18" y2="254"/><text x="300" y="292" text-anchor="middle" class="lab">Trading day</text><text transform="translate(14 136) rotate(-90)" text-anchor="middle" class="lab">Margin balance ($)</text><line class="ref" x1="58" x2="542" y1="85.4" y2="85.4"/><text x="538" y="79.4" text-anchor="end" class="note">Initial margin 2,000</text><line class="ref" x1="58" x2="542" y1="169.7" y2="169.7"/><text x="538" y="163.7" text-anchor="end" class="note">Maintenance margin 1,500</text><path class="s1" d="M58.0,85.4 L179.0,136.0 L300.0,203.4 L300.0,85.4 L421.0,51.7 L542.0,68.6"/><circle class="pt" cx="300.0" cy="203.4" r="4"/><text x="308.0" y="217.4" text-anchor="start" class="note">Call: deposit 700</text></svg></div><figcaption>Futures margin: when the balance falls below maintenance, deposit enough to return to the initial margin.</figcaption></figure>
+  <p class="vn">VN: "Value at expiration" là payoff, chưa trừ phí; "profit" mới trừ phí.</p>
 </section>
 
 <section id="lm3">
@@ -205,11 +252,13 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
   <h2>LM3. Derivative Benefits, Risks, and Issuer and Investor Uses</h2>
   <p class="drill"><a href="luyen-de-derivatives.html#LM3">Luyện 5 câu của LM3</a></p>
   <ul>
-    <li>Lợi ích: chuyển giao rủi ro, phát hiện giá, bán khống rẻ, đòn bẩy, thanh khoản, giảm chi phí giao dịch, hiệu quả hoạt động.</li>
-    <li>Rủi ro: đòn bẩy cao; <b>basis risk</b> (giá trị công cụ phòng hộ và tài sản lệch nhau); <b>liquidity risk</b> (dòng tiền ký quỹ lệch thời điểm với dòng tiền tài sản); rủi ro đối tác; rủi ro hệ thống.</li>
-    <li>Doanh nghiệp phát hành dùng để phòng hộ: cash flow hedge (dòng tiền tương lai, ví dụ khoản vay lãi thả nổi), fair value hedge (giá trị tài sản hoặc nợ hiện có, ví dụ tồn kho, trái phiếu lãi cố định), net investment hedge (vốn đầu tư vào công ty con ở nước ngoài).</li>
-    <li>Nhà đầu tư dùng để điều chỉnh mức rủi ro của danh mục (thay đổi beta, duration, phơi nhiễm tiền tệ) mà không phải mua bán tài sản cơ sở.</li>
+    <li>Benefits: risk transfer, price discovery, cheap shorting, leverage, liquidity, lower transaction costs, operational efficiency.</li>
+    <li>Risks: high leverage; <b>basis risk</b> (mismatch in value between hedge and hedged item); <b>liquidity risk</b> (mismatch in cash flow timing, e.g. margin calls before the hedged asset pays); counterparty risk; systemic risk.</li>
+    <li>Issuers use hedge accounting: cash flow hedge (future cash flows, e.g. floating-rate debt), fair value hedge (value of an existing asset or fixed-rate liability), net investment hedge (equity in a foreign subsidiary).</li>
+    <li>Investors use derivatives to change portfolio exposures (beta, duration, currency) without trading the underlying.</li>
   </ul>
+  <div class="box trap"><b>Exam point</b><p>Basis risk = mismatch in value; liquidity risk = mismatch in timing of cash flows.</p></div>
+  <p class="vn">VN: Basis risk là lệch về giá trị, liquidity risk là lệch về thời điểm dòng tiền.</p>
 </section>
 
 <section id="lm4">
@@ -217,17 +266,16 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
   <h2>LM4. Arbitrage, Replication, and the Cost of Carry in Pricing Derivatives</h2>
   <p class="drill"><a href="luyen-de-derivatives.html#LM4">Luyện 10 câu của LM4</a></p>
   <ul>
-    <li>Không kinh doanh chênh lệch giá: hai danh mục cùng payoff phải cùng giá; danh mục phi rủi ro phải sinh lời bằng lãi suất phi rủi ro.</li>
-    <li>Mua forward tương đương vay tiền để mua tài sản ngay và giữ đến hạn. Vì vậy \(F_0(T) = S_0(1 + r)^T\) khi không có chi phí, lợi ích.</li>
-    <li>Chi phí nắm giữ (lưu kho, bảo hiểm) làm giá forward cao hơn; lợi ích (cổ tức, coupon, convenience yield) làm giá forward thấp hơn.</li>
+    <li>No arbitrage: identical payoffs must have identical prices; a riskless position earns the risk-free rate.</li>
+    <li>A long forward is replicated by borrowing to buy the underlying today and holding it: \(F_0(T) = S_0(1 + r)^T\) with no carry.</li>
+    <li>Costs of carry (storage, insurance) raise the forward price; benefits (dividends, coupons, convenience yield) lower it.</li>
   </ul>
-  <div class="math">\[F_0(T) = \big[S_0 - PV_0(I) + PV_0(C)\big](1 + r)^T \qquad F_0(T) = S_0\,e^{(r + c - i)T}\]</div>
-  <div class="math">\[F_{p/b} = S_{p/b} \times \frac{1 + r_{\text{price}}}{1 + r_{\text{base}}}\]</div>
-  <div class="box example">
-    <b>Ví dụ</b>
-    <p>(a) Cổ phiếu giá 50, hiện giá cổ tức trong năm 1.50, r = 4%, forward 1 năm. (b) 1.10 USD/EUR, lãi suất USD 5%, EUR 3%.</p>
-    <p class="ans">(a) \(F = (50 - 1.5) \times 1.04 = 50.44\). (b) \(F = 1.10 \times 1.05/1.03 = 1.1214\) USD/EUR: đồng EUR lãi suất thấp hơn nên giao dịch forward ở mức premium.</p>
+  <div class="math">\[F_0(T) = \big[S_0 - PV_0(I) + PV_0(C)\big](1 + r)^T \qquad F_0(T) = S_0\,e^{(r + c - i)T} \qquad F_{p/b} = S_{p/b} \times \frac{1 + r_{\text{price}}}{1 + r_{\text{base}}}\]</div>
+  <div class="box example"><b>Worked example: forward prices</b>
+    <p>(a) Stock at 50, PV of dividends 1.50, r = 4%, 1-year forward. (b) Spot 1.10 USD/EUR, USD rate 5%, EUR rate 3%, 1 year.</p>
+    <p class="ans">(a) \(F = (50 - 1.5) \times 1.04 = 50.44\). (b) \(F = 1.10 \times 1.05/1.03 = 1.1214\) USD/EUR; the lower-rate currency (EUR) trades at a forward premium.</p>
   </div>
+  <p class="vn">VN: Chi phí nắm giữ làm giá forward cao hơn; lợi ích nắm giữ (cổ tức, convenience yield) làm giá forward thấp hơn.</p>
 </section>
 
 <section id="lm5">
@@ -235,18 +283,18 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
   <h2>LM5. Pricing and Valuation of Forward Contracts and for an Underlying with Varying Maturities</h2>
   <p class="drill"><a href="luyen-de-derivatives.html#LM5">Luyện 8 câu của LM5</a></p>
   <ul>
-    <li>Giá forward cố định suốt hợp đồng. <b>Giá trị</b> bằng 0 lúc ký, thay đổi trong kỳ, bằng \(S_T - F_0(T)\) lúc đáo hạn (với bên mua).</li>
-    <li>Lãi suất tăng sau khi ký làm hiện giá của giá forward giảm, nên giá trị với bên mua tăng.</li>
-    <li>Implied forward rate là lãi suất hòa vốn nối hai spot rate kỳ hạn khác nhau.</li>
-    <li>Bên mua FRA (long) là bên trả lãi cố định, có lợi khi MRR tăng; khoản thanh toán chiết khấu về đầu kỳ lãi bằng MRR.</li>
+    <li>The forward <b>price</b> is fixed; the forward <b>value</b> is zero at initiation, changes during the life, and equals \(S_T - F_0(T)\) at expiration (for the long).</li>
+    <li>If rates rise after initiation, the PV of the forward price falls, so the value to the long rises.</li>
+    <li>Implied forward rates link spot rates of different maturities.</li>
+    <li>A long FRA is the fixed-rate payer and gains when MRR rises; settlement is discounted at MRR to the start of the period.</li>
   </ul>
   <div class="math">\[V_t(T) = \big[S_t - PV_t(I) + PV_t(C)\big] - F_0(T)(1 + r)^{-(T - t)}\]</div>
   <div class="math">\[(1 + z_B)^B = (1 + z_A)^A (1 + IFR_{A,B-A})^{B-A} \qquad \text{FRA (long)} = \frac{(MRR - IFR) \times \text{Notional} \times \text{Period}}{1 + MRR \times \text{Period}}\]</div>
-  <div class="box example">
-    <b>Ví dụ</b>
-    <p>(a) Forward giá 52 còn 6 tháng, giá giao ngay 55, r = 4%. (b) FRA 10 triệu, IFR 3%, MRR thực tế 3.5%, kỳ 90 ngày.</p>
-    <p class="ans">(a) \(V = 55 - 52/1.04^{0.5} = 4.01\) với bên mua. (b) Bên mua nhận \(\dfrac{0.005 \times 10{,}000{,}000 \times 0.25}{1 + 0.035 \times 0.25} = 12{,}392\).</p>
+  <div class="box example"><b>Worked example: forward value and FRA</b>
+    <p>(a) Forward price 52 with 6 months left, spot 55, r = 4%. (b) FRA notional 10 million, IFR 3%, MRR 3.5%, 90-day period.</p>
+    <p class="ans">(a) \(V = 55 - 52/1.04^{0.5} = 4.01\) to the long. (b) The long receives \(\dfrac{0.005 \times 10{,}000{,}000 \times 0.25}{1 + 0.035 \times 0.25} = 12{,}392\).</p>
   </div>
+  <p class="vn">VN: Giá forward cố định, giá trị forward thay đổi theo thị trường. Bên mua FRA có lợi khi lãi suất tăng.</p>
 </section>
 
 <section id="lm6">
@@ -254,12 +302,13 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
   <h2>LM6. Pricing and Valuation of Futures Contracts</h2>
   <p class="drill"><a href="luyen-de-derivatives.html#LM6">Luyện 5 câu của LM6</a></p>
   <ul>
-    <li>Giá futures tính như giá forward. Giá trị futures về 0 sau mỗi lần thanh toán hằng ngày; lãi lỗ hằng ngày \(= f_t - f_{t-1}\) mỗi đơn vị.</li>
-    <li>Giá futures lãi suất \(= 100 - 100 \times MRR\). Lãi suất tăng thì giá futures giảm: bán futures lãi suất tương đương mua FRA.</li>
-    <li>Basis point value của hợp đồng: \(BPV = \text{Notional} \times \text{Period} \times 0.01\%\) (hợp đồng 1 triệu, 3 tháng: 25 mỗi bp).</li>
-    <li>Khi giá futures tương quan dương với lãi suất, giá futures cao hơn giá forward (lãi hằng ngày được tái đầu tư với lãi suất cao hơn). Tương quan âm thì ngược lại.</li>
+    <li>Futures prices follow the forward pricing formula. Futures value resets to zero after each daily settlement; the daily gain per unit is \(f_t - f_{t-1}\).</li>
+    <li>Interest rate futures price \(= 100 - 100 \times MRR\). When rates rise the futures price falls, so a short futures position behaves like a long FRA.</li>
+    <li>Basis point value of a contract: \(BPV = \text{Notional} \times \text{Period} \times 0.01\%\) (a 1 million, 3-month contract: 25 per bp).</li>
+    <li>When futures prices are positively correlated with interest rates, futures prices exceed forward prices; with negative correlation, the reverse.</li>
   </ul>
   <div class="math">\[f_0(T) = \big[S_0 - PV_0(I) + PV_0(C)\big](1 + r)^T \qquad \text{IR futures price} = 100 - 100 \times MRR\]</div>
+  <p class="vn">VN: Bán futures lãi suất tương đương mua FRA, vì lãi suất tăng thì giá futures giảm.</p>
 </section>
 
 <section id="lm7">
@@ -267,17 +316,17 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
   <h2>LM7. Pricing and Valuation of Interest Rate and Other Swaps</h2>
   <p class="drill"><a href="luyen-de-derivatives.html#LM7">Luyện 7 câu của LM7</a></p>
   <ul>
-    <li>Swap lãi suất là chuỗi FRA cùng một lãi suất cố định; mỗi FRA bên trong là forward "lệch thị trường" (off-market), nhưng tổng giá trị bằng 0 lúc ký.</li>
-    <li><b>Par swap rate</b> làm hiện giá chân cố định bằng hiện giá chân thả nổi.</li>
-    <li>Lãi suất swap cố định suốt hợp đồng; giá trị thay đổi theo thị trường. Bên trả cố định có lợi khi lãi suất tăng.</li>
-    <li>Thanh toán mỗi kỳ với bên trả cố định: \((MRR - s) \times \text{Notional} \times \text{Period}\). MRR thấp hơn lãi suất swap thì bên trả cố định phải trả phần chênh.</li>
+    <li>An interest rate swap is a series of FRAs at one fixed rate, so each embedded FRA is off-market while the swap as a whole is worth zero at initiation.</li>
+    <li>The <b>par swap rate</b> equates the PV of the fixed leg with the PV of the floating leg.</li>
+    <li>The swap rate is fixed; the swap's value changes. The fixed-rate payer gains when rates rise.</li>
+    <li>Periodic settlement to the fixed-rate payer: \((MRR - s) \times \text{Notional} \times \text{Period}\); if MRR is below the swap rate, the fixed payer pays the difference.</li>
   </ul>
   <div class="math">\[s_N = \frac{1 - DF_N}{\sum_{i=1}^{N} DF_i} \qquad DF_i = \frac{1}{(1 + z_i)^i}\]</div>
-  <div class="box example">
-    <b>Ví dụ</b>
-    <p>Spot rate 1, 2, 3 năm lần lượt 2%, 2.5%, 3%. Tìm lãi suất swap 3 năm trả hằng năm.</p>
+  <div class="box example"><b>Worked example: par swap rate</b>
+    <p>Spot rates for 1, 2 and 3 years are 2%, 2.5% and 3%. Find the 3-year annual-pay swap rate.</p>
     <p class="ans">\(DF = 0.98039,\ 0.95181,\ 0.91514\). \(s_3 = (1 - 0.91514)/(0.98039 + 0.95181 + 0.91514) = 2.980\%\).</p>
   </div>
+  <p class="vn">VN: Swap là chuỗi FRA dùng chung một lãi suất cố định. Bên trả lãi cố định có lợi khi lãi suất tăng.</p>
 </section>
 
 <section id="lm8">
@@ -285,16 +334,27 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
   <h2>LM8. Pricing and Valuation of Options</h2>
   <p class="drill"><a href="luyen-de-derivatives.html#LM8">Luyện 5 câu của LM8</a></p>
   <ul>
-    <li>Phí quyền chọn = giá trị thực hiện (exercise value) + giá trị thời gian. Giá trị thời gian giảm dần về 0 lúc đáo hạn.</li>
-    <li>Quyền chọn không định giá được bằng nhân bản tĩnh vì payoff phi tuyến; chỉ có cận dưới và cận trên dựa trên \(PV(X)\).</li>
-    <li>Biến động tăng làm <b>cả call và put</b> tăng giá. Lãi suất tăng: call tăng, put giảm. Giá tài sản tăng: call tăng, put giảm. Thời gian dài hơn thường làm cả hai tăng (put châu Âu có thể là ngoại lệ). Lợi ích nắm giữ (cổ tức) làm call giảm, put tăng; chi phí nắm giữ thì ngược lại.</li>
+    <li>Option premium = exercise value + time value. Time value decays to zero at expiration.</li>
+    <li>Options cannot be priced by static replication because payoffs are non-linear; no-arbitrage gives bounds based on \(PV(X)\).</li>
   </ul>
+  <div class="tbl"><table>
+    <thead><tr><th>Increase in</th><th>Call value</th><th>Put value</th></tr></thead>
+    <tbody>
+      <tr><td>Underlying price</td><td>Up</td><td>Down</td></tr>
+      <tr><td>Exercise price</td><td>Down</td><td>Up</td></tr>
+      <tr><td>Volatility</td><td>Up</td><td>Up</td></tr>
+      <tr><td>Risk-free rate</td><td>Up</td><td>Down</td></tr>
+      <tr><td>Time to expiration</td><td>Up</td><td>Usually up (European puts can be an exception)</td></tr>
+      <tr><td>Benefits of holding (dividends)</td><td>Down</td><td>Up</td></tr>
+    </tbody>
+  </table></div>
   <div class="math">\[\max\big(0,\, S_t - X(1 + r)^{-(T - t)}\big) \le c_t \le S_t \qquad \max\big(0,\, X(1 + r)^{-(T - t)} - S_t\big) \le p_t \le X(1 + r)^{-(T - t)}\]</div>
-  <div class="box example">
-    <b>Ví dụ</b>
-    <p>S = 61, X = 55, r = 4.5%, đáo hạn sau 1 năm. Tìm cận dưới của call châu Âu.</p>
-    <p class="ans">\(61 - 55/1.045 = 61 - 52.63 = 8.37\). Lấy \(S - X = 6\) là quên chiết khấu X.</p>
+  <div class="box example"><b>Worked example: lower bound of a call</b>
+    <p>S = 61, X = 55, r = 4.5%, one year to expiration, European call.</p>
+    <p class="ans">Lower bound \(= 61 - 55/1.045 = 8.37\). Using \(S - X = 6\) forgets to discount X.</p>
   </div>
+  <div class="box trap"><b>Exam point</b><p>Volatility is the only factor that raises both calls and puts.</p></div>
+  <p class="vn">VN: Biến động tăng làm cả call và put tăng giá. Lãi suất tăng làm call tăng, put giảm.</p>
 </section>
 
 <section id="lm9">
@@ -303,16 +363,16 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
   <p class="drill"><a href="luyen-de-derivatives.html#LM9">Luyện 6 câu của LM9</a></p>
   <div class="math">\[S_0 + p_0 = c_0 + X(1 + r)^{-T} \qquad F_0(T)(1 + r)^{-T} + p_0 = c_0 + X(1 + r)^{-T}\]</div>
   <ul>
-    <li>Fiduciary call (call + trái phiếu zero mệnh giá X) = protective put (cổ phiếu + put).</li>
-    <li>Chuyển vế để tạo danh mục tổng hợp: put = call − cổ phiếu + trái phiếu; call = cổ phiếu + put − trái phiếu; cổ phiếu = call − put + trái phiếu.</li>
-    <li>Put–call–forward parity thay cổ phiếu bằng hiện giá của giá forward.</li>
-    <li>Vốn chủ sở hữu là call trên giá trị công ty với giá thực hiện bằng nợ; nợ rủi ro = nợ không rủi ro − put trên giá trị công ty.</li>
+    <li>Fiduciary call (call + zero-coupon bond paying X) = protective put (stock + put).</li>
+    <li>Rearrange to build synthetics: put = call − stock + bond; call = stock + put − bond; stock = call − put + bond.</li>
+    <li>Put–call–forward parity replaces the stock with the PV of the forward price.</li>
+    <li>Equity is a call on the firm's assets with exercise price equal to the face value of debt; risky debt = risk-free debt − a put on the firm's assets.</li>
   </ul>
-  <div class="box example">
-    <b>Ví dụ</b>
-    <p>S = 40, X = 40, r = 5%, T = 1, call giá 4.50. Tính put.</p>
-    <p class="ans">\(p = 4.50 + 40/1.05 - 40 = 2.60\). Quên chiết khấu X cho ra 4.50, sai.</p>
+  <div class="box example"><b>Worked example: put–call parity</b>
+    <p>S = 40, X = 40, r = 5%, T = 1, call price 4.50. Find the put price.</p>
+    <p class="ans">\(p = 4.50 + 40/1.05 - 40 = 2.60\).</p>
   </div>
+  <p class="vn">VN: Cổ phiếu + put = call + trái phiếu zero mệnh giá X. Vốn chủ sở hữu giống quyền chọn mua trên tài sản công ty.</p>
 </section>
 
 <section id="lm10">
@@ -321,22 +381,17 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
   <p class="drill"><a href="luyen-de-derivatives.html#LM10">Luyện 7 câu của LM10</a></p>
   <div class="math">\[h = \frac{c^u - c^d}{S^u - S^d} \qquad \pi_u = \frac{1 + r - R^d}{R^u - R^d} \qquad c_0 = \frac{\pi_u c^u + (1 - \pi_u) c^d}{1 + r}\]</div>
   <ul>
-    <li>Danh mục mua h cổ phiếu và bán một call là phi rủi ro, nên sinh lời bằng r. Từ đó suy ra giá call.</li>
-    <li>Định giá trung hòa rủi ro: lấy kỳ vọng payoff theo \(\pi_u\), chiết khấu bằng lãi suất phi rủi ro.</li>
-    <li>Xác suất thực tế, lợi suất kỳ vọng của cổ phiếu và khẩu vị rủi ro không ảnh hưởng giá.</li>
+    <li>Buying h shares and writing one call creates a riskless portfolio that earns r; this pins down the call price.</li>
+    <li>Risk-neutral valuation: take the expected payoff with \(\pi_u\) and discount at the risk-free rate.</li>
+    <li>Real-world probabilities, the stock's expected return and investors' risk preferences do not affect the value.</li>
   </ul>
-  <div class="box example">
-    <b>Ví dụ</b>
-    <p>S = 50, có thể lên 60 hoặc xuống 45, X = 50, r = 5%.</p>
-    <p class="ans">\(c^u = 10\), \(c^d = 0\), \(h = 10/15 = 0.667\). \(\pi_u = (1.05 - 0.9)/(1.2 - 0.9) = 0.5\), \(c_0 = 0.5 \times 10/1.05 = 4.76\).</p>
+  <figure class="fig"><div class="svg"><svg viewBox="0 0 560 230" role="img" aria-label="One-period binomial tree"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahd"/></marker></defs><rect class="bx" x="30" y="85" width="150" height="60" rx="8"/><text x="105.0" y="110.0" text-anchor="middle" class="bt">S₀ = 50</text><text x="105.0" y="128.0" text-anchor="middle" class="note">c₀ = 4.76</text><rect class="bx" x="360" y="12" width="170" height="60" rx="8"/><text x="445.0" y="37.0" text-anchor="middle" class="bt">Sᵘ = 60 (u = 1.2)</text><text x="445.0" y="55.0" text-anchor="middle" class="note">cᵘ = max(0, 60 − 50) = 10</text><rect class="bx" x="360" y="158" width="170" height="60" rx="8"/><text x="445.0" y="183.0" text-anchor="middle" class="bt">Sᵈ = 45 (d = 0.9)</text><text x="445.0" y="201.0" text-anchor="middle" class="note">cᵈ = 0</text><line class="arw" x1="180" y1="105" x2="358" y2="45" marker-end="url(#ah)"/><text x="269.0" y="67.0" text-anchor="middle" class="note">πᵤ = 0.5</text><line class="arw" x1="180" y1="125" x2="358" y2="188" marker-end="url(#ah)"/><text x="269.0" y="174.5" text-anchor="middle" class="note">1 − πᵤ = 0.5</text><text x="270" y="122" text-anchor="middle" class="note">r = 5%, X = 50</text></svg></div><figcaption>One-period binomial model from the worked example.</figcaption></figure>
+  <div class="box example"><b>Worked example: one-period binomial call</b>
+    <p>S = 50, up to 60 or down to 45, X = 50, r = 5%.</p>
+    <p class="ans">\(c^u = 10\), \(c^d = 0\), \(h = 10/15 = 0.667\). \(\pi_u = (1.05 - 0.9)/(1.2 - 0.9) = 0.5\); \(c_0 = 0.5 \times 10/1.05 = 4.76\).</p>
   </div>
-  <div class="box trap">
-    <b>Lỗi hay gặp</b>
-    <ul>
-      <li>Đề cho sẵn "xác suất giá tăng" thực tế thường là bẫy; phải tính \(\pi_u\) theo công thức.</li>
-      <li>Chiết khấu bằng lãi suất phi rủi ro, không dùng lãi suất có rủi ro.</li>
-    </ul>
-  </div>
+  <div class="box trap"><b>Exam point</b><p>A "probability of an up move" given in the question is usually a distractor; compute \(\pi_u\) from the formula and discount at the risk-free rate.</p></div>
+  <p class="vn">VN: Dùng xác suất trung hòa rủi ro và chiết khấu bằng lãi suất phi rủi ro; xác suất thực tế không ảnh hưởng tới giá.</p>
 </section>
 
       <p class="foot">Tổng hợp từ bộ tài liệu ôn CFA Level I chương trình 2027. Số liệu trong các ví dụ là tự đặt.</p>

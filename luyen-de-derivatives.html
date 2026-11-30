@@ -122,19 +122,27 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 .tn a { text-decoration: none; }
 .tn a:focus-visible { outline: 2px solid #9fdcb8; outline-offset: 2px; }
 .tn-home { color: #fff; font-weight: 800; font-size: 16px; padding: 6px 2px; }
-.tn-subj { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; min-width: 0; flex: 1 1 auto; }
-.tn-subj::-webkit-scrollbar { display: none; }
-.tn-s { color: #cfe9da; padding: 7px 12px; border-radius: 999px; white-space: nowrap; }
-.tn-s:hover { color: #fff; background: rgba(255, 255, 255, .08); }
-.tn-s[aria-current] { background: #fff; color: #0f3b29; }
+.tn-pick { position: relative; }
+.tn-pick summary { list-style: none; cursor: pointer; color: #fff; background: rgba(255, 255, 255, .1); padding: 7px 14px; border-radius: 999px; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; }
+.tn-pick summary::-webkit-details-marker { display: none; }
+.tn-pick summary::after { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); }
+.tn-pick[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+.tn-pick summary:hover { background: rgba(255, 255, 255, .16); }
+.tn-pick summary:focus-visible { outline: 2px solid #9fdcb8; outline-offset: 2px; }
+.tn-k { color: #9fdcb8; font-weight: 600; }
+.tn-menu { position: absolute; top: calc(100% + 8px); left: 0; z-index: 40; width: min(320px, calc(100vw - 32px)); max-height: min(70vh, 480px); overflow-y: auto; background: #fff; color: #13201a; border-radius: 12px; box-shadow: 0 12px 32px rgba(0, 0, 0, .22); padding: 10px; display: grid; gap: 6px; }
+.tn-menu input { font: 400 15px "Noto Sans", system-ui, sans-serif; padding: 8px 10px; border: 1px solid #d5e4db; border-radius: 8px; width: 100%; color: #13201a; background: #f6faf7; }
+.tn-g p { margin: 6px 8px 2px; font-size: 12px; font-weight: 700; color: #5a6a61; text-transform: uppercase; letter-spacing: .05em; }
+.tn-g a { display: block; padding: 8px 10px; border-radius: 8px; color: #13201a; font-weight: 600; }
+.tn-g a:hover { background: #eef5f1; }
+.tn-g a[aria-current] { background: #d4f0df; color: #0f3b29; }
+.tn-g a:focus-visible { outline-color: #1e7b4c; }
 .tn-func { display: flex; gap: 2px; background: rgba(255, 255, 255, .08); border-radius: 999px; padding: 3px; }
 .tn-f { color: #cfe9da; padding: 6px 13px; border-radius: 999px; white-space: nowrap; }
 .tn-f:hover { color: #fff; }
 .tn-f[aria-current] { background: #9fdcb8; color: #0f3b29; }
-@media (max-width: 859px) {
-  .tn-subj { order: 3; flex-basis: 100%; }
-  .tn-func { margin-left: auto; }
-}
+.tn-func { margin-left: auto; }
+@media (max-width: 520px) { .tn-func { margin-left: 0; } }
 @media (min-width: 860px) {
   .tn { position: sticky; top: env(safe-area-inset-top, 0px); }
   .rail { top: calc(env(safe-area-inset-top, 0px) + 72px); }
@@ -143,7 +151,12 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 }
 @media print { .tn { display: none; } }
 </style>
-<nav class="tn" aria-label="Chuyển môn và chức năng"><div class="tn-in"><a class="tn-home" href="index.html">Ôn thi</a><div class="tn-subj"><a class="tn-s" href="luyen-de.html">Kinh tế lượng</a><a class="tn-s" href="luyen-de-equity.html">Equity</a><a class="tn-s" href="luyen-de-fixed-income.html">Fixed Income</a><a class="tn-s" href="luyen-de-derivatives.html" aria-current="page">Derivatives</a><a class="tn-s" href="luyen-de-alternatives.html">Alternatives</a></div><div class="tn-func"><a class="tn-f" href="so-tay-derivatives.html">Sổ tay</a><a class="tn-f" href="luyen-de-derivatives.html" aria-current="page">Luyện đề</a><a class="tn-f" href="so-tay-derivatives.pdf" download>PDF</a></div></div></nav>
+<nav class="tn" aria-label="Chuyển môn và chức năng"><div class="tn-in"><a class="tn-home" href="index.html">Góc ôn thi</a><details class="tn-pick"><summary><span class="tn-k">CFA Level I</span>Derivatives</summary><div class="tn-menu"><input type="search" placeholder="Tìm môn…" aria-label="Tìm môn"><div class="tn-g"><p>Kinh tế lượng</p><a href="luyen-de.html" data-ten="kinh tế lượng kinh tế lượng kinh tế lượng">Kinh tế lượng</a></div><div class="tn-g"><p>CFA Level I</p><a href="luyen-de-equity.html" data-ten="equity equity cfa level i">Equity</a><a href="luyen-de-fixed-income.html" data-ten="fixed income fixed income cfa level i">Fixed Income</a><a href="luyen-de-derivatives.html" aria-current="page" data-ten="derivatives derivatives cfa level i">Derivatives</a><a href="luyen-de-alternatives.html" data-ten="alternative investments alternatives cfa level i">Alternatives</a></div></div></details><div class="tn-func"><a class="tn-f" href="so-tay-derivatives.html">Sổ tay</a><a class="tn-f" href="luyen-de-derivatives.html" aria-current="page">Luyện đề</a><a class="tn-f" href="so-tay-derivatives.pdf" download>PDF</a></div></div></nav>
+<script>(()=>{const d=document.querySelector(".tn-pick");if(!d)return;const f=d.querySelector("input");
+f.addEventListener("input",()=>{const q=f.value.trim().toLowerCase();d.querySelectorAll(".tn-g").forEach(g=>{let any=false;g.querySelectorAll("a").forEach(a=>{const ok=!q||a.dataset.ten.includes(q);a.hidden=!ok;any=any||ok;});g.hidden=!any;});});
+d.addEventListener("toggle",()=>{if(d.open&&matchMedia("(hover: hover)").matches)setTimeout(()=>f.focus(),0);});
+document.addEventListener("click",e=>{if(d.open&&!d.contains(e.target))d.open=false;});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&d.open){d.open=false;d.querySelector("summary").focus();}});})();</script>
 <script>try{localStorage.setItem("on-thi-gan-day",JSON.stringify({href:location.pathname.split("/").pop()||"index.html",title:document.title}))}catch(_){}</script>
 <header class="band">
   <div class="in">
@@ -448,7 +461,11 @@ fetch("ngan-hang-derivatives.json")
 .t-row legend { font-weight: 600; margin-bottom: 6px; padding: 0; }
 .t-row label { border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
 .t-row input, .t-check input, .fc-bar input { accent-color: var(--green); }
-.t-check { display: inline-flex; gap: 8px; align-items: center; cursor: pointer; }
+.t-min { display: grid; gap: 6px; justify-items: start; }
+.t-min label { font-weight: 600; }
+.t-min input { font: inherit; width: 160px; max-width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--green-pale); color: var(--ink); }
+.t-min input:focus-visible { outline: 2px solid var(--green-dark); outline-offset: 2px; }
+.t-min small { color: var(--muted); font-size: 13px; }
 .t-hist ul { margin: 6px 0 0; padding-left: 20px; color: var(--muted); font-size: 14px; display: grid; gap: 2px; }
 .t-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .t-count { font-weight: 700; }
@@ -499,7 +516,8 @@ fetch("ngan-hang-derivatives.json")
   const setName = () => filter === "all" ? "Tất cả" : filter === "wrong" ? "Câu làm sai" : ((typeof NAMES !== "undefined" && NAMES[filter]) || TOPICS[filter]);
   const mix = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const clock = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
-  const SEC = 90; // 1.5 phút một câu như đề CFA
+  const PER_Q = /^cfa-/.test(KEY) ? 1.5 : 0; // đề CFA: gợi ý 1.5 phút một câu; môn khác để người làm tự đặt
+  const suggest = n => PER_Q ? String(Math.round(n * PER_Q)) : String(store.get("phut", ""));
 
   const tabs = document.createElement("div");
   tabs.className = "modes"; tabs.setAttribute("role", "tablist"); tabs.setAttribute("aria-label", "Chế độ học");
@@ -572,15 +590,18 @@ fetch("ngan-hang-derivatives.json")
           ${sizes.map((s, k) => `<label><input type="radio" name="tCount" id="tc${s}" value="${s}" ${k === 0 ? "checked" : ""}> ${s} câu</label>`).join("")}
           <label><input type="radio" name="tCount" id="tcAll" value="${pool}" ${sizes.length ? "" : "checked"}> Tất cả (${pool})</label>
         </fieldset>
-        <label class="t-check"><input type="checkbox" id="tTimer" checked> Tính giờ 1.5 phút một câu, như đề thi CFA</label>
+        <div class="t-min"><label for="tMin">Thời gian làm bài (phút)</label>
+          <input type="number" id="tMin" min="1" max="600" step="1" inputmode="numeric" placeholder="Không tính giờ" value="${suggest(sizes.length ? sizes[0] : pool)}">
+          <small>${PER_Q ? "Gợi ý theo đề CFA: 1.5 phút một câu, sửa được. Bỏ trống nếu không cần tính giờ." : "Tự đặt số phút cho cả bài. Bỏ trống nếu không cần tính giờ."}</small></div>
         <div><button type="button" class="btn primary" id="tStart" ${pool ? "" : "disabled"}>Bắt đầu thi</button></div>
         ${hist.length ? `<div class="t-hist"><h3>Các lần thi gần đây</h3><ul>${hist.slice(0, 5).map(h => `<li><b>${h.right}/${h.n}</b> câu đúng (${h.pct}%), bộ ${h.set}, ${h.date}</li>`).join("")}</ul></div>` : ""}
       </div>`;
     },
     begin() {
       const n = Number((panel.querySelector('input[name="tCount"]:checked') || {}).value) || list.length;
-      const timed = panel.querySelector("#tTimer").checked;
-      this.ex = { qs: mix(list).slice(0, n), pick: {}, flag: {}, i: 0, t0: Date.now(), limit: timed ? n * SEC : 0, set: setName(), done: false, ask: false };
+      const raw = panel.querySelector("#tMin").value.trim(), mins = Math.min(600, Number(raw));
+      if (!PER_Q) store.set("phut", raw && mins > 0 ? String(mins) : "");
+      this.ex = { qs: mix(list).slice(0, n), pick: {}, flag: {}, i: 0, t0: Date.now(), limit: mins > 0 ? Math.round(mins * 60) : 0, set: setName(), done: false, ask: false };
       clearInterval(this.timer); this.timer = setInterval(() => this.tick(), 1000); this.exam();
     },
     left() { return Math.max(0, this.ex.limit - Math.floor((Date.now() - this.ex.t0) / 1000)); },
@@ -660,7 +681,12 @@ fetch("ngan-hang-derivatives.json")
     else if (a === "again") { test.ex = null; test.setup(); }
     else if (a === "wrong") { test.ex = null; filter = "wrong"; buildList(); pos = firstOpen(); setMode("luyen"); renderAll(); setHash(); }
   });
-  panel.addEventListener("change", e => { if (e.target.id === "fcOnly") { cards.onlyNew = e.target.checked; cards.i = 0; cards.start(); } });
+  panel.addEventListener("change", e => {
+    if (e.target.id === "fcOnly") { cards.onlyNew = e.target.checked; cards.i = 0; cards.start(); }
+    // đề CFA: đổi số câu thì cập nhật gợi ý số phút, trừ khi người làm đã tự sửa
+    if (e.target.name === "tCount" && PER_Q) { const m = panel.querySelector("#tMin"); if (m && !m.dataset.edited) m.value = suggest(Number(e.target.value)); }
+  });
+  panel.addEventListener("input", e => { if (e.target.id === "tMin") e.target.dataset.edited = "1"; });
   panel.addEventListener("keydown", e => { if (e.target.id === "fcCard" && (e.key === "Enter")) { e.preventDefault(); cards.flipped = !cards.flipped; cards.render(); document.getElementById("fcCard").focus(); } });
   // Phím tắt riêng cho từng chế độ; chặn phím tắt của chế độ luyện từng câu khi đang ở chế độ khác
   window.addEventListener("keydown", e => {
