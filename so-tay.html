@@ -3,140 +3,105 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<style>html{-webkit-text-size-adjust:100%}body{margin:0}[hidden]{display:none!important}img{max-width:100%}
-.cta.alt{background:transparent;color:var(--accent);border:1px solid var(--accent)}</style>
+<style>html{-webkit-text-size-adjust:100%}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
 <title>Sổ tay Kinh tế lượng</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;1,400&family=Lexend:wght@500;600;700&family=Roboto+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
 <style>
-/* Layout: study handbook — sticky chapter index on the left, long-form chapters on the right; index becomes a scrolling strip on phones */
+/* Bố cục: dải tiêu đề xanh lá, mục lục bên trái, nội dung dạng tài liệu trên nền trắng. Một giao diện sáng cố định (xanh lá – trắng). */
 :root {
-  --bg: #eef2f6;
-  --paper: #ffffff;
-  --ink: #142030;
-  --muted: #5a6779;
-  --line: #d7dee8;
-  --accent: #0e5e6f;
-  --accent-soft: #e2f0f2;
-  --mark: #b9700f;
-  --mark-soft: #fbf0df;
-  --good: #1b8752;
-  --bad: #c2412f;
-  --font-display: "Lexend", "Be Vietnam Pro", system-ui, sans-serif;
-  --font-body: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "Roboto Mono", ui-monospace, "SF Mono", Menlo, monospace;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0d141b; --paper: #151e28; --ink: #e5eaf0; --muted: #98a4b3; --line: #2a3644;
-    --accent: #5cc0cf; --accent-soft: #15323a; --mark: #f0b052; --mark-soft: #352a17;
-    --good: #4cc48a; --bad: #f07a69; color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0d141b; --paper: #151e28; --ink: #e5eaf0; --muted: #98a4b3; --line: #2a3644;
-  --accent: #5cc0cf; --accent-soft: #15323a; --mark: #f0b052; --mark-soft: #352a17;
-  --good: #4cc48a; --bad: #f07a69; color-scheme: dark;
+  --bg: #ffffff;
+  --ink: #1c2620;
+  --muted: #56645b;
+  --line: #d9e6de;
+  --green: #1f7a4d;
+  --green-dark: #155a38;
+  --green-soft: #ecf6f0;
+  --green-pale: #f6fbf8;
+  --font: "Noto Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color-scheme: light;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-body { background: var(--bg); color: var(--ink); font: 16px/1.7 var(--font-body); }
-a { color: var(--accent); }
-a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+body { background: var(--bg); color: var(--ink); font: 17px/1.75 var(--font); }
+a { color: var(--green); }
+a:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
 
-.wrap {
-  max-width: 1120px; margin: 0 auto;
-  padding-block: 28px 64px;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-  display: grid; gap: 24px;
+.band { background: var(--green); color: #fff; }
+.band .in, .wrap {
+  max-width: 1100px; margin: 0 auto;
+  padding-left: max(18px, env(safe-area-inset-left, 0px));
+  padding-right: max(18px, env(safe-area-inset-right, 0px));
 }
-.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 28px; }
-.eyebrow { font: 500 12px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
-h1 { font: 700 clamp(28px, 4.4vw, 38px)/1.12 var(--font-display); margin: 8px 0 8px; letter-spacing: -.01em; text-wrap: balance; }
-.sub { margin: 0; color: var(--muted); max-width: 62ch; }
-.cta {
-  display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
-  background: var(--accent); color: var(--paper); font-weight: 500;
-  padding: 10px 18px; border-radius: 10px;
-}
+.band .in { padding-block: 30px 28px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 24px; }
+h1 { font-size: clamp(28px, 4vw, 36px); line-height: 1.2; font-weight: 700; margin: 0 0 6px; }
+.band p { margin: 0; color: #dcefe4; max-width: 60ch; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { display: inline-block; text-decoration: none; font-weight: 600; font-size: 15px; padding: 9px 16px; border-radius: 6px; background: #fff; color: var(--green-dark); border: 1px solid #fff; }
+.btn.alt { background: transparent; color: #fff; }
 
-.layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 28px; align-items: start; }
-.toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 16px); display: grid; gap: 2px; }
-.toc b { font: 600 12px/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 0 10px 10px; }
-.toc a { display: grid; grid-template-columns: 30px 1fr; gap: 4px; padding: 6px 10px; border-radius: 8px; color: var(--ink); text-decoration: none; font-size: 14px; line-height: 1.4; }
-.toc a span { font: 500 12px/1.6 var(--font-mono); color: var(--muted); }
-.toc a:hover { background: var(--paper); }
+.wrap { padding-block: 32px 64px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 40px; align-items: start; }
+.toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 20px); font-size: 15px; line-height: 1.45; }
+.toc p { font-weight: 700; margin: 0 0 8px; color: var(--green-dark); }
+.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; max-width: none; }
+.toc a { display: block; padding: 5px 8px; border-radius: 4px; color: var(--ink); text-decoration: none; }
+.toc a:hover { background: var(--green-soft); color: var(--green-dark); }
 @media (max-width: 860px) {
-  .layout { grid-template-columns: minmax(0, 1fr); }
-  .toc { position: static; display: flex; overflow-x: auto; gap: 6px; padding-bottom: 6px; }
-  .toc b { display: none; }
-  .toc a { display: inline-flex; white-space: nowrap; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; }
-  .toc a span { margin-right: 6px; }
+  .wrap { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .toc { position: static; border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; }
+  .toc ol { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
 }
 
-article { display: grid; gap: 22px; min-width: 0; }
-section {
-  background: var(--paper); border: 1px solid var(--line); border-radius: 16px;
-  padding: clamp(18px, 3.5vw, 34px); min-width: 0; scroll-margin-top: 16px;
-  display: grid; gap: 14px;
-}
-.sec-no { font: 500 12px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
-h2 { font: 600 clamp(21px, 2.6vw, 26px)/1.25 var(--font-display); margin: 0; text-wrap: balance; }
-h3 { font: 600 17px/1.35 var(--font-display); margin: 10px 0 0; }
-p { margin: 0; max-width: 72ch; }
-ul, ol { margin: 0; padding-left: 22px; display: grid; gap: 4px; max-width: 72ch; }
-.lead { color: var(--muted); }
+article { min-width: 0; }
+section { padding: 30px 0 34px; border-top: 1px solid var(--line); scroll-margin-top: 12px; display: grid; gap: 14px; min-width: 0; }
+section:first-child { border-top: none; padding-top: 0; }
+h2 { font-size: clamp(22px, 2.6vw, 27px); line-height: 1.3; font-weight: 700; color: var(--green-dark); margin: 0 0 2px; text-wrap: balance; }
+h3 { font-size: 19px; line-height: 1.4; font-weight: 700; color: var(--green-dark); margin: 12px 0 0; }
+p { margin: 0; max-width: 74ch; }
+ul, ol { margin: 0; padding-left: 24px; display: grid; gap: 5px; max-width: 74ch; }
 
 .math { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
 .flabel { font-weight: 600; margin-bottom: -10px; }
-.box { border-radius: 12px; padding: 14px 18px; display: grid; gap: 8px; min-width: 0; }
-.box > b:first-child { font: 600 13px/1 var(--font-mono); letter-spacing: .05em; text-transform: uppercase; }
-.recog { background: var(--accent-soft); }
-.recog > b:first-child { color: var(--accent); }
-.trap { background: var(--mark-soft); }
-.trap > b:first-child { color: var(--mark); }
-.example { border: 1px dashed var(--line); }
-.example > b:first-child { color: var(--muted); }
+.box { border-radius: 6px; padding: 14px 18px; display: grid; gap: 8px; min-width: 0; background: var(--green-soft); }
+.box > b:first-child { color: var(--green-dark); }
+.example { background: var(--bg); border: 1px solid var(--line); }
 .example .ans { border-top: 1px solid var(--line); padding-top: 8px; }
+.trap { background: var(--green-pale); border: 1px solid #c3e0cd; }
 
-.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
-table { border-collapse: collapse; width: 100%; font-size: 14.5px; line-height: 1.5; }
-th, td { text-align: left; padding: 9px 12px; border-top: 1px solid var(--line); vertical-align: top; }
-thead th { border-top: none; background: var(--bg); font-weight: 600; font-size: 13px; color: var(--muted); }
-td code, .mono { font: 13px var(--font-mono); }
-.zone { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-radius: 10px; overflow: hidden; border: 1px solid var(--line); font-size: 13px; text-align: center; }
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; }
+table { border-collapse: collapse; width: 100%; font-size: 15.5px; line-height: 1.55; }
+th, td { text-align: left; padding: 10px 13px; border-top: 1px solid var(--line); vertical-align: top; }
+thead th { border-top: none; background: var(--green-soft); color: var(--green-dark); font-weight: 700; }
+tbody th { font-weight: 600; }
+.zone { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; font-size: 14.5px; text-align: center; }
 .zone div { padding: 10px 6px; display: grid; gap: 2px; }
 .zone div + div { border-left: 1px solid var(--line); }
-.zone small { font: 12px var(--font-mono); color: var(--muted); }
-.zone .z-yes { background: var(--accent-soft); }
-.zone .z-no { background: var(--mark-soft); }
+.zone small { color: var(--muted); font-size: 13px; }
+.zone .z-yes { background: #d5ecdd; }
+.zone .z-no { background: var(--green-pale); }
 @media (max-width: 560px) { .zone { grid-template-columns: minmax(0, 1fr); } .zone div + div { border-left: none; border-top: 1px solid var(--line); } }
-.foot { font-size: 13px; color: var(--muted); }
+.foot { font-size: 14px; color: var(--muted); padding-top: 18px; border-top: 1px solid var(--line); }
 mjx-container { max-width: 100%; }
 mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 
-/* Bản in: nền trắng, bỏ mục lục và nút, mỗi chuyên đề sang trang mới */
-@page { size: A4; margin: 15mm 14mm 16mm; }
+/* Bản in: bỏ mục lục và nút, mỗi chuyên đề sang trang mới */
+@page { size: A4; margin: 15mm 15mm 16mm; }
 @media print {
-  :root:root:root {
-    --bg: #fff; --paper: #fff; --ink: #111; --muted: #444; --line: #c9ced6;
-    --accent: #0e5e6f; --accent-soft: #eaf3f4; --mark: #8a520a; --mark-soft: #fbf3e6;
-    color-scheme: light;
-  }
-  body { font-size: 10.5pt; line-height: 1.55; background: #fff; }
-  .wrap { padding: 0; max-width: none; gap: 10px; }
-  .toc, .cta { display: none !important; }
-  .layout { display: block; }
-  article { display: block; }
-  section { border: none; border-radius: 0; padding: 0; margin: 0 0 6mm; }
+  body { font-size: 11pt; line-height: 1.6; }
+  .band { background: none; color: var(--ink); }
+  .band .in { padding: 0 0 4mm; display: block; border-bottom: 2px solid var(--green); }
+  .band h1 { color: var(--green-dark); }
+  .band p { color: var(--muted); }
+  .links, .toc { display: none !important; }
+  .wrap { display: block; padding: 6mm 0 0; max-width: none; }
+  section { border: none; padding: 0; margin: 0 0 6mm; }
   section + section { break-before: page; }
   h1 { font-size: 22pt; }
-  h2 { font-size: 15pt; break-after: avoid; }
-  h3 { font-size: 12pt; break-after: avoid; }
+  h2 { font-size: 16pt; break-after: avoid; }
+  h3 { font-size: 12.5pt; break-after: avoid; }
   .box, .tbl, .math, .zone, tr, li { break-inside: avoid; }
   .tbl, .math { overflow: visible; }
   a { color: inherit; text-decoration: none; }
@@ -144,40 +109,40 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 }
 </style>
 
-<div class="wrap">
-  <header class="top">
+<header class="band">
+  <div class="in">
     <div>
-      <div class="eyebrow">Tóm tắt lý thuyết · nhận dạng đề · ví dụ có lời giải</div>
       <h1>Sổ tay Kinh tế lượng</h1>
-      <p class="sub">Toàn bộ mô hình hồi quy gói trong 9 chuyên đề: mỗi phần có công thức cần nhớ, dấu hiệu nhận ra dạng bài, các bước trình bày và một ví dụ giải sẵn.</p>
+      <p>Tóm tắt 9 chuyên đề phần mô hình hồi quy, kèm công thức, cách làm và ví dụ.</p>
     </div>
-    <a class="cta" href="luyen-de.html">Luyện 430 câu trắc nghiệm →</a>
-    <a class="cta alt" href="so-tay-kinh-te-luong.pdf" download>Tải bản PDF để in</a>
-  </header>
+    <div class="links"><a class="btn" href="luyen-de.html">Luyện trắc nghiệm (430 câu)</a><a class="btn alt" href="so-tay-kinh-te-luong.pdf" download>Tải bản PDF</a></div>
+  </div>
+</header>
 
-  <div class="layout">
-    <nav class="toc" aria-label="Mục lục">
-      <b>Mục lục</b>
-      <a href="#quy-trinh"><span>00</span>Khung 5 bước kiểm định</a>
-      <a href="#cd1"><span>01</span>Tổng thể và mẫu</a>
-      <a href="#cd2"><span>02</span>Đọc bảng Eviews</a>
-      <a href="#cd3"><span>03</span>Ý nghĩa hệ số</a>
-      <a href="#cd4"><span>04</span>Ước lượng, kiểm định β</a>
-      <a href="#cd5"><span>05</span>Kiểm định mô hình</a>
-      <a href="#cd6"><span>06</span>Phương sai sai số</a>
-      <a href="#cd7"><span>07</span>Khuyết tật mô hình</a>
-      <a href="#cd8"><span>08</span>Phân phối chuẩn</a>
-      <a href="#cd9"><span>09</span>Đề xuất mô hình</a>
-      <a href="#sbt"><span>✎</span>Bài tập SBT theo dạng</a>
-      <a href="#tra-nhanh"><span>★</span>Bảng tra nhanh</a>
-    </nav>
+<div class="wrap">
+  <nav class="toc" aria-label="Mục lục">
+    <p>Mục lục</p>
+    <ol>
+      <li><a href="#quy-trinh">Các bước kiểm định</a></li>
+      <li><a href="#cd1">1. Tổng thể và mẫu</a></li>
+      <li><a href="#cd2">2. Đọc bảng Eviews</a></li>
+      <li><a href="#cd3">3. Ý nghĩa hệ số</a></li>
+      <li><a href="#cd4">4. Ước lượng, kiểm định β</a></li>
+      <li><a href="#cd5">5. Kiểm định mô hình</a></li>
+      <li><a href="#cd6">6. Phương sai sai số</a></li>
+      <li><a href="#cd7">7. Khuyết tật mô hình</a></li>
+      <li><a href="#cd8">8. Phân phối chuẩn</a></li>
+      <li><a href="#cd9">9. Đề xuất mô hình</a></li>
+      <li><a href="#sbt">Bài tập trong SBT</a></li>
+      <li><a href="#tra-nhanh">Bảng tra nhanh</a></li>
+    </ol>
+  </nav>
 
-    <article>
+  <article>
 <!-- ========== 00 ========== -->
 <section id="quy-trinh">
-  <div class="sec-no">Dùng cho mọi bài kiểm định</div>
-  <h2>Khung 5 bước kiểm định</h2>
-  <p>Gần như mọi câu "có ý kiến cho rằng…", "kết quả này cho kết luận gì…" đều trình bày theo cùng một khung. Thuộc khung này là đã có nửa số điểm.</p>
+  <h2>Các bước làm một bài kiểm định</h2>
+  <p>Mọi câu hỏi kiểm định ("có ý kiến cho rằng…", "kết quả này cho kết luận gì…") đều trình bày theo năm bước:</p>
   <ol>
     <li><b>Cặp giả thuyết.</b> \(H_0\) luôn chứa dấu bằng (\(=, \le, \ge\)); điều cần chứng minh đặt ở \(H_1\) (\(\ne, \gt, \lt\)).</li>
     <li><b>Tiêu chuẩn kiểm định</b> và phân phối của nó: T, F hoặc \(\chi^2\), kèm bậc tự do.</li>
@@ -185,7 +150,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
     <li><b>Tính giá trị quan sát và tra bảng</b>, ghi rõ \(n, k, \alpha\).</li>
     <li><b>Kết luận</b>: thuộc \(W_\alpha\) thì bác bỏ \(H_0\); không thuộc thì "chưa đủ cơ sở bác bỏ \(H_0\)". Kết luận bằng lời của bài toán, có đơn vị.</li>
   </ol>
-  <div class="box trap"><b>Hay sai</b>
+  <div class="box trap"><b>Lỗi hay gặp</b>
     <ul>
       <li>k là số hệ số <i>kể cả hệ số chặn</i>, không phải số biến độc lập.</li>
       <li>Dùng p-value thì so sánh trực tiếp: Prob \(\lt \alpha\) ⇒ bác bỏ \(H_0\). Prob trong bảng Eviews là của kiểm định hai phía.</li>
@@ -196,8 +161,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 
 <!-- ========== 01 ========== -->
 <section id="cd1">
-  <div class="sec-no">Chuyên đề 01</div>
-  <h2>Tổng thể và mẫu</h2>
+  <h2>1. Tổng thể và mẫu</h2>
   <p><b>Tổng thể</b> là toàn bộ đối tượng cần nghiên cứu, tham số \(\beta_j\) chưa biết. <b>Mẫu</b> là phần quan sát được, dùng để ước lượng: \(\hat\beta_j\) là ước lượng của \(\beta_j\). Hồi quy đo xem giá trị <i>trung bình</i> của Y thay đổi thế nào khi X thay đổi.</p>
   <div class="tbl"><table>
     <thead><tr><th></th><th>Tổng thể</th><th>Mẫu</th></tr></thead>
@@ -214,18 +178,17 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 
 <!-- ========== 02 ========== -->
 <section id="cd2">
-  <div class="sec-no">Chuyên đề 02</div>
-  <h2>Đọc bảng Eviews và các công thức cơ bản</h2>
+  <h2>2. Đọc bảng Eviews và các công thức cơ bản</h2>
   <div class="tbl"><table>
     <thead><tr><th>Ô trong Eviews</th><th>Ký hiệu</th><th>Ý nghĩa</th></tr></thead>
     <tbody>
       <tr><td>Included observations</td><td>\(n\)</td><td>Số quan sát</td></tr>
-      <tr><td>Coefficient · Std. Error · t-Statistic · Prob.</td><td>\(\hat\beta_j,\ se(\hat\beta_j),\ t_{qs},\ p\)</td><td>Hệ số, sai số chuẩn, t quan sát của \(H_0: \beta_j = 0\), p-value</td></tr>
-      <tr><td>R-squared · Adjusted R-squared</td><td>\(R^2,\ \bar R^2\)</td><td>Tỷ lệ biến động của Y được các biến độc lập giải thích</td></tr>
+      <tr><td>Coefficient, Std. Error, t-Statistic, Prob.</td><td>\(\hat\beta_j,\ se(\hat\beta_j),\ t_{qs},\ p\)</td><td>Hệ số, sai số chuẩn, t quan sát của \(H_0: \beta_j = 0\), p-value</td></tr>
+      <tr><td>R-squared, Adjusted R-squared</td><td>\(R^2,\ \bar R^2\)</td><td>Tỷ lệ biến động của Y được các biến độc lập giải thích</td></tr>
       <tr><td>S.E. of regression</td><td>\(\hat\sigma\)</td><td>Độ lệch chuẩn của sai số (bình phương lên mới là phương sai \(\hat\sigma^2\))</td></tr>
       <tr><td>Sum squared resid</td><td>RSS</td><td>Tổng bình phương phần dư</td></tr>
-      <tr><td>Mean · S.D. dependent var</td><td>\(\bar Y,\ SD(Y)\)</td><td>Trung bình và độ lệch chuẩn của Y</td></tr>
-      <tr><td>F-statistic · Prob(F-statistic)</td><td>\(F_{qs}\)</td><td>Kiểm định sự phù hợp của mô hình</td></tr>
+      <tr><td>Mean dependent var, S.D. dependent var</td><td>\(\bar Y,\ SD(Y)\)</td><td>Trung bình và độ lệch chuẩn của Y</td></tr>
+      <tr><td>F-statistic, Prob(F-statistic)</td><td>\(F_{qs}\)</td><td>Kiểm định sự phù hợp của mô hình</td></tr>
       <tr><td>Durbin-Watson stat</td><td>\(d\)</td><td>Kiểm định tự tương quan bậc 1</td></tr>
     </tbody>
   </table></div>
@@ -245,8 +208,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 
 <!-- ========== 03 ========== -->
 <section id="cd3">
-  <div class="sec-no">Chuyên đề 03</div>
-  <h2>Ý nghĩa kinh tế của hệ số hồi quy</h2>
+  <h2>3. Ý nghĩa kinh tế của hệ số hồi quy</h2>
   <p>Luôn nói theo khuôn: "Khi <i>biến độc lập</i> tăng 1 …, các yếu tố khác không đổi, thì <i>biến phụ thuộc</i> trung bình tăng/giảm …". Đơn vị phụ thuộc vào dạng hàm: chỗ nào là "tuyến tính" thì nói đơn vị, chỗ nào có "log" thì nói %.</p>
   <div class="tbl"><table>
     <thead><tr><th>Dạng mô hình</th><th>X tăng</th><th>Y thay đổi trung bình</th></tr></thead>
@@ -262,7 +224,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
   <h3>Biến giả D (0/1)</h3>
   <p>Hệ số của D là <b>chênh lệch trung bình</b> giữa nhóm D = 1 và nhóm cơ sở D = 0, khi các biến khác như nhau. Nếu Y ở dạng log thì chênh lệch là \(100\beta_j\)%. Biến giả không bao giờ nằm trong log hay bình phương. Biến định tính có m nhóm dùng \(m - 1\) biến giả.</p>
 
-  <h3>Biến tương tác X·D</h3>
+  <h3>Biến tương tác \(X \cdot D\)</h3>
   <div class="math">\[Y = \beta_1 + \beta_2 X + \beta_3 D + \beta_4 X D + u \;\Rightarrow\; \begin{cases} D = 0:\ Y = \beta_1 + \beta_2 X \\ D = 1:\ Y = (\beta_1 + \beta_3) + (\beta_2 + \beta_4) X \end{cases}\]</div>
   <p>\(\beta_4\) là chênh lệch <i>tác động của X</i> giữa hai nhóm. Ví dụ \(\beta_2 = 5\), \(\beta_4 = -1\): X tăng 1 thì nhóm D = 1 tăng 4, nhóm D = 0 tăng 5, nên nhóm D = 1 "tăng ít hơn 1 đơn vị". Đổi dấu \(\beta_2, \beta_4\) sẽ ra các trường hợp tăng nhiều hơn, giảm nhiều hơn, giảm ít hơn.</p>
   <div class="box recog"><b>Câu hỏi "có phù hợp lý thuyết kinh tế không?"</b>
@@ -272,9 +234,8 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 
 <!-- ========== 04 ========== -->
 <section id="cd4">
-  <div class="sec-no">Chuyên đề 04</div>
-  <h2>Ước lượng và kiểm định hệ số hồi quy</h2>
-  <p>Đây là chuyên đề dài nhất và ra thi nhiều nhất. Bước đầu tiên luôn là xác định dạng hàm để quy đổi: tuyến tính và log–log dùng \(\beta_j\); log–lin dùng \(100\beta_j\); lin–log dùng \(\beta_j/100\). X thay đổi a đơn vị (hoặc a%) thì nhân thêm a.</p>
+  <h2>4. Ước lượng và kiểm định hệ số hồi quy</h2>
+  <p>Bước đầu tiên luôn là xác định dạng hàm để quy đổi: tuyến tính và log–log dùng \(\beta_j\); log–lin dùng \(100\beta_j\); lin–log dùng \(\beta_j/100\). X thay đổi a đơn vị (hoặc a%) thì nhân thêm a.</p>
 
   <h3>Ước lượng khoảng cho một hệ số</h3>
   <p class="flabel">Hai phía</p>
@@ -292,7 +253,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
     </tbody>
   </table></div>
   <p>Với biến giả, câu hỏi "Y của nhóm D = 1 cao hơn (thấp hơn) nhóm D = 0 tối đa, tối thiểu hay trong khoảng nào" dùng đúng các công thức trên cho hệ số của D. Nếu Y ở dạng log thì nhân kết quả với 100 để ra %.</p>
-  <div class="box example"><b>Ví dụ · một hệ số</b>
+  <div class="box example"><b>Ví dụ (một hệ số)</b>
     <p>\(\widehat{\ln Y} = 1.3 + 0.045X\), \(se = 0.012\), \(n = 28\), \(k = 3\), \(\alpha = 5\%\). Khi X tăng 2 đơn vị thì Y tăng <b>tối đa</b> bao nhiêu %?</p>
     <div class="ans"><p>Dạng log–lin, \(\hat\beta \gt 0\), hỏi tối đa nên dùng chặn trên: \(\beta \le 0.045 + 0.012 \times t_{0.05}^{(25)} = 0.045 + 0.012 \times 1.708 = 0.0655\). Đổi sang %: X tăng 2 thì Y tăng tối đa \(2 \times 100 \times 0.0655 \approx 13.1\%\).</p></div>
   </div>
@@ -300,7 +261,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
   <h3>Ước lượng tổ hợp hai hệ số</h3>
   <p>Khi \(X_j\) thay đổi a và \(X_k\) thay đổi b cùng lúc: cùng chiều thì đặt dấu +, ngược chiều thì đặt dấu −. Hiệp phương sai lấy từ ma trận hiệp phương sai đề cho.</p>
   <div class="math">\[se(a\hat\beta_j + b\hat\beta_k) = \sqrt{a^2 se^2(\hat\beta_j) + b^2 se^2(\hat\beta_k) + 2ab\,\mathrm{cov}(\hat\beta_j, \hat\beta_k)}\]</div>
-  <div class="box example"><b>Ví dụ · hai hệ số</b>
+  <div class="box example"><b>Ví dụ (hai hệ số)</b>
     <p>\(\hat\beta_2 = 2.5\), \(\hat\beta_3 = -1.2\), \(se(\hat\beta_2) = 0.4\), \(se(\hat\beta_3) = 0.3\), \(\mathrm{cov} = -0.05\), \(n = 30\), \(k = 3\). Khi \(X_2\) tăng 2 và \(X_3\) tăng 1 thì Y biến động trong khoảng nào (95%)?</p>
     <div class="ans">
       <p>Ước lượng điểm: \(2(2.5) + 1(-1.2) = 3.8\).</p>
@@ -329,8 +290,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 
 <!-- ========== 05 ========== -->
 <section id="cd5">
-  <div class="sec-no">Chuyên đề 05</div>
-  <h2>Kiểm định mô hình: phù hợp, thu hẹp, mở rộng</h2>
+  <h2>5. Kiểm định mô hình: phù hợp, thu hẹp, mở rộng</h2>
   <div class="tbl"><table>
     <thead><tr><th>Dạng</th><th>Nhận ra khi</th><th>Thống kê</th></tr></thead>
     <tbody>
@@ -339,8 +299,8 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
       <tr><td><b>Mở rộng</b> (thêm m biến)<br>\(H_0\): các hệ số thêm vào đều = 0</td><td>Đề cho thêm một mô hình <i>nhiều biến hơn</i></td><td>\(F = \dfrac{(RSS - RSS_L)/m}{RSS_L/(n-k_L)} \sim F(m,\ n-k_L)\), \(k_L\) của mô hình lớn</td></tr>
     </tbody>
   </table></div>
-  <p>Mẹo: dù thu hẹp hay mở rộng, mẫu số luôn lấy từ <b>mô hình lớn</b>. Dạng dùng \(R^2\) chỉ đúng khi hai mô hình có cùng biến phụ thuộc. Bác bỏ \(H_0\) nghĩa là các biến đang xét có ý nghĩa, nên giữ lại (thu hẹp) hoặc nên thêm vào (mở rộng).</p>
-  <div class="box example"><b>Ví dụ · thu hẹp</b>
+  <p>Dù thu hẹp hay mở rộng, mẫu số luôn lấy từ <b>mô hình lớn</b>. Dạng dùng \(R^2\) chỉ đúng khi hai mô hình có cùng biến phụ thuộc. Bác bỏ \(H_0\) nghĩa là các biến đang xét có ý nghĩa, nên giữ lại (thu hẹp) hoặc nên thêm vào (mở rộng).</p>
+  <div class="box example"><b>Ví dụ (thu hẹp mô hình)</b>
     <p>\(n = 30\). Mô hình gốc có 4 biến độc lập, \(R^2 = 0.82\). Bỏ \(X_4, X_5\) thì \(R_B^2 = 0.76\). Có nên bỏ hai biến này không (\(\alpha = 5\%\))?</p>
     <div class="ans"><p>\(F = \dfrac{(0.82 - 0.76)/2}{0.18/25} = 4.167 \gt F_{0.05}^{(2,25)} = 3.385\). Bác bỏ \(H_0: \beta_4 = \beta_5 = 0\), nên <b>không</b> bỏ \(X_4, X_5\).</p></div>
   </div>
@@ -348,8 +308,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 
 <!-- ========== 06 ========== -->
 <section id="cd6">
-  <div class="sec-no">Chuyên đề 06</div>
-  <h2>Phương sai sai số ngẫu nhiên \(\sigma^2\)</h2>
+  <h2>6. Phương sai sai số ngẫu nhiên \(\sigma^2\)</h2>
   <p>Đề hỏi giá trị hoặc khoảng ("tối đa là bao nhiêu", "biến động trong khoảng nào") thì <b>ước lượng</b>. Đề đưa ra một con số cụ thể ("có thể bằng 40 không") thì <b>kiểm định</b>. Quy ước: \(\chi^2_\alpha(n-k)\) là giá trị có diện tích bên phải bằng \(\alpha\).</p>
   <p class="flabel">Tối đa</p>
   <div class="math">\[\sigma^2 \le \frac{(n-k)\hat\sigma^2}{\chi^2_{1-\alpha}(n-k)}\]</div>
@@ -363,13 +322,12 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
     <p>\(n = 25\), \(k = 3\), \(RSS = 44\). Với \(\alpha = 5\%\), \(\sigma^2\) tối đa là bao nhiêu?</p>
     <div class="ans"><p>\(\sigma^2 \le 44 / \chi^2_{0.95}(22) = 44 / 12.338 = 3.566\). (Khoảng hai phía 95%: từ \(44/36.781 = 1.196\) đến \(44/10.982 = 4.007\).)</p></div>
   </div>
-  <div class="box trap"><b>Hay sai</b><p>Chặn <i>trên</i> dùng giá trị \(\chi^2\) <i>nhỏ</i> (\(\chi^2_{1-\alpha}\)) vì nó nằm ở mẫu số. Đảo ngược là sai cả bài.</p></div>
+  <div class="box trap"><b>Lỗi hay gặp</b><p>Chặn <i>trên</i> dùng giá trị \(\chi^2\) <i>nhỏ</i> (\(\chi^2_{1-\alpha}\)) vì nó nằm ở mẫu số. Đảo ngược hai giá trị này thì kết quả sai.</p></div>
 </section>
 
 <!-- ========== 07 ========== -->
 <section id="cd7">
-  <div class="sec-no">Chuyên đề 07</div>
-  <h2>Các khuyết tật của mô hình</h2>
+  <h2>7. Các khuyết tật của mô hình</h2>
   <p>Cả bốn khuyết tật đều được phát hiện bằng một <b>hồi quy phụ</b>. Nhìn vào dạng hồi quy phụ đề cho là biết đang kiểm định gì. Trừ khi đề cho t của một hệ số, các kiểm định ở đây đều dùng F hoặc \(\chi^2\) phía phải, với \(k_1\) là số hệ số của hồi quy phụ.</p>
   <div class="math">\[F = \frac{R_1^2/(k_1-1)}{(1-R_1^2)/(n-k_1)} \sim F(k_1-1,\ n-k_1) \qquad \chi^2 = nR_1^2 \sim \chi^2(k_1-1)\]</div>
 
@@ -380,7 +338,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
     <li><b>VIF</b> \(= 1/(1 - R_j^2)\); lớn hơn 10 là nghiêm trọng.</li>
     <li><b>Độ đo Theil:</b> hồi quy Y lần lượt bỏ từng biến \(X_j\) để được \(R_{-j}^2\). Khi đó \(m = R^2 - \sum_j (R^2 - R_{-j}^2)\). m ≈ 0 thì không có đa cộng tuyến; m ≈ \(R^2\) thì gần như hoàn hảo; ở giữa thì có.</li>
   </ul>
-  <div class="box example"><b>Ví dụ · Theil</b>
+  <div class="box example"><b>Ví dụ (độ đo Theil)</b>
     <p>\(R^2 = 0.80\) (Y theo \(X_2, X_3\)). Y chỉ theo \(X_3\): \(R^2 = 0.60\). Y chỉ theo \(X_2\): \(R^2 = 0.55\).</p>
     <div class="ans"><p>\(m = 0.80 - [(0.80 - 0.60) + (0.80 - 0.55)] = 0.35\). m khác 0 rõ rệt nên mô hình có đa cộng tuyến.</p></div>
   </div>
@@ -424,8 +382,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 
 <!-- ========== 08 ========== -->
 <section id="cd8">
-  <div class="sec-no">Chuyên đề 08</div>
-  <h2>Kiểm định phân phối chuẩn của sai số</h2>
+  <h2>8. Kiểm định phân phối chuẩn của sai số</h2>
   <p>Đề cho hệ số bất đối xứng S (skewness) và hệ số nhọn K (kurtosis) của phần dư thì dùng Jarque–Bera. \(H_0\): sai số có phân phối chuẩn.</p>
   <div class="math">\[JB = n\left[\frac{S^2}{6} + \frac{(K - 3)^2}{24}\right] \sim \chi^2(2) \qquad W_\alpha = \{JB \gt \chi^2_\alpha(2)\}\]</div>
   <div class="box example"><b>Ví dụ</b>
@@ -437,8 +394,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 
 <!-- ========== 09 ========== -->
 <section id="cd9">
-  <div class="sec-no">Chuyên đề 09</div>
-  <h2>Đề xuất mô hình</h2>
+  <h2>9. Đề xuất mô hình</h2>
   <p>Mọi câu đề xuất đều trình bày ba bước: (1) ký hiệu, tên gọi và đơn vị của từng biến; (2) viết mô hình; (3) dấu kỳ vọng của từng hệ số, kèm lý do kinh tế.</p>
   <div class="tbl"><table>
     <thead><tr><th>Yêu cầu của đề</th><th>Mô hình đề xuất</th></tr></thead>
@@ -448,7 +404,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
       <tr><td>Y cận biên theo X <b>giảm dần</b></td><td>Thêm \(X^2\): \(Y = \beta_1 + \beta_2 X + \beta_3 X^2 + u\), kỳ vọng \(\beta_2 \gt 0,\ \beta_3 \lt 0\)</td></tr>
       <tr><td>Hệ số co giãn <b>không đổi</b></td><td>Log–log: \(\ln Y = \beta_1 + \beta_2 \ln X_2 + \beta_3 \ln X_3 + u\)</td></tr>
       <tr><td>Hai nhóm/thời kỳ có Y khác nhau</td><td>Thêm biến giả D, kiểm định t cho hệ số của D</td></tr>
-      <tr><td>Thêm nhân tố mới</td><td>Mở rộng mô hình, kiểm định F mở rộng (chuyên đề 05)</td></tr>
+      <tr><td>Thêm nhân tố mới</td><td>Mở rộng mô hình, kiểm định F mở rộng (chuyên đề 5)</td></tr>
       <tr><td>Tác động của X khác nhau giữa hai nhóm</td><td>Thêm biến tương tác \(X \cdot D\) (hoặc \(\ln X \cdot D\))</td></tr>
     </tbody>
   </table></div>
@@ -460,41 +416,39 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 
 <!-- ========== Bài tập SBT ========== -->
 <section id="sbt">
-  <div class="sec-no">Luyện tự luận</div>
-  <h2>Bài tập sách bài tập theo từng dạng</h2>
-  <p>Hai tài liệu ôn tập đều giải mẫu các bài dưới đây trong sách bài tập (SBT). Học xong lý thuyết một dạng thì tự làm bài tương ứng trước, sau đó mới so với lời giải.</p>
+  <h2>Bài tập trong sách bài tập theo từng dạng</h2>
+  <p>Các bài dưới đây trong sách bài tập (SBT) đều có lời giải mẫu trong tài liệu ôn tập. Nên tự làm trước rồi mới đối chiếu lời giải.</p>
   <div class="tbl"><table>
-    <thead><tr><th>Dạng bài</th><th>Bài trong SBT (ý)</th></tr></thead>
+    <thead><tr><th>Dạng bài</th><th>Bài trong SBT (số trong ngoặc là ý)</th></tr></thead>
     <tbody>
-      <tr><td><a href="#cd2">02</a> · Tính RSS, TSS, ESS, \(R^2\)</td><td>2.1 (3) · 2.4 (2, 4) · 3.1 (7)</td></tr>
-      <tr><td><a href="#cd3">03</a> · Viết hàm hồi quy, ý nghĩa hệ số</td><td>2.1 (1) tuyến tính · 2.2 (1) log–lin · 3.6 (1) log–log · 4.1 (1) biến giả · 4.2 (1) tương tác</td></tr>
-      <tr><td><a href="#cd4">04</a> · Ước lượng một hệ số</td><td>2.1 (2, 4) · 2.3 (3)</td></tr>
-      <tr><td><a href="#cd4">04</a> · Ước lượng tổ hợp hai hệ số</td><td>3.3 (3) · 3.4 (4)</td></tr>
-      <tr><td><a href="#cd4">04</a> · Kiểm định một hệ số</td><td>2.1 (7) · 2.2 (6) · 2.3 (6, 7) · 2.4 (5) · 2.5 (5) · 3.3 (7) · 3.6 (4, 5) · 3.7 (3) · 3.8 (2)</td></tr>
-      <tr><td><a href="#cd4">04</a> · Kiểm định với biến giả, biến tương tác</td><td>4.1 (8) · 4.4 (2) · 4.6 (3, 4)</td></tr>
-      <tr><td><a href="#cd4">04</a> · Kiểm định tổ hợp hai hệ số</td><td>3.1 (3) · 3.2 (6) · 3.3 (8) · 3.5 (8) · 3.6 (6)</td></tr>
-      <tr><td><a href="#cd5">05</a> · Phù hợp / thu hẹp / mở rộng</td><td>Phù hợp: 2.3 (8), 3.3 (5) · Thu hẹp: 4.5 (4) · Mở rộng: 3.1 (11)</td></tr>
-      <tr><td><a href="#cd6">06</a> · Phương sai sai số \(\sigma^2\)</td><td>Ước lượng: 2.1 (5), 2.2 (5), 2.4 (7) · Kiểm định: 2.3 (4), 3.1 (6)</td></tr>
-      <tr><td><a href="#cd7">07</a> · Đa cộng tuyến</td><td>Hồi quy phụ: 5.1 (2), 5.2 (2) · Theil: 5.1 (1), 5.2 (3)</td></tr>
-      <tr><td><a href="#cd7">07</a> · Phương sai sai số thay đổi</td><td>White: 6.1 (1), 6.2 (1) · Biến phụ thuộc: 6.1 (2), 6.2 (2) · Park: 6.3 (1), 6.4 (2) · Glejser: 6.3 (2), 6.4 (3)</td></tr>
-      <tr><td><a href="#cd7">07</a> · Tự tương quan</td><td>Durbin–Watson: 7.1 (1), 7.3 (1) · Breusch–Godfrey: 7.1 (2), 7.2 (2)</td></tr>
-      <tr><td><a href="#cd7">07</a> · Bỏ sót biến</td><td>Ramsey: 8.1 (2), 8.3 (2) · Lagrange: 8.1 (1), 8.3 (3)</td></tr>
-      <tr><td><a href="#cd8">08</a> · Jarque–Bera</td><td>8.1 (3)</td></tr>
-      <tr><td><a href="#cd9">09</a> · Đề xuất mô hình</td><td>Các câu tự luận trong đề thi (SBT không có bài riêng)</td></tr>
+      <tr><td>Tính RSS, TSS, ESS, \(R^2\)</td><td>2.1 (3); 2.4 (2, 4); 3.1 (7)</td></tr>
+      <tr><td>Viết hàm hồi quy, ý nghĩa hệ số</td><td>2.1 (1) tuyến tính; 2.2 (1) log–lin; 3.6 (1) log–log; 4.1 (1) biến giả; 4.2 (1) tương tác</td></tr>
+      <tr><td>Ước lượng một hệ số</td><td>2.1 (2, 4); 2.3 (3)</td></tr>
+      <tr><td>Ước lượng tổ hợp hai hệ số</td><td>3.3 (3); 3.4 (4)</td></tr>
+      <tr><td>Kiểm định một hệ số</td><td>2.1 (7); 2.2 (6); 2.3 (6, 7); 2.4 (5); 2.5 (5); 3.3 (7); 3.6 (4, 5); 3.7 (3); 3.8 (2)</td></tr>
+      <tr><td>Kiểm định với biến giả, biến tương tác</td><td>4.1 (8); 4.4 (2); 4.6 (3, 4)</td></tr>
+      <tr><td>Kiểm định tổ hợp hai hệ số</td><td>3.1 (3); 3.2 (6); 3.3 (8); 3.5 (8); 3.6 (6)</td></tr>
+      <tr><td>Phù hợp / thu hẹp / mở rộng</td><td>Phù hợp: 2.3 (8), 3.3 (5); Thu hẹp: 4.5 (4); Mở rộng: 3.1 (11)</td></tr>
+      <tr><td>Phương sai sai số \(\sigma^2\)</td><td>Ước lượng: 2.1 (5), 2.2 (5), 2.4 (7); Kiểm định: 2.3 (4), 3.1 (6)</td></tr>
+      <tr><td>Đa cộng tuyến</td><td>Hồi quy phụ: 5.1 (2), 5.2 (2); Theil: 5.1 (1), 5.2 (3)</td></tr>
+      <tr><td>Phương sai sai số thay đổi</td><td>White: 6.1 (1), 6.2 (1); Biến phụ thuộc: 6.1 (2), 6.2 (2); Park: 6.3 (1), 6.4 (2); Glejser: 6.3 (2), 6.4 (3)</td></tr>
+      <tr><td>Tự tương quan</td><td>Durbin–Watson: 7.1 (1), 7.3 (1); Breusch–Godfrey: 7.1 (2), 7.2 (2)</td></tr>
+      <tr><td>Bỏ sót biến</td><td>Ramsey: 8.1 (2), 8.3 (2); Lagrange: 8.1 (1), 8.3 (3)</td></tr>
+      <tr><td>Jarque–Bera</td><td>8.1 (3)</td></tr>
+      <tr><td>Đề xuất mô hình</td><td>Các câu tự luận trong đề thi (SBT không có bài riêng)</td></tr>
     </tbody>
   </table></div>
   <div class="box recog"><b>Gợi ý lịch ôn</b>
     <ul>
-      <li>Đi theo thứ tự chuyên đề 02 → 09; chuyên đề 04 và 07 nhiều dạng nhất nên dành gấp đôi thời gian.</li>
-      <li>Mỗi dạng: đọc khung lý thuyết ở trên, làm 1–2 bài SBT, rồi làm câu trắc nghiệm cùng chủ đề trên <a href="luyen-de.html">trang luyện đề</a>.</li>
-      <li>Trước ngày thi: xem lại <a href="#tra-nhanh">Bảng tra nhanh</a> và làm lại các câu ở mục "Câu làm sai".</li>
+      <li>Học lần lượt từ chuyên đề 2 đến 9. Chuyên đề 4 và 7 có nhiều dạng nhất nên cần nhiều thời gian hơn.</li>
+      <li>Với mỗi dạng: đọc phần lý thuyết, làm 1–2 bài trong SBT, sau đó làm câu trắc nghiệm cùng chủ đề trên <a href="luyen-de.html">trang luyện đề</a>.</li>
+      <li>Trước ngày thi, xem lại <a href="#tra-nhanh">Bảng tra nhanh</a> và làm lại các câu ở mục "Câu làm sai".</li>
     </ul>
   </div>
 </section>
 
 <!-- ========== Bảng tra nhanh ========== -->
 <section id="tra-nhanh">
-  <div class="sec-no">Ôn trước giờ thi</div>
   <h2>Bảng tra nhanh</h2>
   <h3>Cụm từ trong đề → cặp giả thuyết</h3>
   <div class="tbl"><table>
@@ -529,9 +483,8 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
   <p>Nếu đề chỉ cho hệ số góc và sai số chuẩn của hồi quy phụ thì dùng \(T = \hat\alpha / se(\hat\alpha)\).</p>
 </section>
 
-      <p class="foot">Tổng hợp và viết lại từ hai tài liệu ôn tập Kinh tế lượng (bản đầy đủ và bản in, cùng 9 chuyên đề về mô hình hồi quy). Số liệu trong ví dụ là tự đặt; giá trị tới hạn đã được tính kiểm tra.</p>
-    </article>
-  </div>
+      <p class="foot">Tổng hợp từ tài liệu ôn tập Kinh tế lượng. Số liệu trong các ví dụ là tự đặt.</p>
+  </article>
 </div>
 
 <script>
