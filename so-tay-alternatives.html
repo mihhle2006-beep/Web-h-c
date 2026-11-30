@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>html{-webkit-text-size-adjust:100%}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Alternative Investments, Sổ tay CFA Level I</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+:root {
+  --bg: #ffffff; --ink: #1c2620; --muted: #56645b; --line: #d9e6de;
+  --green: #1f7a4d; --green-dark: #155a38; --green-soft: #ecf6f0; --green-pale: #f6fbf8;
+  --font: "Noto Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--bg); color: var(--ink); font: 17px/1.75 var(--font); }
+a { color: var(--green); }
+a:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+
+.band { background: var(--green); color: #fff; }
+.band .in, .wrap {
+  max-width: 1100px; margin: 0 auto;
+  padding-left: max(18px, env(safe-area-inset-left, 0px));
+  padding-right: max(18px, env(safe-area-inset-right, 0px));
+}
+.band .in { padding-block: 30px 28px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 24px; }
+h1 { font-size: clamp(28px, 4vw, 36px); line-height: 1.2; font-weight: 700; margin: 0 0 6px; }
+.band p { margin: 0; color: #dcefe4; max-width: 60ch; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { display: inline-block; text-decoration: none; font-weight: 600; font-size: 15px; padding: 9px 16px; border-radius: 6px; background: #fff; color: var(--green-dark); border: 1px solid #fff; }
+.btn.alt { background: transparent; color: #fff; }
+
+.wrap { padding-block: 32px 64px; display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 40px; align-items: start; }
+.toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 20px); max-height: calc(100vh - 40px); overflow-y: auto; font-size: 15px; line-height: 1.45; }
+.toc p { font-weight: 700; margin: 14px 0 6px; color: var(--green-dark); }
+.toc p:first-child { margin-top: 0; }
+.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; max-width: none; }
+.toc a { display: block; padding: 4px 8px; border-radius: 4px; color: var(--ink); text-decoration: none; }
+.toc a:hover { background: var(--green-soft); color: var(--green-dark); }
+@media (max-width: 860px) {
+  .wrap { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .toc { position: static; max-height: none; border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; }
+  .toc ol { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+}
+
+article { min-width: 0; }
+section { padding: 30px 0 34px; border-top: 1px solid var(--line); scroll-margin-top: 12px; display: grid; gap: 14px; min-width: 0; }
+section:first-child { border-top: none; padding-top: 0; }
+.part { font-size: 15px; font-weight: 700; color: var(--muted); margin: 0 0 -8px; }
+h2 { font-size: clamp(22px, 2.6vw, 27px); line-height: 1.3; font-weight: 700; color: var(--green-dark); margin: 0 0 2px; text-wrap: balance; }
+h3 { font-size: 19px; line-height: 1.4; font-weight: 700; color: var(--green-dark); margin: 12px 0 0; }
+p { margin: 0; max-width: 74ch; }
+ul, ol { margin: 0; padding-left: 24px; display: grid; gap: 5px; max-width: 74ch; }
+
+.math { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+.flabel { font-weight: 600; margin-bottom: -10px; }
+.box { border-radius: 6px; padding: 14px 18px; display: grid; gap: 8px; min-width: 0; background: var(--green-soft); }
+.box > b:first-child { color: var(--green-dark); }
+.box > * { min-width: 0; }
+.box p, .box li, section > ul li { overflow-x: auto; overflow-y: hidden; }
+.example { background: var(--bg); border: 1px solid var(--line); }
+.example .ans { border-top: 1px solid var(--line); padding-top: 8px; }
+.trap { background: var(--green-pale); border: 1px solid #c3e0cd; }
+
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; }
+table { border-collapse: collapse; width: 100%; font-size: 15.5px; line-height: 1.55; }
+th, td { text-align: left; padding: 10px 13px; border-top: 1px solid var(--line); vertical-align: top; }
+thead th { border-top: none; background: var(--green-soft); color: var(--green-dark); font-weight: 700; }
+tbody th { font-weight: 600; }
+.foot { font-size: 14px; color: var(--muted); padding-top: 18px; border-top: 1px solid var(--line); }
+mjx-container { max-width: 100%; }
+mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
+
+@page { size: A4; margin: 15mm 15mm 16mm; }
+@media print {
+  body { font-size: 11pt; line-height: 1.6; }
+  .band { background: none; color: var(--ink); }
+  .band .in { padding: 0 0 4mm; display: block; border-bottom: 2px solid var(--green); }
+  .band h1 { color: var(--green-dark); }
+  .band p { color: var(--muted); }
+  .links, .toc { display: none !important; }
+  .wrap { display: block; padding: 6mm 0 0; max-width: none; }
+  section { border: none; padding: 0; margin: 0 0 6mm; }
+  section + section { break-before: page; }
+  h1 { font-size: 22pt; }
+  h2 { font-size: 16pt; break-after: avoid; }
+  h3 { font-size: 12.5pt; break-after: avoid; }
+  .box, .tbl, .math, tr, li { break-inside: avoid; }
+  .tbl, .math { overflow: visible; }
+  a { color: inherit; text-decoration: none; }
+  html { scroll-behavior: auto; }
+}
+</style>
+
+
+<header class="band">
+  <div class="in">
+    <div>
+      <h1>Alternative Investments</h1>
+      <p>Sổ tay CFA Level I, chương trình 2027. Đầu tư thay thế: cấu trúc và phí, private capital, bất động sản, hạ tầng, tài nguyên, hedge fund, tài sản số.</p>
+    </div>
+    <div class="links"><a class="btn" href="luyen-de-alternatives.html">Luyện trắc nghiệm (47 câu)</a><a class="btn alt" href="so-tay-alternatives.pdf" download>Tải bản PDF</a><a class="btn alt" href="index.html">Trang chủ</a></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="toc" aria-label="Mục lục">
+    <p>Mục lục</p>
+    <ol>
+      <li><a href="#lm1">LM1. Alternative Investment Features, Methods, and Structures</a></li>
+      <li><a href="#lm2">LM2. Alternative Investment Performance and Returns</a></li>
+      <li><a href="#lm3">LM3. Investments in Private Capital: Equity and Debt</a></li>
+      <li><a href="#lm4">LM4. Real Estate and Infrastructure</a></li>
+      <li><a href="#lm5">LM5. Natural Resources</a></li>
+      <li><a href="#lm6">LM6. Hedge Funds</a></li>
+      <li><a href="#lm7">LM7. Introduction to Digital Assets</a></li>
+    </ol>
+  </nav>
+
+  <article>
+<section id="lm1">
+  <p class="part">Reading 80</p>
+  <h2>LM1. Alternative Investment Features, Methods, and Structures</h2>
+  <ul>
+    <li>Tài sản thay thế: hedge fund, private equity, private debt, bất động sản, hạ tầng, tài nguyên (hàng hóa, đất nông nghiệp, rừng), tài sản số.</li>
+    <li>Đặc điểm: cần chuyên môn, kém thanh khoản, đầu tư dài hạn, vốn tối thiểu lớn, tương quan thấp với cổ phiếu và trái phiếu, khó định giá, phí cao. Tương quan có thể <b>tăng mạnh lúc khủng hoảng</b>.</li>
+    <li>Cách đầu tư: qua quỹ, đồng đầu tư (co-investing), trực tiếp. Từ quỹ đến trực tiếp: phí giảm, quyền kiểm soát và yêu cầu chuyên môn tăng.</li>
+    <li>Cấu trúc quỹ: GP quản lý và chịu trách nhiệm vô hạn; LP góp vốn, trách nhiệm hữu hạn. Side letter cho một số LP điều khoản riêng.</li>
+  </ul>
+  <h3>Phí</h3>
+  <ul>
+    <li>Phí quản lý tính trên AUM (hedge fund) hoặc vốn cam kết (PE). Phí thưởng tính trên lợi nhuận, tính độc lập hoặc sau khi trừ phí quản lý.</li>
+    <li><b>Hard hurdle</b>: GP chỉ nhận thưởng trên phần vượt ngưỡng, có lợi cho LP. <b>Soft hurdle</b>: vượt ngưỡng thì GP nhận thưởng trên toàn bộ lợi nhuận, có lợi cho GP. Catch-up cho GP nhận phần lớn lợi nhuận ngay trên ngưỡng cho đến khi đạt tỷ lệ thỏa thuận.</li>
+    <li><b>High-water mark</b>: chỉ tính thưởng trên phần vượt đỉnh cũ đã tính thưởng. <b>Clawback</b>: GP phải trả lại phần thưởng đã nhận nếu sau đó lỗ.</li>
+    <li>Waterfall: deal-by-deal (kiểu Mỹ, có lợi cho GP) hoặc toàn quỹ (kiểu châu Âu, có lợi cho LP).</li>
+  </ul>
+  <div class="math">\[\text{Hard hurdle fee} = p \times \max(0, \text{Gain} - \text{Hurdle}) \qquad \text{HWM fee} = p \times \max(0, \text{NAV}_{\text{net of mgmt}} - \text{HWM})\]</div>
+  <div class="box example">
+    <b>Ví dụ</b>
+    <p>Quỹ 100 triệu, lợi nhuận 20 triệu trong năm, phí thưởng 20%, hurdle 8%.</p>
+    <p class="ans">Hard hurdle: \(20\% \times (20 - 8) = 2.4\) triệu. Soft hurdle: vượt ngưỡng nên \(20\% \times 20 = 4.0\) triệu.</p>
+  </div>
+</section>
+
+<section id="lm2">
+  <p class="part">Reading 81</p>
+  <h2>LM2. Alternative Investment Performance and Returns</h2>
+  <ul>
+    <li><b>J-curve</b> của PE: lợi nhuận âm những năm đầu (phí, giải ngân), dương khi bắt đầu thoái vốn.</li>
+    <li>IRR phù hợp vì nhà quản lý quyết định thời điểm gọi vốn và trả tiền. MOIC = (giá trị đã thực hiện + chưa thực hiện) / vốn đã đầu tư, không tính thời gian.</li>
+    <li>Định giá theo mô hình (Level 3) cập nhật thưa và bám giá gốc, làm lợi nhuận trông ổn định: biến động và tương quan bị đánh giá thấp.</li>
+    <li>Tính lợi nhuận sau phí theo đúng thứ tự: phí quản lý, hurdle, high-water mark, waterfall.</li>
+  </ul>
+  <div class="math">\[R_{GP} = m \times P_1 + p \times \max(0, P_1 - P_0) \qquad R_{\text{investor}} = \frac{P_1 - P_0 - R_{GP}}{P_0} \qquad MOIC = \frac{\text{Realized} + \text{Unrealized}}{\text{Invested}}\]</div>
+  <div class="box example">
+    <b>Ví dụ</b>
+    <p>Quỹ 100 triệu, phí 2 và 20 (phí quản lý tính trên giá trị cuối năm), cuối năm đạt 120 triệu trước phí.</p>
+    <p class="ans">Phí quản lý \(= 2.4\). Phí thưởng độc lập \(= 20\% \times 20 = 4.0\), lợi nhuận nhà đầu tư \(= (20 - 6.4)/100 = 13.6\%\). Nếu thưởng tính sau phí quản lý: \(20\% \times (120 - 2.4 - 100) = 3.52\), lợi nhuận \(= 14.08\%\).</p>
+  </div>
+</section>
+
+<section id="lm3">
+  <p class="part">Reading 82</p>
+  <h2>LM3. Investments in Private Capital: Equity and Debt</h2>
+  <ul>
+    <li>Các dạng PE: LBO (MBO do ban lãnh đạo hiện tại mua, MBI do ban lãnh đạo bên ngoài vào), góp vốn thiểu số, PIPE, venture capital theo giai đoạn (pre-seed, seed, early stage, later stage).</li>
+    <li>Thoái vốn: IPO (thường giá cao nhất nhưng tốn kém), direct listing, SPAC, bán cho công ty khác (trade sale), bán thứ cấp cho quỹ khác, xóa sổ.</li>
+    <li>Private debt, rủi ro tăng dần: direct lending có bảo đảm, venture debt, mezzanine (thứ cấp, thường kèm warrant), distressed debt (nợ của công ty đang khó khăn).</li>
+    <li>Rủi ro: kém thanh khoản, đòn bẩy cao, khó định giá, phụ thuộc năng lực GP. Lợi ích: lợi nhuận kỳ vọng cao, đa dạng hóa.</li>
+  </ul>
+</section>
+
+<section id="lm4">
+  <p class="part">Reading 83</p>
+  <h2>LM4. Real Estate and Infrastructure</h2>
+  <ul>
+    <li>Sở hữu trực tiếp: kiểm soát, lợi ích thuế, nhưng kém thanh khoản, cần quản lý, vốn lớn. Gián tiếp: REIT (thanh khoản nhưng biến động giống cổ phiếu), quỹ BĐS, CMBS.</li>
+    <li>Thang rủi ro chiến lược: core, core-plus, value-add, opportunistic. Nợ (thế chấp thứ nhất, CMBS hạng đầu tư) nằm ở đầu ít rủi ro, gần trái phiếu.</li>
+    <li>Hạ tầng: rủi ro giảm dần từ greenfield (xây mới), brownfield (đã có, cần cải tạo), đến secondary-stage (đã vận hành ổn định).</li>
+    <li>Dòng tiền hạ tầng ổn định nhờ hợp đồng availability payment (trả theo mức sẵn sàng), usage-based (theo lượng sử dụng) hoặc take-or-pay.</li>
+  </ul>
+</section>
+
+<section id="lm5">
+  <p class="part">Reading 84</p>
+  <h2>LM5. Natural Resources</h2>
+  <ul>
+    <li>Gồm hàng hóa (năng lượng, kim loại, nông sản), đất nông nghiệp, rừng. Rừng có quyền chọn về thời điểm khai thác (cây vẫn lớn nếu chưa cắt); đất nông nghiệp phải thu hoạch theo mùa.</li>
+    <li>Contango (\(F &gt; S\)) bất lợi cho nhà đầu tư chỉ mua vì roll yield âm; backwardation (\(F &lt; S\)) có lợi. Hàng hóa giúp phòng ngừa lạm phát.</li>
+    <li>Lợi nhuận futures hàng hóa = thay đổi giá + roll yield + lãi trên tài sản ký quỹ (collateral).</li>
+  </ul>
+  <div class="math">\[F \approx S \times (1 + r_f) + \text{Storage costs} - \text{Convenience yield}\]</div>
+  <div class="box example">
+    <b>Ví dụ</b>
+    <p>Giá giao ngay 80, \(r_f = 4\%\), chi phí lưu kho 2, convenience yield 3.</p>
+    <p class="ans">\(F \approx 80 \times 1.04 + 2 - 3 = 82.2\). Do \(F &gt; S\) nên thị trường đang contango.</p>
+  </div>
+</section>
+
+<section id="lm6">
+  <p class="part">Reading 85</p>
+  <h2>LM6. Hedge Funds</h2>
+  <ul>
+    <li>Ít bị quản lý, dùng đòn bẩy, mua và bán khống, có lockup (thời gian khóa vốn), notice period và gate (giới hạn rút vốn).</li>
+    <li>Cấu trúc: master-feeder (gộp vốn trong và ngoài nước, tối ưu thuế và quy mô), separately managed account (tùy biến, minh bạch), fund of funds (tiếp cận nhiều quỹ, thêm một lớp phí).</li>
+    <li>Bốn nhóm chiến lược: equity hedge (long/short, market neutral), event-driven (merger arbitrage, distressed), relative value (convertible arbitrage, fixed income arbitrage), opportunistic (global macro, managed futures).</li>
+    <li>Lợi nhuận = beta thị trường + beta chiến lược + alpha. Chỉ số hedge fund bị lệch lên do survivorship bias (quỹ thua lỗ đóng cửa, bị loại) và backfill bias (quỹ chỉ báo cáo khi đã có thành tích tốt).</li>
+  </ul>
+</section>
+
+<section id="lm7">
+  <p class="part">Reading 86</p>
+  <h2>LM7. Introduction to Digital Assets</h2>
+  <ul>
+    <li>Sổ cái phân tán (DLT) dùng chung và không sửa được; có thể permissionless (ai cũng tham gia) hoặc permissioned. Proof of work tốn năng lượng; proof of stake dùng tài sản ký gửi làm bảo đảm.</li>
+    <li>Loại tài sản số: tiền mã hóa, stablecoin, token (utility, security), NFT, tiền số của ngân hàng trung ương.</li>
+    <li>Không có dòng tiền nên không định giá bằng DCF được; giá phụ thuộc mức khan hiếm, mức chấp nhận và dùng làm phương tiện trao đổi, biến động rất mạnh.</li>
+    <li>Đầu tư trực tiếp qua ví, hoặc gián tiếp qua coin trust, futures, ETP, cổ phiếu công ty liên quan, hedge fund.</li>
+  </ul>
+</section>
+
+      <p class="foot">Tổng hợp từ bộ tài liệu ôn CFA Level I chương trình 2027. Số liệu trong các ví dụ là tự đặt.</p>
+  </article>
+</div>
+
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] },
+  svg: { fontCache: "global" },
+  options: { enableMenu: false }
+};
+</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+
+</html>

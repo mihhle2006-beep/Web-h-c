@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>html{-webkit-text-size-adjust:100%}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Derivatives, Sổ tay CFA Level I</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+:root {
+  --bg: #ffffff; --ink: #1c2620; --muted: #56645b; --line: #d9e6de;
+  --green: #1f7a4d; --green-dark: #155a38; --green-soft: #ecf6f0; --green-pale: #f6fbf8;
+  --font: "Noto Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--bg); color: var(--ink); font: 17px/1.75 var(--font); }
+a { color: var(--green); }
+a:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+
+.band { background: var(--green); color: #fff; }
+.band .in, .wrap {
+  max-width: 1100px; margin: 0 auto;
+  padding-left: max(18px, env(safe-area-inset-left, 0px));
+  padding-right: max(18px, env(safe-area-inset-right, 0px));
+}
+.band .in { padding-block: 30px 28px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 24px; }
+h1 { font-size: clamp(28px, 4vw, 36px); line-height: 1.2; font-weight: 700; margin: 0 0 6px; }
+.band p { margin: 0; color: #dcefe4; max-width: 60ch; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { display: inline-block; text-decoration: none; font-weight: 600; font-size: 15px; padding: 9px 16px; border-radius: 6px; background: #fff; color: var(--green-dark); border: 1px solid #fff; }
+.btn.alt { background: transparent; color: #fff; }
+
+.wrap { padding-block: 32px 64px; display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 40px; align-items: start; }
+.toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 20px); max-height: calc(100vh - 40px); overflow-y: auto; font-size: 15px; line-height: 1.45; }
+.toc p { font-weight: 700; margin: 14px 0 6px; color: var(--green-dark); }
+.toc p:first-child { margin-top: 0; }
+.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; max-width: none; }
+.toc a { display: block; padding: 4px 8px; border-radius: 4px; color: var(--ink); text-decoration: none; }
+.toc a:hover { background: var(--green-soft); color: var(--green-dark); }
+@media (max-width: 860px) {
+  .wrap { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .toc { position: static; max-height: none; border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; }
+  .toc ol { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+}
+
+article { min-width: 0; }
+section { padding: 30px 0 34px; border-top: 1px solid var(--line); scroll-margin-top: 12px; display: grid; gap: 14px; min-width: 0; }
+section:first-child { border-top: none; padding-top: 0; }
+.part { font-size: 15px; font-weight: 700; color: var(--muted); margin: 0 0 -8px; }
+h2 { font-size: clamp(22px, 2.6vw, 27px); line-height: 1.3; font-weight: 700; color: var(--green-dark); margin: 0 0 2px; text-wrap: balance; }
+h3 { font-size: 19px; line-height: 1.4; font-weight: 700; color: var(--green-dark); margin: 12px 0 0; }
+p { margin: 0; max-width: 74ch; }
+ul, ol { margin: 0; padding-left: 24px; display: grid; gap: 5px; max-width: 74ch; }
+
+.math { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+.flabel { font-weight: 600; margin-bottom: -10px; }
+.box { border-radius: 6px; padding: 14px 18px; display: grid; gap: 8px; min-width: 0; background: var(--green-soft); }
+.box > b:first-child { color: var(--green-dark); }
+.box > * { min-width: 0; }
+.box p, .box li, section > ul li { overflow-x: auto; overflow-y: hidden; }
+.example { background: var(--bg); border: 1px solid var(--line); }
+.example .ans { border-top: 1px solid var(--line); padding-top: 8px; }
+.trap { background: var(--green-pale); border: 1px solid #c3e0cd; }
+
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; }
+table { border-collapse: collapse; width: 100%; font-size: 15.5px; line-height: 1.55; }
+th, td { text-align: left; padding: 10px 13px; border-top: 1px solid var(--line); vertical-align: top; }
+thead th { border-top: none; background: var(--green-soft); color: var(--green-dark); font-weight: 700; }
+tbody th { font-weight: 600; }
+.foot { font-size: 14px; color: var(--muted); padding-top: 18px; border-top: 1px solid var(--line); }
+mjx-container { max-width: 100%; }
+mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
+
+@page { size: A4; margin: 15mm 15mm 16mm; }
+@media print {
+  body { font-size: 11pt; line-height: 1.6; }
+  .band { background: none; color: var(--ink); }
+  .band .in { padding: 0 0 4mm; display: block; border-bottom: 2px solid var(--green); }
+  .band h1 { color: var(--green-dark); }
+  .band p { color: var(--muted); }
+  .links, .toc { display: none !important; }
+  .wrap { display: block; padding: 6mm 0 0; max-width: none; }
+  section { border: none; padding: 0; margin: 0 0 6mm; }
+  section + section { break-before: page; }
+  h1 { font-size: 22pt; }
+  h2 { font-size: 16pt; break-after: avoid; }
+  h3 { font-size: 12.5pt; break-after: avoid; }
+  .box, .tbl, .math, tr, li { break-inside: avoid; }
+  .tbl, .math { overflow: visible; }
+  a { color: inherit; text-decoration: none; }
+  html { scroll-behavior: auto; }
+}
+</style>
+
+
+<header class="band">
+  <div class="in">
+    <div>
+      <h1>Derivatives</h1>
+      <p>Sổ tay CFA Level I, chương trình 2027. Phái sinh: forward, futures, swap, quyền chọn, put–call parity và mô hình nhị thức.</p>
+    </div>
+    <div class="links"><a class="btn" href="luyen-de-derivatives.html">Luyện trắc nghiệm (70 câu)</a><a class="btn alt" href="so-tay-derivatives.pdf" download>Tải bản PDF</a><a class="btn alt" href="index.html">Trang chủ</a></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="toc" aria-label="Mục lục">
+    <p>Mục lục</p>
+    <ol>
+      <li><a href="#lm1">LM1. Derivative Instrument and Derivative Market Features</a></li>
+      <li><a href="#lm2">LM2. Forward Commitment and Contingent Claim Features and Instruments</a></li>
+      <li><a href="#lm3">LM3. Derivative Benefits, Risks, and Issuer and Investor Uses</a></li>
+      <li><a href="#lm4">LM4. Arbitrage, Replication, and the Cost of Carry in Pricing Derivatives</a></li>
+      <li><a href="#lm5">LM5. Pricing and Valuation of Forward Contracts and for an Underlying with Varying Maturities</a></li>
+      <li><a href="#lm6">LM6. Pricing and Valuation of Futures Contracts</a></li>
+      <li><a href="#lm7">LM7. Pricing and Valuation of Interest Rate and Other Swaps</a></li>
+      <li><a href="#lm8">LM8. Pricing and Valuation of Options</a></li>
+      <li><a href="#lm9">LM9. Option Replication Using Put–Call Parity</a></li>
+      <li><a href="#lm10">LM10. Valuing a Derivative Using a One-Period Binomial Model</a></li>
+    </ol>
+  </nav>
+
+  <article>
+<section id="lm1">
+  <p class="part">Reading 70</p>
+  <h2>LM1. Derivative Instrument and Derivative Market Features</h2>
+  <ul>
+    <li>Giá trị phái sinh đến từ tài sản cơ sở (cổ phiếu, trái phiếu, lãi suất, tiền tệ, hàng hóa, tín dụng). Giá forward/futures được đặt sao cho giá trị hợp đồng bằng 0 lúc ký.</li>
+    <li><b>Sàn giao dịch</b>: hợp đồng chuẩn hóa, minh bạch, có clearinghouse đứng giữa hai bên (novation) và ký quỹ hằng ngày, nên rủi ro đối tác rất thấp.</li>
+    <li><b>OTC</b>: thiết kế riêng theo nhu cầu, kém minh bạch, có rủi ro đối tác. Quy định bù trừ tập trung (central clearing) đưa nhiều hợp đồng OTC chuẩn qua clearinghouse, giảm rủi ro đối tác.</li>
+  </ul>
+  <div class="box trap">
+    <b>Lỗi hay gặp</b>
+    <ul>
+      <li>Câu hỏi "least accurate" hay cài: "phái sinh trên sàn có rủi ro đối tác cao". Sai, vì clearinghouse bảo đảm thực hiện.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="lm2">
+  <p class="part">Reading 71</p>
+  <h2>LM2. Forward Commitment and Contingent Claim Features and Instruments</h2>
+  <ul>
+    <li><b>Forward commitment</b> (forward, futures, swap): payoff tuyến tính, cả hai bên đều có nghĩa vụ và đều có thể vỡ nợ.</li>
+    <li>Futures là forward chuẩn hóa, đánh giá lại hằng ngày (mark-to-market). Số dư ký quỹ xuống dưới mức duy trì thì phải nộp thêm để <b>về lại mức ban đầu</b>.</li>
+    <li><b>Contingent claim</b> (quyền chọn, CDS): payoff bất đối xứng; bên mua trả phí từ đầu nên chỉ bên bán (short) có thể vỡ nợ.</li>
+    <li>Payoff không tính phí quyền chọn. Lợi nhuận = payoff − phí (bên mua) hoặc + phí (bên bán).</li>
+    <li>CDS: bên mua bảo vệ trả phí định kỳ, bên bán bồi thường khi sự kiện tín dụng xảy ra.</li>
+  </ul>
+  <div class="tbl"><table>
+    <thead><tr><th></th><th>Payoff lúc đáo hạn</th><th>Hòa vốn</th><th>Lãi tối đa (bên mua)</th><th>Lỗ tối đa (bên mua)</th></tr></thead>
+    <tbody>
+      <tr><th>Forward (long)</th><td>\(S_T - F_0(T)\)</td><td>\(F_0(T)\)</td><td>Không giới hạn</td><td>\(F_0(T)\)</td></tr>
+      <tr><th>Call</th><td>\(\max(0, S_T - X)\)</td><td>\(X + c_0\)</td><td>Không giới hạn</td><td>\(c_0\)</td></tr>
+      <tr><th>Put</th><td>\(\max(0, X - S_T)\)</td><td>\(X - p_0\)</td><td>\(X - p_0\)</td><td>\(p_0\)</td></tr>
+    </tbody>
+  </table></div>
+  <div class="box example">
+    <b>Ví dụ</b>
+    <p>(a) Mua call X = 50 giá 3, lúc đáo hạn S = 56. (b) Ký quỹ ban đầu 2,000, duy trì 1,500, số dư còn 1,300.</p>
+    <p class="ans">(a) Payoff 6, lợi nhuận 3, hòa vốn ở 53. (b) Bị gọi ký quỹ, phải nộp \(2{,}000 - 1{,}300 = 700\), không phải 200.</p>
+  </div>
+</section>
+
+<section id="lm3">
+  <p class="part">Reading 72</p>
+  <h2>LM3. Derivative Benefits, Risks, and Issuer and Investor Uses</h2>
+  <ul>
+    <li>Lợi ích: chuyển giao rủi ro, phát hiện giá, bán khống rẻ, đòn bẩy, thanh khoản, giảm chi phí giao dịch, hiệu quả hoạt động.</li>
+    <li>Rủi ro: đòn bẩy cao; <b>basis risk</b> (giá trị công cụ phòng hộ và tài sản lệch nhau); <b>liquidity risk</b> (dòng tiền ký quỹ lệch thời điểm với dòng tiền tài sản); rủi ro đối tác; rủi ro hệ thống.</li>
+    <li>Doanh nghiệp phát hành dùng để phòng hộ: cash flow hedge (dòng tiền tương lai, ví dụ khoản vay lãi thả nổi), fair value hedge (giá trị tài sản hoặc nợ hiện có, ví dụ tồn kho, trái phiếu lãi cố định), net investment hedge (vốn đầu tư vào công ty con ở nước ngoài).</li>
+    <li>Nhà đầu tư dùng để điều chỉnh mức rủi ro của danh mục (thay đổi beta, duration, phơi nhiễm tiền tệ) mà không phải mua bán tài sản cơ sở.</li>
+  </ul>
+</section>
+
+<section id="lm4">
+  <p class="part">Reading 73</p>
+  <h2>LM4. Arbitrage, Replication, and the Cost of Carry in Pricing Derivatives</h2>
+  <ul>
+    <li>Không kinh doanh chênh lệch giá: hai danh mục cùng payoff phải cùng giá; danh mục phi rủi ro phải sinh lời bằng lãi suất phi rủi ro.</li>
+    <li>Mua forward tương đương vay tiền để mua tài sản ngay và giữ đến hạn. Vì vậy \(F_0(T) = S_0(1 + r)^T\) khi không có chi phí, lợi ích.</li>
+    <li>Chi phí nắm giữ (lưu kho, bảo hiểm) làm giá forward cao hơn; lợi ích (cổ tức, coupon, convenience yield) làm giá forward thấp hơn.</li>
+  </ul>
+  <div class="math">\[F_0(T) = \big[S_0 - PV_0(I) + PV_0(C)\big](1 + r)^T \qquad F_0(T) = S_0\,e^{(r + c - i)T}\]</div>
+  <div class="math">\[F_{p/b} = S_{p/b} \times \frac{1 + r_{\text{price}}}{1 + r_{\text{base}}}\]</div>
+  <div class="box example">
+    <b>Ví dụ</b>
+    <p>(a) Cổ phiếu giá 50, hiện giá cổ tức trong năm 1.50, r = 4%, forward 1 năm. (b) 1.10 USD/EUR, lãi suất USD 5%, EUR 3%.</p>
+    <p class="ans">(a) \(F = (50 - 1.5) \times 1.04 = 50.44\). (b) \(F = 1.10 \times 1.05/1.03 = 1.1214\) USD/EUR: đồng EUR lãi suất thấp hơn nên giao dịch forward ở mức premium.</p>
+  </div>
+</section>
+
+<section id="lm5">
+  <p class="part">Reading 74</p>
+  <h2>LM5. Pricing and Valuation of Forward Contracts and for an Underlying with Varying Maturities</h2>
+  <ul>
+    <li>Giá forward cố định suốt hợp đồng. <b>Giá trị</b> bằng 0 lúc ký, thay đổi trong kỳ, bằng \(S_T - F_0(T)\) lúc đáo hạn (với bên mua).</li>
+    <li>Lãi suất tăng sau khi ký làm hiện giá của giá forward giảm, nên giá trị với bên mua tăng.</li>
+    <li>Implied forward rate là lãi suất hòa vốn nối hai spot rate kỳ hạn khác nhau.</li>
+    <li>Bên mua FRA (long) là bên trả lãi cố định, có lợi khi MRR tăng; khoản thanh toán chiết khấu về đầu kỳ lãi bằng MRR.</li>
+  </ul>
+  <div class="math">\[V_t(T) = \big[S_t - PV_t(I) + PV_t(C)\big] - F_0(T)(1 + r)^{-(T - t)}\]</div>
+  <div class="math">\[(1 + z_B)^B = (1 + z_A)^A (1 + IFR_{A,B-A})^{B-A} \qquad \text{FRA (long)} = \frac{(MRR - IFR) \times \text{Notional} \times \text{Period}}{1 + MRR \times \text{Period}}\]</div>
+  <div class="box example">
+    <b>Ví dụ</b>
+    <p>(a) Forward giá 52 còn 6 tháng, giá giao ngay 55, r = 4%. (b) FRA 10 triệu, IFR 3%, MRR thực tế 3.5%, kỳ 90 ngày.</p>
+    <p class="ans">(a) \(V = 55 - 52/1.04^{0.5} = 4.01\) với bên mua. (b) Bên mua nhận \(\dfrac{0.005 \times 10{,}000{,}000 \times 0.25}{1 + 0.035 \times 0.25} = 12{,}392\).</p>
+  </div>
+</section>
+
+<section id="lm6">
+  <p class="part">Reading 75</p>
+  <h2>LM6. Pricing and Valuation of Futures Contracts</h2>
+  <ul>
+    <li>Giá futures tính như giá forward. Giá trị futures về 0 sau mỗi lần thanh toán hằng ngày; lãi lỗ hằng ngày \(= f_t - f_{t-1}\) mỗi đơn vị.</li>
+    <li>Giá futures lãi suất \(= 100 - 100 \times MRR\). Lãi suất tăng thì giá futures giảm: bán futures lãi suất tương đương mua FRA.</li>
+    <li>Basis point value của hợp đồng: \(BPV = \text{Notional} \times \text{Period} \times 0.01\%\) (hợp đồng 1 triệu, 3 tháng: 25 mỗi bp).</li>
+    <li>Khi giá futures tương quan dương với lãi suất, giá futures cao hơn giá forward (lãi hằng ngày được tái đầu tư với lãi suất cao hơn). Tương quan âm thì ngược lại.</li>
+  </ul>
+  <div class="math">\[f_0(T) = \big[S_0 - PV_0(I) + PV_0(C)\big](1 + r)^T \qquad \text{IR futures price} = 100 - 100 \times MRR\]</div>
+</section>
+
+<section id="lm7">
+  <p class="part">Reading 76</p>
+  <h2>LM7. Pricing and Valuation of Interest Rate and Other Swaps</h2>
+  <ul>
+    <li>Swap lãi suất là chuỗi FRA cùng một lãi suất cố định; mỗi FRA bên trong là forward "lệch thị trường" (off-market), nhưng tổng giá trị bằng 0 lúc ký.</li>
+    <li><b>Par swap rate</b> làm hiện giá chân cố định bằng hiện giá chân thả nổi.</li>
+    <li>Lãi suất swap cố định suốt hợp đồng; giá trị thay đổi theo thị trường. Bên trả cố định có lợi khi lãi suất tăng.</li>
+    <li>Thanh toán mỗi kỳ với bên trả cố định: \((MRR - s) \times \text{Notional} \times \text{Period}\). MRR thấp hơn lãi suất swap thì bên trả cố định phải trả phần chênh.</li>
+  </ul>
+  <div class="math">\[s_N = \frac{1 - DF_N}{\sum_{i=1}^{N} DF_i} \qquad DF_i = \frac{1}{(1 + z_i)^i}\]</div>
+  <div class="box example">
+    <b>Ví dụ</b>
+    <p>Spot rate 1, 2, 3 năm lần lượt 2%, 2.5%, 3%. Tìm lãi suất swap 3 năm trả hằng năm.</p>
+    <p class="ans">\(DF = 0.98039,\ 0.95181,\ 0.91514\). \(s_3 = (1 - 0.91514)/(0.98039 + 0.95181 + 0.91514) = 2.980\%\).</p>
+  </div>
+</section>
+
+<section id="lm8">
+  <p class="part">Reading 77</p>
+  <h2>LM8. Pricing and Valuation of Options</h2>
+  <ul>
+    <li>Phí quyền chọn = giá trị thực hiện (exercise value) + giá trị thời gian. Giá trị thời gian giảm dần về 0 lúc đáo hạn.</li>
+    <li>Quyền chọn không định giá được bằng nhân bản tĩnh vì payoff phi tuyến; chỉ có cận dưới và cận trên dựa trên \(PV(X)\).</li>
+    <li>Biến động tăng làm <b>cả call và put</b> tăng giá. Lãi suất tăng: call tăng, put giảm. Giá tài sản tăng: call tăng, put giảm. Thời gian dài hơn thường làm cả hai tăng (put châu Âu có thể là ngoại lệ). Lợi ích nắm giữ (cổ tức) làm call giảm, put tăng; chi phí nắm giữ thì ngược lại.</li>
+  </ul>
+  <div class="math">\[\max\big(0,\, S_t - X(1 + r)^{-(T - t)}\big) \le c_t \le S_t \qquad \max\big(0,\, X(1 + r)^{-(T - t)} - S_t\big) \le p_t \le X(1 + r)^{-(T - t)}\]</div>
+  <div class="box example">
+    <b>Ví dụ</b>
+    <p>S = 61, X = 55, r = 4.5%, đáo hạn sau 1 năm. Tìm cận dưới của call châu Âu.</p>
+    <p class="ans">\(61 - 55/1.045 = 61 - 52.63 = 8.37\). Lấy \(S - X = 6\) là quên chiết khấu X.</p>
+  </div>
+</section>
+
+<section id="lm9">
+  <p class="part">Reading 78</p>
+  <h2>LM9. Option Replication Using Put–Call Parity</h2>
+  <div class="math">\[S_0 + p_0 = c_0 + X(1 + r)^{-T} \qquad F_0(T)(1 + r)^{-T} + p_0 = c_0 + X(1 + r)^{-T}\]</div>
+  <ul>
+    <li>Fiduciary call (call + trái phiếu zero mệnh giá X) = protective put (cổ phiếu + put).</li>
+    <li>Chuyển vế để tạo danh mục tổng hợp: put = call − cổ phiếu + trái phiếu; call = cổ phiếu + put − trái phiếu; cổ phiếu = call − put + trái phiếu.</li>
+    <li>Put–call–forward parity thay cổ phiếu bằng hiện giá của giá forward.</li>
+    <li>Vốn chủ sở hữu là call trên giá trị công ty với giá thực hiện bằng nợ; nợ rủi ro = nợ không rủi ro − put trên giá trị công ty.</li>
+  </ul>
+  <div class="box example">
+    <b>Ví dụ</b>
+    <p>S = 40, X = 40, r = 5%, T = 1, call giá 4.50. Tính put.</p>
+    <p class="ans">\(p = 4.50 + 40/1.05 - 40 = 2.60\). Quên chiết khấu X cho ra 4.50, sai.</p>
+  </div>
+</section>
+
+<section id="lm10">
+  <p class="part">Reading 79</p>
+  <h2>LM10. Valuing a Derivative Using a One-Period Binomial Model</h2>
+  <div class="math">\[h = \frac{c^u - c^d}{S^u - S^d} \qquad \pi_u = \frac{1 + r - R^d}{R^u - R^d} \qquad c_0 = \frac{\pi_u c^u + (1 - \pi_u) c^d}{1 + r}\]</div>
+  <ul>
+    <li>Danh mục mua h cổ phiếu và bán một call là phi rủi ro, nên sinh lời bằng r. Từ đó suy ra giá call.</li>
+    <li>Định giá trung hòa rủi ro: lấy kỳ vọng payoff theo \(\pi_u\), chiết khấu bằng lãi suất phi rủi ro.</li>
+    <li>Xác suất thực tế, lợi suất kỳ vọng của cổ phiếu và khẩu vị rủi ro không ảnh hưởng giá.</li>
+  </ul>
+  <div class="box example">
+    <b>Ví dụ</b>
+    <p>S = 50, có thể lên 60 hoặc xuống 45, X = 50, r = 5%.</p>
+    <p class="ans">\(c^u = 10\), \(c^d = 0\), \(h = 10/15 = 0.667\). \(\pi_u = (1.05 - 0.9)/(1.2 - 0.9) = 0.5\), \(c_0 = 0.5 \times 10/1.05 = 4.76\).</p>
+  </div>
+  <div class="box trap">
+    <b>Lỗi hay gặp</b>
+    <ul>
+      <li>Đề cho sẵn "xác suất giá tăng" thực tế thường là bẫy; phải tính \(\pi_u\) theo công thức.</li>
+      <li>Chiết khấu bằng lãi suất phi rủi ro, không dùng lãi suất có rủi ro.</li>
+    </ul>
+  </div>
+</section>
+
+      <p class="foot">Tổng hợp từ bộ tài liệu ôn CFA Level I chương trình 2027. Số liệu trong các ví dụ là tự đặt.</p>
+  </article>
+</div>
+
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] },
+  svg: { fontCache: "global" },
+  options: { enableMenu: false }
+};
+</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+
+</html>

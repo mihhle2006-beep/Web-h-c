@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>html{-webkit-text-size-adjust:100%}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Fixed Income, luyện đề CFA Level I</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&display=swap">
+<style>
+:root {
+  --bg: #ffffff; --ink: #1c2620; --muted: #56645b; --line: #d9e6de;
+  --green: #1f7a4d; --green-dark: #155a38; --green-soft: #ecf6f0; --green-pale: #f6fbf8;
+  --bad: #b83a2b; --bad-soft: #fbeae7;
+  --font: "Noto Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: 16px/1.65 var(--font); }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--green-dark); outline-offset: 2px; }
+
+.band { background: var(--green); color: #fff; }
+.in, .wrap {
+  max-width: 1100px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.band .in { padding-block: 28px 26px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 32px; }
+.band h1 { font-size: clamp(26px, 4vw, 32px); line-height: 1.2; margin: 0 0 6px; }
+.band p { margin: 0 0 14px; color: #dcefe4; max-width: 60ch; }
+.btn-link { display: inline-block; background: #fff; color: var(--green-dark); border-radius: 6px; padding: 9px 16px; font-weight: 600; text-decoration: none; }
+.btn-link:focus-visible { outline-color: #fff; }
+.hl { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn-link.alt { background: transparent; color: #fff; border: 1px solid #fff; padding: 8px 15px; }
+.stats { display: flex; gap: 26px; }
+.stat { display: grid; gap: 2px; }
+.stat b { font-size: 24px; line-height: 1; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 13px; color: #dcefe4; }
+
+.wrap { padding-block: 22px 48px; display: grid; gap: 20px; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { border: 1px solid var(--line); background: #fff; padding: 6px 14px; border-radius: 6px; font-size: 14px; display: inline-flex; gap: 6px; align-items: center; }
+.chip small { color: var(--muted); font-size: 13px; }
+.chip small::before { content: "("; }
+.chip small::after { content: ")"; }
+.chip:hover { border-color: var(--green); }
+.chip[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #fff; }
+.chip[aria-pressed="true"] small { color: #dcefe4; }
+
+.layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 22px; align-items: start; }
+@media (max-width: 820px) { .layout { grid-template-columns: minmax(0, 1fr); } .rail { order: 2; } }
+.rail { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 16px); display: grid; gap: 12px; }
+@media (max-width: 820px) { .rail { position: static; } }
+.rail h2 { font-size: 15px; margin: 0; }
+.map { display: grid; grid-template-columns: repeat(auto-fill, minmax(38px, 1fr)); gap: 5px; position: relative; max-height: min(52vh, 440px); overflow-y: auto; padding: 4px; }
+.cell { height: 36px; border-radius: 6px; border: 1px solid var(--line); background: #fff; font-size: 13px; font-variant-numeric: tabular-nums; }
+.cell.right { background: var(--green-soft); border-color: var(--green); color: var(--green-dark); }
+.cell.wrong { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+.cell.current { outline: 2px solid var(--green-dark); outline-offset: 2px; font-weight: 700; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--muted); }
+.legend i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; border: 1px solid var(--line); background: #fff; }
+.legend .lg-r { background: var(--green-soft); border-color: var(--green); }
+.legend .lg-w { background: var(--bad-soft); border-color: var(--bad); }
+.reset { justify-self: start; background: none; border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; font-size: 13px; color: var(--muted); }
+.reset.armed { border-color: var(--bad); color: var(--bad); }
+.keys { font-size: 13px; color: var(--muted); margin: 0; }
+kbd { font: 600 12px var(--font); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; background: #fff; }
+
+.sheet { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: clamp(18px, 3.5vw, 30px); display: grid; gap: 20px; min-width: 0; }
+.qhead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+.qno { color: var(--muted); font-variant-numeric: tabular-nums; }
+.qno b { color: var(--green-dark); font-size: 19px; }
+.tag { font-size: 13px; color: var(--green-dark); background: var(--green-soft); padding: 3px 10px; border-radius: 4px; }
+.qtext { font-size: 17px; line-height: 1.75; max-width: 70ch; min-width: 0; }
+.qtext p { margin: 0 0 8px; }
+.qtext p:last-child { margin-bottom: 0; }
+
+.ev { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; max-width: 560px; }
+.ev table { border-collapse: collapse; width: 100%; font-size: 14px; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.ev caption { text-align: left; font-weight: 600; padding: 8px 12px; background: var(--green-soft); color: var(--green-dark); }
+.ev td, .ev th { padding: 6px 12px; border-top: 1px solid var(--line); white-space: nowrap; }
+.ev th { font-weight: 600; color: var(--muted); text-align: left; }
+.ev td:not(:first-child), .ev th:not(:first-child) { text-align: right; }
+
+.opts { display: grid; gap: 10px; list-style: none; padding: 0; margin: 0; }
+.opt { width: 100%; text-align: left; display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; align-items: center; background: #fff; border: 1.5px solid var(--line); border-radius: 8px; padding: 11px 14px; }
+.opt:hover:not(:disabled) { border-color: var(--green); background: var(--green-pale); }
+.opt:disabled { cursor: default; }
+.opt .L { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 600; font-size: 14px; background: var(--green-soft); color: var(--green-dark); }
+.opt .T { min-width: 0; overflow-x: auto; overflow-y: hidden; }
+.opt.is-right { border-color: var(--green); background: var(--green-soft); }
+.opt.is-right .L { background: var(--green); color: #fff; }
+.opt.is-wrong { border-color: var(--bad); background: var(--bad-soft); }
+.opt.is-wrong .L { background: var(--bad); color: #fff; }
+.opt.dim { opacity: .6; }
+
+.explain { border-left: 4px solid var(--green); background: var(--green-pale); padding: 14px 18px; display: grid; gap: 8px; }
+.verdict { font-weight: 700; }
+.verdict.ok { color: var(--green-dark); }
+.verdict.no { color: var(--bad); }
+.explain .body { line-height: 1.75; min-width: 0; overflow-x: auto; }
+.retry { justify-self: start; background: none; border: none; padding: 0; color: var(--green-dark); font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+
+.nav { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.btn { border-radius: 6px; padding: 9px 18px; border: 1px solid var(--line); background: #fff; font-weight: 600; }
+.btn.primary { background: var(--green); border-color: var(--green); color: #fff; }
+.btn:disabled { opacity: .4; cursor: default; }
+.empty { color: var(--muted); text-align: center; padding: 40px 0; }
+
+.foot { font-size: 13px; color: var(--muted); margin: 0; }
+mjx-container { max-width: 100%; }
+mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
+</style>
+
+<header class="band">
+  <div class="in">
+    <div>
+      <h1>Luyện đề Fixed Income</h1>
+      <p>144 câu kiểu đề thi CFA Level I, mỗi câu ba phương án, lọc theo từng LM. Chọn một đáp án để xem lời giải.</p>
+      <div class="hl"><a class="btn-link" href="so-tay-fixed-income.html">Xem Sổ tay Fixed Income</a><a class="btn-link alt" href="index.html">Trang chủ</a></div>
+    </div>
+    <div class="stats" aria-live="polite">
+      <div class="stat"><b id="sDone">0/0</b><span>Đã làm</span></div>
+      <div class="stat"><b id="sRight">0</b><span>Đúng</span></div>
+      <div class="stat"><b id="sWrong">0</b><span>Sai</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="chips" id="chips" aria-label="Lọc theo chủ đề"></nav>
+
+  <div class="layout">
+    <aside class="rail">
+      <h2>Danh sách câu</h2>
+      <div class="map" id="map"></div>
+      <div class="legend"><span><i></i>Chưa làm</span><span><i class="lg-r"></i>Đúng</span><span><i class="lg-w"></i>Sai</span></div>
+      <p class="keys">Phím <kbd>A</kbd>–<kbd>C</kbd> để chọn đáp án, <kbd>←</kbd> <kbd>→</kbd> để chuyển câu.</p>
+      <button class="reset" id="reset" type="button">Xóa kết quả, làm lại từ đầu</button>
+      <p class="keys" id="loadNote" hidden>Không tải được bộ câu hỏi. Tải lại trang để thử lại.</p>
+    </aside>
+
+    <main class="sheet" id="sheet"></main>
+  </div>
+
+  <p class="foot">Câu hỏi tự soạn theo chương trình CFA Level I 2027 (Fixed Income), số liệu tự đặt, đáp án tính bằng máy.</p>
+</div>
+
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] },
+  svg: { fontCache: "global" },
+  options: { enableMenu: false },
+  startup: { typeset: false, ready() { MathJax.startup.defaultReady(); MathJax.startup.promise.then(() => window.renderMath && window.renderMath()); } }
+};
+</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+
+<script>
+const R = String.raw;
+const TOPICS = {
+  LM1: "LM1 (R51)",
+  LM2: "LM2 (R52)",
+  LM3: "LM3 (R53)",
+  LM4: "LM4 (R54)",
+  LM5: "LM5 (R55)",
+  LM6: "LM6 (R56)",
+  LM7: "LM7 (R57)",
+  LM8: "LM8 (R58)",
+  LM9: "LM9 (R59)",
+  LM10: "LM10 (R60)",
+  LM11: "LM11 (R61)",
+  LM12: "LM12 (R62)",
+  LM13: "LM13 (R63)",
+  LM14: "LM14 (R64)",
+  LM15: "LM15 (R65)",
+  LM16: "LM16 (R66)",
+  LM17: "LM17 (R67)",
+  LM18: "LM18 (R68)",
+  LM19: "LM19 (R69)"
+};
+const NAMES = {
+  LM1: "LM1. Fixed-Income Instrument Features (Reading 51)",
+  LM2: "LM2. Fixed-Income Cash Flows and Types (Reading 52)",
+  LM3: "LM3. Fixed-Income Issuance and Trading (Reading 53)",
+  LM4: "LM4. Fixed-Income Markets for Corporate Issuers (Reading 54)",
+  LM5: "LM5. Fixed-Income Markets for Government Issuers (Reading 55)",
+  LM6: "LM6. Fixed-Income Bond Valuation: Prices and Yields (Reading 56)",
+  LM7: "LM7. Yield and Yield Spread Measures for Fixed-Rate Bonds (Reading 57)",
+  LM8: "LM8. Yield and Yield Spread Measures for Floating-Rate Instruments (Reading 58)",
+  LM9: "LM9. The Term Structure of Interest Rates: Spot, Par, and Forward Curves (Reading 59)",
+  LM10: "LM10. Interest Rate Risk and Return (Reading 60)",
+  LM11: "LM11. Yield-Based Bond Duration Measures and Properties (Reading 61)",
+  LM12: "LM12. Yield-Based Bond Convexity and Portfolio Properties (Reading 62)",
+  LM13: "LM13. Curve-Based and Empirical Fixed-Income Risk Measures (Reading 63)",
+  LM14: "LM14. Credit Risk (Reading 64)",
+  LM15: "LM15. Credit Analysis for Government Issuers (Reading 65)",
+  LM16: "LM16. Credit Analysis for Corporate Issuers (Reading 66)",
+  LM17: "LM17. Fixed-Income Securitization (Reading 67)",
+  LM18: "LM18. Asset-Backed Security (ABS) Instrument and Market Features (Reading 68)",
+  LM19: "LM19. Mortgage-Backed Security (MBS) Instrument and Market Features (Reading 69)"
+};
+
+// Câu hỏi nằm trong ngan-hang-fixed-income.json (tạo bằng tools/tao-ngan-hang-cfa.js): t bài học, q đề, o 3 phương án, a đáp án đúng, e lời giải
+let QS = [];
+
+/* ---------- state ---------- */
+const KEY = "cfa-fixed-income-v1";
+let answers = {};
+try { answers = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (_) { answers = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(answers)); } catch (_) {} };
+
+let filter = "all";
+let list = QS.slice();
+let pos = 0;
+let byId = Object.fromEntries(QS.map(q => [q.id, q]));
+const isRight = id => answers[id] === byId[id].a;
+const LET = ["A", "B", "C"];
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function buildList() {
+  if (filter === "all") list = QS.slice();
+  else if (filter === "wrong") list = QS.filter(q => q.id in answers && !isRight(q.id));
+  else list = QS.filter(q => q.t === filter);
+  pos = Math.min(pos, Math.max(0, list.length - 1));
+}
+
+function renderChips() {
+  const wrongCount = QS.filter(q => q.id in answers && !isRight(q.id)).length;
+  const items = [["all", "Tất cả", QS.length], ...Object.entries(TOPICS).map(([k, v]) => [k, v, QS.filter(q => q.t === k).length]), ["wrong", "Câu làm sai", wrongCount]];
+  $("#chips").innerHTML = items.map(([k, label, n]) =>
+    `<button class="chip" type="button" data-f="${k}" aria-pressed="${filter === k}">${label}<small>${n}</small></button>`).join("");
+}
+
+function renderStats() {
+  const done = QS.filter(q => q.id in answers).length;
+  const right = QS.filter(q => q.id in answers && isRight(q.id)).length;
+  $("#sDone").textContent = `${done}/${QS.length}`;
+  $("#sRight").textContent = right;
+  $("#sWrong").textContent = done - right;
+}
+
+function renderMap() {
+  $("#map").innerHTML = list.map((q, i) => {
+    const st = q.id in answers ? (isRight(q.id) ? " right" : " wrong") : "";
+    return `<button class="cell${st}${i === pos ? " current" : ""}" type="button" data-i="${i}" aria-label="Câu ${i + 1}">${i + 1}</button>`;
+  }).join("");
+  // giữ ô đang làm trong tầm nhìn của danh sách (chỉ cuộn khung danh sách, không cuộn cả trang)
+  const map = $("#map"), cur = map.querySelector(".current");
+  if (cur && (cur.offsetTop < map.scrollTop || cur.offsetTop + cur.offsetHeight > map.scrollTop + map.clientHeight)) {
+    map.scrollTop = cur.offsetTop - map.clientHeight / 2;
+  }
+}
+
+function tableHTML(tb) {
+  const head = tb.head ? `<tr>${tb.head.map(h => `<th>${esc(h)}</th>`).join("")}</tr>` : "";
+  const rows = tb.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("");
+  return `<div class="ev"><table><caption>${esc(tb.title)}</caption>${head}${rows}</table></div>`;
+}
+
+function renderSheet() {
+  const sheet = $("#sheet");
+  if (!list.length) {
+    sheet.innerHTML = `<p class="empty">${filter === "wrong" ? "Chưa có câu nào làm sai. Làm thêm vài câu rồi quay lại đây để ôn." : QS.length ? "Không có câu hỏi." : "Đang tải câu hỏi…"}</p>`;
+    return;
+  }
+  const q = list[pos];
+  const chosen = answers[q.id];
+  const done = chosen !== undefined;
+  const opts = q.o.map((text, i) => {
+    let cls = "opt";
+    if (done) {
+      if (i === q.a) cls += " is-right";
+      else if (i === chosen) cls += " is-wrong";
+      else cls += " dim";
+    }
+    return `<li><button class="${cls}" type="button" data-o="${i}" ${done ? "disabled" : ""}><span class="L">${LET[i]}</span><span class="T">${text}</span></button></li>`;
+  }).join("");
+  const explain = done ? `
+    <section class="explain" aria-live="polite">
+      <div class="verdict ${chosen === q.a ? "ok" : "no"}">${chosen === q.a ? "Chính xác." : `Chưa đúng. Đáp án đúng là ${LET[q.a]}.`}</div>
+      <div class="body">${q.e}</div>
+      <button class="retry" type="button" data-retry>Làm lại câu này</button>
+    </section>` : "";
+  sheet.innerHTML = `
+    <div class="qhead">
+      <span class="qno"><b>Câu ${pos + 1}</b> / ${list.length}</span>
+      <span class="tag">${NAMES[q.t]}</span>
+    </div>
+    <div class="qtext"><p>${q.q}</p></div>
+    ${q.tb ? tableHTML(q.tb) : ""}
+    <ol class="opts">${opts}</ol>
+    ${explain}
+    <div class="nav">
+      <button class="btn" type="button" data-nav="-1" ${pos === 0 ? "disabled" : ""}>← Câu trước</button>
+      <button class="btn primary" type="button" data-nav="1" ${pos >= list.length - 1 ? "disabled" : ""}>Câu tiếp →</button>
+    </div>`;
+  window.renderMath();
+}
+
+window.renderMath = function () {
+  const M = window.MathJax;
+  if (!M || !M.typesetPromise) return;
+  const el = $("#sheet");
+  if (M.typesetClear) M.typesetClear([el]);
+  M.typesetPromise([el]).catch(() => {});
+};
+
+function renderAll() { renderChips(); renderStats(); renderMap(); renderSheet(); }
+
+function choose(i) {
+  const q = list[pos];
+  if (!q || q.id in answers) return;
+  answers[q.id] = i; save();
+  renderChips(); renderStats(); renderMap(); renderSheet();
+}
+function go(d) {
+  const n = pos + d;
+  if (n < 0 || n >= list.length) return;
+  pos = n; renderMap(); renderSheet();
+  $("#sheet").scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+}
+
+/* ---------- events ---------- */
+$("#chips").addEventListener("click", e => {
+  const b = e.target.closest("[data-f]"); if (!b) return;
+  filter = b.dataset.f; pos = 0; buildList(); renderAll();
+});
+$("#map").addEventListener("click", e => {
+  const b = e.target.closest("[data-i]"); if (!b) return;
+  pos = +b.dataset.i; renderMap(); renderSheet();
+});
+$("#sheet").addEventListener("click", e => {
+  const o = e.target.closest("[data-o]");
+  if (o) return choose(+o.dataset.o);
+  const n = e.target.closest("[data-nav]");
+  if (n) return go(+n.dataset.nav);
+  if (e.target.closest("[data-retry]")) {
+    delete answers[list[pos].id]; save();
+    renderChips(); renderStats(); renderMap(); renderSheet();
+  }
+});
+document.addEventListener("keydown", e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key.toLowerCase();
+  const idx = { a: 0, b: 1, c: 2, "1": 0, "2": 1, "3": 2 }[k];
+  if (idx !== undefined && list[pos] && idx < list[pos].o.length) { choose(idx); return; }
+  if (e.key === "ArrowRight") go(1);
+  if (e.key === "ArrowLeft") go(-1);
+});
+let armTimer;
+$("#reset").addEventListener("click", e => {
+  const b = e.currentTarget;
+  if (!b.classList.contains("armed")) {
+    b.classList.add("armed"); b.textContent = "Bấm lần nữa để xóa hết kết quả";
+    clearTimeout(armTimer);
+    armTimer = setTimeout(() => { b.classList.remove("armed"); b.textContent = "Xóa kết quả, làm lại từ đầu"; }, 3500);
+    return;
+  }
+  clearTimeout(armTimer);
+  answers = {}; save(); filter = "all"; pos = 0; buildList(); renderAll();
+  b.classList.remove("armed"); b.textContent = "Đã xóa kết quả";
+  setTimeout(() => { b.textContent = "Xóa kết quả, làm lại từ đầu"; }, 1800);
+});
+
+
+buildList(); renderAll();
+
+// Nạp bộ câu hỏi; mỗi câu phải có đủ 3 phương án và chỉ số đáp án hợp lệ
+fetch("ngan-hang-fixed-income.json")
+  .then(r => r.ok ? r.json() : Promise.reject(new Error(String(r.status))))
+  .then(extra => {
+    const order = Object.keys(TOPICS);
+    QS = QS.concat(extra.filter(q => TOPICS[q.t] && !byId[q.id] && q.o.length === LET.length && q.a >= 0 && q.a < LET.length))
+      .map((q, i) => [q, i])
+      .sort((x, y) => order.indexOf(x[0].t) - order.indexOf(y[0].t) || x[1] - y[1])
+      .map(x => x[0]);
+    byId = Object.fromEntries(QS.map(q => [q.id, q]));
+    const curId = list[pos] && list[pos].id;
+    buildList();
+    const k = list.findIndex(q => q.id === curId);
+    if (k >= 0) pos = k;
+    renderAll();
+  })
+  .catch(() => { $("#loadNote").hidden = false; });
+</script>
+
+</html>

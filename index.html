@@ -3,36 +3,82 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ôn tập Kinh tế lượng</title>
+<title>Tài liệu ôn tập</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&display=swap">
 <style>
-:root { --bg: #f6fbf8; --paper: #fff; --ink: #1c2620; --muted: #56645b; --line: #d9e6de; --accent: #1f7a4d; }
+:root { --bg: #f6fbf8; --paper: #fff; --ink: #1c2620; --muted: #56645b; --line: #d9e6de; --accent: #1f7a4d; --accent-dark: #155a38; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 "Noto Sans", system-ui, sans-serif; }
-main { max-width: 880px; margin: 0 auto; padding: 48px 16px 64px; display: grid; gap: 28px; }
-h1 { font: 700 clamp(28px, 5vw, 40px)/1.15 "Noto Sans", system-ui, sans-serif; margin: 0 0 8px; }
-p { margin: 0; color: var(--muted); max-width: 60ch; }
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
-a.card { display: grid; gap: 6px; text-decoration: none; color: inherit; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+main { max-width: 960px; margin: 0 auto; padding: 48px 16px 64px; display: grid; gap: 36px; }
+h1 { font-size: clamp(28px, 5vw, 40px); line-height: 1.15; margin: 0 0 8px; }
+h2 { font-size: clamp(22px, 3vw, 28px); line-height: 1.25; margin: 0 0 6px; color: var(--accent-dark); }
+h3 { font-size: 18px; margin: 0 0 10px; }
+p { margin: 0; color: var(--muted); max-width: 64ch; }
+section { display: grid; gap: 16px; }
+.subject { padding-top: 6px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+a.card { display: grid; gap: 6px; align-content: start; text-decoration: none; color: inherit; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
 a.card:hover, a.card:focus-visible { border-color: var(--accent); outline: none; }
-a.card b { font: 600 19px/1.3 "Noto Sans", system-ui, sans-serif; color: var(--accent); }
+a.card b { font-size: 18px; line-height: 1.3; color: var(--accent); }
 small { color: var(--muted); font-size: 13px; }
 </style>
 </head>
 <body>
 <main>
   <header>
-    <h1>Ôn tập Kinh tế lượng</h1>
-    <p>Tài liệu tự học phần mô hình hồi quy: tóm tắt lý thuyết 9 chuyên đề và bộ câu hỏi trắc nghiệm có lời giải.</p>
+    <h1>Tài liệu ôn tập</h1>
+    <p>Kinh tế lượng và CFA Level I: tóm tắt lý thuyết, trắc nghiệm có lời giải, bản PDF để in.</p>
   </header>
-  <div class="grid">
-    <a class="card" href="so-tay.html"><b>Sổ tay lý thuyết</b><span>Công thức, cách nhận dạng đề, ví dụ giải sẵn và bài sách bài tập theo từng dạng.</span></a>
-    <a class="card" href="luyen-de.html"><b>Luyện 430 câu</b><span>Trắc nghiệm theo chủ đề, chọn đáp án là có giải thích ngay.</span></a>
-    <a class="card" href="so-tay-kinh-te-luong.pdf" download><b>Bản PDF để in</b><span>Sổ tay khổ A4, mỗi chuyên đề một trang mới.</span></a>
+
+  <section>
+    <h2>Kinh tế lượng</h2>
+    <div class="grid">
+      <a class="card" href="so-tay.html"><b>Sổ tay lý thuyết</b><span>Công thức, cách nhận dạng đề, ví dụ giải sẵn và bài sách bài tập theo từng dạng.</span></a>
+      <a class="card" href="luyen-de.html"><b>Luyện 430 câu</b><span>Trắc nghiệm theo chủ đề, chọn đáp án là có giải thích ngay.</span></a>
+      <a class="card" href="so-tay-kinh-te-luong.pdf" download><b>Bản PDF để in</b><span>Sổ tay khổ A4, mỗi chuyên đề một trang mới.</span></a>
+    </div>
+  </section>
+
+  <section>
+    <h2>CFA Level I</h2>
+    <p>Chương trình 2027. Mỗi môn có Sổ tay chia theo từng LM (ghi số Reading) và bộ câu hỏi lọc theo LM.</p>
+  <div class="subject">
+    <h3>Equity</h3>
+    <div class="grid">
+      <a class="card" href="so-tay-equity.html"><b>Sổ tay Equity</b><span>Cổ phiếu: đặc điểm, phát hành và giao dịch, định giá DCF và bội số, phân tích ngành và công ty, CAPM.</span></a>
+      <a class="card" href="luyen-de-equity.html"><b>Luyện 92 câu</b><span>Câu kiểu đề thi, ba phương án, lọc theo từng LM, có lời giải.</span></a>
+      <a class="card" href="so-tay-equity.pdf" download><b>Bản PDF để in</b><span>Sổ tay Equity khổ A4, mỗi LM một trang.</span></a>
+    </div>
   </div>
-  <small>Số liệu trong ví dụ và câu hỏi là tự đặt; giá trị tới hạn được tính bằng máy.</small>
+  <div class="subject">
+    <h3>Fixed Income</h3>
+    <div class="grid">
+      <a class="card" href="so-tay-fixed-income.html"><b>Sổ tay Fixed Income</b><span>Trái phiếu: đặc điểm và thị trường, giá và lợi suất, cấu trúc kỳ hạn, duration và convexity, rủi ro tín dụng, chứng khoán hóa.</span></a>
+      <a class="card" href="luyen-de-fixed-income.html"><b>Luyện 144 câu</b><span>Câu kiểu đề thi, ba phương án, lọc theo từng LM, có lời giải.</span></a>
+      <a class="card" href="so-tay-fixed-income.pdf" download><b>Bản PDF để in</b><span>Sổ tay Fixed Income khổ A4, mỗi LM một trang.</span></a>
+    </div>
+  </div>
+  <div class="subject">
+    <h3>Derivatives</h3>
+    <div class="grid">
+      <a class="card" href="so-tay-derivatives.html"><b>Sổ tay Derivatives</b><span>Phái sinh: forward, futures, swap, quyền chọn, put–call parity và mô hình nhị thức.</span></a>
+      <a class="card" href="luyen-de-derivatives.html"><b>Luyện 70 câu</b><span>Câu kiểu đề thi, ba phương án, lọc theo từng LM, có lời giải.</span></a>
+      <a class="card" href="so-tay-derivatives.pdf" download><b>Bản PDF để in</b><span>Sổ tay Derivatives khổ A4, mỗi LM một trang.</span></a>
+    </div>
+  </div>
+  <div class="subject">
+    <h3>Alternative Investments</h3>
+    <div class="grid">
+      <a class="card" href="so-tay-alternatives.html"><b>Sổ tay Alternative Investments</b><span>Đầu tư thay thế: cấu trúc và phí, private capital, bất động sản, hạ tầng, tài nguyên, hedge fund, tài sản số.</span></a>
+      <a class="card" href="luyen-de-alternatives.html"><b>Luyện 47 câu</b><span>Câu kiểu đề thi, ba phương án, lọc theo từng LM, có lời giải.</span></a>
+      <a class="card" href="so-tay-alternatives.pdf" download><b>Bản PDF để in</b><span>Sổ tay Alternative Investments khổ A4, mỗi LM một trang.</span></a>
+    </div>
+  </div>
+  </section>
+
+  <small>Số liệu trong ví dụ và câu hỏi là tự đặt; giá trị tới hạn và đáp án được tính bằng máy.</small>
 </main>
 </body>
 </html>

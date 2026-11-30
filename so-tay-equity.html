@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>html{-webkit-text-size-adjust:100%}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Equity, Sổ tay CFA Level I</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+:root {
+  --bg: #ffffff; --ink: #1c2620; --muted: #56645b; --line: #d9e6de;
+  --green: #1f7a4d; --green-dark: #155a38; --green-soft: #ecf6f0; --green-pale: #f6fbf8;
+  --font: "Noto Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--bg); color: var(--ink); font: 17px/1.75 var(--font); }
+a { color: var(--green); }
+a:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+
+.band { background: var(--green); color: #fff; }
+.band .in, .wrap {
+  max-width: 1100px; margin: 0 auto;
+  padding-left: max(18px, env(safe-area-inset-left, 0px));
+  padding-right: max(18px, env(safe-area-inset-right, 0px));
+}
+.band .in { padding-block: 30px 28px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 24px; }
+h1 { font-size: clamp(28px, 4vw, 36px); line-height: 1.2; font-weight: 700; margin: 0 0 6px; }
+.band p { margin: 0; color: #dcefe4; max-width: 60ch; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { display: inline-block; text-decoration: none; font-weight: 600; font-size: 15px; padding: 9px 16px; border-radius: 6px; background: #fff; color: var(--green-dark); border: 1px solid #fff; }
+.btn.alt { background: transparent; color: #fff; }
+
+.wrap { padding-block: 32px 64px; display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 40px; align-items: start; }
+.toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 20px); max-height: calc(100vh - 40px); overflow-y: auto; font-size: 15px; line-height: 1.45; }
+.toc p { font-weight: 700; margin: 14px 0 6px; color: var(--green-dark); }
+.toc p:first-child { margin-top: 0; }
+.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; max-width: none; }
+.toc a { display: block; padding: 4px 8px; border-radius: 4px; color: var(--ink); text-decoration: none; }
+.toc a:hover { background: var(--green-soft); color: var(--green-dark); }
+@media (max-width: 860px) {
+  .wrap { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .toc { position: static; max-height: none; border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; }
+  .toc ol { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+}
+
+article { min-width: 0; }
+section { padding: 30px 0 34px; border-top: 1px solid var(--line); scroll-margin-top: 12px; display: grid; gap: 14px; min-width: 0; }
+section:first-child { border-top: none; padding-top: 0; }
+.part { font-size: 15px; font-weight: 700; color: var(--muted); margin: 0 0 -8px; }
+h2 { font-size: clamp(22px, 2.6vw, 27px); line-height: 1.3; font-weight: 700; color: var(--green-dark); margin: 0 0 2px; text-wrap: balance; }
+h3 { font-size: 19px; line-height: 1.4; font-weight: 700; color: var(--green-dark); margin: 12px 0 0; }
+p { margin: 0; max-width: 74ch; }
+ul, ol { margin: 0; padding-left: 24px; display: grid; gap: 5px; max-width: 74ch; }
+
+.math { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+.flabel { font-weight: 600; margin-bottom: -10px; }
+.box { border-radius: 6px; padding: 14px 18px; display: grid; gap: 8px; min-width: 0; background: var(--green-soft); }
+.box > b:first-child { color: var(--green-dark); }
+.box > * { min-width: 0; }
+.box p, .box li, section > ul li { overflow-x: auto; overflow-y: hidden; }
+.example { background: var(--bg); border: 1px solid var(--line); }
+.example .ans { border-top: 1px solid var(--line); padding-top: 8px; }
+.trap { background: var(--green-pale); border: 1px solid #c3e0cd; }
+
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; }
+table { border-collapse: collapse; width: 100%; font-size: 15.5px; line-height: 1.55; }
+th, td { text-align: left; padding: 10px 13px; border-top: 1px solid var(--line); vertical-align: top; }
+thead th { border-top: none; background: var(--green-soft); color: var(--green-dark); font-weight: 700; }
+tbody th { font-weight: 600; }
+.foot { font-size: 14px; color: var(--muted); padding-top: 18px; border-top: 1px solid var(--line); }
+mjx-container { max-width: 100%; }
+mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
+
+@page { size: A4; margin: 15mm 15mm 16mm; }
+@media print {
+  body { font-size: 11pt; line-height: 1.6; }
+  .band { background: none; color: var(--ink); }
+  .band .in { padding: 0 0 4mm; display: block; border-bottom: 2px solid var(--green); }
+  .band h1 { color: var(--green-dark); }
+  .band p { color: var(--muted); }
+  .links, .toc { display: none !important; }
+  .wrap { display: block; padding: 6mm 0 0; max-width: none; }
+  section { border: none; padding: 0; margin: 0 0 6mm; }
+  section + section { break-before: page; }
+  h1 { font-size: 22pt; }
+  h2 { font-size: 16pt; break-after: avoid; }
+  h3 { font-size: 12.5pt; break-after: avoid; }
+  .box, .tbl, .math, tr, li { break-inside: avoid; }
+  .tbl, .math { overflow: visible; }
+  a { color: inherit; text-decoration: none; }
+  html { scroll-behavior: auto; }
+}
+</style>
+
+
+<header class="band">
+  <div class="in">
+    <div>
+      <h1>Equity</h1>
+      <p>Sổ tay CFA Level I, chương trình 2027. Cổ phiếu: đặc điểm, phát hành và giao dịch, định giá DCF và bội số, phân tích ngành và công ty, CAPM.</p>
+    </div>
+    <div class="links"><a class="btn" href="luyen-de-equity.html">Luyện trắc nghiệm (92 câu)</a><a class="btn alt" href="so-tay-equity.pdf" download>Tải bản PDF</a><a class="btn alt" href="index.html">Trang chủ</a></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="toc" aria-label="Mục lục">
+    <p>Mục lục</p>
+    <ol>
+      <li><a href="#lm1">LM1. Equity Instrument Features</a></li>
+      <li><a href="#lm2">LM2. Equity Jurisdictions, Classes and Voting</a></li>
+      <li><a href="#lm3">LM3. Equity Issuance and Trading</a></li>
+      <li><a href="#lm4">LM4. Sources of Equity Returns</a></li>
+      <li><a href="#lm5">LM5. Introduction to Equity Valuation</a></li>
+      <li><a href="#lm6">LM6. Discounted Cash Flow (DCF) and Growth Models</a></li>
+      <li><a href="#lm7">LM7. Relative Value Equity Valuation Approaches</a></li>
+      <li><a href="#lm8">LM8. Financial Statement Forecasting</a></li>
+      <li><a href="#lm9">LM9. Industry and Competitive Analysis</a></li>
+      <li><a href="#lm10">LM10. Company Analysis: Past, Present, and Future</a></li>
+      <li><a href="#lm11">LM11. Equity Analyst Research Reports</a></li>
+      <li><a href="#lm12">LM12. CAPM, Market Model and Factor-Based Models</a></li>
+    </ol>
+  </nav>
+
+  <article>
+<section id="lm1">
+  <p class="part">Reading 39</p>
+  <h2>LM1. Equity Instrument Features</h2>
+  <ul>
+    <li>Cổ phiếu là <b>residual claim</b>: cổ đông được trả sau cùng khi thanh lý, nhưng hưởng toàn bộ phần lợi nhuận còn lại. Cổ phiếu không có kỳ hạn (perpetual), cổ tức không phải nghĩa vụ hợp đồng.</li>
+    <li>Quyền của cổ đông phổ thông: biểu quyết, nhận cổ tức, quyền ưu tiên mua cổ phiếu mới (preemptive right), chuyển đổi (nếu có), nhận phần còn lại khi thanh lý. Các quyền này ghi trong bản cáo bạch.</li>
+    <li><b>Preference shares</b> được trả cổ tức và thanh lý trước cổ phiếu phổ thông, thường không có quyền biểu quyết, cổ tức cố định.</li>
+  </ul>
+  <div class="tbl"><table>
+    <thead><tr><th>Loại cổ phiếu ưu đãi</th><th>Đặc điểm</th></tr></thead>
+    <tbody>
+      <tr><td>Cumulative</td><td>Cổ tức chưa trả được cộng dồn, phải trả hết trước khi chia cho cổ phiếu phổ thông</td></tr>
+      <tr><td>Participating</td><td>Nhận thêm cổ tức khi lợi nhuận vượt ngưỡng, nhận thêm khi thanh lý</td></tr>
+      <tr><td>Convertible</td><td>Đổi được sang cổ phiếu phổ thông theo tỷ lệ định trước</td></tr>
+      <tr><td>Callable</td><td>Công ty được mua lại theo giá định trước: bất lợi cho nhà đầu tư, lợi suất đòi hỏi cao hơn</td></tr>
+      <tr><td>Putable</td><td>Nhà đầu tư được bán lại cho công ty: có lợi cho nhà đầu tư, lợi suất đòi hỏi thấp hơn</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li>Private equity: venture capital (công ty mới), growth equity (công ty đang mở rộng), buyout (LBO, MBO), tình huống đặc biệt như PIPE (nhà đầu tư tư nhân mua cổ phần của công ty đã niêm yết).</li>
+    <li>So với cổ phiếu niêm yết, private equity kém thanh khoản, ít công bố thông tin, định giá khó hơn, nhưng nhà đầu tư có nhiều quyền kiểm soát hơn.</li>
+  </ul>
+  <div class="box trap">
+    <b>Lỗi hay gặp</b>
+    <ul>
+      <li>Quyền chọn thuộc về công ty (callable) làm giá thấp hơn; quyền chọn thuộc về nhà đầu tư (putable, convertible) làm giá cao hơn.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="lm2">
+  <p class="part">Reading 40</p>
+  <h2>LM2. Equity Jurisdictions, Classes and Voting</h2>
+  <h3>Đầu tư cổ phiếu nước ngoài</h3>
+  <ul>
+    <li>Mua trực tiếp trên sàn nước ngoài (chịu rủi ro tỷ giá, thủ tục, quy định khác), hoặc gián tiếp qua <b>depository receipts</b>.</li>
+    <li>ADR giao dịch tại Mỹ bằng USD; GDR giao dịch ngoài nước phát hành và ngoài Mỹ.</li>
+    <li>DR <b>sponsored</b>: công ty phát hành tham gia, người giữ DR có quyền biểu quyết, công bố thông tin đầy đủ hơn. DR <b>unsponsored</b>: chỉ ngân hàng lưu ký làm, quyền biểu quyết nằm ở ngân hàng lưu ký.</li>
+  </ul>
+  <h3>Nhiều loại cổ phiếu và biểu quyết</h3>
+  <ul>
+    <li>Cấu trúc hai loại cổ phiếu (dual-class) tách quyền sở hữu kinh tế khỏi quyền kiểm soát: nhóm sáng lập giữ cổ phiếu có nhiều phiếu bầu trên mỗi cổ phiếu.</li>
+    <li>Biểu quyết thường qua proxy (ủy quyền). Thông báo họp và các vấn đề cần biểu quyết nằm trong proxy statement.</li>
+    <li>Người có tên trong danh sách tại <b>record date</b> mới có quyền biểu quyết. Cổ phiếu giữ qua công ty lưu ký (custodian) thì custodian chuyển phiếu bầu theo chỉ thị của nhà đầu tư.</li>
+    <li>Biểu quyết thường (statutory) và biểu quyết dồn phiếu (cumulative voting): dồn phiếu giúp cổ đông thiểu số dễ bầu được người vào hội đồng quản trị hơn.</li>
+  </ul>
+  <div class="box trap">
+    <b>Lỗi hay gặp</b>
+    <ul>
+      <li>Bán cổ phiếu sau record date vẫn được biểu quyết ở cuộc họp.</li>
+      <li>Nhầm sponsored với unsponsored khi hỏi ai giữ quyền biểu quyết.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="lm3">
+  <p class="part">Reading 41</p>
+  <h2>LM3. Equity Issuance and Trading</h2>
+  <ul>
+    <li>Ngoài IPO còn có: <b>direct listing</b> (niêm yết cổ phiếu sẵn có, không huy động vốn mới, không cần bảo lãnh), <b>SPAC</b> (công ty vỏ niêm yết, huy động tiền trước rồi sáp nhập với công ty tư nhân), <b>back-door listing</b> (sáp nhập ngược vào công ty đã niêm yết).</li>
+    <li>Sau khi niêm yết, công ty có thể phát hành thêm (secondary offering), phát hành quyền mua cho cổ đông hiện hữu (rights offering) hoặc phát hành riêng lẻ.</li>
+    <li>Đo thanh khoản: free float, turnover = khối lượng bình quân ngày / float, độ sâu (khối lượng có sẵn ở các mức giá), độ rộng (số người mua bán), khả năng phục hồi giá (resiliency), chênh lệch giá mua – bán.</li>
+    <li>Chỉ số: broad-based, ngành (sector), chủ đề (theme), trọng số khác (equal-weighted, factor), nhiều thị trường.</li>
+  </ul>
+  <p class="flabel">Công thức</p>
+  <div class="math">\[\text{Float} = \text{Shares outstanding} - \text{Restricted shares} \qquad \text{Turnover} = \frac{\text{ADV}}{\text{Float}}\]</div>
+  <div class="math">\[\text{Days to liquidate} = \frac{\text{Position}}{\text{ADV} \times \text{max \% of ADV}} \qquad \text{Bid–ask spread \%} = \frac{\text{Ask} - \text{Bid}}{\text{Ask}} \qquad \text{VWAP} = \frac{\sum P_i V_i}{\sum V_i}\]</div>
+  <div class="box example">
+    <b>Ví dụ</b>
+    <p>Quỹ nắm 600,000 cổ phiếu. ADV là 150,000, quỹ chỉ bán tối đa 20% ADV mỗi ngày.</p>
+    <p class="ans">Mỗi ngày bán được \(150{,}000 \times 20\% = 30{,}000\) cổ phiếu, cần \(600{,}000 / 30{,}000 = 20\) ngày. Nếu kết quả lẻ thì luôn làm tròn lên.</p>
+  </div>
+</section>
+
+<section id="lm4">
+  <p class="part">Reading 42</p>
+  <h2>LM4. Sources of Equity Returns</h2>
+  <ul>
+    <li>Công ty trả lại tiền cho cổ đông bằng cổ tức tiền mặt hoặc mua lại cổ phiếu (repurchase). Stock dividend và stock split chỉ chia nhỏ cổ phiếu, không tạo giá trị.</li>
+    <li>Thứ tự các ngày: công bố (declaration), <b>ex-dividend</b>, chốt danh sách (record), thanh toán. Muốn nhận cổ tức phải mua trước ngày ex-dividend. Vào ngày ex-dividend giá thường giảm khoảng bằng cổ tức.</li>
+    <li>Không có thuế và mua lại theo giá thị trường thì trả cổ tức hay mua lại cổ phiếu đều không làm thay đổi tài sản của cổ đông.</li>
+    <li>Tổng lợi nhuận = thay đổi giá + cổ tức. Viết lại: \(P_0 = (P_1 + D_1)/(1 + r)\), nền tảng của mô hình chiết khấu dòng tiền.</li>
+  </ul>
+  <p class="flabel">Công thức</p>
+  <div class="math">\[R_{\text{price}} = \frac{P_1 - P_0}{P_0} \qquad R_{\text{total}} = \frac{P_1 - P_0 + D}{P_0} \qquad \text{Shares repurchased} = \frac{\text{Cash}}{\text{Price}}\]</div>
+  <div class="box example">
+    <b>Ví dụ</b>
+    <p>Mua cổ phiếu giá 40, nhận cổ tức 1.20, cuối năm bán giá 43.</p>
+    <p class="ans">Lợi nhuận giá \(= 3/40 = 7.5\%\). Tổng lợi nhuận \(= (43 - 40 + 1.2)/40 = 10.5\%\).</p>
+  </div>
+</section>
+
+<section id="lm5">
+  <p class="part">Reading 43</p>
+  <h2>LM5. Introduction to Equity Valuation</h2>
+  <ul>
+    <li>So giá thị trường với giá trị nội tại (intrinsic value): giá thấp hơn thì định giá thấp (undervalued), cao hơn thì định giá cao.</li>
+    <li>Ba thước đo quan sát được: giá trị sổ sách, vốn hóa, giá trị doanh nghiệp (EV).</li>
+    <li>Ba cách tiếp cận: mô hình hiện giá (DDM, FCFE, FCFF, residual income), định giá tương đối (bội số), định giá dựa trên tài sản (hợp với công ty thanh lý, tài nguyên, tài sản hữu hình).</li>
+    <li>Kế toán "clean surplus": vốn chủ chỉ thay đổi qua lợi nhuận ròng và giao dịch với cổ đông. Các khoản đi thẳng vào vốn chủ (như chênh lệch tỷ giá) cần điều chỉnh khi dùng residual income.</li>
+  </ul>
+  <div class="math">\[BV = \text{Share capital} + \text{APIC} + RE - \text{Treasury stock} \qquad EV = MV_{\text{equity}} + MV_{\text{pref}} + MV_{\text{debt}} - \text{Cash}\]</div>
+  <div class="math">\[RI_t = EPS_t - r_e \times BVPS_{t-1}\]</div>
+</section>
+
+<section id="lm6">
+  <p class="part">Reading 44</p>
+  <h2>LM6. Discounted Cash Flow (DCF) and Growth Models</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Dòng tiền</th><th>Chiết khấu bằng</th><th>Khi nào dùng</th></tr></thead>
+    <tbody>
+      <tr><td>Cổ tức</td><td>\(r_e\)</td><td>Trả cổ tức ổn định, gắn với lợi nhuận; góc nhìn cổ đông thiểu số</td></tr>
+      <tr><td>FCFE</td><td>\(r_e\)</td><td>Không trả cổ tức hoặc cổ tức khác xa khả năng chi trả; góc nhìn cổ đông kiểm soát</td></tr>
+      <tr><td>FCFF</td><td>WACC</td><td>Đòn bẩy cao hoặc đang thay đổi, FCFE âm; ra giá trị doanh nghiệp rồi trừ nợ</td></tr>
+    </tbody>
+  </table></div>
+  <div class="math">\[FCFE = NI + NCC - \Delta WC - \text{CapEx} + \text{Net borrowing} \qquad FCFF = CFO + \text{Int}(1 - t) - \text{CapEx}\]</div>
+  <p class="flabel">Gordon (cần \(g &lt; r\)) và tăng trưởng bền vững</p>
+  <div class="math">\[V_0 = \frac{D_1}{r - g} = \frac{D_0(1 + g)}{r - g} \qquad g = b \times ROE\]</div>
+  <p class="flabel">Hai giai đoạn</p>
+  <div class="math">\[V_0 = \sum_{t=1}^{n} \frac{D_t}{(1 + r)^t} + \frac{1}{(1 + r)^n} \cdot \frac{D_{n+1}}{r - g_L}\]</div>
+  <p class="flabel">Cổ phiếu ưu đãi không kỳ hạn</p>
+  <div class="math">\[V_0 = \frac{D_p}{r_p}\]</div>
+  <ul>
+    <li>Gordon hợp với công ty trưởng thành. Công ty đang tăng trưởng nhanh dùng mô hình hai hoặc ba giai đoạn. Giá trị cuối kỳ thường chiếm phần lớn tổng giá trị, nên phải kiểm tra g có hợp lý không.</li>
+    <li>Cổ phiếu ưu đãi: callable làm lợi suất đòi hỏi cao hơn, giá thấp hơn; putable, convertible làm lợi suất đòi hỏi thấp hơn, giá cao hơn.</li>
+  </ul>
+  <div class="box example">
+    <b>Ví dụ (hai giai đoạn)</b>
+    <p>\(D_0 = 1.00\), tăng 15% trong 2 năm, sau đó tăng đều 5%. Lợi suất đòi hỏi 10%.</p>
+    <p class="ans">\(D_1 = 1.15\), \(D_2 = 1.3225\), \(D_3 = 1.3886\). \(P_2 = 1.3886/0.05 = 27.77\). \(V_0 = \dfrac{1.15}{1.10} + \dfrac{1.3225 + 27.77}{1.10^2} = 25.09\).</p>
+  </div>
+  <div class="box trap">
+    <b>Lỗi hay gặp</b>
+    <ul>
+      <li>Đề cho cổ tức vừa trả (\(D_0\)) thì phải nhân \(1 + g\) để ra \(D_1\).</li>
+      <li>Giá trị cuối kỳ tính ở năm n phải chiết khấu n năm, không phải n + 1.</li>
+      <li>FCFF đã sau thuế và chiết khấu bằng WACC, không dùng lại \(r_e\) hay thuế suất.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="lm7">
+  <p class="part">Reading 45</p>
+  <h2>LM7. Relative Value Equity Valuation Approaches</h2>
+  <ul>
+    <li>Mọi bội số "justified" đều là mô hình Gordon viết lại. Leading P/E dùng \(E_1\), trailing P/E dùng \(E_0\).</li>
+    <li>PEG = P/E chia tốc độ tăng trưởng (tính bằng số %). PEG cao hơn nhóm so sánh gợi ý cổ phiếu đang đắt.</li>
+    <li><b>PVGO</b> tách giá thành giá trị tài sản hiện có \((E_1/r)\) và giá trị cơ hội tăng trưởng. PVGO âm: công ty tái đầu tư vào dự án NPV âm.</li>
+    <li>Nhóm so sánh chọn theo ngành hoặc theo đặc điểm. Hạn chế: công ty đa ngành, khác giai đoạn phát triển, khác chuẩn mực kế toán. Mọi ngưỡng lọc tùy ý đều có thể loại nhầm cổ phiếu tốt.</li>
+  </ul>
+  <div class="tbl"><table>
+    <thead><tr><th>Bội số</th><th>Công thức justified</th></tr></thead>
+    <tbody>
+      <tr><td>Leading P/E</td><td>\(\dfrac{P_0}{E_1} = \dfrac{1 - b}{r - g}\)</td></tr>
+      <tr><td>Trailing P/E</td><td>\(\dfrac{P_0}{E_0} = \dfrac{(1 - b)(1 + g)}{r - g}\)</td></tr>
+      <tr><td>P/B</td><td>\(\dfrac{P_0}{B_0} = \dfrac{ROE - g}{r - g}\)</td></tr>
+      <tr><td>P/S</td><td>\(\dfrac{P_0}{S_0} = \dfrac{\text{PM} \times (1 - b)(1 + g)}{r - g}\)</td></tr>
+      <tr><td>EV/EBITDA</td><td>\(\dfrac{FCFF_1 / EBITDA_1}{WACC - g}\)</td></tr>
+      <tr><td>Dividend yield</td><td>\(\dfrac{D_0}{P_0} = \dfrac{r - g}{1 + g}\)</td></tr>
+      <tr><td>PVGO</td><td>\(P_0 = \dfrac{E_1}{r} + PVGO\)</td></tr>
+    </tbody>
+  </table></div>
+  <div class="box example">
+    <b>Ví dụ</b>
+    <p>Tỷ lệ chi trả 40%, g = 6%, r = 10%. Cổ phiếu khác có \(P_0 = 50\), \(E_1 = 4\), r = 10%.</p>
+    <p class="ans">Leading P/E \(= 0.40/0.04 = 10\), trailing P/E \(= 0.40 \times 1.06/0.04 = 10.6\). Cổ phiếu thứ hai: \(PVGO = 50 - 4/0.10 = 10\), tức 20% giá đến từ cơ hội tăng trưởng.</p>
+  </div>
+</section>
+
+<section id="lm8">
+  <p class="part">Reading 46</p>
+  <h2>LM8. Financial Statement Forecasting</h2>
+  <ul>
+    <li>Thứ tự: doanh thu (bottom-up theo sản phẩm, khu vực; hoặc top-down từ GDP, thị phần), chi phí, tài sản hoạt động, cuối cùng là nguồn tài trợ.</li>
+    <li>Chi phí biến đổi theo doanh thu, chi phí cố định theo kế hoạch; capex gắn với tăng trưởng doanh thu và khấu hao.</li>
+    <li>Nhu cầu vốn bổ sung \(= \Delta\) tài sản hoạt động \(- \Delta\) nợ không chịu lãi \(- \Delta\) lợi nhuận giữ lại; khoản thiếu được bù bằng vay hoặc phát hành cổ phiếu.</li>
+    <li>Công ty khởi nghiệp định giá bằng <b>VC method</b>. Mô hình phải hợp với giai đoạn phát triển; dùng kịch bản tốt, cơ sở, xấu để ra một khoảng giá trị.</li>
+  </ul>
+  <div class="math">\[\text{ROI multiple} = (1 + r)^N \qquad \text{Post-money} = \frac{\text{Exit value}}{\text{ROI multiple}} \qquad \text{VC ownership} = \frac{\text{Investment}}{\text{Post-money}}\]</div>
+  <div class="box example">
+    <b>Ví dụ</b>
+    <p>Quỹ VC góp 3 triệu USD, sau 4 năm doanh thu dự kiến 20 triệu, P/S lúc thoái vốn 3 lần, lợi suất đòi hỏi 40%.</p>
+    <p class="ans">Giá trị thoái vốn 60 triệu, bội số ROI \(= 1.4^4 = 3.84\), post-money \(= 60/3.84 = 15.62\) triệu, quỹ cần sở hữu \(3/15.62 = 19.2\%\). Pre-money \(= 15.62 - 3 = 12.62\) triệu.</p>
+  </div>
+</section>
+
+<section id="lm9">
+  <p class="part">Reading 47</p>
+  <h2>LM9. Industry and Competitive Analysis</h2>
+  <ul>
+    <li>Năm bước: phân loại ngành, khảo sát ngành (quy mô, tăng trưởng, ROIC, mức tập trung), Five Forces, PESTLE, chiến lược của công ty.</li>
+    <li>Phân loại theo sản phẩm (GICS, ICB) hoặc theo độ nhạy với chu kỳ. Ngành chu kỳ hay phi chu kỳ là theo <b>độ nhạy của lợi nhuận</b>, không phải biến động giá cổ phiếu.</li>
+    <li>Vòng đời ngành: khởi đầu, tăng trưởng, tái cấu trúc (shakeout), trưởng thành, suy thoái.</li>
+    <li>HHI \(= \sum s_i^2\) (thị phần tính bằng %). Trên 1,800 là tập trung cao. Hai công ty thị phần \(s_1, s_2\) sáp nhập làm HHI tăng \(2 s_1 s_2\).</li>
+    <li>Five Forces: đe dọa gia nhập, sản phẩm thay thế, sức mạnh người mua, sức mạnh nhà cung cấp, cạnh tranh nội bộ. Lực lượng càng mạnh thì ROIC càng khó vượt WACC. Lợi thế bền vững (moat) bảo vệ lợi nhuận.</li>
+    <li>PESTLE xét yếu tố bên ngoài: chính trị, kinh tế, xã hội, công nghệ, pháp lý, môi trường.</li>
+  </ul>
+  <div class="box example">
+    <b>Ví dụ</b>
+    <p>Bốn công ty có thị phần 40%, 30%, 20%, 10%. Hai công ty nhỏ nhất sáp nhập.</p>
+    <p class="ans">HHI \(= 40^2 + 30^2 + 20^2 + 10^2 = 3{,}000\), sau sáp nhập tăng \(2 \times 20 \times 10 = 400\) thành 3,400.</p>
+  </div>
+</section>
+
+<section id="lm10">
+  <p class="part">Reading 48</p>
+  <h2>LM10. Company Analysis: Past, Present, and Future</h2>
+  <ul>
+    <li>Chiến lược chung: dẫn đầu chi phí, khác biệt hóa, tập trung. Tránh "kẹt ở giữa".</li>
+    <li>Quy mô thị trường: TAM, phần phục vụ được (serviceable = TAM × mức phù hợp công nghệ × phạm vi địa lý), phần giành được (obtainable).</li>
+    <li>Lợi nhuận hoạt động \(= Q(P - VC) - FC\). DOL = lãi gộp đóng góp / EBIT; DFL = %Δ lợi nhuận ròng / %Δ lợi nhuận hoạt động.</li>
+    <li>Chu kỳ chuyển đổi tiền mặt CCC = DIO + DSO − DPO. CCC ngắn (thậm chí âm) là tốt, CCC kéo dài là dấu hiệu cảnh báo sớm.</li>
+    <li>Tăng trưởng chỉ tạo giá trị khi ROIC &gt; WACC. Doanh thu và chi phí hoạt động tăng cùng tốc độ thì biên lợi nhuận hoạt động không đổi.</li>
+  </ul>
+  <div class="math">\[DOL = \frac{Q(P - VC)}{Q(P - VC) - FC} \qquad CCC = DIO + DSO - DPO \qquad ROIC = \frac{NOPAT}{\text{Avg invested capital}}\]</div>
+  <div class="box example">
+    <b>Ví dụ</b>
+    <p>DIO 45 ngày, DSO 30 ngày, DPO 40 ngày.</p>
+    <p class="ans">Chu kỳ hoạt động \(= 45 + 30 = 75\) ngày, CCC \(= 75 - 40 = 35\) ngày.</p>
+  </div>
+</section>
+
+<section id="lm11">
+  <p class="part">Reading 49</p>
+  <h2>LM11. Equity Analyst Research Reports</h2>
+  <ul>
+    <li>Báo cáo gồm: trang đầu (tóm tắt, khuyến nghị, giá mục tiêu), luận điểm đầu tư, phân tích công ty và ngành, dự phóng, định giá, rủi ro, công bố thông tin. Trang đầu viết sau cùng nhưng được đọc đầu tiên.</li>
+    <li>Sell-side (công ty môi giới) và buy-side (quỹ) chỉ ai làm báo cáo, không phải khuyến nghị mua hay bán.</li>
+    <li>Các nhà phân tích ra giá mục tiêu khác nhau là bình thường. Từ giá mục tiêu có thể suy ngược tốc độ tăng trưởng ngầm định để kiểm tra giả định.</li>
+    <li>Doanh thu, biên lợi nhuận, capex và giá trị cuối kỳ ảnh hưởng giá trị nhiều nhất; cơ cấu tài trợ ảnh hưởng ít nhất.</li>
+    <li>Báo cáo tốt: có luận điểm rõ, nêu rủi ro và kịch bản xấu, tách sự kiện khỏi ý kiến, công bố xung đột lợi ích.</li>
+  </ul>
+  <div class="math">\[\text{Giá mục tiêu} \times \text{Số cổ phiếu} = \frac{FCFE_1}{1 + r_e} + \frac{FCFE_2/(r_e - g)}{1 + r_e} \;\Rightarrow\; \text{giải ra } g\]</div>
+</section>
+
+<section id="lm12">
+  <p class="part">Reading 50</p>
+  <h2>LM12. CAPM, Market Model and Factor-Based Models</h2>
+  <ul>
+    <li>CAPM: \(E(R_i) = R_f + \beta_i \,[E(R_m) - R_f]\). Tại cùng thời điểm, các công ty trong nước chỉ khác nhau ở beta.</li>
+    <li>Beta ước lượng từ market model \(R_i = \alpha + \beta R_m + \varepsilon\), hoặc \(\beta = \rho_{i,m}\,\sigma_i / \sigma_m\). Beta có xu hướng quay về 1: \(\beta_{adj} = \tfrac{2}{3}\beta_{raw} + \tfrac{1}{3}\).</li>
+    <li>Công ty chưa niêm yết: bỏ đòn bẩy beta của nhóm so sánh bằng D/E của chúng, rồi gắn lại bằng D/E của chính công ty.</li>
+    <li>MRP theo lịch sử hoặc theo kỳ vọng \(E(R_m) = D_1/P_0 + g\). MRP lịch sử cao bất thường làm chi phí vốn cao, giá trị bị đánh giá thấp.</li>
+    <li>Thị trường mới nổi: cộng phần bù rủi ro quốc gia CRP vào MRP trước khi nhân beta.</li>
+    <li>Bốn nhân tố: thị trường, quy mô (SMB), giá trị (HML), xu hướng (UMD). Beta nhân tố có trung bình khoảng 0. APT: \(E(R_i) = R_f + \sum \beta_{i,k} \lambda_k\).</li>
+  </ul>
+  <div class="math">\[\beta_U = \frac{\beta_{\text{comps}}}{1 + (1 - t)\,D/E} \qquad \beta_L = \beta_U\,[1 + (1 - t_{\text{firm}})(D/E)_{\text{firm}}]\]</div>
+  <div class="math">\[CRP = \text{Sovereign spread} \times \frac{\sigma_{\text{equity}}}{\sigma_{\text{debt}}} \qquad E(R_i) = R_f + \beta_i\,(MRP + CRP)\]</div>
+  <div class="box example">
+    <b>Ví dụ</b>
+    <p>Beta trung bình nhóm so sánh 1.30, D/E nhóm 0.6, thuế 25%. Công ty có D/E = 1.0. \(R_f = 3\%\), MRP 5%, chênh lệch lợi suất trái phiếu chính phủ 2.5%, \(\sigma_{\text{equity}}/\sigma_{\text{debt}} = 1.4\).</p>
+    <p class="ans">\(\beta_U = 1.30/(1 + 0.75 \times 0.6) = 0.897\), \(\beta_L = 0.897 \times 1.75 = 1.569\). CRP \(= 3.5\%\). Chi phí vốn \(= 3\% + 1.569 \times 8.5\% = 16.3\%\).</p>
+  </div>
+  <div class="box trap">
+    <b>Lỗi hay gặp</b>
+    <ul>
+      <li>Bỏ đòn bẩy bằng D/E của nhóm so sánh, gắn lại bằng D/E của công ty, không làm ngược.</li>
+      <li>CRP cộng vào MRP rồi mới nhân beta.</li>
+    </ul>
+  </div>
+</section>
+
+      <p class="foot">Tổng hợp từ bộ tài liệu ôn CFA Level I chương trình 2027. Số liệu trong các ví dụ là tự đặt.</p>
+  </article>
+</div>
+
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] },
+  svg: { fontCache: "global" },
+  options: { enableMenu: false }
+};
+</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+
+</html>
