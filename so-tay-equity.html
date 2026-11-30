@@ -96,16 +96,46 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
   a { color: inherit; text-decoration: none; }
   html { scroll-behavior: auto; }
 }
+.drill{margin:-4px 0 2px;display:flex;flex-wrap:wrap;gap:6px}.drill a{display:inline-block;font-weight:600;font-size:14px;padding:6px 12px;border-radius:999px;background:var(--green-soft);color:var(--green-dark);text-decoration:none}.drill a:hover{background:#d5ecdd}@media print{.drill{display:none}}
 </style>
 
 
+<style>/* Thanh điều hướng chung: đổi môn (giữ nguyên chức năng đang dùng) và đổi giữa Sổ tay, Luyện đề, PDF của môn đang xem */
+.tn { background: #0f3b29; color: #fff; font: 600 14px/1.2 "Noto Sans", "Segoe UI", system-ui, sans-serif; position: relative; z-index: 30; }
+.tn-in { max-width: 1160px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.tn a { text-decoration: none; }
+.tn a:focus-visible { outline: 2px solid #9fdcb8; outline-offset: 2px; }
+.tn-home { color: #fff; font-weight: 800; font-size: 16px; padding: 6px 2px; }
+.tn-subj { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; min-width: 0; flex: 1 1 auto; }
+.tn-subj::-webkit-scrollbar { display: none; }
+.tn-s { color: #cfe9da; padding: 7px 12px; border-radius: 999px; white-space: nowrap; }
+.tn-s:hover { color: #fff; background: rgba(255, 255, 255, .08); }
+.tn-s[aria-current] { background: #fff; color: #0f3b29; }
+.tn-func { display: flex; gap: 2px; background: rgba(255, 255, 255, .08); border-radius: 999px; padding: 3px; }
+.tn-f { color: #cfe9da; padding: 6px 13px; border-radius: 999px; white-space: nowrap; }
+.tn-f:hover { color: #fff; }
+.tn-f[aria-current] { background: #9fdcb8; color: #0f3b29; }
+@media (max-width: 859px) {
+  .tn-subj { order: 3; flex-basis: 100%; }
+  .tn-func { margin-left: auto; }
+}
+@media (min-width: 860px) {
+  .tn { position: sticky; top: env(safe-area-inset-top, 0px); }
+  .rail { top: calc(env(safe-area-inset-top, 0px) + 72px); }
+  .toc { top: calc(env(safe-area-inset-top, 0px) + 76px); max-height: calc(100vh - 100px); }
+  article section, main section { scroll-margin-top: 72px; }
+}
+@media print { .tn { display: none; } }
+</style>
+<nav class="tn" aria-label="Chuyển môn và chức năng"><div class="tn-in"><a class="tn-home" href="index.html">Ôn thi</a><div class="tn-subj"><a class="tn-s" href="so-tay.html">Kinh tế lượng</a><a class="tn-s" href="so-tay-equity.html" aria-current="page">Equity</a><a class="tn-s" href="so-tay-fixed-income.html">Fixed Income</a><a class="tn-s" href="so-tay-derivatives.html">Derivatives</a><a class="tn-s" href="so-tay-alternatives.html">Alternatives</a></div><div class="tn-func"><a class="tn-f" href="so-tay-equity.html" aria-current="page">Sổ tay</a><a class="tn-f" href="luyen-de-equity.html">Luyện đề</a><a class="tn-f" href="so-tay-equity.pdf" download>PDF</a></div></div></nav>
+<script>try{localStorage.setItem("on-thi-gan-day",JSON.stringify({href:location.pathname.split("/").pop()||"index.html",title:document.title}))}catch(_){}</script>
 <header class="band">
   <div class="in">
     <div>
       <h1>Equity</h1>
       <p>Sổ tay CFA Level I, chương trình 2027. Cổ phiếu: đặc điểm, phát hành và giao dịch, định giá DCF và bội số, phân tích ngành và công ty, CAPM.</p>
     </div>
-    <div class="links"><a class="btn" href="luyen-de-equity.html">Luyện trắc nghiệm (92 câu)</a><a class="btn alt" href="so-tay-equity.pdf" download>Tải bản PDF</a><a class="btn alt" href="index.html">Trang chủ</a></div>
+    <div class="links"><a class="btn" href="luyen-de-equity.html">Luyện trắc nghiệm (92 câu)</a><a class="btn alt" href="so-tay-equity.pdf" download>Tải bản PDF</a></div>
   </div>
 </header>
 
@@ -132,6 +162,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 <section id="lm1">
   <p class="part">Reading 39</p>
   <h2>LM1. Equity Instrument Features</h2>
+  <p class="drill"><a href="luyen-de-equity.html#LM1">Luyện 5 câu của LM1</a></p>
   <ul>
     <li>Cổ phiếu là <b>residual claim</b>: cổ đông được trả sau cùng khi thanh lý, nhưng hưởng toàn bộ phần lợi nhuận còn lại. Cổ phiếu không có kỳ hạn (perpetual), cổ tức không phải nghĩa vụ hợp đồng.</li>
     <li>Quyền của cổ đông phổ thông: biểu quyết, nhận cổ tức, quyền ưu tiên mua cổ phiếu mới (preemptive right), chuyển đổi (nếu có), nhận phần còn lại khi thanh lý. Các quyền này ghi trong bản cáo bạch.</li>
@@ -162,6 +193,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 <section id="lm2">
   <p class="part">Reading 40</p>
   <h2>LM2. Equity Jurisdictions, Classes and Voting</h2>
+  <p class="drill"><a href="luyen-de-equity.html#LM2">Luyện 5 câu của LM2</a></p>
   <h3>Đầu tư cổ phiếu nước ngoài</h3>
   <ul>
     <li>Mua trực tiếp trên sàn nước ngoài (chịu rủi ro tỷ giá, thủ tục, quy định khác), hoặc gián tiếp qua <b>depository receipts</b>.</li>
@@ -187,6 +219,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 <section id="lm3">
   <p class="part">Reading 41</p>
   <h2>LM3. Equity Issuance and Trading</h2>
+  <p class="drill"><a href="luyen-de-equity.html#LM3">Luyện 5 câu của LM3</a></p>
   <ul>
     <li>Ngoài IPO còn có: <b>direct listing</b> (niêm yết cổ phiếu sẵn có, không huy động vốn mới, không cần bảo lãnh), <b>SPAC</b> (công ty vỏ niêm yết, huy động tiền trước rồi sáp nhập với công ty tư nhân), <b>back-door listing</b> (sáp nhập ngược vào công ty đã niêm yết).</li>
     <li>Sau khi niêm yết, công ty có thể phát hành thêm (secondary offering), phát hành quyền mua cho cổ đông hiện hữu (rights offering) hoặc phát hành riêng lẻ.</li>
@@ -206,6 +239,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 <section id="lm4">
   <p class="part">Reading 42</p>
   <h2>LM4. Sources of Equity Returns</h2>
+  <p class="drill"><a href="luyen-de-equity.html#LM4">Luyện 6 câu của LM4</a></p>
   <ul>
     <li>Công ty trả lại tiền cho cổ đông bằng cổ tức tiền mặt hoặc mua lại cổ phiếu (repurchase). Stock dividend và stock split chỉ chia nhỏ cổ phiếu, không tạo giá trị.</li>
     <li>Thứ tự các ngày: công bố (declaration), <b>ex-dividend</b>, chốt danh sách (record), thanh toán. Muốn nhận cổ tức phải mua trước ngày ex-dividend. Vào ngày ex-dividend giá thường giảm khoảng bằng cổ tức.</li>
@@ -224,6 +258,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 <section id="lm5">
   <p class="part">Reading 43</p>
   <h2>LM5. Introduction to Equity Valuation</h2>
+  <p class="drill"><a href="luyen-de-equity.html#LM5">Luyện 5 câu của LM5</a></p>
   <ul>
     <li>So giá thị trường với giá trị nội tại (intrinsic value): giá thấp hơn thì định giá thấp (undervalued), cao hơn thì định giá cao.</li>
     <li>Ba thước đo quan sát được: giá trị sổ sách, vốn hóa, giá trị doanh nghiệp (EV).</li>
@@ -237,6 +272,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 <section id="lm6">
   <p class="part">Reading 44</p>
   <h2>LM6. Discounted Cash Flow (DCF) and Growth Models</h2>
+  <p class="drill"><a href="luyen-de-equity.html#LM6">Luyện 14 câu của LM6</a></p>
   <div class="tbl"><table>
     <thead><tr><th>Dòng tiền</th><th>Chiết khấu bằng</th><th>Khi nào dùng</th></tr></thead>
     <tbody>
@@ -274,6 +310,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 <section id="lm7">
   <p class="part">Reading 45</p>
   <h2>LM7. Relative Value Equity Valuation Approaches</h2>
+  <p class="drill"><a href="luyen-de-equity.html#LM7">Luyện 14 câu của LM7</a></p>
   <ul>
     <li>Mọi bội số "justified" đều là mô hình Gordon viết lại. Leading P/E dùng \(E_1\), trailing P/E dùng \(E_0\).</li>
     <li>PEG = P/E chia tốc độ tăng trưởng (tính bằng số %). PEG cao hơn nhóm so sánh gợi ý cổ phiếu đang đắt.</li>
@@ -302,6 +339,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 <section id="lm8">
   <p class="part">Reading 46</p>
   <h2>LM8. Financial Statement Forecasting</h2>
+  <p class="drill"><a href="luyen-de-equity.html#LM8">Luyện 5 câu của LM8</a></p>
   <ul>
     <li>Thứ tự: doanh thu (bottom-up theo sản phẩm, khu vực; hoặc top-down từ GDP, thị phần), chi phí, tài sản hoạt động, cuối cùng là nguồn tài trợ.</li>
     <li>Chi phí biến đổi theo doanh thu, chi phí cố định theo kế hoạch; capex gắn với tăng trưởng doanh thu và khấu hao.</li>
@@ -319,6 +357,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 <section id="lm9">
   <p class="part">Reading 47</p>
   <h2>LM9. Industry and Competitive Analysis</h2>
+  <p class="drill"><a href="luyen-de-equity.html#LM9">Luyện 6 câu của LM9</a></p>
   <ul>
     <li>Năm bước: phân loại ngành, khảo sát ngành (quy mô, tăng trưởng, ROIC, mức tập trung), Five Forces, PESTLE, chiến lược của công ty.</li>
     <li>Phân loại theo sản phẩm (GICS, ICB) hoặc theo độ nhạy với chu kỳ. Ngành chu kỳ hay phi chu kỳ là theo <b>độ nhạy của lợi nhuận</b>, không phải biến động giá cổ phiếu.</li>
@@ -337,6 +376,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 <section id="lm10">
   <p class="part">Reading 48</p>
   <h2>LM10. Company Analysis: Past, Present, and Future</h2>
+  <p class="drill"><a href="luyen-de-equity.html#LM10">Luyện 9 câu của LM10</a></p>
   <ul>
     <li>Chiến lược chung: dẫn đầu chi phí, khác biệt hóa, tập trung. Tránh "kẹt ở giữa".</li>
     <li>Quy mô thị trường: TAM, phần phục vụ được (serviceable = TAM × mức phù hợp công nghệ × phạm vi địa lý), phần giành được (obtainable).</li>
@@ -355,6 +395,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 <section id="lm11">
   <p class="part">Reading 49</p>
   <h2>LM11. Equity Analyst Research Reports</h2>
+  <p class="drill"><a href="luyen-de-equity.html#LM11">Luyện 5 câu của LM11</a></p>
   <ul>
     <li>Báo cáo gồm: trang đầu (tóm tắt, khuyến nghị, giá mục tiêu), luận điểm đầu tư, phân tích công ty và ngành, dự phóng, định giá, rủi ro, công bố thông tin. Trang đầu viết sau cùng nhưng được đọc đầu tiên.</li>
     <li>Sell-side (công ty môi giới) và buy-side (quỹ) chỉ ai làm báo cáo, không phải khuyến nghị mua hay bán.</li>
@@ -368,6 +409,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 <section id="lm12">
   <p class="part">Reading 50</p>
   <h2>LM12. CAPM, Market Model and Factor-Based Models</h2>
+  <p class="drill"><a href="luyen-de-equity.html#LM12">Luyện 13 câu của LM12</a></p>
   <ul>
     <li>CAPM: \(E(R_i) = R_f + \beta_i \,[E(R_m) - R_f]\). Tại cùng thời điểm, các công ty trong nước chỉ khác nhau ở beta.</li>
     <li>Beta ước lượng từ market model \(R_i = \alpha + \beta R_m + \varepsilon\), hoặc \(\beta = \rho_{i,m}\,\sigma_i / \sigma_m\). Beta có xu hướng quay về 1: \(\beta_{adj} = \tfrac{2}{3}\beta_{raw} + \tfrac{1}{3}\).</li>

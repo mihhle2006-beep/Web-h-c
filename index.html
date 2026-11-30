@@ -6,175 +6,169 @@
 <title>Ôn thi Kinh tế lượng và CFA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans:wght@400;600&display=swap">
 <style>
-/* Bố cục: dải tiêu đề xanh có nút nhảy nhanh, rồi một khối rộng cho Kinh tế lượng và lưới 2×2 cho bốn môn CFA. Một giao diện sáng cố định (xanh lá – trắng). */
+/* Bố cục (mẫu 2, bảng tiến độ): khối đầu xanh đậm có ô "Tiếp tục ôn", lưới thẻ môn học trồi lên mép khối đầu, mỗi thẻ có vòng tiến độ riêng và lối tắt theo LM. Một giao diện sáng cố định. */
 :root {
-  --bg: #f3f8f5;
-  --paper: #ffffff;
-  --ink: #17231c;
-  --muted: #55655b;
-  --line: #d6e5dc;
-  --green: #1f7a4d;
-  --green-dark: #135c37;
-  --green-soft: #e4f2ea;
-  --on-green: #ffffff;
-  --on-green-muted: #d6eee0;
-  --font: "Noto Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --deep: #0f3b29; --deep-2: #17533a; --mint: #9fdcb8; --mint-soft: #d4f0df;
+  --bg: #eef5f1; --card: #ffffff; --ink: #13201a; --muted: #5a6a61; --line: #d5e4db; --green: #1e7b4c; --warn: #b1432f;
+  --display: "Montserrat", "Noto Sans", system-ui, sans-serif;
+  --body: "Noto Sans", "Segoe UI", system-ui, sans-serif;
   color-scheme: light;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--font); }
-a:focus-visible { outline: 2px solid var(--green-dark); outline-offset: 2px; }
-.in {
-  max-width: 1040px; margin: 0 auto;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-}
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--body); }
+.in { max-width: 1160px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a:focus-visible, select:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
 
-/* dải tiêu đề */
-.band { background: var(--green); color: var(--on-green); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: env(safe-area-inset-top, 0px); }
-.band .in { padding-block: 48px 36px; display: grid; gap: 14px; }
-h1 { margin: 0; font-size: clamp(30px, 5.2vw, 46px); line-height: 1.12; font-weight: 700; max-width: 30ch; text-wrap: balance; }
-.band p { margin: 0; color: var(--on-green-muted); font-size: 17px; max-width: 56ch; }
-.jump { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
-.jump a { text-decoration: none; font-weight: 600; font-size: 15px; padding: 9px 16px; border-radius: 6px; background: var(--paper); color: var(--green-dark); border: 1px solid var(--paper); }
-.jump a + a { background: transparent; color: var(--on-green); border-color: var(--on-green-muted); }
-.band a:focus-visible { outline-color: var(--on-green); }
-.facts { display: flex; flex-wrap: wrap; gap: 6px 32px; margin: 14px 0 0; padding: 16px 0 0; border-top: 1px solid var(--on-green-muted); list-style: none; color: var(--on-green-muted); font-size: 15px; }
-.facts b { color: var(--on-green); font-size: 22px; margin-right: 6px; font-variant-numeric: tabular-nums; }
+.top { background: var(--deep); color: #fff; }
+.top .in { padding-block: 40px 100px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 28px; align-items: center; }
+.top h1 { margin: 0 0 10px; font: 800 clamp(30px, 4.6vw, 48px)/1.1 var(--display); text-wrap: balance; }
+.top p { margin: 0; color: var(--mint-soft); max-width: 52ch; font-size: 17px; }
+.resume { display: grid; gap: 6px; background: var(--deep-2); border-radius: 16px; padding: 18px 20px; color: #fff; text-decoration: none; min-width: 0; }
+.resume small { color: var(--mint); font-weight: 600; font-size: 13px; letter-spacing: .02em; }
+.resume b { font: 700 19px/1.3 var(--display); overflow-wrap: anywhere; }
+.resume span { color: var(--mint-soft); font-size: 14px; }
+.resume:hover { background: #1c5f43; }
+.top a:focus-visible { outline-color: var(--mint); }
 
-/* nội dung */
-main.in { padding-block: 40px 56px; display: grid; gap: 48px; }
-section { display: grid; gap: 18px; scroll-margin-top: 16px; min-width: 0; }
-.sec-head { display: grid; gap: 4px; }
-h2 { margin: 0; font-size: clamp(24px, 3vw, 30px); line-height: 1.2; color: var(--green-dark); text-wrap: balance; }
-.sec-head p { margin: 0; color: var(--muted); max-width: 64ch; }
-
-.panel { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; display: grid; grid-template-rows: auto 1fr auto; min-width: 0; overflow: hidden; }
-.panel .top { padding: 20px 22px 0; display: grid; gap: 6px; align-content: start; }
-.panel h3 { margin: 0; font-size: 21px; line-height: 1.25; }
-.scope { font-size: 14px; font-weight: 600; color: var(--green-dark); }
-.desc { margin: 0; color: var(--muted); font-size: 15px; }
-.topics { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 6px 0 0; padding: 0; }
-.topics li { font-size: 13px; padding: 3px 9px; border-radius: 4px; background: var(--green-soft); color: var(--green-dark); }
-.prog { padding: 16px 22px 18px; display: grid; gap: 6px; align-content: end; font-size: 14px; color: var(--muted); }
-.bar { height: 6px; border-radius: 3px; background: var(--green-soft); overflow: hidden; }
-.bar i { display: block; height: 100%; width: 0; background: var(--green); transition: width .4s ease; }
-@media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
-.acts { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 22px 18px; border-top: 1px solid var(--line); }
-.btn { display: inline-block; text-decoration: none; font-weight: 600; font-size: 15px; padding: 8px 14px; border-radius: 6px; border: 1px solid var(--line); background: var(--paper); color: var(--green-dark); }
+main.in { margin-top: -64px; padding-block: 0 56px; display: grid; gap: 28px; }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.cards.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.card { background: var(--card); border-radius: 16px; padding: 22px; display: grid; gap: 14px; grid-template-rows: auto 1fr auto auto auto; box-shadow: 0 1px 2px rgba(15, 59, 41, .06), 0 8px 24px rgba(15, 59, 41, .07); min-width: 0; }
+.card.wide { grid-column: span 2; }
+.head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: start; }
+.card h2 { margin: 0; font: 700 22px/1.25 var(--display); }
+.scope { font-size: 14px; color: var(--green); font-weight: 600; }
+.ring { width: 64px; height: 64px; color: var(--ink); }
+.ring circle { fill: none; stroke-width: 9; }
+.ring .track { stroke: var(--mint-soft); opacity: .6; }
+.ring .val { stroke: var(--green); stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%; stroke-dasharray: 238.8 238.8; stroke-dashoffset: 238.8; opacity: 0; transition: stroke-dashoffset .5s ease; }
+.nw { white-space: nowrap; }
+.ring text { font: 700 19px var(--display); fill: currentColor; }
+@media (prefers-reduced-motion: reduce) { .ring .val { transition: none; } }
+.card p { margin: 0; color: var(--muted); font-size: 15px; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; }
+.meta b { color: var(--ink); font-family: var(--display); }
+.meta .wrong { margin-left: auto; color: var(--warn); font-weight: 600; text-decoration: none; }
+.meta .wrong:hover { text-decoration: underline; }
+.pick { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+.pick select { font: 15px var(--body); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; width: 100%; min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn { text-decoration: none; font-weight: 600; font-size: 14px; padding: 8px 15px; border-radius: 999px; border: 1px solid var(--line); color: var(--deep); background: var(--card); }
 .btn:hover { border-color: var(--green); }
-.btn.main { background: var(--green); border-color: var(--green); color: var(--on-green); }
-.btn.main:hover { background: var(--green-dark); border-color: var(--green-dark); }
-
-.ktl { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); grid-template-rows: auto; }
-.ktl .side { display: grid; grid-template-rows: 1fr auto; border-left: 1px solid var(--line); background: var(--bg); }
-.ktl .top { padding-bottom: 20px; }
-.grid4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-@media (max-width: 720px) {
-  .grid4, .ktl { grid-template-columns: minmax(0, 1fr); }
-  .ktl .side { border-left: none; border-top: 1px solid var(--line); }
+.btn.main { background: var(--deep); border-color: var(--deep); color: #fff; }
+.btn.main:hover { background: var(--deep-2); }
+@media (max-width: 960px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .cards { grid-template-columns: minmax(0, 1fr); } .card.wide { grid-column: auto; }
+  .top .in { grid-template-columns: minmax(0, 1fr); padding-block: 32px 92px; }
 }
 .foot { color: var(--muted); font-size: 13px; margin: 0; }
 
 </style>
 </head>
 <body>
-<header class="band">
-  <div class="in">
-    <h1>Ôn thi Kinh tế lượng và CFA Level I</h1>
-    <p>Sổ tay lý thuyết tóm gọn, trắc nghiệm có lời giải từng câu và bản PDF để in. Làm bài trên trang nào thì tiến độ hiện ở đây.</p>
-    <div class="jump"><a href="#ktl">Kinh tế lượng</a><a href="#cfa">CFA Level I</a></div>
-    <ul class="facts">
-      <li><b>783</b>câu trắc nghiệm</li>
-      <li><b>5</b>sổ tay</li>
-      <li><b>48</b>bài học CFA (LM)</li>
-    </ul>
+<style>/* Thanh điều hướng chung: đổi môn (giữ nguyên chức năng đang dùng) và đổi giữa Sổ tay, Luyện đề, PDF của môn đang xem */
+.tn { background: #0f3b29; color: #fff; font: 600 14px/1.2 "Noto Sans", "Segoe UI", system-ui, sans-serif; position: relative; z-index: 30; }
+.tn-in { max-width: 1160px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.tn a { text-decoration: none; }
+.tn a:focus-visible { outline: 2px solid #9fdcb8; outline-offset: 2px; }
+.tn-home { color: #fff; font-weight: 800; font-size: 16px; padding: 6px 2px; }
+.tn-subj { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; min-width: 0; flex: 1 1 auto; }
+.tn-subj::-webkit-scrollbar { display: none; }
+.tn-s { color: #cfe9da; padding: 7px 12px; border-radius: 999px; white-space: nowrap; }
+.tn-s:hover { color: #fff; background: rgba(255, 255, 255, .08); }
+.tn-s[aria-current] { background: #fff; color: #0f3b29; }
+.tn-func { display: flex; gap: 2px; background: rgba(255, 255, 255, .08); border-radius: 999px; padding: 3px; }
+.tn-f { color: #cfe9da; padding: 6px 13px; border-radius: 999px; white-space: nowrap; }
+.tn-f:hover { color: #fff; }
+.tn-f[aria-current] { background: #9fdcb8; color: #0f3b29; }
+@media (max-width: 859px) {
+  .tn-subj { order: 3; flex-basis: 100%; }
+  .tn-func { margin-left: auto; }
+}
+@media (min-width: 860px) {
+  .tn { position: sticky; top: env(safe-area-inset-top, 0px); }
+  .rail { top: calc(env(safe-area-inset-top, 0px) + 72px); }
+  .toc { top: calc(env(safe-area-inset-top, 0px) + 76px); max-height: calc(100vh - 100px); }
+  article section, main section { scroll-margin-top: 72px; }
+}
+@media print { .tn { display: none; } }
+</style>
+<nav class="tn" aria-label="Chuyển môn và chức năng"><div class="tn-in"><a class="tn-home" href="index.html">Ôn thi</a><div class="tn-subj"><a class="tn-s" href="luyen-de.html">Kinh tế lượng</a><a class="tn-s" href="luyen-de-equity.html">Equity</a><a class="tn-s" href="luyen-de-fixed-income.html">Fixed Income</a><a class="tn-s" href="luyen-de-derivatives.html">Derivatives</a><a class="tn-s" href="luyen-de-alternatives.html">Alternatives</a></div></div></nav>
+
+<header class="top"><div class="in">
+  <div>
+    <h1>Ôn thi <span class="nw">Kinh tế lượng</span> và <span class="nw">CFA Level I</span></h1>
+    <p>783 câu trắc nghiệm có lời giải, sổ tay lý thuyết cho từng môn và bản PDF để in. Vòng tròn trên mỗi thẻ cho biết bạn đã làm được bao nhiêu phần bộ đề.</p>
   </div>
-</header>
+  <a class="resume" id="resume" href="luyen-de.html"><small>Bắt đầu</small><b>Luyện đề Kinh tế lượng</b><span>Lần sau, ô này mở lại trang bạn xem gần nhất</span></a>
+</div></header>
 
 <main class="in">
-  <section id="ktl">
-    <div class="sec-head">
-      <h2>Kinh tế lượng</h2>
-      <p>Phần mô hình hồi quy: từ đọc bảng Eviews đến kiểm định khuyết tật mô hình.</p>
+  <div class="cards">
+    <div class="card wide" data-key="ktl-luyende-v1" data-total="430">
+      <div class="head"><div><h2>Kinh tế lượng</h2><span class="scope">Mô hình hồi quy, 9 chuyên đề</span></div><svg class="ring" viewBox="0 0 92 92" aria-hidden="true"><circle class="track" cx="46" cy="46" r="38"/><circle class="val" cx="46" cy="46" r="38"/><text x="46" y="53" text-anchor="middle">0%</text></svg></div>
+      <p>Đọc bảng Eviews, kiểm định t và F, khoảng tin cậy, phương sai sai số, biến giả và các khuyết tật mô hình. Sổ tay có công thức, cách nhận dạng đề và ví dụ giải sẵn.</p>
+      <div class="meta"><span><b>430</b> câu</span><span><b class="done">0</b> đã làm</span><a class="wrong" href="luyen-de.html#sai">Ôn câu làm sai</a></div>
+      <label class="pick" for="pick-ktl">Luyện theo chủ đề<select id="pick-ktl" data-base="luyen-de.html"><option value="">Chọn chủ đề…</option><option value="mh">Mô hình &amp; hệ số (49 câu)</option><option value="ev">Đọc bảng Eviews (40 câu)</option><option value="t">Kiểm định t &amp; khoảng tin cậy (80 câu)</option><option value="th">Tổ hợp hai hệ số (30 câu)</option><option value="f">Kiểm định F &amp; R² (41 câu)</option><option value="s2">Phương sai sai số σ² (37 câu)</option><option value="d">Biến giả (32 câu)</option><option value="kt">Khuyết tật mô hình (121 câu)</option></select></label>
+      <div class="acts"><a class="btn main" href="luyen-de.html">Luyện đề</a><a class="btn" href="so-tay.html">Sổ tay</a><a class="btn" href="so-tay-kinh-te-luong.pdf" download>PDF</a></div>
     </div>
-    <div class="panel ktl">
-      <div class="top">
-        <h3>Mô hình hồi quy</h3>
-        <span class="scope">9 chuyên đề, 430 câu</span>
-        <p class="desc">Công thức, cách nhận dạng đề, ví dụ giải sẵn và bảng tra bài sách bài tập theo từng dạng.</p>
-        <ul class="topics">
-          <li>Tổng thể và mẫu</li><li>Đọc bảng Eviews</li><li>Ý nghĩa hệ số</li><li>Ước lượng, kiểm định β</li><li>Kiểm định mô hình</li><li>Phương sai sai số</li><li>Khuyết tật mô hình</li><li>Phân phối chuẩn</li><li>Đề xuất mô hình</li>
-        </ul>
-      </div>
-      <div class="side">
-        <div class="prog" data-key="ktl-luyende-v1" data-total="430"><span>Chưa làm câu nào trong 430 câu</span><div class="bar"><i></i></div></div>
-        <div class="acts"><a class="btn main" href="luyen-de.html">Luyện đề</a><a class="btn" href="so-tay.html">Sổ tay</a><a class="btn" href="so-tay-kinh-te-luong.pdf" download>PDF</a></div>
-      </div>
+    <div class="card" data-key="cfa-equity-v1" data-total="92">
+      <div class="head"><div><h2>Equity</h2><span class="scope">CFA, LM1–LM12, Reading 39–50</span></div><svg class="ring" viewBox="0 0 92 92" aria-hidden="true"><circle class="track" cx="46" cy="46" r="38"/><circle class="val" cx="46" cy="46" r="38"/><text x="46" y="53" text-anchor="middle">0%</text></svg></div>
+      <p>Cổ phiếu: đặc điểm, phát hành và giao dịch, định giá DCF và bội số, phân tích ngành và công ty, CAPM.</p>
+      <div class="meta"><span><b>92</b> câu</span><span><b class="done">0</b> đã làm</span><a class="wrong" href="luyen-de-equity.html#sai">Ôn câu làm sai</a></div>
+      <label class="pick" for="pick-equity">Luyện theo LM<select id="pick-equity" data-base="luyen-de-equity.html"><option value="">Chọn LM…</option><option value="LM1">LM1. Equity Instrument Features (5 câu)</option><option value="LM2">LM2. Equity Jurisdictions, Classes and Voting (5 câu)</option><option value="LM3">LM3. Equity Issuance and Trading (5 câu)</option><option value="LM4">LM4. Sources of Equity Returns (6 câu)</option><option value="LM5">LM5. Introduction to Equity Valuation (5 câu)</option><option value="LM6">LM6. Discounted Cash Flow (DCF) and Growth Models (14 câu)</option><option value="LM7">LM7. Relative Value Equity Valuation Approaches (14 câu)</option><option value="LM8">LM8. Financial Statement Forecasting (5 câu)</option><option value="LM9">LM9. Industry and Competitive Analysis (6 câu)</option><option value="LM10">LM10. Company Analysis: Past, Present, and Future (9 câu)</option><option value="LM11">LM11. Equity Analyst Research Reports (5 câu)</option><option value="LM12">LM12. CAPM, Market Model and Factor-Based Models (13 câu)</option></select></label>
+      <div class="acts"><a class="btn main" href="luyen-de-equity.html">Luyện đề</a><a class="btn" href="so-tay-equity.html">Sổ tay</a><a class="btn" href="so-tay-equity.pdf" download>PDF</a></div>
     </div>
-  </section>
-
-  <section id="cfa">
-    <div class="sec-head">
-      <h2>CFA Level I</h2>
-      <p>Chương trình 2027. Mỗi môn có Sổ tay chia theo từng LM, ghi số Reading, và bộ câu hỏi kiểu đề thi ba phương án, lọc theo LM.</p>
+    <div class="card" data-key="cfa-fixed-income-v1" data-total="144">
+      <div class="head"><div><h2>Fixed Income</h2><span class="scope">CFA, LM1–LM19, Reading 51–69</span></div><svg class="ring" viewBox="0 0 92 92" aria-hidden="true"><circle class="track" cx="46" cy="46" r="38"/><circle class="val" cx="46" cy="46" r="38"/><text x="46" y="53" text-anchor="middle">0%</text></svg></div>
+      <p>Trái phiếu: giá và lợi suất, cấu trúc kỳ hạn, duration và convexity, rủi ro tín dụng, chứng khoán hóa.</p>
+      <div class="meta"><span><b>144</b> câu</span><span><b class="done">0</b> đã làm</span><a class="wrong" href="luyen-de-fixed-income.html#sai">Ôn câu làm sai</a></div>
+      <label class="pick" for="pick-fixed-income">Luyện theo LM<select id="pick-fixed-income" data-base="luyen-de-fixed-income.html"><option value="">Chọn LM…</option><option value="LM1">LM1. Fixed-Income Instrument Features (5 câu)</option><option value="LM2">LM2. Fixed-Income Cash Flows and Types (5 câu)</option><option value="LM3">LM3. Fixed-Income Issuance and Trading (5 câu)</option><option value="LM4">LM4. Fixed-Income Markets for Corporate Issuers (6 câu)</option><option value="LM5">LM5. Fixed-Income Markets for Government Issuers (5 câu)</option><option value="LM6">LM6. Fixed-Income Bond Valuation: Prices and Yields (18 câu)</option><option value="LM7">LM7. Yield and Yield Spread Measures for Fixed-Rate Bonds (14 câu)</option><option value="LM8">LM8. Yield and Yield Spread Measures for Floating-Rate Instruments (9 câu)</option><option value="LM9">LM9. The Term Structure of Interest Rates: Spot, Par, and Forward Curves (10 câu)</option><option value="LM10">LM10. Interest Rate Risk and Return (6 câu)</option><option value="LM11">LM11. Yield-Based Bond Duration Measures and Properties (13 câu)</option><option value="LM12">LM12. Yield-Based Bond Convexity and Portfolio Properties (8 câu)</option><option value="LM13">LM13. Curve-Based and Empirical Fixed-Income Risk Measures (5 câu)</option><option value="LM14">LM14. Credit Risk (10 câu)</option><option value="LM15">LM15. Credit Analysis for Government Issuers (5 câu)</option><option value="LM16">LM16. Credit Analysis for Corporate Issuers (5 câu)</option><option value="LM17">LM17. Fixed-Income Securitization (5 câu)</option><option value="LM18">LM18. Asset-Backed Security (ABS) Instrument and Market Features (5 câu)</option><option value="LM19">LM19. Mortgage-Backed Security (MBS) Instrument and Market Features (5 câu)</option></select></label>
+      <div class="acts"><a class="btn main" href="luyen-de-fixed-income.html">Luyện đề</a><a class="btn" href="so-tay-fixed-income.html">Sổ tay</a><a class="btn" href="so-tay-fixed-income.pdf" download>PDF</a></div>
     </div>
-    <div class="grid4">
-      <div class="panel">
-        <div class="top">
-          <h3>Equity</h3>
-          <span class="scope">LM1–LM12, Reading 39–50</span>
-          <p class="desc">Cổ phiếu: đặc điểm, phát hành và giao dịch, định giá DCF và bội số, phân tích ngành và công ty, CAPM.</p>
-        </div>
-        <div class="prog" data-key="cfa-equity-v1" data-total="92"><span>Chưa làm câu nào trong 92 câu</span><div class="bar"><i></i></div></div>
-        <div class="acts"><a class="btn main" href="luyen-de-equity.html">Luyện đề</a><a class="btn" href="so-tay-equity.html">Sổ tay</a><a class="btn" href="so-tay-equity.pdf" download>PDF</a></div>
-      </div>
-      <div class="panel">
-        <div class="top">
-          <h3>Fixed Income</h3>
-          <span class="scope">LM1–LM19, Reading 51–69</span>
-          <p class="desc">Trái phiếu: đặc điểm và thị trường, giá và lợi suất, cấu trúc kỳ hạn, duration và convexity, rủi ro tín dụng, chứng khoán hóa.</p>
-        </div>
-        <div class="prog" data-key="cfa-fixed-income-v1" data-total="144"><span>Chưa làm câu nào trong 144 câu</span><div class="bar"><i></i></div></div>
-        <div class="acts"><a class="btn main" href="luyen-de-fixed-income.html">Luyện đề</a><a class="btn" href="so-tay-fixed-income.html">Sổ tay</a><a class="btn" href="so-tay-fixed-income.pdf" download>PDF</a></div>
-      </div>
-      <div class="panel">
-        <div class="top">
-          <h3>Derivatives</h3>
-          <span class="scope">LM1–LM10, Reading 70–79</span>
-          <p class="desc">Phái sinh: forward, futures, swap, quyền chọn, put–call parity và mô hình nhị thức.</p>
-        </div>
-        <div class="prog" data-key="cfa-derivatives-v1" data-total="70"><span>Chưa làm câu nào trong 70 câu</span><div class="bar"><i></i></div></div>
-        <div class="acts"><a class="btn main" href="luyen-de-derivatives.html">Luyện đề</a><a class="btn" href="so-tay-derivatives.html">Sổ tay</a><a class="btn" href="so-tay-derivatives.pdf" download>PDF</a></div>
-      </div>
-      <div class="panel">
-        <div class="top">
-          <h3>Alternative Investments</h3>
-          <span class="scope">LM1–LM7, Reading 80–86</span>
-          <p class="desc">Đầu tư thay thế: cấu trúc và phí, private capital, bất động sản, hạ tầng, tài nguyên, hedge fund, tài sản số.</p>
-        </div>
-        <div class="prog" data-key="cfa-alternatives-v1" data-total="47"><span>Chưa làm câu nào trong 47 câu</span><div class="bar"><i></i></div></div>
-        <div class="acts"><a class="btn main" href="luyen-de-alternatives.html">Luyện đề</a><a class="btn" href="so-tay-alternatives.html">Sổ tay</a><a class="btn" href="so-tay-alternatives.pdf" download>PDF</a></div>
-      </div>
+    <div class="card" data-key="cfa-derivatives-v1" data-total="70">
+      <div class="head"><div><h2>Derivatives</h2><span class="scope">CFA, LM1–LM10, Reading 70–79</span></div><svg class="ring" viewBox="0 0 92 92" aria-hidden="true"><circle class="track" cx="46" cy="46" r="38"/><circle class="val" cx="46" cy="46" r="38"/><text x="46" y="53" text-anchor="middle">0%</text></svg></div>
+      <p>Phái sinh: forward, futures, swap, quyền chọn, put–call parity và mô hình nhị thức.</p>
+      <div class="meta"><span><b>70</b> câu</span><span><b class="done">0</b> đã làm</span><a class="wrong" href="luyen-de-derivatives.html#sai">Ôn câu làm sai</a></div>
+      <label class="pick" for="pick-derivatives">Luyện theo LM<select id="pick-derivatives" data-base="luyen-de-derivatives.html"><option value="">Chọn LM…</option><option value="LM1">LM1. Derivative Instrument and Derivative Market Features (5 câu)</option><option value="LM2">LM2. Forward Commitment and Contingent Claim Features and Instruments (12 câu)</option><option value="LM3">LM3. Derivative Benefits, Risks, and Issuer and Investor Uses (5 câu)</option><option value="LM4">LM4. Arbitrage, Replication, and the Cost of Carry in Pricing Derivatives (10 câu)</option><option value="LM5">LM5. Pricing and Valuation of Forward Contracts and for an Underlying with Varying Maturities (8 câu)</option><option value="LM6">LM6. Pricing and Valuation of Futures Contracts (5 câu)</option><option value="LM7">LM7. Pricing and Valuation of Interest Rate and Other Swaps (7 câu)</option><option value="LM8">LM8. Pricing and Valuation of Options (5 câu)</option><option value="LM9">LM9. Option Replication Using Put–Call Parity (6 câu)</option><option value="LM10">LM10. Valuing a Derivative Using a One-Period Binomial Model (7 câu)</option></select></label>
+      <div class="acts"><a class="btn main" href="luyen-de-derivatives.html">Luyện đề</a><a class="btn" href="so-tay-derivatives.html">Sổ tay</a><a class="btn" href="so-tay-derivatives.pdf" download>PDF</a></div>
     </div>
-  </section>
-
-  <p class="foot">Số liệu trong ví dụ và câu hỏi là tự đặt; giá trị tới hạn và đáp án được tính bằng máy. Tiến độ làm bài chỉ lưu trên trình duyệt của bạn.</p>
+    <div class="card" data-key="cfa-alternatives-v1" data-total="47">
+      <div class="head"><div><h2>Alternatives</h2><span class="scope">CFA, LM1–LM7, Reading 80–86</span></div><svg class="ring" viewBox="0 0 92 92" aria-hidden="true"><circle class="track" cx="46" cy="46" r="38"/><circle class="val" cx="46" cy="46" r="38"/><text x="46" y="53" text-anchor="middle">0%</text></svg></div>
+      <p>Đầu tư thay thế: cấu trúc và phí, private capital, bất động sản, hạ tầng, tài nguyên, hedge fund, tài sản số.</p>
+      <div class="meta"><span><b>47</b> câu</span><span><b class="done">0</b> đã làm</span><a class="wrong" href="luyen-de-alternatives.html#sai">Ôn câu làm sai</a></div>
+      <label class="pick" for="pick-alternatives">Luyện theo LM<select id="pick-alternatives" data-base="luyen-de-alternatives.html"><option value="">Chọn LM…</option><option value="LM1">LM1. Alternative Investment Features, Methods, and Structures (11 câu)</option><option value="LM2">LM2. Alternative Investment Performance and Returns (11 câu)</option><option value="LM3">LM3. Investments in Private Capital: Equity and Debt (5 câu)</option><option value="LM4">LM4. Real Estate and Infrastructure (5 câu)</option><option value="LM5">LM5. Natural Resources (5 câu)</option><option value="LM6">LM6. Hedge Funds (5 câu)</option><option value="LM7">LM7. Introduction to Digital Assets (5 câu)</option></select></label>
+      <div class="acts"><a class="btn main" href="luyen-de-alternatives.html">Luyện đề</a><a class="btn" href="so-tay-alternatives.html">Sổ tay</a><a class="btn" href="so-tay-alternatives.pdf" download>PDF</a></div>
+    </div>
+  </div>
+  <p class="foot">Số liệu trong ví dụ và câu hỏi là tự đặt; đáp án tính bằng máy. Tiến độ làm bài chỉ lưu trên trình duyệt của bạn.</p>
 </main>
 <script>
-// Tiến độ từng bộ đề: các trang luyện đề lưu câu đã làm trong localStorage (cùng trang web nên đọc được ở đây).
-document.querySelectorAll(".prog[data-key]").forEach(el => {
-  const total = Number(el.dataset.total);
-  let done = 0;
-  try { done = Object.keys(JSON.parse(localStorage.getItem(el.dataset.key) || "{}") || {}).length; } catch (_) { done = 0; }
-  done = Math.min(done, total);
-  if (!done) return; // giữ dòng "Chưa làm câu nào" viết sẵn trong HTML
-  el.querySelector(".bar i").style.width = (100 * done / total).toFixed(1) + "%";
-  el.querySelector("span").textContent = done === total ? `Đã làm hết ${total} câu` : `Đã làm ${done}/${total} câu`;
+// Vòng tiến độ từng bộ đề (các trang luyện đề lưu câu đã làm trong localStorage), ô "Tiếp tục ôn", chọn LM để mở thẳng trang luyện đề.
+const C = 2 * Math.PI * 38;
+const read = key => { try { return JSON.parse(localStorage.getItem(key) || "null"); } catch (_) { return null; } };
+document.querySelectorAll(".card[data-key]").forEach(card => {
+  const total = Number(card.dataset.total);
+  const done = Math.min(Object.keys(read(card.dataset.key) || {}).length, total);
+  const ring = card.querySelector(".ring");
+  ring.querySelector(".val").style.strokeDashoffset = String(C * (1 - done / total));
+  ring.querySelector(".val").style.opacity = done ? "1" : "0"; // 0% thì ẩn hẳn, tránh chấm tròn của đầu nét
+  ring.querySelector("text").textContent = Math.round(100 * done / total) + "%";
+  card.querySelector(".done").textContent = done;
+});
+const last = read("on-thi-gan-day");
+const resume = document.getElementById("resume");
+if (resume && last && typeof last.href === "string" && /^[\w.-]+\.html(#[\w-]+)?$/.test(last.href)) {
+  resume.href = last.href;
+  resume.querySelector("small").textContent = "Tiếp tục ôn";
+  resume.querySelector("b").textContent = String(last.title || last.href);
+  resume.querySelector("span").textContent = "Mở lại trang bạn xem gần nhất";
+}
+document.querySelectorAll("select[data-base]").forEach(sel => {
+  sel.addEventListener("change", () => { if (sel.value) location.href = sel.dataset.base + "#" + sel.value; });
 });
 
 </script>

@@ -96,16 +96,46 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
   a { color: inherit; text-decoration: none; }
   html { scroll-behavior: auto; }
 }
+.drill{margin:-4px 0 2px;display:flex;flex-wrap:wrap;gap:6px}.drill a{display:inline-block;font-weight:600;font-size:14px;padding:6px 12px;border-radius:999px;background:var(--green-soft);color:var(--green-dark);text-decoration:none}.drill a:hover{background:#d5ecdd}@media print{.drill{display:none}}
 </style>
 
 
+<style>/* Thanh điều hướng chung: đổi môn (giữ nguyên chức năng đang dùng) và đổi giữa Sổ tay, Luyện đề, PDF của môn đang xem */
+.tn { background: #0f3b29; color: #fff; font: 600 14px/1.2 "Noto Sans", "Segoe UI", system-ui, sans-serif; position: relative; z-index: 30; }
+.tn-in { max-width: 1160px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.tn a { text-decoration: none; }
+.tn a:focus-visible { outline: 2px solid #9fdcb8; outline-offset: 2px; }
+.tn-home { color: #fff; font-weight: 800; font-size: 16px; padding: 6px 2px; }
+.tn-subj { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; min-width: 0; flex: 1 1 auto; }
+.tn-subj::-webkit-scrollbar { display: none; }
+.tn-s { color: #cfe9da; padding: 7px 12px; border-radius: 999px; white-space: nowrap; }
+.tn-s:hover { color: #fff; background: rgba(255, 255, 255, .08); }
+.tn-s[aria-current] { background: #fff; color: #0f3b29; }
+.tn-func { display: flex; gap: 2px; background: rgba(255, 255, 255, .08); border-radius: 999px; padding: 3px; }
+.tn-f { color: #cfe9da; padding: 6px 13px; border-radius: 999px; white-space: nowrap; }
+.tn-f:hover { color: #fff; }
+.tn-f[aria-current] { background: #9fdcb8; color: #0f3b29; }
+@media (max-width: 859px) {
+  .tn-subj { order: 3; flex-basis: 100%; }
+  .tn-func { margin-left: auto; }
+}
+@media (min-width: 860px) {
+  .tn { position: sticky; top: env(safe-area-inset-top, 0px); }
+  .rail { top: calc(env(safe-area-inset-top, 0px) + 72px); }
+  .toc { top: calc(env(safe-area-inset-top, 0px) + 76px); max-height: calc(100vh - 100px); }
+  article section, main section { scroll-margin-top: 72px; }
+}
+@media print { .tn { display: none; } }
+</style>
+<nav class="tn" aria-label="Chuyển môn và chức năng"><div class="tn-in"><a class="tn-home" href="index.html">Ôn thi</a><div class="tn-subj"><a class="tn-s" href="so-tay.html">Kinh tế lượng</a><a class="tn-s" href="so-tay-equity.html">Equity</a><a class="tn-s" href="so-tay-fixed-income.html">Fixed Income</a><a class="tn-s" href="so-tay-derivatives.html">Derivatives</a><a class="tn-s" href="so-tay-alternatives.html" aria-current="page">Alternatives</a></div><div class="tn-func"><a class="tn-f" href="so-tay-alternatives.html" aria-current="page">Sổ tay</a><a class="tn-f" href="luyen-de-alternatives.html">Luyện đề</a><a class="tn-f" href="so-tay-alternatives.pdf" download>PDF</a></div></div></nav>
+<script>try{localStorage.setItem("on-thi-gan-day",JSON.stringify({href:location.pathname.split("/").pop()||"index.html",title:document.title}))}catch(_){}</script>
 <header class="band">
   <div class="in">
     <div>
       <h1>Alternative Investments</h1>
       <p>Sổ tay CFA Level I, chương trình 2027. Đầu tư thay thế: cấu trúc và phí, private capital, bất động sản, hạ tầng, tài nguyên, hedge fund, tài sản số.</p>
     </div>
-    <div class="links"><a class="btn" href="luyen-de-alternatives.html">Luyện trắc nghiệm (47 câu)</a><a class="btn alt" href="so-tay-alternatives.pdf" download>Tải bản PDF</a><a class="btn alt" href="index.html">Trang chủ</a></div>
+    <div class="links"><a class="btn" href="luyen-de-alternatives.html">Luyện trắc nghiệm (47 câu)</a><a class="btn alt" href="so-tay-alternatives.pdf" download>Tải bản PDF</a></div>
   </div>
 </header>
 
@@ -127,6 +157,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 <section id="lm1">
   <p class="part">Reading 80</p>
   <h2>LM1. Alternative Investment Features, Methods, and Structures</h2>
+  <p class="drill"><a href="luyen-de-alternatives.html#LM1">Luyện 11 câu của LM1</a></p>
   <ul>
     <li>Tài sản thay thế: hedge fund, private equity, private debt, bất động sản, hạ tầng, tài nguyên (hàng hóa, đất nông nghiệp, rừng), tài sản số.</li>
     <li>Đặc điểm: cần chuyên môn, kém thanh khoản, đầu tư dài hạn, vốn tối thiểu lớn, tương quan thấp với cổ phiếu và trái phiếu, khó định giá, phí cao. Tương quan có thể <b>tăng mạnh lúc khủng hoảng</b>.</li>
@@ -151,6 +182,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 <section id="lm2">
   <p class="part">Reading 81</p>
   <h2>LM2. Alternative Investment Performance and Returns</h2>
+  <p class="drill"><a href="luyen-de-alternatives.html#LM2">Luyện 11 câu của LM2</a></p>
   <ul>
     <li><b>J-curve</b> của PE: lợi nhuận âm những năm đầu (phí, giải ngân), dương khi bắt đầu thoái vốn.</li>
     <li>IRR phù hợp vì nhà quản lý quyết định thời điểm gọi vốn và trả tiền. MOIC = (giá trị đã thực hiện + chưa thực hiện) / vốn đã đầu tư, không tính thời gian.</li>
@@ -168,6 +200,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 <section id="lm3">
   <p class="part">Reading 82</p>
   <h2>LM3. Investments in Private Capital: Equity and Debt</h2>
+  <p class="drill"><a href="luyen-de-alternatives.html#LM3">Luyện 5 câu của LM3</a></p>
   <ul>
     <li>Các dạng PE: LBO (MBO do ban lãnh đạo hiện tại mua, MBI do ban lãnh đạo bên ngoài vào), góp vốn thiểu số, PIPE, venture capital theo giai đoạn (pre-seed, seed, early stage, later stage).</li>
     <li>Thoái vốn: IPO (thường giá cao nhất nhưng tốn kém), direct listing, SPAC, bán cho công ty khác (trade sale), bán thứ cấp cho quỹ khác, xóa sổ.</li>
@@ -179,6 +212,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 <section id="lm4">
   <p class="part">Reading 83</p>
   <h2>LM4. Real Estate and Infrastructure</h2>
+  <p class="drill"><a href="luyen-de-alternatives.html#LM4">Luyện 5 câu của LM4</a></p>
   <ul>
     <li>Sở hữu trực tiếp: kiểm soát, lợi ích thuế, nhưng kém thanh khoản, cần quản lý, vốn lớn. Gián tiếp: REIT (thanh khoản nhưng biến động giống cổ phiếu), quỹ BĐS, CMBS.</li>
     <li>Thang rủi ro chiến lược: core, core-plus, value-add, opportunistic. Nợ (thế chấp thứ nhất, CMBS hạng đầu tư) nằm ở đầu ít rủi ro, gần trái phiếu.</li>
@@ -190,6 +224,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 <section id="lm5">
   <p class="part">Reading 84</p>
   <h2>LM5. Natural Resources</h2>
+  <p class="drill"><a href="luyen-de-alternatives.html#LM5">Luyện 5 câu của LM5</a></p>
   <ul>
     <li>Gồm hàng hóa (năng lượng, kim loại, nông sản), đất nông nghiệp, rừng. Rừng có quyền chọn về thời điểm khai thác (cây vẫn lớn nếu chưa cắt); đất nông nghiệp phải thu hoạch theo mùa.</li>
     <li>Contango (\(F &gt; S\)) bất lợi cho nhà đầu tư chỉ mua vì roll yield âm; backwardation (\(F &lt; S\)) có lợi. Hàng hóa giúp phòng ngừa lạm phát.</li>
@@ -206,6 +241,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 <section id="lm6">
   <p class="part">Reading 85</p>
   <h2>LM6. Hedge Funds</h2>
+  <p class="drill"><a href="luyen-de-alternatives.html#LM6">Luyện 5 câu của LM6</a></p>
   <ul>
     <li>Ít bị quản lý, dùng đòn bẩy, mua và bán khống, có lockup (thời gian khóa vốn), notice period và gate (giới hạn rút vốn).</li>
     <li>Cấu trúc: master-feeder (gộp vốn trong và ngoài nước, tối ưu thuế và quy mô), separately managed account (tùy biến, minh bạch), fund of funds (tiếp cận nhiều quỹ, thêm một lớp phí).</li>
@@ -217,6 +253,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 <section id="lm7">
   <p class="part">Reading 86</p>
   <h2>LM7. Introduction to Digital Assets</h2>
+  <p class="drill"><a href="luyen-de-alternatives.html#LM7">Luyện 5 câu của LM7</a></p>
   <ul>
     <li>Sổ cái phân tán (DLT) dùng chung và không sửa được; có thể permissionless (ai cũng tham gia) hoặc permissioned. Proof of work tốn năng lượng; proof of stake dùng tài sản ký gửi làm bảo đảm.</li>
     <li>Loại tài sản số: tiền mã hóa, stablecoin, token (utility, security), NFT, tiền số của ngân hàng trung ương.</li>

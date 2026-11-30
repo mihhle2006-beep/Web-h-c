@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<style>html{-webkit-text-size-adjust:100%}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<style>html{-webkit-text-size-adjust:100%}body{margin:0}[hidden]{display:none!important}img{max-width:100%}.drill{margin:-4px 0 2px;display:flex;flex-wrap:wrap;gap:6px}.drill a{display:inline-block;font-weight:600;font-size:14px;padding:6px 12px;border-radius:999px;background:var(--green-soft);color:var(--green-dark);text-decoration:none}.drill a:hover{background:#d5ecdd}@media print{.drill{display:none}}
+</style>
 <title>Sổ tay Kinh tế lượng</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -109,13 +110,42 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 }
 </style>
 
+<style>/* Thanh điều hướng chung: đổi môn (giữ nguyên chức năng đang dùng) và đổi giữa Sổ tay, Luyện đề, PDF của môn đang xem */
+.tn { background: #0f3b29; color: #fff; font: 600 14px/1.2 "Noto Sans", "Segoe UI", system-ui, sans-serif; position: relative; z-index: 30; }
+.tn-in { max-width: 1160px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.tn a { text-decoration: none; }
+.tn a:focus-visible { outline: 2px solid #9fdcb8; outline-offset: 2px; }
+.tn-home { color: #fff; font-weight: 800; font-size: 16px; padding: 6px 2px; }
+.tn-subj { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; min-width: 0; flex: 1 1 auto; }
+.tn-subj::-webkit-scrollbar { display: none; }
+.tn-s { color: #cfe9da; padding: 7px 12px; border-radius: 999px; white-space: nowrap; }
+.tn-s:hover { color: #fff; background: rgba(255, 255, 255, .08); }
+.tn-s[aria-current] { background: #fff; color: #0f3b29; }
+.tn-func { display: flex; gap: 2px; background: rgba(255, 255, 255, .08); border-radius: 999px; padding: 3px; }
+.tn-f { color: #cfe9da; padding: 6px 13px; border-radius: 999px; white-space: nowrap; }
+.tn-f:hover { color: #fff; }
+.tn-f[aria-current] { background: #9fdcb8; color: #0f3b29; }
+@media (max-width: 859px) {
+  .tn-subj { order: 3; flex-basis: 100%; }
+  .tn-func { margin-left: auto; }
+}
+@media (min-width: 860px) {
+  .tn { position: sticky; top: env(safe-area-inset-top, 0px); }
+  .rail { top: calc(env(safe-area-inset-top, 0px) + 72px); }
+  .toc { top: calc(env(safe-area-inset-top, 0px) + 76px); max-height: calc(100vh - 100px); }
+  article section, main section { scroll-margin-top: 72px; }
+}
+@media print { .tn { display: none; } }
+</style>
+<nav class="tn" aria-label="Chuyển môn và chức năng"><div class="tn-in"><a class="tn-home" href="index.html">Ôn thi</a><div class="tn-subj"><a class="tn-s" href="so-tay.html" aria-current="page">Kinh tế lượng</a><a class="tn-s" href="so-tay-equity.html">Equity</a><a class="tn-s" href="so-tay-fixed-income.html">Fixed Income</a><a class="tn-s" href="so-tay-derivatives.html">Derivatives</a><a class="tn-s" href="so-tay-alternatives.html">Alternatives</a></div><div class="tn-func"><a class="tn-f" href="so-tay.html" aria-current="page">Sổ tay</a><a class="tn-f" href="luyen-de.html">Luyện đề</a><a class="tn-f" href="so-tay-kinh-te-luong.pdf" download>PDF</a></div></div></nav>
+<script>try{localStorage.setItem("on-thi-gan-day",JSON.stringify({href:location.pathname.split("/").pop()||"index.html",title:document.title}))}catch(_){}</script>
 <header class="band">
   <div class="in">
     <div>
       <h1>Sổ tay Kinh tế lượng</h1>
       <p>Tóm tắt 9 chuyên đề phần mô hình hồi quy, kèm công thức, cách làm và ví dụ.</p>
     </div>
-    <div class="links"><a class="btn" href="luyen-de.html">Luyện trắc nghiệm (430 câu)</a><a class="btn alt" href="so-tay-kinh-te-luong.pdf" download>Tải bản PDF</a><a class="btn alt" href="index.html">Trang chủ</a></div>
+    <div class="links"><a class="btn" href="luyen-de.html">Luyện trắc nghiệm (430 câu)</a><a class="btn alt" href="so-tay-kinh-te-luong.pdf" download>Tải bản PDF</a></div>
   </div>
 </header>
 
@@ -179,6 +209,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 <!-- ========== 02 ========== -->
 <section id="cd2">
   <h2>2. Đọc bảng Eviews và các công thức cơ bản</h2>
+  <p class="drill"><a href="luyen-de.html#ev">Luyện 40 câu: Đọc bảng Eviews</a></p>
   <div class="tbl"><table>
     <thead><tr><th>Ô trong Eviews</th><th>Ký hiệu</th><th>Ý nghĩa</th></tr></thead>
     <tbody>
@@ -209,6 +240,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 <!-- ========== 03 ========== -->
 <section id="cd3">
   <h2>3. Ý nghĩa kinh tế của hệ số hồi quy</h2>
+  <p class="drill"><a href="luyen-de.html#mh">Luyện 49 câu: Mô hình &amp; hệ số</a><a href="luyen-de.html#d">Luyện 32 câu: Biến giả</a></p>
   <p>Luôn nói theo khuôn: "Khi <i>biến độc lập</i> tăng 1 …, các yếu tố khác không đổi, thì <i>biến phụ thuộc</i> trung bình tăng/giảm …". Đơn vị phụ thuộc vào dạng hàm: chỗ nào là "tuyến tính" thì nói đơn vị, chỗ nào có "log" thì nói %.</p>
   <div class="tbl"><table>
     <thead><tr><th>Dạng mô hình</th><th>X tăng</th><th>Y thay đổi trung bình</th></tr></thead>
@@ -235,6 +267,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 <!-- ========== 04 ========== -->
 <section id="cd4">
   <h2>4. Ước lượng và kiểm định hệ số hồi quy</h2>
+  <p class="drill"><a href="luyen-de.html#t">Luyện 80 câu: Kiểm định t &amp; khoảng tin cậy</a><a href="luyen-de.html#th">Luyện 30 câu: Tổ hợp hai hệ số</a></p>
   <p>Bước đầu tiên luôn là xác định dạng hàm để quy đổi: tuyến tính và log–log dùng \(\beta_j\); log–lin dùng \(100\beta_j\); lin–log dùng \(\beta_j/100\). X thay đổi a đơn vị (hoặc a%) thì nhân thêm a.</p>
 
   <h3>Ước lượng khoảng cho một hệ số</h3>
@@ -291,6 +324,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 <!-- ========== 05 ========== -->
 <section id="cd5">
   <h2>5. Kiểm định mô hình: phù hợp, thu hẹp, mở rộng</h2>
+  <p class="drill"><a href="luyen-de.html#f">Luyện 41 câu: Kiểm định F &amp; R²</a></p>
   <div class="tbl"><table>
     <thead><tr><th>Dạng</th><th>Nhận ra khi</th><th>Thống kê</th></tr></thead>
     <tbody>
@@ -309,6 +343,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 <!-- ========== 06 ========== -->
 <section id="cd6">
   <h2>6. Phương sai sai số ngẫu nhiên \(\sigma^2\)</h2>
+  <p class="drill"><a href="luyen-de.html#s2">Luyện 37 câu: Phương sai sai số σ²</a></p>
   <p>Đề hỏi giá trị hoặc khoảng ("tối đa là bao nhiêu", "biến động trong khoảng nào") thì <b>ước lượng</b>. Đề đưa ra một con số cụ thể ("có thể bằng 40 không") thì <b>kiểm định</b>. Quy ước: \(\chi^2_\alpha(n-k)\) là giá trị có diện tích bên phải bằng \(\alpha\).</p>
   <p class="flabel">Tối đa</p>
   <div class="math">\[\sigma^2 \le \frac{(n-k)\hat\sigma^2}{\chi^2_{1-\alpha}(n-k)}\]</div>
@@ -328,6 +363,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 <!-- ========== 07 ========== -->
 <section id="cd7">
   <h2>7. Các khuyết tật của mô hình</h2>
+  <p class="drill"><a href="luyen-de.html#kt">Luyện 121 câu: Khuyết tật mô hình</a></p>
   <p>Cả bốn khuyết tật đều được phát hiện bằng một <b>hồi quy phụ</b>. Nhìn vào dạng hồi quy phụ đề cho là biết đang kiểm định gì. Trừ khi đề cho t của một hệ số, các kiểm định ở đây đều dùng F hoặc \(\chi^2\) phía phải, với \(k_1\) là số hệ số của hồi quy phụ.</p>
   <div class="math">\[F = \frac{R_1^2/(k_1-1)}{(1-R_1^2)/(n-k_1)} \sim F(k_1-1,\ n-k_1) \qquad \chi^2 = nR_1^2 \sim \chi^2(k_1-1)\]</div>
 

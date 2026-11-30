@@ -96,16 +96,46 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
   a { color: inherit; text-decoration: none; }
   html { scroll-behavior: auto; }
 }
+.drill{margin:-4px 0 2px;display:flex;flex-wrap:wrap;gap:6px}.drill a{display:inline-block;font-weight:600;font-size:14px;padding:6px 12px;border-radius:999px;background:var(--green-soft);color:var(--green-dark);text-decoration:none}.drill a:hover{background:#d5ecdd}@media print{.drill{display:none}}
 </style>
 
 
+<style>/* Thanh điều hướng chung: đổi môn (giữ nguyên chức năng đang dùng) và đổi giữa Sổ tay, Luyện đề, PDF của môn đang xem */
+.tn { background: #0f3b29; color: #fff; font: 600 14px/1.2 "Noto Sans", "Segoe UI", system-ui, sans-serif; position: relative; z-index: 30; }
+.tn-in { max-width: 1160px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.tn a { text-decoration: none; }
+.tn a:focus-visible { outline: 2px solid #9fdcb8; outline-offset: 2px; }
+.tn-home { color: #fff; font-weight: 800; font-size: 16px; padding: 6px 2px; }
+.tn-subj { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; min-width: 0; flex: 1 1 auto; }
+.tn-subj::-webkit-scrollbar { display: none; }
+.tn-s { color: #cfe9da; padding: 7px 12px; border-radius: 999px; white-space: nowrap; }
+.tn-s:hover { color: #fff; background: rgba(255, 255, 255, .08); }
+.tn-s[aria-current] { background: #fff; color: #0f3b29; }
+.tn-func { display: flex; gap: 2px; background: rgba(255, 255, 255, .08); border-radius: 999px; padding: 3px; }
+.tn-f { color: #cfe9da; padding: 6px 13px; border-radius: 999px; white-space: nowrap; }
+.tn-f:hover { color: #fff; }
+.tn-f[aria-current] { background: #9fdcb8; color: #0f3b29; }
+@media (max-width: 859px) {
+  .tn-subj { order: 3; flex-basis: 100%; }
+  .tn-func { margin-left: auto; }
+}
+@media (min-width: 860px) {
+  .tn { position: sticky; top: env(safe-area-inset-top, 0px); }
+  .rail { top: calc(env(safe-area-inset-top, 0px) + 72px); }
+  .toc { top: calc(env(safe-area-inset-top, 0px) + 76px); max-height: calc(100vh - 100px); }
+  article section, main section { scroll-margin-top: 72px; }
+}
+@media print { .tn { display: none; } }
+</style>
+<nav class="tn" aria-label="Chuyển môn và chức năng"><div class="tn-in"><a class="tn-home" href="index.html">Ôn thi</a><div class="tn-subj"><a class="tn-s" href="so-tay.html">Kinh tế lượng</a><a class="tn-s" href="so-tay-equity.html">Equity</a><a class="tn-s" href="so-tay-fixed-income.html">Fixed Income</a><a class="tn-s" href="so-tay-derivatives.html" aria-current="page">Derivatives</a><a class="tn-s" href="so-tay-alternatives.html">Alternatives</a></div><div class="tn-func"><a class="tn-f" href="so-tay-derivatives.html" aria-current="page">Sổ tay</a><a class="tn-f" href="luyen-de-derivatives.html">Luyện đề</a><a class="tn-f" href="so-tay-derivatives.pdf" download>PDF</a></div></div></nav>
+<script>try{localStorage.setItem("on-thi-gan-day",JSON.stringify({href:location.pathname.split("/").pop()||"index.html",title:document.title}))}catch(_){}</script>
 <header class="band">
   <div class="in">
     <div>
       <h1>Derivatives</h1>
       <p>Sổ tay CFA Level I, chương trình 2027. Phái sinh: forward, futures, swap, quyền chọn, put–call parity và mô hình nhị thức.</p>
     </div>
-    <div class="links"><a class="btn" href="luyen-de-derivatives.html">Luyện trắc nghiệm (70 câu)</a><a class="btn alt" href="so-tay-derivatives.pdf" download>Tải bản PDF</a><a class="btn alt" href="index.html">Trang chủ</a></div>
+    <div class="links"><a class="btn" href="luyen-de-derivatives.html">Luyện trắc nghiệm (70 câu)</a><a class="btn alt" href="so-tay-derivatives.pdf" download>Tải bản PDF</a></div>
   </div>
 </header>
 
@@ -130,6 +160,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 <section id="lm1">
   <p class="part">Reading 70</p>
   <h2>LM1. Derivative Instrument and Derivative Market Features</h2>
+  <p class="drill"><a href="luyen-de-derivatives.html#LM1">Luyện 5 câu của LM1</a></p>
   <ul>
     <li>Giá trị phái sinh đến từ tài sản cơ sở (cổ phiếu, trái phiếu, lãi suất, tiền tệ, hàng hóa, tín dụng). Giá forward/futures được đặt sao cho giá trị hợp đồng bằng 0 lúc ký.</li>
     <li><b>Sàn giao dịch</b>: hợp đồng chuẩn hóa, minh bạch, có clearinghouse đứng giữa hai bên (novation) và ký quỹ hằng ngày, nên rủi ro đối tác rất thấp.</li>
@@ -146,6 +177,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 <section id="lm2">
   <p class="part">Reading 71</p>
   <h2>LM2. Forward Commitment and Contingent Claim Features and Instruments</h2>
+  <p class="drill"><a href="luyen-de-derivatives.html#LM2">Luyện 12 câu của LM2</a></p>
   <ul>
     <li><b>Forward commitment</b> (forward, futures, swap): payoff tuyến tính, cả hai bên đều có nghĩa vụ và đều có thể vỡ nợ.</li>
     <li>Futures là forward chuẩn hóa, đánh giá lại hằng ngày (mark-to-market). Số dư ký quỹ xuống dưới mức duy trì thì phải nộp thêm để <b>về lại mức ban đầu</b>.</li>
@@ -171,6 +203,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 <section id="lm3">
   <p class="part">Reading 72</p>
   <h2>LM3. Derivative Benefits, Risks, and Issuer and Investor Uses</h2>
+  <p class="drill"><a href="luyen-de-derivatives.html#LM3">Luyện 5 câu của LM3</a></p>
   <ul>
     <li>Lợi ích: chuyển giao rủi ro, phát hiện giá, bán khống rẻ, đòn bẩy, thanh khoản, giảm chi phí giao dịch, hiệu quả hoạt động.</li>
     <li>Rủi ro: đòn bẩy cao; <b>basis risk</b> (giá trị công cụ phòng hộ và tài sản lệch nhau); <b>liquidity risk</b> (dòng tiền ký quỹ lệch thời điểm với dòng tiền tài sản); rủi ro đối tác; rủi ro hệ thống.</li>
@@ -182,6 +215,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 <section id="lm4">
   <p class="part">Reading 73</p>
   <h2>LM4. Arbitrage, Replication, and the Cost of Carry in Pricing Derivatives</h2>
+  <p class="drill"><a href="luyen-de-derivatives.html#LM4">Luyện 10 câu của LM4</a></p>
   <ul>
     <li>Không kinh doanh chênh lệch giá: hai danh mục cùng payoff phải cùng giá; danh mục phi rủi ro phải sinh lời bằng lãi suất phi rủi ro.</li>
     <li>Mua forward tương đương vay tiền để mua tài sản ngay và giữ đến hạn. Vì vậy \(F_0(T) = S_0(1 + r)^T\) khi không có chi phí, lợi ích.</li>
@@ -199,6 +233,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 <section id="lm5">
   <p class="part">Reading 74</p>
   <h2>LM5. Pricing and Valuation of Forward Contracts and for an Underlying with Varying Maturities</h2>
+  <p class="drill"><a href="luyen-de-derivatives.html#LM5">Luyện 8 câu của LM5</a></p>
   <ul>
     <li>Giá forward cố định suốt hợp đồng. <b>Giá trị</b> bằng 0 lúc ký, thay đổi trong kỳ, bằng \(S_T - F_0(T)\) lúc đáo hạn (với bên mua).</li>
     <li>Lãi suất tăng sau khi ký làm hiện giá của giá forward giảm, nên giá trị với bên mua tăng.</li>
@@ -217,6 +252,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 <section id="lm6">
   <p class="part">Reading 75</p>
   <h2>LM6. Pricing and Valuation of Futures Contracts</h2>
+  <p class="drill"><a href="luyen-de-derivatives.html#LM6">Luyện 5 câu của LM6</a></p>
   <ul>
     <li>Giá futures tính như giá forward. Giá trị futures về 0 sau mỗi lần thanh toán hằng ngày; lãi lỗ hằng ngày \(= f_t - f_{t-1}\) mỗi đơn vị.</li>
     <li>Giá futures lãi suất \(= 100 - 100 \times MRR\). Lãi suất tăng thì giá futures giảm: bán futures lãi suất tương đương mua FRA.</li>
@@ -229,6 +265,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 <section id="lm7">
   <p class="part">Reading 76</p>
   <h2>LM7. Pricing and Valuation of Interest Rate and Other Swaps</h2>
+  <p class="drill"><a href="luyen-de-derivatives.html#LM7">Luyện 7 câu của LM7</a></p>
   <ul>
     <li>Swap lãi suất là chuỗi FRA cùng một lãi suất cố định; mỗi FRA bên trong là forward "lệch thị trường" (off-market), nhưng tổng giá trị bằng 0 lúc ký.</li>
     <li><b>Par swap rate</b> làm hiện giá chân cố định bằng hiện giá chân thả nổi.</li>
@@ -246,6 +283,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 <section id="lm8">
   <p class="part">Reading 77</p>
   <h2>LM8. Pricing and Valuation of Options</h2>
+  <p class="drill"><a href="luyen-de-derivatives.html#LM8">Luyện 5 câu của LM8</a></p>
   <ul>
     <li>Phí quyền chọn = giá trị thực hiện (exercise value) + giá trị thời gian. Giá trị thời gian giảm dần về 0 lúc đáo hạn.</li>
     <li>Quyền chọn không định giá được bằng nhân bản tĩnh vì payoff phi tuyến; chỉ có cận dưới và cận trên dựa trên \(PV(X)\).</li>
@@ -262,6 +300,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 <section id="lm9">
   <p class="part">Reading 78</p>
   <h2>LM9. Option Replication Using Put–Call Parity</h2>
+  <p class="drill"><a href="luyen-de-derivatives.html#LM9">Luyện 6 câu của LM9</a></p>
   <div class="math">\[S_0 + p_0 = c_0 + X(1 + r)^{-T} \qquad F_0(T)(1 + r)^{-T} + p_0 = c_0 + X(1 + r)^{-T}\]</div>
   <ul>
     <li>Fiduciary call (call + trái phiếu zero mệnh giá X) = protective put (cổ phiếu + put).</li>
@@ -279,6 +318,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 <section id="lm10">
   <p class="part">Reading 79</p>
   <h2>LM10. Valuing a Derivative Using a One-Period Binomial Model</h2>
+  <p class="drill"><a href="luyen-de-derivatives.html#LM10">Luyện 7 câu của LM10</a></p>
   <div class="math">\[h = \frac{c^u - c^d}{S^u - S^d} \qquad \pi_u = \frac{1 + r - R^d}{R^u - R^d} \qquad c_0 = \frac{\pi_u c^u + (1 - \pi_u) c^d}{1 + r}\]</div>
   <ul>
     <li>Danh mục mua h cổ phiếu và bán một call là phi rủi ro, nên sinh lời bằng r. Từ đó suy ra giá call.</li>

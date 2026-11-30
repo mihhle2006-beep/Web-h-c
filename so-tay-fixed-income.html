@@ -96,16 +96,46 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
   a { color: inherit; text-decoration: none; }
   html { scroll-behavior: auto; }
 }
+.drill{margin:-4px 0 2px;display:flex;flex-wrap:wrap;gap:6px}.drill a{display:inline-block;font-weight:600;font-size:14px;padding:6px 12px;border-radius:999px;background:var(--green-soft);color:var(--green-dark);text-decoration:none}.drill a:hover{background:#d5ecdd}@media print{.drill{display:none}}
 </style>
 
 
+<style>/* Thanh điều hướng chung: đổi môn (giữ nguyên chức năng đang dùng) và đổi giữa Sổ tay, Luyện đề, PDF của môn đang xem */
+.tn { background: #0f3b29; color: #fff; font: 600 14px/1.2 "Noto Sans", "Segoe UI", system-ui, sans-serif; position: relative; z-index: 30; }
+.tn-in { max-width: 1160px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.tn a { text-decoration: none; }
+.tn a:focus-visible { outline: 2px solid #9fdcb8; outline-offset: 2px; }
+.tn-home { color: #fff; font-weight: 800; font-size: 16px; padding: 6px 2px; }
+.tn-subj { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; min-width: 0; flex: 1 1 auto; }
+.tn-subj::-webkit-scrollbar { display: none; }
+.tn-s { color: #cfe9da; padding: 7px 12px; border-radius: 999px; white-space: nowrap; }
+.tn-s:hover { color: #fff; background: rgba(255, 255, 255, .08); }
+.tn-s[aria-current] { background: #fff; color: #0f3b29; }
+.tn-func { display: flex; gap: 2px; background: rgba(255, 255, 255, .08); border-radius: 999px; padding: 3px; }
+.tn-f { color: #cfe9da; padding: 6px 13px; border-radius: 999px; white-space: nowrap; }
+.tn-f:hover { color: #fff; }
+.tn-f[aria-current] { background: #9fdcb8; color: #0f3b29; }
+@media (max-width: 859px) {
+  .tn-subj { order: 3; flex-basis: 100%; }
+  .tn-func { margin-left: auto; }
+}
+@media (min-width: 860px) {
+  .tn { position: sticky; top: env(safe-area-inset-top, 0px); }
+  .rail { top: calc(env(safe-area-inset-top, 0px) + 72px); }
+  .toc { top: calc(env(safe-area-inset-top, 0px) + 76px); max-height: calc(100vh - 100px); }
+  article section, main section { scroll-margin-top: 72px; }
+}
+@media print { .tn { display: none; } }
+</style>
+<nav class="tn" aria-label="Chuyển môn và chức năng"><div class="tn-in"><a class="tn-home" href="index.html">Ôn thi</a><div class="tn-subj"><a class="tn-s" href="so-tay.html">Kinh tế lượng</a><a class="tn-s" href="so-tay-equity.html">Equity</a><a class="tn-s" href="so-tay-fixed-income.html" aria-current="page">Fixed Income</a><a class="tn-s" href="so-tay-derivatives.html">Derivatives</a><a class="tn-s" href="so-tay-alternatives.html">Alternatives</a></div><div class="tn-func"><a class="tn-f" href="so-tay-fixed-income.html" aria-current="page">Sổ tay</a><a class="tn-f" href="luyen-de-fixed-income.html">Luyện đề</a><a class="tn-f" href="so-tay-fixed-income.pdf" download>PDF</a></div></div></nav>
+<script>try{localStorage.setItem("on-thi-gan-day",JSON.stringify({href:location.pathname.split("/").pop()||"index.html",title:document.title}))}catch(_){}</script>
 <header class="band">
   <div class="in">
     <div>
       <h1>Fixed Income</h1>
-      <p>Sổ tay CFA Level I, chương trình 2027. Trái phiếu: đặc điểm và thị trường, giá và lợi suất, cấu trúc kỳ hạn, duration và convexity, rủi ro tín dụng, chứng khoán hóa.</p>
+      <p>Sổ tay CFA Level I, chương trình 2027. Trái phiếu: giá và lợi suất, cấu trúc kỳ hạn, duration và convexity, rủi ro tín dụng, chứng khoán hóa.</p>
     </div>
-    <div class="links"><a class="btn" href="luyen-de-fixed-income.html">Luyện trắc nghiệm (144 câu)</a><a class="btn alt" href="so-tay-fixed-income.pdf" download>Tải bản PDF</a><a class="btn alt" href="index.html">Trang chủ</a></div>
+    <div class="links"><a class="btn" href="luyen-de-fixed-income.html">Luyện trắc nghiệm (144 câu)</a><a class="btn alt" href="so-tay-fixed-income.pdf" download>Tải bản PDF</a></div>
   </div>
 </header>
 
@@ -139,6 +169,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 <section id="lm1">
   <p class="part">Reading 51</p>
   <h2>LM1. Fixed-Income Instrument Features</h2>
+  <p class="drill"><a href="luyen-de-fixed-income.html#LM1">Luyện 5 câu của LM1</a></p>
   <ul>
     <li>Một trái phiếu được xác định bởi: tổ chức phát hành, kỳ hạn, mệnh giá, lãi coupon và tần suất trả, đồng tiền, thứ tự ưu tiên (seniority), các điều khoản kèm theo.</li>
     <li>Tổ chức phát hành: chính phủ, chính quyền địa phương, tổ chức siêu quốc gia, doanh nghiệp, SPE (chứng khoán hóa).</li>
@@ -152,6 +183,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 <section id="lm2">
   <p class="part">Reading 52</p>
   <h2>LM2. Fixed-Income Cash Flows and Types</h2>
+  <p class="drill"><a href="luyen-de-fixed-income.html#LM2">Luyện 5 câu của LM2</a></p>
   <ul>
     <li>Trả gốc: bullet (trả hết cuối kỳ), amortizing toàn phần, amortizing một phần kèm khoản balloon. Sinking fund buộc công ty mua lại dần trái phiếu: giảm rủi ro tín dụng nhưng nhà đầu tư chịu rủi ro tái đầu tư.</li>
     <li>Lãi coupon: cố định; thả nổi (FRN = MRR + quoted margin, có thể có trần, sàn); step-up; credit-linked (tăng khi hạng tín nhiệm giảm); PIK (trả lãi bằng thêm trái phiếu); deferred coupon; gắn chỉ số lạm phát; zero-coupon.</li>
@@ -170,6 +202,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 <section id="lm3">
   <p class="part">Reading 53</p>
   <h2>LM3. Fixed-Income Issuance and Trading</h2>
+  <p class="drill"><a href="luyen-de-fixed-income.html#LM3">Luyện 5 câu của LM3</a></p>
   <ul>
     <li>Thị trường chia theo tổ chức phát hành, chất lượng tín dụng (investment grade từ BBB−/Baa3 trở lên, high yield dưới mức đó), kỳ hạn, đồng tiền, khu vực (phát triển, mới nổi).</li>
     <li>Chỉ số trái phiếu (ví dụ Global Aggregate) có rất nhiều thành phần, thay đổi nhanh hơn chỉ số cổ phiếu, khó sao chép đúng.</li>
@@ -181,6 +214,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 <section id="lm4">
   <p class="part">Reading 54</p>
   <h2>LM4. Fixed-Income Markets for Corporate Issuers</h2>
+  <p class="drill"><a href="luyen-de-fixed-income.html#LM4">Luyện 6 câu của LM4</a></p>
   <ul>
     <li>Vay ngắn hạn: vay ngân hàng, hạn mức tín dụng (committed, uncommitted), commercial paper (cần backup line để trả khi không đảo nợ được), ABCP.</li>
     <li>Ngân hàng huy động bằng tiền gửi, vay liên ngân hàng, vay ngân hàng trung ương, chứng chỉ tiền gửi và repo.</li>
@@ -201,6 +235,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 <section id="lm5">
   <p class="part">Reading 55</p>
   <h2>LM5. Fixed-Income Markets for Government Issuers</h2>
+  <p class="drill"><a href="luyen-de-fixed-income.html#LM5">Luyện 5 câu của LM5</a></p>
   <ul>
     <li>Chính phủ trả nợ bằng thuế và có thể in tiền nội tệ, nên nợ nội tệ rủi ro vỡ nợ thấp (nhưng có rủi ro lạm phát). Nợ ngoại tệ thì không in được.</li>
     <li>Không phải chính phủ trung ương: cơ quan nhà nước (agency), chính quyền địa phương, tổ chức siêu quốc gia (World Bank). Địa phương phát hành general obligation bond (trả bằng thuế) hoặc revenue bond (trả bằng dòng tiền dự án, rủi ro cao hơn).</li>
@@ -212,6 +247,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 <section id="lm6">
   <p class="part">Reading 56</p>
   <h2>LM6. Fixed-Income Bond Valuation: Prices and Yields</h2>
+  <p class="drill"><a href="luyen-de-fixed-income.html#LM6">Luyện 18 câu của LM6</a></p>
   <div class="math">\[PV = \sum_{t=1}^{N} \frac{PMT}{(1 + r)^t} + \frac{FV}{(1 + r)^N}\]</div>
   <ul>
     <li>YTM là IRR của trái phiếu. Coupon &gt; YTM thì premium, coupon &lt; YTM thì discount. Nếu lợi suất không đổi, giá dần về mệnh giá khi gần đáo hạn.</li>
@@ -236,6 +272,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 <section id="lm7">
   <p class="part">Reading 57</p>
   <h2>LM7. Yield and Yield Spread Measures for Fixed-Rate Bonds</h2>
+  <p class="drill"><a href="luyen-de-fixed-income.html#LM7">Luyện 14 câu của LM7</a></p>
   <div class="math">\[\Big(1 + \frac{APR_m}{m}\Big)^m = \Big(1 + \frac{APR_n}{n}\Big)^n \qquad \text{Current yield} = \frac{\text{Coupon năm}}{\text{Flat price}}\]</div>
   <ul>
     <li>Simple yield = (coupon ± phân bổ đều premium/discount) / flat price. Yield-to-call; yield-to-worst là thấp nhất trong các lợi suất đến ngày mua lại và đáo hạn. Street convention bỏ qua ngày nghỉ, true yield tính đúng ngày thanh toán thực tế.</li>
@@ -258,6 +295,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 <section id="lm8">
   <p class="part">Reading 58</p>
   <h2>LM8. Yield and Yield Spread Measures for Floating-Rate Instruments</h2>
+  <p class="drill"><a href="luyen-de-fixed-income.html#LM8">Luyện 9 câu của LM8</a></p>
   <ul>
     <li>FRN trả coupon theo MRR + quoted margin (QM), chiết khấu theo MRR + discount margin (DM). QM = DM: giá bằng mệnh giá tại ngày điều chỉnh lãi; QM &gt; DM: premium; QM &lt; DM: discount.</li>
     <li>Discount rate (DR) chia cho mệnh giá (T-bill, commercial paper, banker's acceptance). Add-on rate (AOR) chia cho số tiền đầu tư (CD, repo, lãi suất tham chiếu).</li>
@@ -275,6 +313,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 <section id="lm9">
   <p class="part">Reading 59</p>
   <h2>LM9. The Term Structure of Interest Rates: Spot, Par, and Forward Curves</h2>
+  <p class="drill"><a href="luyen-de-fixed-income.html#LM9">Luyện 10 câu của LM9</a></p>
   <ul>
     <li><b>Spot rate</b> (lợi suất zero-coupon) chiết khấu từng dòng tiền tại đúng thời điểm của nó, không cần giả định tái đầu tư như YTM.</li>
     <li><b>Par rate</b> là coupon làm trái phiếu có giá đúng bằng mệnh giá khi chiết khấu bằng các spot rate.</li>
@@ -292,6 +331,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 <section id="lm10">
   <p class="part">Reading 60</p>
   <h2>LM10. Interest Rate Risk and Return</h2>
+  <p class="drill"><a href="luyen-de-fixed-income.html#LM10">Luyện 6 câu của LM10</a></p>
   <ul>
     <li>Lợi nhuận trái phiếu gồm coupon, thu nhập tái đầu tư coupon và lãi/lỗ vốn khi bán.</li>
     <li>Lãi suất tăng: thu nhập tái đầu tư tăng nhưng giá giảm. Lãi suất giảm thì ngược lại.</li>
@@ -309,6 +349,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 <section id="lm11">
   <p class="part">Reading 61</p>
   <h2>LM11. Yield-Based Bond Duration Measures and Properties</h2>
+  <p class="drill"><a href="luyen-de-fixed-income.html#LM11">Luyện 13 câu của LM11</a></p>
   <div class="math">\[ModDur = \frac{MacDur}{1 + r} \qquad ApproxModDur = \frac{PV_{-} - PV_{+}}{2 \times \Delta y \times PV_0} \qquad MoneyDur = ModDur \times PV^{\text{Full}}\]</div>
   <ul>
     <li>MacDur là thời gian trung bình có trọng số (theo hiện giá) của các dòng tiền. ModDur là % thay đổi giá khi lợi suất đổi 1 điểm %: \(\%\Delta P \approx -ModDur \times \Delta y\).</li>
@@ -327,6 +368,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 <section id="lm12">
   <p class="part">Reading 62</p>
   <h2>LM12. Yield-Based Bond Convexity and Portfolio Properties</h2>
+  <p class="drill"><a href="luyen-de-fixed-income.html#LM12">Luyện 8 câu của LM12</a></p>
   <div class="math">\[\%\Delta PV^{\text{Full}} \approx -ModDur \times \Delta y + \tfrac{1}{2} \times Convexity \times (\Delta y)^2 \qquad ApproxCon = \frac{PV_{-} + PV_{+} - 2PV_0}{(\Delta y)^2 \times PV_0}\]</div>
   <ul>
     <li>Với trái phiếu không có quyền chọn, số hạng convexity luôn cộng vào: lợi suất giảm thì giá tăng nhiều hơn duration dự báo, lợi suất tăng thì giá giảm ít hơn.</li>
@@ -343,6 +385,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 <section id="lm13">
   <p class="part">Reading 63</p>
   <h2>LM13. Curve-Based and Empirical Fixed-Income Risk Measures</h2>
+  <p class="drill"><a href="luyen-de-fixed-income.html#LM13">Luyện 5 câu của LM13</a></p>
   <ul>
     <li>Trái phiếu có quyền chọn phải dùng <b>effective duration</b> và effective convexity: dịch chuyển đường lãi suất chuẩn rồi định giá lại bằng mô hình, vì dòng tiền thay đổi theo lãi suất.</li>
     <li>Callable: lãi suất thấp thì giá bị chặn trên gần giá mua lại, convexity âm. Putable: lãi suất cao thì giá có sàn, convexity dương và lớn hơn. Cả hai có effective duration thấp hơn trái phiếu thường.</li>
@@ -361,6 +404,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 <section id="lm14">
   <p class="part">Reading 64</p>
   <h2>LM14. Credit Risk</h2>
+  <p class="drill"><a href="luyen-de-fixed-income.html#LM14">Luyện 10 câu của LM14</a></p>
   <div class="math">\[LGD = EE \times (1 - RR) \qquad EL = POD \times LGD \qquad \%\Delta PV \approx -ModDur \times \Delta\text{Spread} + \tfrac{1}{2} Convexity\,(\Delta\text{Spread})^2\]</div>
   <ul>
     <li>Rủi ro tín dụng gồm xác suất vỡ nợ (POD) và tổn thất khi vỡ nợ (LGD). Spread hợp lý xấp xỉ POD × LGD.</li>
@@ -378,6 +422,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 <section id="lm15">
   <p class="part">Reading 65</p>
   <h2>LM15. Credit Analysis for Government Issuers</h2>
+  <p class="drill"><a href="luyen-de-fixed-income.html#LM15">Luyện 5 câu của LM15</a></p>
   <ul>
     <li>Định tính: thể chế (pháp quyền, minh bạch), độ linh hoạt tài khóa, tiền tệ (ngân hàng trung ương độc lập, đồng tiền dự trữ), kinh tế, vị thế đối ngoại.</li>
     <li>Định lượng: nợ/GDP, lãi/thu ngân sách, tăng trưởng và ổn định kinh tế, ổn định bên ngoài (dự trữ ngoại hối, nợ nước ngoài, cán cân vãng lai).</li>
@@ -389,6 +434,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 <section id="lm16">
   <p class="part">Reading 66</p>
   <h2>LM16. Credit Analysis for Corporate Issuers</h2>
+  <p class="drill"><a href="luyen-de-fixed-income.html#LM16">Luyện 5 câu của LM16</a></p>
   <ul>
     <li>Định tính: quản trị, mô hình kinh doanh, cạnh tranh trong ngành, rủi ro kinh doanh, chính sách tài chính.</li>
     <li>Định lượng: sinh lời (EBIT margin), khả năng trả lãi (EBIT/lãi vay), đòn bẩy (Debt/EBITDA, RCF/net debt). Debt/EBITDA cao hoặc coverage thấp là dấu hiệu xấu.</li>
@@ -409,6 +455,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 <section id="lm17">
   <p class="part">Reading 67</p>
   <h2>LM17. Fixed-Income Securitization</h2>
+  <p class="drill"><a href="luyen-de-fixed-income.html#LM17">Luyện 5 câu của LM17</a></p>
   <ul>
     <li>Ngân hàng (originator) bán khoản vay cho <b>SPE</b> tách biệt về phá sản; SPE phát hành ABS; servicer thu nợ; trustee giám sát.</li>
     <li>ABS không có quan hệ thứ tự ưu tiên với trái phiếu của chính ngân hàng gốc.</li>
@@ -420,6 +467,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 <section id="lm18">
   <p class="part">Reading 68</p>
   <h2>LM18. Asset-Backed Security (ABS) Instrument and Market Features</h2>
+  <p class="drill"><a href="luyen-de-fixed-income.html#LM18">Luyện 5 câu của LM18</a></p>
   <ul>
     <li>Tăng cường tín dụng nội bộ: subordination, overcollateralization, excess spread, quỹ dự phòng. Bên ngoài: bảo lãnh, thư tín dụng của bên thứ ba.</li>
     <li><b>Covered bond</b> nằm trên bảng cân đối ngân hàng, nhà đầu tư có quyền đòi cả ngân hàng lẫn nhóm tài sản (dual recourse); tài sản xấu phải được thay thế (dynamic pool). ABS thì không.</li>
@@ -431,6 +479,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
 <section id="lm19">
   <p class="part">Reading 69</p>
   <h2>LM19. Mortgage-Backed Security (MBS) Instrument and Market Features</h2>
+  <p class="drill"><a href="luyen-de-fixed-income.html#LM19">Luyện 5 câu của LM19</a></p>
   <ul>
     <li>Rủi ro trả trước: lãi suất giảm thì người vay trả sớm, nhà đầu tư nhận tiền sớm và tái đầu tư lãi thấp (<b>contraction risk</b>); lãi suất tăng thì trả chậm lại (<b>extension risk</b>).</li>
     <li>Chất lượng khoản vay: LTV = khoản vay / giá trị nhà, DTI = nghĩa vụ trả nợ tháng / thu nhập tháng. Recourse loan cho phép đòi tài sản khác của người vay. Prime và subprime.</li>
