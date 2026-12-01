@@ -2,768 +2,1444 @@
 {
 "id": "accounting-1-1",
 "t": "C1",
-"q": "Capital expenditure is best described as expenditure:",
+"q": "Which description best fits capital expenditure? Capital expenditure is spending:",
 "o": [
-"Of money paid into the business by the owner",
-"On any single purchase costing more than £5,000",
-"On acquiring non-current assets or improving their earning capacity",
-"To keep non-current assets in working order"
+"On items connected with the owner's capital account",
+"On non-current assets, including their routine repairs and maintenance",
+"To acquire non-current assets, or to improve their earning capacity",
+"On any single item that costs more than £5,000"
 ],
 "a": 2,
-"e": "Capital expenditure buys or improves non-current assets. Repairs keep them working (revenue). Owner's money is capital introduced, not expenditure."
+"e": "Capital expenditure buys or improves non-current assets. Repairs keep them working and are revenue expenditure; cost alone does not decide."
 },
 {
 "id": "accounting-1-2",
 "t": "C1",
-"q": "Which of the following is capital expenditure?",
+"q": "Which of the following should be treated as capital expenditure?",
 "o": [
-"Repainting the shop front",
-"The annual service of delivery vans",
-"A computer retailer buying printers for resale",
-"Installing a new air-conditioning system in the office"
+"Repainting the office walls, done every year",
+"A furniture retailer buying sofas to sell",
+"Replacing a broken window in the showroom",
+"Architect's fees for designing a new warehouse extension"
 ],
 "a": 3,
-"e": "A new system improves the building's capacity. Repainting and servicing are maintenance; goods for resale are inventory."
+"e": "Professional fees directly attributable to building a non-current asset are capitalised. Repainting and repairs are maintenance; goods for resale are inventory."
 },
 {
 "id": "accounting-1-3",
 "t": "C1",
-"q": "According to the Conceptual Framework, materiality is an aspect of:",
+"q": "Which item should a sole trader treat as capital expenditure?",
 "o": [
-"Timeliness",
-"Faithful representation",
-"Relevance",
-"Comparability"
+"£200 paid to a decorator to repaint reception",
+"£700 taken by the owner to buy a television for his home",
+"£900 on a new laptop for the bookkeeper, replacing an old one",
+"£3,000 on a machine bought by a machinery dealer for resale"
 ],
 "a": 2,
-"e": "Materiality is an entity-specific aspect of relevance."
+"e": "The laptop is a new non-current asset used in the business. The TV is drawings, the dealer's machine is inventory, decorating is a repair."
 },
 {
 "id": "accounting-1-4",
 "t": "C1",
-"q": "The two fundamental qualitative characteristics of useful financial information are:",
+"q": "According to the Conceptual Framework, which of the following is an aspect of relevance?",
 "o": [
-"Relevance and faithful representation",
-"Comparability and verifiability",
-"Timeliness and understandability",
-"Prudence and consistency"
+"Materiality",
+"Neutrality",
+"Completeness",
+"Freedom from error"
 ],
 "a": 0,
-"e": "Comparability, verifiability, timeliness and understandability are enhancing characteristics."
+"e": "Materiality is an entity-specific aspect of relevance. Neutrality, completeness and freedom from error are components of faithful representation."
 },
 {
 "id": "accounting-1-5",
 "t": "C1",
-"q": "Faithful representation requires information to be:",
+"q": "Which qualitative characteristics enhance the usefulness of information that is relevant and faithfully represented?",
 "o": [
-"Prudent, consistent and material",
-"Verifiable, understandable and audited",
-"Complete, neutral and free from error",
-"Relevant, timely and comparable"
+"Materiality, neutrality, completeness, comparability",
+"Relevance, faithful representation, prudence, consistency",
+"Comparability, verifiability, timeliness, understandability",
+"Consistency, prudence, reliability, timeliness"
 ],
 "a": 2,
-"e": "These are the three components of faithful representation."
+"e": "These four are the enhancing characteristics. Relevance and faithful representation are the fundamental ones."
 },
 {
 "id": "accounting-1-6",
 "t": "C1",
-"q": "Which is the underlying assumption in preparing financial statements?",
+"q": "Which group of users is most likely to be interested in the financial statements of a small private company?",
 "o": [
-"Going concern",
-"Historical cost",
-"Consistency",
-"Prudence"
+"Its employees, its bank and its suppliers",
+"Stock market analysts, institutional shareholders and its bank",
+"Institutional shareholders, its bank and its suppliers",
+"Stock market analysts, its employees and its suppliers"
 ],
 "a": 0,
-"e": "Financial statements assume the entity will continue for the foreseeable future."
+"e": "A private company's shares are not traded, so analysts and institutional investors rarely follow it. Employees (job security), lenders and suppliers (credit risk) do."
 },
 {
 "id": "accounting-1-7",
 "t": "C1",
-"q": "The owner pays her home electricity bill from the business bank account. It is recorded as drawings because of the:",
+"q": "For which TWO purposes does the government need information about a sole trader's business?",
 "o": [
-"Materiality concept",
-"Going concern concept",
-"Accruals concept",
-"Business entity concept"
+"To assess whether the business will survive and to approve its budget",
+"To decide whether to lend to the business and to set its prices",
+"To assess the owner's stewardship and to make investment decisions",
+"To assess tax due and to compile national statistics"
 ],
 "a": 3,
-"e": "The business is separate from its owner, so private expenses paid by the business are drawings."
+"e": "Government and its agencies use financial information mainly for taxation and statistics. Stewardship and investment decisions concern owners and investors."
 },
 {
 "id": "accounting-1-8",
 "t": "C1",
-"q": "Electricity used in December 2025 is paid in January 2026. Under the accruals concept, the cost belongs to:",
+"q": "Information about an entity's financial position is mainly provided by the:",
 "o": [
-"Neither year, as it is a capital item",
-"Either year, at management's choice",
-"The year in which it was used (2025)",
-"The year in which it was paid (2026)"
+"Notes on accounting policies",
+"Statement of cash flows",
+"Statement of financial position",
+"Statement of profit or loss"
 ],
 "a": 2,
-"e": "Accruals: expenses are recognised when incurred, not when paid. An accrual is set up at the 2025 year end."
+"e": "Financial position = assets, liabilities and equity at a date. Performance is in the statement of profit or loss."
 },
 {
 "id": "accounting-1-9",
 "t": "C1",
-"q": "Which statement shows the assets, liabilities and equity of a business at a point in time?",
+"q": "According to the Conceptual Framework, information about which TWO areas helps users identify an entity's financial strengths and weaknesses?",
 "o": [
-"Statement of changes in equity",
-"Statement of profit or loss",
-"Statement of financial position",
-"Statement of cash flows"
+"Its management structure and the claims against it",
+"Its past financial performance and its management structure",
+"The economic resources it controls and the claims against it",
+"The local population and the economic resources it controls"
 ],
 "a": 2,
-"e": "The SFP is a snapshot at the reporting date; the others cover a period."
+"e": "The Framework links information about economic resources and claims (assets and liabilities) to assessing strengths and weaknesses, such as liquidity and solvency."
 },
 {
 "id": "accounting-1-10",
-"t": "C2",
-"q": "A business has assets of £85,000 and liabilities of £30,000. Its capital is:",
+"t": "C1",
+"q": "According to IAS 1 Presentation of Financial Statements, which TWO are objectives of financial statements?",
 "o": [
-"30,000",
-"115,000",
-"55,000",
-"85,000"
+"To help management make day-to-day decisions, and to provide a basis for valuing the entity",
+"To provide a basis for valuing the entity, and to allow comparison between entities in different industries",
+"To provide information useful to a wide range of users in making economic decisions, and to show the results of management's stewardship",
+"To allow comparison between entities in different industries, and to show the results of management's stewardship"
 ],
 "a": 2,
-"e": "Assets = Liabilities + Capital, so capital = 85,000 − 30,000 = 55,000."
+"e": "IAS 1 states the decision-usefulness objective and adds that financial statements show the results of management's stewardship of resources."
 },
 {
 "id": "accounting-1-11",
-"t": "C2",
-"q": "Opening net assets £40,000; closing net assets £52,000; capital introduced £5,000; drawings £8,000. Profit for the year is:",
+"t": "C1",
+"q": "Financial information can make a difference to users' decisions if it has:",
 "o": [
-"9,000",
-"15,000",
-"25,000",
-"12,000"
+"Comparative value and historic value",
+"Predictive value and confirmatory value",
+"Confirmatory value and comparative value",
+"Predictive value and historic value"
 ],
 "a": 1,
-"e": "Profit = closing − opening − capital introduced + drawings = 52,000 − 40,000 − 5,000 + 8,000 = 15,000."
+"e": "Relevant information helps predict outcomes and/or confirms or corrects earlier expectations."
 },
 {
 "id": "accounting-1-12",
-"t": "C2",
-"q": "Inventory of £2,000 is bought on credit. The effect on the accounting equation is:",
+"t": "C1",
+"q": "Which accounting principle, in a period of rising prices, tends to understate asset values and overstate profit?",
 "o": [
-"Assets −2,000; liabilities +2,000",
-"No effect, as no cash is paid",
-"Assets +2,000; liabilities +2,000",
-"Assets +2,000; capital +2,000"
+"Accruals",
+"Consistency",
+"Historical cost",
+"Going concern"
 ],
 "a": 2,
-"e": "Inventory (asset) increases and a payable (liability) of the same amount is created."
+"e": "Assets are kept at old, lower prices; expenses such as cost of sales and depreciation are based on old costs, so profit looks higher."
 },
 {
 "id": "accounting-1-13",
-"t": "C2",
-"q": "The owner withdraws £500 cash for personal use. The effect is:",
+"t": "C1",
+"q": "During a period of inflation, a business that uses the historical cost convention will tend to report:",
 "o": [
-"Assets −500; capital −500",
-"Assets −500; expenses +500",
-"Capital +500; assets −500",
-"Assets −500; liabilities −500"
+"Assets understated and profit overstated",
+"Assets and profit both overstated",
+"Assets overstated and profit understated",
+"Assets and profit both understated"
 ],
 "a": 0,
-"e": "Drawings reduce cash and reduce the owner's capital; they are not an expense."
+"e": "Same idea as the previous question, asked the other way round. VN: giá gốc khi giá tăng → tài sản thấp hơn thực tế, lợi nhuận cao hơn."
 },
 {
 "id": "accounting-1-14",
-"t": "C2",
-"q": "Goods that cost £1,000 are sold on credit for £1,600. The effect on the accounting equation is:",
+"t": "C1",
+"q": "Which statement is correct?",
 "o": [
-"Assets +600; capital +600",
-"Assets +1,600; capital +1,600",
-"Assets +1,600; liabilities +1,600",
-"Assets −1,000; capital −1,000"
+"An entity need not give a disclosure required by an IFRS if the information is not material",
+"IAS 1 gives a precise definition of 'true and fair'",
+"The historical cost concept means that only items measurable in money can be recognised",
+"Relevant, faithfully represented information should be left out if some users would find it hard to understand"
 ],
 "a": 0,
-"e": "Receivables +1,600, inventory −1,000: net assets +600, which is the profit added to capital."
+"e": "IFRSs do not apply to immaterial items. 'True and fair' is not defined; measuring in money is the money measurement idea, not historical cost; complex but relevant information must not be omitted."
 },
 {
 "id": "accounting-1-15",
-"t": "C2",
-"q": "Under the Conceptual Framework, a liability is:",
+"t": "C1",
+"q": "Consider: (1) To be useful, information needs to be either relevant or faithfully represented, not both. (2) An item is material only if it exceeds 5% of profit. Which is correct?",
 "o": [
-"Any amount the entity expects to pay in the future",
-"A present obligation of the entity to transfer an economic resource as a result of past events",
-"The residual interest in the assets after deducting liabilities",
-"A resource controlled by the entity as a result of past events"
+"Statement 1 only",
+"Neither statement",
+"Both statements",
+"Statement 2 only"
 ],
 "a": 1,
-"e": "The third option is (part of) the asset definition; the fourth is equity."
+"e": "Useful information must be both relevant and faithfully represented. Materiality depends on whether omission could influence users, not a fixed percentage."
 },
 {
 "id": "accounting-1-16",
-"t": "C3",
-"q": "A credit note received from a supplier is first recorded in the:",
+"t": "C1",
+"q": "Under IAS 1, fair presentation is best described as:",
 "o": [
-"Purchases day book",
-"Purchases returns day book",
-"Cash book",
-"Sales returns day book"
+"Financial statements that are as accurate as the accounting system allows",
+"Faithfully representing the effects of transactions, other events and conditions",
+"A statement by the directors that the accounts are correct",
+"Financial statements that contain no errors at all"
 ],
 "a": 1,
-"e": "Credit notes received reduce what we owe the supplier: purchases returns day book. Credit notes issued go to the sales returns day book."
+"e": "IAS 1 defines fair presentation as faithful representation of the effects of transactions, events and conditions in line with the Framework."
 },
 {
 "id": "accounting-1-17",
-"t": "C3",
-"q": "Which document does a customer send with a payment to show which invoices are being paid?",
+"t": "C1",
+"q": "Which description of going concern is most consistent with IAS 1?",
 "o": [
-"Statement of account",
-"Remittance advice",
-"Goods received note",
-"Purchase order"
+"The entity can pay all its debts as they fall due",
+"Management neither intends nor needs to liquidate the entity or stop trading in the foreseeable future",
+"The entity's assets are expected to generate future economic benefits",
+"The entity could pay all creditors in full if it were wound up today"
 ],
 "a": 1,
-"e": "The supplier sends a statement; the customer replies with payment and a remittance advice."
+"e": "IAS 1: prepare on a going concern basis unless management intends to liquidate or cease trading, or has no realistic alternative but to do so."
 },
 {
 "id": "accounting-1-18",
-"t": "C3",
-"q": "A petty cash imprest of £150 is used. Vouchers total £64, and £10 was received from staff for private photocopying. The amount needed to restore the imprest is:",
+"t": "C1",
+"q": "According to IAS 1, complying with IFRSs will normally ensure that:",
 "o": [
-"74",
-"54",
-"64",
-"86"
+"Assets are valued at their break-up value",
+"The entity's financial position, performance and cash flows are presented fairly",
+"Inventory is valued at net realisable value",
+"The entity will continue as a going concern"
 ],
 "a": 1,
-"e": "Cash in hand = 150 − 64 + 10 = 96; top-up = 150 − 96 = 54."
+"e": "IAS 1 presumes that applying IFRSs, with extra disclosure where needed, results in fair presentation."
 },
 {
 "id": "accounting-1-19",
-"t": "C3",
-"q": "Gross pay £20,000; PAYE £2,600; employees' NIC £1,500; employer's NIC £2,000. The total employment cost in profit or loss is:",
+"t": "C1",
+"q": "The directors want to leave out an item because it is commercially sensitive, although it would influence users' economic decisions. The item must be included because it is:",
 "o": [
-"15,900",
-"20,000",
-"22,000",
-"26,100"
+"Prudent",
+"Neutral",
+"Material",
+"Understandable"
 ],
 "a": 2,
-"e": "Employment cost = gross pay + employer's NIC = 22,000. Employee deductions are part of gross pay."
+"e": "Information is material if omitting it could influence users' decisions. Commercial sensitivity is not a reason to omit it."
 },
 {
 "id": "accounting-1-20",
-"t": "C3",
-"q": "Same payroll (gross £20,000; PAYE £2,600; employees' NIC £1,500; employer's NIC £2,000). The net pay to employees is:",
+"t": "C1",
+"q": "Which THREE are fundamental principles of the IESBA (IFAC) and ICAEW codes of ethics?",
 "o": [
-"13,900",
-"17,400",
-"20,000",
-"15,900"
+"Integrity, independence and courtesy",
+"Objectivity, courtesy and confidentiality",
+"Independence, courtesy and integrity",
+"Integrity, objectivity and confidentiality"
 ],
 "a": 3,
-"e": "Net pay = 20,000 − 2,600 − 1,500 = 15,900. Employer's NIC is not deducted from employees. HMRC is owed 2,600 + 1,500 + 2,000 = 6,100."
+"e": "The five principles: integrity, objectivity, professional competence and due care, confidentiality, professional behaviour. Independence applies to assurance work; courtesy is not a principle."
 },
 {
 "id": "accounting-1-21",
-"t": "C3",
-"q": "Which item is normally recorded first in the journal?",
+"t": "C1",
+"q": "To whom does the ICAEW Code of Ethics apply?",
 "o": [
-"Correction of an error between two nominal ledger accounts",
-"A petty cash expense",
-"A credit sale to a customer",
-"A cash payment to a supplier"
+"ICAEW members, ICAEW students and employees of member firms",
+"Members of every UK accountancy body",
+"ICAEW members only",
+"ICAEW members and employees of member firms only"
 ],
 "a": 0,
-"e": "The journal is the book of prime entry for transactions with no other day book: corrections, non-current asset purchases, year-end adjustments."
+"e": "The Code covers members, students (including CFAB students) and employees of member firms; other bodies have their own codes."
 },
 {
 "id": "accounting-1-22",
-"t": "C4",
-"q": "An increase in an expense is recorded as a:",
+"t": "C1",
+"q": "Which statement best describes ethical guidance for accountants in the UK?",
 "o": [
-"Credit",
-"Memorandum entry only",
-"Debit or credit depending on payment",
-"Debit"
+"A set of rules to be followed in all circumstances",
+"A series of legal requirements enforced by the courts",
+"A set of principles each accountant may apply or ignore at their discretion",
+"A framework of principles and some rules, applied using professional judgement in each situation"
 ],
 "a": 3,
-"e": "Debit: assets, expenses, drawings. Credit: liabilities, income, capital."
+"e": "The codes are principles-based: identify threats, evaluate them and apply safeguards, with some specific prohibitions."
 },
 {
 "id": "accounting-1-23",
-"t": "C4",
-"q": "The double entry for paying a credit supplier by bank transfer is:",
+"t": "C1",
+"q": "(1) A principles-based code works mainly by listing specific prohibited acts. (2) Identifying threats and applying safeguards is the approach of a principles-based code. (3) The ICAEW Code is mainly principles-based. Which are true?",
 "o": [
-"Dr Payables, Cr Purchases",
-"Dr Payables, Cr Cash at bank",
-"Dr Cash at bank, Cr Payables",
-"Dr Purchases, Cr Cash at bank"
+"1 true, 2 true, 3 false",
+"1 false, 2 true, 3 true",
+"1 true, 2 false, 3 false",
+"1 false, 2 false, 3 true"
 ],
 "a": 1,
-"e": "The liability falls (debit) and cash falls (credit). Purchases were recorded when the invoice was received."
+"e": "Listing prohibited acts is a rules-based approach. The conceptual framework of threats and safeguards is principles-based, and ICAEW uses it."
 },
 {
 "id": "accounting-1-24",
-"t": "C4",
-"q": "A customer returns goods originally sold on credit for £300. The entry is:",
+"t": "C2",
+"q": "Which version of the accounting equation is correct?",
 "o": [
-"Dr Purchases returns 300, Cr Payables 300",
-"Dr Receivables 300, Cr Sales returns 300",
-"Dr Inventory 300, Cr Revenue 300",
-"Dr Sales returns 300, Cr Receivables 300"
+"Assets − liabilities + profit = opening capital + drawings",
+"Assets + drawings − liabilities = opening capital − profit",
+"Liabilities − assets = capital + profit − drawings",
+"Closing assets − closing liabilities = opening capital + capital introduced + profit − drawings"
 ],
 "a": 3,
-"e": "Sales returns reduce revenue (debit) and the customer owes less (credit receivables)."
+"e": "Net assets equal closing capital, which is opening capital plus new capital and profit, less drawings."
 },
 {
 "id": "accounting-1-25",
-"t": "C4",
-"q": "How is a trade discount recorded?",
+"t": "C2",
+"q": "Which transaction changes the capital of a sole trader?",
 "o": [
-"As a reduction in receivables when the customer pays",
-"As an expense called discounts allowed",
-"It is not recorded; the sale is recorded at the net amount",
-"As income called discounts received"
+"Inventory is bought on credit",
+"A credit customer pays the amount owed",
+"The owner's home phone bill is paid from the business bank account",
+"A van is bought on credit"
 ],
 "a": 2,
-"e": "Trade discounts reduce the list price before the invoice is issued, so only the net amount enters the books."
+"e": "Paying a private bill is drawings, which reduce capital. The others swap one asset for another or add an asset and a liability."
 },
 {
 "id": "accounting-1-26",
-"t": "C4",
-"q": "List price £5,000, trade discount 20%, settlement discount 4% for payment within 7 days. The customer is expected to take the settlement discount. Revenue recorded at the time of sale is (ignore VAT):",
+"t": "C2",
+"q": "A business makes a profit but its bank balance falls. Which of the following could explain this?",
 "o": [
-"4,800",
-"3,840",
-"4,000",
-"3,800"
+"Taking longer to pay suppliers",
+"Customers are being allowed longer to pay",
+"A depreciation charge in profit or loss",
+"Selling a non-current asset for cash at a loss"
 ],
 "a": 1,
-"e": "5,000 × 80% = 4,000 after trade discount; expected to pay early, so revenue = 4,000 × 96% = 3,840."
+"e": "Longer credit to customers ties up cash in receivables. Depreciation is non-cash; slower payment to suppliers and asset sales increase cash."
 },
 {
 "id": "accounting-1-27",
-"t": "C4",
-"q": "Same sale (recorded at £3,840 after expecting the 4% discount on £4,000). The customer actually pays after the discount period. The adjustment is:",
+"t": "C2",
+"q": "The statement that lists an entity's assets, liabilities and capital shows:",
 "o": [
-"Dr Receivables 160, Cr Revenue 160",
-"No adjustment is needed",
-"Dr Revenue 160, Cr Receivables 160",
-"Dr Discounts allowed 160, Cr Receivables 160"
+"Its financial position at a particular date",
+"Its value as a going concern",
+"Its financial performance over a period",
+"The amount it would raise in a liquidation"
 ],
 "a": 0,
-"e": "The customer now owes the full 4,000, so receivables and revenue increase by 160."
+"e": "The SFP is a snapshot at the reporting date, at book values, not a valuation of the business."
 },
 {
 "id": "accounting-1-28",
-"t": "C4",
-"q": "A credit sale of £2,400 includes VAT at 20%. The VAT is:",
+"t": "C2",
+"q": "A trader with a bank overdraft of £3,000 receives £800 from a credit customer and pays it into the bank. Which elements of the accounting equation change?",
 "o": [
-"2,000",
-"400",
-"240",
-"480"
+"Assets only",
+"Assets and liabilities",
+"Assets, liabilities and capital",
+"Liabilities only"
 ],
 "a": 1,
-"e": "VAT = 2,400 × 20/120 = 400. Revenue is 2,000."
+"e": "Receivables (asset) fall by 800 and the overdraft (liability) falls by 800. Capital is unchanged."
 },
 {
 "id": "accounting-1-29",
-"t": "C4",
-"q": "Goods are bought on credit for £3,000 plus VAT at 20%. The credit to payables is:",
+"t": "C2",
+"q": "A sole trader buys a printer for the office on credit. Which elements of the accounting equation change?",
 "o": [
-"2,500",
-"3,000",
-"3,600",
-"600"
+"Assets only",
+"Assets and capital",
+"Assets and liabilities",
+"Capital and liabilities"
 ],
 "a": 2,
-"e": "The supplier is owed the gross amount: 3,000 + 600 = 3,600. Purchases are debited 3,000 and the VAT control account 600."
+"e": "A non-current asset and a payable are created."
 },
 {
 "id": "accounting-1-30",
-"t": "C4",
-"q": "For the quarter, output VAT is £18,000 and input VAT is £11,500. The business:",
+"t": "C2",
+"q": "A sole trader takes out a three-year bank loan of £15,000, paid into the business account. Which elements change?",
 "o": [
-"Owes HMRC £18,000",
-"Owes HMRC £29,500",
-"Owes HMRC £6,500",
-"Is owed £6,500 by HMRC"
+"Capital and liabilities",
+"Liabilities only",
+"Assets and liabilities",
+"Assets and capital"
 ],
 "a": 2,
-"e": "Output VAT − input VAT = 6,500 payable."
+"e": "Cash increases and a loan liability is created; borrowing is not capital."
 },
 {
 "id": "accounting-1-31",
-"t": "C4",
-"q": "A business buys a car for an employee for £24,000 including VAT; the input VAT cannot be recovered. The cost of the car recorded is:",
+"t": "C2",
+"q": "A sole trader sells goods that cost £400 for £650 cash. Which elements change?",
 "o": [
-"24,000",
-"20,000",
-"28,800",
-"4,000"
+"Assets and capital",
+"Assets and liabilities",
+"Assets only",
+"Capital and liabilities"
 ],
 "a": 0,
-"e": "Irrecoverable VAT is added to the cost of the asset."
+"e": "Cash +650, inventory −400: net assets +250, and the profit of 250 increases capital."
 },
 {
 "id": "accounting-1-32",
-"t": "C4",
-"q": "Where a receivables control account is kept in the nominal ledger, the individual customer accounts in the receivables ledger are:",
+"t": "C2",
+"q": "The owner transfers her personal laptop to the business for business use. Which elements change?",
 "o": [
-"Part of the double entry alongside the control account",
-"Reported separately in the SFP",
-"Only used for cash customers",
-"Memorandum records, not part of the double entry"
+"Assets only",
+"Assets and liabilities",
+"Capital only",
+"Assets and capital"
 ],
 "a": 3,
-"e": "The control account holds the total; individual accounts give detail and are reconciled to it."
+"e": "The business gains an asset and owes the owner more capital (capital introduced in kind)."
 },
 {
 "id": "accounting-1-33",
-"t": "C5",
-"q": "A trial balance that balances proves that:",
+"t": "C2",
+"q": "Which THREE are elements of financial statements in the IASB's Conceptual Framework?",
 "o": [
-"Profit for the year is correct",
-"There are no errors in the accounts",
-"Total debits equal total credits in the ledger",
-"All transactions have been recorded"
+"Expenses, profits and resources",
+"Profits, losses and equity",
+"Income, expenses and equity",
+"Income, obligations and resources"
 ],
 "a": 2,
-"e": "Errors of omission, commission, principle, original entry, reversal and compensating errors leave the TB in balance."
+"e": "The five elements are assets, liabilities, equity, income and expenses. Profit is a result, not an element."
 },
 {
 "id": "accounting-1-34",
-"t": "C5",
-"q": "After balancing off, an account shows a debit balance brought down. This account is most likely:",
+"t": "C3",
+"q": "Which items appear in a business's cash book? (1) Credit purchases (2) Interest charged by the bank (3) Cash from a cash sale (4) Credit notes received",
 "o": [
-"An asset or an expense",
-"A suspense credit",
-"Capital",
-"A liability or income"
+"2 and 3 only",
+"All four",
+"3 only",
+"1, 2 and 3"
 ],
 "a": 0,
-"e": "Debit balances: assets and expenses (and drawings). Credit balances: liabilities, income, capital."
+"e": "The cash book records receipts and payments. Credit purchases and credit notes go through the day books and involve no cash."
 },
 {
 "id": "accounting-1-35",
-"t": "C5",
-"q": "Revenue £120,000; sales returns £2,000; opening inventory £10,000; purchases £70,000; carriage inwards £1,000; closing inventory £12,000. Gross profit is:",
+"t": "C3",
+"q": "Petty cash is kept on an imprest system of £250. Payments during the period total £138. How much must be drawn to restore the imprest?",
 "o": [
-"50,000",
-"47,000",
-"51,000",
-"49,000"
+"£250",
+"£388",
+"£112",
+"£138"
 ],
 "a": 3,
-"e": "Net revenue 118,000. Cost of sales = 10,000 + 70,000 + 1,000 − 12,000 = 69,000. Gross profit = 49,000."
+"e": "Under the imprest system you top up by exactly what was spent."
 },
 {
 "id": "accounting-1-36",
-"t": "C5",
-"q": "Carriage outwards is shown in the statement of profit or loss as:",
+"t": "C3",
+"q": "A trader makes sales of £26,400 and purchases of £15,600, both including sales tax at 20%. How much sales tax is payable for these transactions?",
 "o": [
-"Part of closing inventory",
-"An expense (distribution cost)",
-"Part of cost of sales",
-"A deduction from revenue"
+"£2,600",
+"£1,800",
+"£2,160",
+"£4,400"
 ],
 "a": 1,
-"e": "Carriage inwards is part of the cost of goods; carriage outwards is a selling and distribution expense."
+"e": "Output tax 26,400 × 20/120 = 4,400; input tax 15,600 × 20/120 = 2,600; payable 1,800. Using 20% of the gross figures (2,160) is the common mistake."
 },
 {
 "id": "accounting-1-37",
-"t": "C5",
-"q": "Opening capital £30,000; profit £12,000; drawings £7,000; capital introduced £3,000. Closing capital is:",
+"t": "C3",
+"q": "Which sales are recorded in the sales day book from copies of sales invoices?",
 "o": [
-"32,000",
-"52,000",
-"38,000",
-"35,000"
+"Sales of non-current assets",
+"Both cash and credit sales",
+"Credit sales",
+"Cash sales only"
 ],
 "a": 2,
-"e": "30,000 + 3,000 + 12,000 − 7,000 = 38,000."
+"e": "Credit sales are recorded from invoices in the sales day book; cash sales go straight to the cash book."
 },
 {
 "id": "accounting-1-38",
-"t": "C6",
-"q": "Cash book shows £3,400 in funds. Bank charges of £40 are not yet recorded. Unpresented cheques total £900 and uncleared lodgements £600. The bank statement balance is:",
+"t": "C3",
+"q": "Which is the source document for a petty cash payment?",
 "o": [
-"3,140",
-"3,660",
-"3,060",
-"3,700"
+"A sales invoice",
+"A petty cash voucher (claim form) with the receipt attached",
+"A purchase invoice",
+"A quotation"
 ],
 "a": 1,
-"e": "Corrected cash book = 3,360. Bank statement = 3,360 + 900 (cheques not yet cleared) − 600 (lodgement not yet credited) = 3,660."
+"e": "Each payment from petty cash is supported by an authorised voucher and the receipt."
 },
 {
 "id": "accounting-1-39",
-"t": "C6",
-"q": "Which item requires an entry in the cash book when preparing a bank reconciliation?",
+"t": "C3",
+"q": "In its first quarter a business charges £6,200 sales tax on sales and pays £4,900 sales tax on purchases, including £400 on business entertaining. How much does it owe the tax authority?",
 "o": [
-"A bank error on another customer's account",
-"A cheque sent to a supplier but not yet presented",
-"Cash paid in on the last day, not yet on the statement",
-"A customer's cheque dishonoured by the bank"
+"£900",
+"£1,300",
+"£2,100",
+"£1,700"
 ],
 "a": 3,
-"e": "Dishonoured cheques, bank charges and direct debits are updated in the cash book. Unpresented cheques and outstanding lodgements are timing differences."
+"e": "Input tax on entertaining is not recoverable: 6,200 − (4,900 − 400) = 1,700."
 },
 {
 "id": "accounting-1-40",
-"t": "C6",
-"q": "The purchase of a new machine is debited to the repairs account. This is an error of:",
+"t": "C3",
+"q": "Output tax for a quarter is less than 20% of sales. Which explanation is NOT valid?",
 "o": [
-"Principle",
-"Original entry",
-"Omission",
-"Commission"
+"Some customers were not registered for sales tax",
+"Some sales were of zero-rated goods",
+"Some sales were of exempt goods",
+"Some sales were exports, which are zero-rated"
 ],
 "a": 0,
-"e": "Wrong type of account (capital item treated as revenue)."
+"e": "A registered trader must charge tax to every customer, registered or not. Zero-rated and exempt sales carry no output tax."
 },
 {
 "id": "accounting-1-41",
-"t": "C6",
-"q": "An invoice for £370 is recorded as £730 on both sides. This is an error of:",
+"t": "C3",
+"q": "Which statement about sales tax is correct?",
 "o": [
-"Complete reversal",
-"Transposition revealed by the TB",
-"Original entry",
-"Commission"
+"Sales tax is charged on the list price before trade discount",
+"Exempt and zero-rated supplies have the same effect on recovering input tax",
+"Sales tax is calculated on the price after deducting any trade discount",
+"Input tax can never be reclaimed on capital expenditure"
 ],
 "a": 2,
-"e": "The wrong amount is used for both the debit and the credit, so the TB still balances."
+"e": "Zero-rated traders can reclaim input tax; exempt traders cannot. Input tax on most capital items (not cars) is recoverable."
 },
 {
 "id": "accounting-1-42",
-"t": "C6",
-"q": "A payment from customer A Lee is posted to the account of customer A Li. This is an error of:",
+"t": "C3",
+"q": "Sales for the quarter are £45,600 including sales tax at 20%. Purchases are £18,500 excluding sales tax, of which £4,000 are zero-rated. How much is payable to the tax authority?",
 "o": [
-"Compensating error",
-"Principle",
-"Omission",
-"Commission"
+"£7,600",
+"£3,900",
+"£6,220",
+"£4,700"
 ],
 "a": 3,
-"e": "Correct type of account, wrong individual account."
+"e": "Output = 45,600 × 20/120 = 7,600. Input = (18,500 − 4,000) × 20% = 2,900. Payable 4,700."
 },
 {
 "id": "accounting-1-43",
-"t": "C6",
-"q": "Which error will cause the trial balance not to balance?",
+"t": "C3",
+"q": "Sales for March are £92,000 including sales tax at 15%; purchases are £50,000 excluding tax. The sales tax account had a credit balance of £3,200 at 1 March and a debit balance of £1,500 at 31 March. How much was paid to the tax authority in March?",
 "o": [
-"Two errors of equal amount on opposite sides",
-"An invoice omitted from the books entirely",
-"Debit and credit entries swapped",
-"A debit entry with no matching credit entry"
+"£7,700",
+"£6,200",
+"£4,500",
+"£9,200"
 ],
 "a": 3,
-"e": "Single-sided entries create a difference; the other three leave the TB in balance."
+"e": "Output 92,000 × 15/115 = 12,000; input 7,500. Payment = opening credit 3,200 + net 4,500 + closing debit 1,500 = 9,200. VN: số dư cuối bên Nợ nghĩa là đã nộp thừa, nên cộng vào chứ không trừ."
 },
 {
 "id": "accounting-1-44",
-"t": "C6",
-"q": "Cash sales of £5,400 were debited to cash correctly but credited to revenue as £4,500. The correcting journal is:",
+"t": "C3",
+"q": "Purchases of £96,000 include sales tax at 20%. They include a car for £18,000 and entertaining of £3,600, on which input tax cannot be recovered. How much input tax can be reclaimed?",
 "o": [
-"Dr Suspense 900, Cr Revenue 900",
-"Dr Revenue 900, Cr Suspense 900",
-"Dr Cash 900, Cr Revenue 900",
-"Dr Suspense 900, Cr Cash 900"
+"£12,400",
+"£16,000",
+"£14,880",
+"£13,000"
 ],
 "a": 0,
-"e": "Debits exceeded credits by 900, so suspense holds a credit of 900. Clear it with Dr Suspense, Cr Revenue."
+"e": "Recoverable purchases = 96,000 − 18,000 − 3,600 = 74,400 gross; input tax = 74,400 × 20/120 = 12,400."
 },
 {
 "id": "accounting-1-45",
-"t": "C6",
-"q": "The difference in a trial balance is 270. Which error is the most likely cause?",
+"t": "C3",
+"q": "A trader sells goods for £30,000 including sales tax and buys goods for £21,000 excluding sales tax, at 20%. How much is payable?",
 "o": [
-"Debit and credit reversed",
-"An invoice omitted completely",
-"A transposition of digits on one side, e.g. 362 posted as 632",
-"A purchase recorded in the wrong supplier's account"
+"£9,200",
+"£1,800",
+"£800",
+"£1,500"
 ],
 "a": 2,
-"e": "Transposition differences are divisible by 9 (632 − 362 = 270). The other errors do not unbalance the TB."
+"e": "Output 30,000 × 20/120 = 5,000; input 21,000 × 20% = 4,200; payable 800. Watch which figure is gross and which is net."
 },
 {
 "id": "accounting-1-46",
-"t": "C7",
-"q": "Opening inventory £8,000; purchases £50,000; closing inventory £9,500. Cost of sales is:",
+"t": "C4",
+"q": "Goods are sold on credit for £2,400 excluding sales tax at 20%. The double entry is:",
 "o": [
-"67,500",
-"41,500",
-"48,500",
-"51,500"
+"Dr Receivables £2,400; Dr Sales tax £480; Cr Revenue £2,880",
+"Dr Receivables £2,880; Dr Sales tax £480; Cr Revenue £3,360",
+"Dr Receivables £2,880; Cr Revenue £2,400; Cr Sales tax £480",
+"Dr Revenue £2,880; Cr Receivables £2,400; Cr Sales tax £480"
 ],
 "a": 2,
-"e": "8,000 + 50,000 − 9,500 = 48,500."
+"e": "The customer owes the gross amount; revenue is net; output tax is owed to the tax authority (credit)."
 },
 {
 "id": "accounting-1-47",
-"t": "C7",
-"q": "An item cost £400. It can be sold for £450 but needs selling costs of £70. Under IAS 2 it is valued at:",
+"t": "C4",
+"q": "Office cleaning is paid for immediately by bank transfer. How is it recorded?",
 "o": [
-"380",
-"450",
-"400",
-"330"
+"Dr Cleaning expense, Cr Cash at bank",
+"Dr Cash at bank, Cr Payables",
+"Dr Cleaning expense, Cr Payables",
+"Dr Payables, Cr Cash at bank"
 ],
 "a": 0,
-"e": "NRV = 450 − 70 = 380, lower than cost 400."
+"e": "Paid at once, so no payable is created: expense up (debit), cash down (credit)."
 },
 {
 "id": "accounting-1-48",
-"t": "C7",
-"q": "Which cost is excluded from the cost of inventory under IAS 2?",
+"t": "C4",
+"q": "The year end is 30 June. On 15 June the business pays £900 rent for July to September. The entry for the payment is:",
 "o": [
-"Carriage inwards",
-"Import duties",
-"Selling costs",
-"Production labour"
+"Dr Rent expense £900, Cr Cash £900",
+"Dr Cash £900, Cr Prepaid rent £900",
+"Dr Prepaid rent £900, Cr Cash £900",
+"Dr Cash £900, Cr Rent expense £900"
 ],
 "a": 2,
-"e": "Selling costs, admin overheads, abnormal waste and most storage costs are expensed."
+"e": "The rent relates to the next period, so it is an asset (prepayment) at 30 June."
 },
 {
 "id": "accounting-1-49",
-"t": "C7",
-"q": "Opening inventory 50 units at £20; purchases 100 units at £23; 90 units sold. Closing inventory under FIFO is:",
+"t": "C4",
+"q": "The payables ledger shows an opening balance of £1,500. During the month there are credit purchases of £2,300, cash purchases of £400 and payments to suppliers of £2,100. What is the closing balance?",
 "o": [
-"1,260",
-"1,380",
-"1,320",
-"1,200"
+"£3,800",
+"£1,700",
+"£2,100",
+"£1,300"
 ],
 "a": 1,
-"e": "60 units left, all from the latest purchase at £23: 60 × 23 = 1,380."
+"e": "1,500 + 2,300 − 2,100 = 1,700. Cash purchases never go through the payables ledger."
 },
 {
 "id": "accounting-1-50",
-"t": "C7",
-"q": "Same data (50 at £20, 100 at £23, 90 sold), using a weighted average for the period. Closing inventory is:",
+"t": "C4",
+"q": "In double-entry bookkeeping, which statement is correct?",
 "o": [
-"1,200",
-"1,380",
-"1,320",
-"1,290"
+"A credit entry increases an expense",
+"A debit entry increases income and decreases expenses",
+"A credit entry increases a liability and decreases an asset",
+"A debit entry increases a liability"
 ],
 "a": 2,
-"e": "Average = (1,000 + 2,300)/150 = £22; 60 × 22 = 1,320."
+"e": "Debits increase assets and expenses and decrease liabilities and income; credits do the opposite."
 },
 {
 "id": "accounting-1-51",
-"t": "C7",
-"q": "Cost of sales is £40,000 and goods are sold at a mark-up of 25%. Revenue is:",
+"t": "C4",
+"q": "The year end is 31 March. The gas bill of £450 for January to March has not been received. The year-end entry is:",
 "o": [
-"53,333",
-"48,000",
-"30,000",
-"50,000"
+"Dr Accruals £450, Cr Gas expense £450",
+"Dr Gas expense £450, Cr Cash £450",
+"Dr Prepayments £450, Cr Gas expense £450",
+"Dr Gas expense £450, Cr Accruals £450"
 ],
 "a": 3,
-"e": "Mark-up is on cost: 40,000 × 1.25 = 50,000. (53,333 would be a 25% margin.)"
+"e": "The expense belongs to the year (accruals concept) and is owed at the year end."
 },
 {
 "id": "accounting-1-52",
-"t": "C7",
-"q": "Revenue is £90,000 and the gross profit margin is 20%. Cost of sales is:",
+"t": "C4",
+"q": "The receivables ledger opens at £2,200. During the month credit sales are £5,600, receipts from customers £4,900 and sales returns £300. What is the closing balance?",
 "o": [
-"70,000",
-"72,000",
-"18,000",
-"75,000"
+"£2,000",
+"£2,600",
+"£3,200",
+"£2,900"
 ],
 "a": 1,
-"e": "Margin is on selling price: gross profit 18,000, cost of sales 72,000."
+"e": "2,200 + 5,600 − 4,900 − 300 = 2,600."
 },
 {
 "id": "accounting-1-53",
-"t": "C7",
-"q": "The owner takes goods that cost £600 for personal use. The entry is:",
+"t": "C4",
+"q": "In Kim Ltd's books, the account of customer Lan Ltd has a credit balance brought down of £1,200. This means:",
 "o": [
-"Dr Drawings 600, Cr Purchases 600",
-"Dr Purchases 600, Cr Drawings 600",
-"Dr Cost of sales 600, Cr Inventory 600",
-"Dr Drawings 600, Cr Revenue 600"
+"Kim Ltd owes Lan Ltd £1,200",
+"Lan Ltd owes Kim Ltd £1,200",
+"Lan Ltd has bought £1,200 of goods on credit",
+"Kim Ltd has sold £1,200 of goods to Lan Ltd"
 ],
 "a": 0,
-"e": "Goods taken are drawings at cost; they reduce purchases."
+"e": "A credit balance on a customer's account is a liability: the customer has overpaid or returned goods after paying."
 },
 {
 "id": "accounting-1-54",
-"t": "C7",
-"q": "Which inventory valuation method is NOT permitted by IAS 2?",
+"t": "C4",
+"q": "Records were lost in a flood. Net assets were £41,000 at the start of the year and £47,600 at the end. The owner introduced £6,000, took cash drawings of £3,500 and took goods costing £900 (selling price £1,300). What was the profit or loss?",
 "o": [
-"Specific identification for unique items",
-"LIFO",
-"FIFO",
-"Weighted average cost"
+"£17,000 profit",
+"£5,000 profit",
+"£5,400 profit",
+"£600 profit"
 ],
 "a": 1,
-"e": "IAS 2 does not allow last in, first out."
+"e": "Profit = 47,600 − 41,000 − 6,000 + 3,500 + 900 = 5,000. Goods taken are drawings at cost, not selling price."
 },
 {
 "id": "accounting-1-55",
-"t": "C8",
-"q": "A debt of £1,200 is written off as irrecoverable. The entry is:",
+"t": "C4",
+"q": "A trader started on 1 January with £20,000. During the year she inherited £40,000 and paid £25,000 of it into the business, and took drawings of £7,000. Net assets at 31 December were £35,000. What was the profit or loss?",
 "o": [
-"Dr Allowance for receivables 1,200, Cr Revenue 1,200",
-"Dr Receivables 1,200, Cr Irrecoverable debts expense 1,200",
-"Dr Irrecoverable debts expense 1,200, Cr Receivables 1,200",
-"Dr Revenue 1,200, Cr Receivables 1,200"
+"£22,000 profit",
+"£3,000 profit",
+"£3,000 loss",
+"£17,000 loss"
 ],
 "a": 2,
-"e": "The asset is removed and an expense recognised."
+"e": "Profit = 35,000 − 20,000 − 25,000 + 7,000 = −3,000. Only the money paid into the business counts as capital introduced."
 },
 {
 "id": "accounting-1-56",
-"t": "C8",
-"q": "Receivables after write-offs are £80,000. The allowance is to be 3%; last year's allowance was £3,000. The effect on profit is:",
+"t": "C4",
+"q": "A cash purchase costs £1,050 including sales tax at 20%. The double entry is:",
 "o": [
-"An expense of 2,400",
-"An expense of 3,000",
-"An expense of 600",
-"A credit (reduction in expense) of 600"
+"Dr Purchases £1,050; Cr Sales tax £210; Cr Cash £840",
+"Dr Purchases £840; Dr Sales tax £210; Cr Cash £1,050",
+"Dr Cash £1,050; Cr Purchases £875; Cr Sales tax £175",
+"Dr Purchases £875; Dr Sales tax £175; Cr Cash £1,050"
 ],
 "a": 3,
-"e": "New allowance 2,400; it falls by 600, so the expense is reduced by 600."
+"e": "Net = 1,050 / 1.2 = 875; tax = 175 (20/120 of gross, not 20% of gross)."
 },
 {
 "id": "accounting-1-57",
-"t": "C8",
-"q": "Debts of £1,500 are written off and the allowance rises from £2,000 to £2,600. The total irrecoverable debts expense is:",
+"t": "C5",
+"q": "Which statement best describes capital in the accounts of a sole trader?",
 "o": [
-"2,100",
-"600",
-"4,100",
-"1,500"
+"Funds invested in the business by the owner, with the aim of earning a return",
+"The total of the business's non-current assets",
+"Cash held in the business bank account",
+"Amounts owed to the business by customers"
 ],
 "a": 0,
-"e": "1,500 written off + 600 increase in allowance = 2,100."
+"e": "Capital is the owner's investment (the owner's interest in the net assets)."
 },
 {
 "id": "accounting-1-58",
-"t": "C8",
-"q": "A debt written off last year is recovered in cash this year. The entry is:",
+"t": "C5",
+"q": "A customer pays in advance for a service that has not yet been performed. The business records a:",
 "o": [
-"Dr Irrecoverable debts expense, Cr Cash",
-"Dr Cash, Cr Allowance for receivables",
-"Dr Cash, Cr Irrecoverable debts expense",
-"Dr Receivables, Cr Cash"
+"Trade receivable",
+"Revenue",
+"Contract liability",
+"Contract asset"
 ],
 "a": 2,
-"e": "The recovery reduces this year's irrecoverable debts expense (or is shown as income)."
+"e": "Paid but not yet performed: the business owes the service (IFRS 15 contract liability)."
 },
 {
 "id": "accounting-1-59",
-"t": "C8",
-"q": "Receivables £60,000 and allowance for receivables £1,800. The SFP shows receivables of:",
+"t": "C5",
+"q": "In the statement of financial position, property, plant and equipment is shown as:",
 "o": [
-"60,000",
-"1,800",
-"58,200",
-"61,800"
+"Current assets",
+"Equity",
+"Non-current assets",
+"Non-current liabilities"
 ],
 "a": 2,
-"e": "Receivables are presented net of the allowance."
+"e": "PPE is held for use over more than one period."
+},
+{
+"id": "accounting-1-60",
+"t": "C5",
+"q": "A company has performed part of a contract but its right to payment depends on finishing the next stage, not just on time passing. It recognises a:",
+"o": [
+"Deferred income",
+"Contract liability",
+"Trade receivable",
+"Contract asset"
+],
+"a": 3,
+"e": "IFRS 15: a right to consideration that is conditional on something other than time is a contract asset; an unconditional right is a receivable."
+},
+{
+"id": "accounting-1-61",
+"t": "C5",
+"q": "When closing off the ledger at the year end, the first step is to:",
+"o": [
+"Carry forward income and expense balances to next year",
+"Prepare the statement of cash flows",
+"Open a statement of profit or loss ledger account and transfer income and expense balances to it",
+"Transfer asset and liability balances to the statement of profit or loss account"
+],
+"a": 2,
+"e": "Income and expense accounts are cleared to the SPL ledger account; asset and liability balances are carried forward."
+},
+{
+"id": "accounting-1-62",
+"t": "C5",
+"q": "Under IFRS 15, revenue is recognised when control passes to the customer. Control means:",
+"o": [
+"That the promise to transfer goods is separately identifiable",
+"The ability to direct the use of, and obtain substantially all the benefits from, the asset",
+"That the customer has paid in full",
+"That the goods have been invoiced"
+],
+"a": 1,
+"e": "Control is about the customer being able to use and benefit from the asset, not about payment or invoicing."
+},
+{
+"id": "accounting-1-63",
+"t": "C5",
+"q": "Which of these current assets is the least liquid?",
+"o": [
+"Cash at bank",
+"Inventories",
+"Trade receivables",
+"Short-term deposits"
+],
+"a": 1,
+"e": "Inventory must first be sold (becoming a receivable) and then collected before it becomes cash."
+},
+{
+"id": "accounting-1-64",
+"t": "C5",
+"q": "Which of the following is a non-current asset?",
+"o": [
+"Trade receivables",
+"Freehold buildings",
+"A prepayment",
+"Cash"
+],
+"a": 1,
+"e": "Buildings are used over many years; the others are current assets."
+},
+{
+"id": "accounting-1-65",
+"t": "C5",
+"q": "In an extended trial balance, how is the profit for the year entered?",
+"o": [
+"Credit the statement of profit or loss column, debit the statement of financial position column",
+"Debit the statement of profit or loss column, credit the statement of financial position column",
+"Debit both columns",
+"Credit both columns"
+],
+"a": 1,
+"e": "Profit is the balancing figure: it balances the SPL column (debit) and is added to capital in the SFP column (credit)."
+},
+{
+"id": "accounting-1-66",
+"t": "C5",
+"q": "Which statement about closing off the ledger is correct?",
+"o": [
+"A profit for the year is debited to the capital account",
+"Income and expense balances are carried forward to the next year",
+"Asset and liability balances are transferred to the SPL ledger account",
+"A loss for the year appears as a credit balancing figure in the SPL ledger account"
+],
+"a": 3,
+"e": "If expenses (debits) exceed income (credits), the balancing figure is a credit; the loss is then debited to capital."
+},
+{
+"id": "accounting-1-67",
+"t": "C5",
+"q": "Which would be a credit balance in a trial balance?",
+"o": [
+"Drawings",
+"Carriage inwards",
+"Prepayments",
+"Trade payables"
+],
+"a": 3,
+"e": "Liabilities, income and capital have credit balances; drawings, expenses and assets are debits."
+},
+{
+"id": "accounting-1-68",
+"t": "C6",
+"q": "A business keeps control accounts. Which error would need a suspense account to make the trial balance agree?",
+"o": [
+"A page of the sales day book lost before posting",
+"Cash from a credit customer recorded as a cash sale",
+"A payment posted to the wrong supplier's account in the payables ledger",
+"A sales invoice of £450 posted to revenue as £540, but correctly to the receivables control account"
+],
+"a": 3,
+"e": "Only the first has unequal debits and credits. The second is an error of principle; individual ledger accounts are memorandum; a lost page is an omission."
+},
+{
+"id": "accounting-1-69",
+"t": "C6",
+"q": "The bank statement shows an overdraft of £3,600. Unpresented cheques £950; outstanding lodgements £1,400; a direct debit for rates of £620 and bank charges of £45 are not in the cash book; the bank wrongly charged us £200 for another customer's cheque. What was the original cash book balance?",
+"o": [
+"£2,285 credit (overdrawn)",
+"£3,185 credit (overdrawn)",
+"£3,615 credit (overdrawn)",
+"£2,685 credit (overdrawn)"
+],
+"a": 0,
+"e": "True bank position: −3,600 + 200 = −3,400; − 950 + 1,400 → corrected cash book −2,950. Before adding the direct debit and charges: −2,950 + 620 + 45 = −2,285."
+},
+{
+"id": "accounting-1-70",
+"t": "C6",
+"q": "Opening receivables £250,000; credit sales £80,000; cash received £85,000; discounts allowed £1,200; irrecoverable debts written off £4,800; contra against the payables ledger £3,000. The clerk put some of these on the wrong side. What is the correct closing balance on the receivables control account?",
+"o": [
+"£236,000",
+"£242,000",
+"£239,000",
+"£245,600"
+],
+"a": 0,
+"e": "Debit: opening 250,000 + sales 80,000. Credit: cash 85,000, discounts 1,200, irrecoverable 4,800, contra 3,000. Balance 236,000."
+},
+{
+"id": "accounting-1-71",
+"t": "C6",
+"q": "At 31 December the bank statement shows an overdraft of £2,400, including bank interest of £60 not yet in the cash book. Cheques of £700 have not been presented and £350 paid in has not been credited. What overdraft is shown in the SFP?",
+"o": [
+"£2,690",
+"£2,750",
+"£2,050",
+"£2,810"
+],
+"a": 1,
+"e": "SFP uses the corrected cash book = bank −2,400 − unpresented 700 + lodgement 350 = −2,750. The interest is already in the bank figure."
+},
+{
+"id": "accounting-1-72",
+"t": "C6",
+"q": "A trial balance shows debits of £512,340 and credits of £518,020. Which single error would fully explain the difference?",
+"o": [
+"Trade receivables of £2,840 were listed as a credit balance",
+"Discounts received of £2,840 were credited to discounts allowed",
+"Cash purchases of £5,680 were not recorded at all",
+"An accrual of £5,680 was left out of the trial balance"
+],
+"a": 0,
+"e": "Credits exceed debits by 5,680 = 2 × 2,840: a debit balance shown as a credit. Leaving out a credit would make debits larger, not smaller."
+},
+{
+"id": "accounting-1-73",
+"t": "C6",
+"q": "(1) A trial balance that does not agree proves that an error has been made. (2) The closing inventory figure appears in the initial trial balance. Which are true?",
+"o": [
+"1 false, 2 false",
+"1 true, 2 false",
+"1 false, 2 true",
+"1 true, 2 true"
+],
+"a": 1,
+"e": "An imbalance always means an error; closing inventory is added as a year-end adjustment, after the initial TB."
+},
+{
+"id": "accounting-1-74",
+"t": "C6",
+"q": "(1) The owner's drawings appear in the trial balance. (2) Closing inventory is brought into the extended trial balance as an adjustment. Which are true?",
+"o": [
+"Both false",
+"1 false, 2 true",
+"Both true",
+"1 true, 2 false"
+],
+"a": 2,
+"e": "Drawings is a ledger account with a debit balance; closing inventory enters the ETB through the adjustments columns."
+},
+{
+"id": "accounting-1-75",
+"t": "C6",
+"q": "A credit note of £240 from a supplier was entered as an invoice in the purchases day book, but correctly debited to the supplier's account in the payables ledger, which is part of the double entry. The trial balance will show:",
+"o": [
+"£480 more on the credit side",
+"Totals that agree",
+"A difference of £240",
+"£480 more on the debit side"
+],
+"a": 3,
+"e": "Purchases debited 240 instead of purchases returns credited 240 (swing 480 on the debit side); the supplier's account is correctly debited."
+},
+{
+"id": "accounting-1-76",
+"t": "C6",
+"q": "The receivables control account shows £48,900 and the list of individual balances totals £47,600. (1) The sales day book was undercast by £400. (2) A credit balance of £150 was listed as a debit. (3) A contra of £2,000 was entered in the customer's account only. What is the correct balance?",
+"o": [
+"£47,300",
+"£46,500",
+"£49,300",
+"£47,900"
+],
+"a": 0,
+"e": "Control: 48,900 + 400 − 2,000 = 47,300. List: 47,600 − 2 × 150 = 47,300. Both now agree."
+},
+{
+"id": "accounting-1-77",
+"t": "C6",
+"q": "When reconciling the bank statement to the cash book, which TWO items need an entry in the cash book?",
+"o": [
+"A direct debit shown only on the bank statement, and bank charges",
+"Lodgements credited after the date, and bank charges",
+"Cheques presented after the date, and lodgements credited after the date",
+"An error made by the bank, and a direct debit"
+],
+"a": 0,
+"e": "Items the business has not yet recorded go in the cash book; timing differences and bank errors go in the reconciliation."
+},
+{
+"id": "accounting-1-78",
+"t": "C6",
+"q": "The payables control account opens at £5,400. During the month: payments to suppliers £4,100, cash purchases £1,200, credit purchases £6,000, returns outwards £500, discounts received £300. What is the closing balance?",
+"o": [
+"£7,700",
+"£7,500",
+"£6,500",
+"£6,800"
+],
+"a": 2,
+"e": "5,400 + 6,000 − 4,100 − 500 − 300 = 6,500. Cash purchases are excluded."
+},
+{
+"id": "accounting-1-79",
+"t": "C6",
+"q": "Which error would make the trial balance fail to agree?",
+"o": [
+"Rent paid was listed in the trial balance as a credit balance",
+"Drawings were posted to the wages account",
+"A contra was recorded only in the individual receivables and payables ledgers",
+"The purchase of a machine was debited to repairs"
+],
+"a": 0,
+"e": "Listing a debit balance as a credit unbalances the TB. The others are errors of principle, or affect only memorandum ledgers."
+},
+{
+"id": "accounting-1-80",
+"t": "C6",
+"q": "The credit side of a trial balance is £600 more than the debit side. Which error would fully explain this?",
+"o": [
+"A £300 payment for van repairs was correctly credited to cash and also credited to the van account",
+"Commission received of £600 was left out of the records",
+"The petty cash balance of £300 was left off the trial balance",
+"Discounts received of £300 were debited to discounts allowed"
+],
+"a": 0,
+"e": "Two credits of 300 and no debit give credits 600 higher. Omitting petty cash would only give a 300 difference."
+},
+{
+"id": "accounting-1-81",
+"t": "C6",
+"q": "Which error would still leave the trial balance in agreement (control accounts are used)?",
+"o": [
+"The opening inventory balance was left out of the nominal ledger",
+"Discounts allowed were listed as a credit in the trial balance",
+"The total of the cash receipts book was miscast",
+"A receipt was posted to a customer's account in the receivables ledger as £563 instead of £536"
+],
+"a": 3,
+"e": "Individual customer accounts are memorandum, so the TB is unaffected (the control account reconciliation will show the error)."
+},
+{
+"id": "accounting-1-82",
+"t": "C7",
+"q": "Opening inventory £12,400; closing inventory £10,900; purchases £98,300; carriage inwards £650; carriage outwards £1,100. Cost of sales is:",
+"o": [
+"£97,450",
+"£100,450",
+"£101,550",
+"£99,800"
+],
+"a": 1,
+"e": "12,400 + 98,300 + 650 − 10,900 = 100,450. Carriage outwards is a distribution expense."
+},
+{
+"id": "accounting-1-83",
+"t": "C7",
+"q": "Purchases for the year are £512,300; inventory was £24,150 at the start and £22,780 at the end. Cost of sales is:",
+"o": [
+"£513,670",
+"£510,930",
+"£512,300",
+"£559,230"
+],
+"a": 0,
+"e": "24,150 + 512,300 − 22,780 = 513,670."
+},
+{
+"id": "accounting-1-84",
+"t": "C7",
+"q": "A new business has no opening inventory. Purchases £318,000; carriage inwards £12,500; carriage outwards £15,000; closing inventory £41,000. Cost of sales is:",
+"o": [
+"£277,000",
+"£289,500",
+"£304,500",
+"£371,500"
+],
+"a": 1,
+"e": "318,000 + 12,500 − 41,000 = 289,500."
+},
+{
+"id": "accounting-1-85",
+"t": "C7",
+"q": "(1) When prices are rising, FIFO gives a higher closing inventory value than AVCO. (2) Closing inventory is a debit in the statement of profit or loss. Which are true?",
+"o": [
+"Both false",
+"1 true, 2 false",
+"1 false, 2 true",
+"Both true"
+],
+"a": 1,
+"e": "FIFO leaves the latest (higher) prices in inventory. Closing inventory is a credit in profit or loss (it reduces cost of sales) and a debit in the SFP."
+},
+{
+"id": "accounting-1-86",
+"t": "C7",
+"q": "Inventory is valued using AVCO. 1 March: 80 units at £10. 5 March: bought 120 at £12.50. 12 March: bought 50 at £14. 20 March: sold 150 units. Closing inventory at 31 March is:",
+"o": [
+"£1,325",
+"£1,400",
+"£1,000",
+"£1,200"
+],
+"a": 3,
+"e": "Average = (800 + 1,500 + 700)/250 = £12; 100 units × 12 = 1,200. (FIFO would give 1,325.)"
+},
+{
+"id": "accounting-1-87",
+"t": "C7",
+"q": "Each unit costs £30 in materials and labour plus £12 production overheads. The units can only be sold after modification costing £9 each, at £50 each, with selling costs of £4 each. At what value is each unmodified unit included in inventory?",
+"o": [
+"£28",
+"£46",
+"£42",
+"£37"
+],
+"a": 3,
+"e": "Cost = 42. NRV = 50 − 9 − 4 = 37. Lower of cost and NRV = 37."
+},
+{
+"id": "accounting-1-88",
+"t": "C7",
+"q": "(1) Computers held for sale by a computer shop are inventory. (2) Selling costs are included in the cost of inventory. Which are true?",
+"o": [
+"Both true",
+"1 true, 2 false",
+"1 false, 2 true",
+"Both false"
+],
+"a": 1,
+"e": "Goods held for resale are inventory; selling costs are excluded from cost (they reduce NRV instead)."
+},
+{
+"id": "accounting-1-89",
+"t": "C7",
+"q": "Which TWO costs may be included in the cost of finished goods inventory of a manufacturer?",
+"o": [
+"Carriage inwards on raw materials and factory wages",
+"Depreciation of delivery vans and carriage inwards",
+"Storage of finished goods and carriage outwards",
+"Carriage outwards and factory wages"
+],
+"a": 0,
+"e": "Costs of bringing goods to their present location and condition are included; delivery to customers and storage of finished goods are not."
+},
+{
+"id": "accounting-1-90",
+"t": "C7",
+"q": "Which statement about valuing inventory is correct?",
+"o": [
+"Finished goods may be valued at materials and labour only, without production overheads",
+"Inventory should be valued at the lowest of cost, NRV and replacement cost",
+"LIFO and AVCO are both allowed",
+"Using selling price less the normal gross margin can be acceptable if it closely approximates cost"
+],
+"a": 3,
+"e": "IAS 2 allows the retail method as an approximation to cost. LIFO is banned, production overheads must be included, and replacement cost is not used."
+},
+{
+"id": "accounting-1-91",
+"t": "C7",
+"q": "Closing inventory at cost is £196,400. It includes 300 jackets costing £60 each, normally sold at £110; being damaged, they were sold after the year end at half the normal price, with selling costs of 10% of proceeds. It also includes 500 shirts costing £15 each that needed repairs of £3 each and were sold for £22 each with selling costs of £1 each. What is the correct inventory value?",
+"o": [
+"£191,750",
+"£196,400",
+"£194,900",
+"£193,250"
+],
+"a": 3,
+"e": "Jackets: NRV = 55 − 5.50 = 49.50; write down (60 − 49.50) × 300 = 3,150. Shirts: NRV = 22 − 3 − 1 = 18 > 15, no change. 196,400 − 3,150 = 193,250."
+},
+{
+"id": "accounting-1-92",
+"t": "C7",
+"q": "The year end is 31 December. Inventory counted on 3 January was £250,000 at cost. From 1 to 3 January: goods costing £12,000 were received; goods costing £8,500 were sold for £11,000; a customer returned goods sold in December for £900 (cost £600); the business returned to a supplier goods bought in December costing £1,100. What is inventory at 31 December?",
+"o": [
+"£247,000",
+"£254,000",
+"£246,000",
+"£249,500"
+],
+"a": 0,
+"e": "Work back: 250,000 − 12,000 (not here at year end) + 8,500 (sold after, at cost) − 600 (was with the customer) + 1,100 (was still here) = 247,000."
+},
+{
+"id": "accounting-1-93",
+"t": "C7",
+"q": "A company's closing inventory was overstated by £50,000 and the error is not corrected. The effect is:",
+"o": [
+"This year's profit is understated and next year's profit is overstated",
+"This year's profit is understated, with no effect on next year",
+"This year's profit is overstated and next year's profit is understated",
+"This year's profit is overstated, with no effect on next year"
+],
+"a": 2,
+"e": "Higher closing inventory lowers cost of sales this year; it becomes next year's opening inventory and raises next year's cost of sales."
+},
+{
+"id": "accounting-1-94",
+"t": "C7",
+"q": "Closing inventory is £245,000 at cost. It includes 600 items costing £25 each, sold after the year end for £22 each with total selling costs of £600, and 4 antique items costing £200 each, sold for £1,500 each. What should inventory be?",
+"o": [
+"£247,800",
+"£245,000",
+"£242,600",
+"£243,200"
+],
+"a": 2,
+"e": "First line: NRV = 13,200 − 600 = 12,600 vs cost 15,000, write down 2,400. Antiques stay at cost (no writing up). 245,000 − 2,400 = 242,600."
+},
+{
+"id": "accounting-1-95",
+"t": "C7",
+"q": "Inventory at cost is £172,000. It includes 200 items costing £30 each that needed repairs of £900 in total and were then sold for £40 each with selling costs of £300, and 150 items costing £12 each sold for £11 each with selling costs of £120. What is the correct inventory figure?",
+"o": [
+"£172,530",
+"£171,850",
+"£171,730",
+"£172,000"
+],
+"a": 2,
+"e": "First line: NRV = 8,000 − 900 − 300 = 6,800 > 6,000, no change. Second: NRV = 1,650 − 120 = 1,530 vs 1,800, write down 270. 172,000 − 270 = 171,730."
+},
+{
+"id": "accounting-1-96",
+"t": "C7",
+"q": "A business holds 60 units costing £8 each, selling price £20. A third of them are damaged and need repairs of £14 each before they can be sold at £20. What is the inventory value?",
+"o": [
+"£440",
+"£360",
+"£480",
+"£1,200"
+],
+"a": 0,
+"e": "40 good units at cost 320; 20 damaged units at NRV 20 − 14 = 6 each = 120. Total 440."
+},
+{
+"id": "accounting-1-97",
+"t": "C8",
+"q": "A customer whose debt had been included in the allowance for receivables is confirmed bankrupt. The journal to write off the debt is:",
+"o": [
+"Dr Irrecoverable debts expense, Cr Receivables",
+"Dr Allowance for receivables, Cr Receivables",
+"Dr Irrecoverable debts expense, Cr Allowance for receivables",
+"Dr Allowance for receivables, Cr Irrecoverable debts expense"
+],
+"a": 0,
+"e": "Write-offs always go Dr expense, Cr receivables; the allowance is then reviewed and adjusted at the year end."
+},
+{
+"id": "accounting-1-98",
+"t": "C8",
+"q": "At the year end debts of £2,400 and £1,750 are written off, and the allowance for receivables is adjusted from £6,200 to £4,800. What is the irrecoverable debts expense?",
+"o": [
+"£2,750",
+"£1,400",
+"£5,550",
+"£4,150"
+],
+"a": 0,
+"e": "Write-offs 4,150 less the decrease in allowance 1,400 = 2,750."
+},
+{
+"id": "accounting-1-99",
+"t": "C8",
+"q": "A company increases its allowance for receivables by £900. (1) Profit for the year falls by £900. (2) Net trade receivables in the SFP fall by £900. Which are true?",
+"o": [
+"1 true, 2 false",
+"1 false, 2 true",
+"Both true",
+"Both false"
+],
+"a": 2,
+"e": "The increase is charged as an expense, and receivables are shown net of the larger allowance. Gross profit is not affected."
+},
+{
+"id": "accounting-1-100",
+"t": "C8",
+"q": "The receivables control account shows £84,000 before these items: (1) £4,200 owed by a liquidated customer is to be written off. (2) Allowances are needed for debts of £1,000 and £2,500. (3) £1,800 was received from a customer written off two years ago. (4) £3,100 was received from a customer previously allowed for. Neither receipt has been recorded. What is the revised receivables balance?",
+"o": [
+"£76,700",
+"£73,200",
+"£78,500",
+"£74,900"
+],
+"a": 0,
+"e": "84,000 − 4,200 − 3,100 = 76,700. Allowances are a separate account; the recovered written-off debt is Dr cash, Cr irrecoverable debts expense."
+},
+{
+"id": "accounting-1-101",
+"t": "C8",
+"q": "The allowance for receivables was £25,000 last year. This year £17,000 is written off and the allowance is set at £29,500. What is the charge for irrecoverable debts?",
+"o": [
+"£21,500",
+"£17,000",
+"£46,500",
+"£29,500"
+],
+"a": 0,
+"e": "17,000 + increase of 4,500 = 21,500."
+},
+{
+"id": "accounting-1-102",
+"t": "C8",
+"q": "The allowance brought down is £1,600. During the year £350 is received from a debt written off in an earlier year. The allowance required at the year end is £1,150. In respect of irrecoverable debts the company will:",
+"o": [
+"Charge £100",
+"Charge £800",
+"Write back £800",
+"Write back £100"
+],
+"a": 2,
+"e": "Decrease in allowance 450 + recovery 350 = 800 credit to profit or loss."
+},
+{
+"id": "accounting-1-103",
+"t": "C8",
+"q": "The trial balance shows an allowance for receivables of £3,000. Debts of £1,240 are then written off and the allowance required is reviewed at £3,320. What is the irrecoverable debts expense?",
+"o": [
+"£920",
+"£1,560",
+"£1,240",
+"£4,560"
+],
+"a": 1,
+"e": "1,240 + increase 320 = 1,560."
+},
+{
+"id": "accounting-1-104",
+"t": "C8",
+"q": "The allowance brought down is £2,000. During the year £600 is received from a debt written off earlier. The allowance required at the year end is £1,300. A customer's cheque for £450 was dishonoured at the year end and that debt is now irrecoverable. What is the irrecoverable debts figure in profit or loss?",
+"o": [
+"£250 credit",
+"£550 debit",
+"£850 credit",
+"£1,300 credit"
+],
+"a": 2,
+"e": "Decrease in allowance 700 credit + recovery 600 credit − write-off 450 debit = 850 credit."
+},
+{
+"id": "accounting-1-105",
+"t": "C8",
+"q": "Receivables total £600,000 and the allowance brought forward is £45,000. Debts of £30,000 are written off and the allowance is adjusted to £39,500. What is the charge for irrecoverable debts?",
+"o": [
+"£30,000",
+"£69,500",
+"£24,500",
+"£35,500"
+],
+"a": 2,
+"e": "30,000 − decrease of 5,500 = 24,500."
+},
+{
+"id": "accounting-1-106",
+"t": "C8",
+"q": "At the start of the year the allowance was £21,000. Debts of £16,400 were written off and the allowance at the year end is £24,000. What is the irrecoverable debts expense?",
+"o": [
+"£13,400",
+"£40,400",
+"£16,400",
+"£19,400"
+],
+"a": 3,
+"e": "16,400 + increase of 3,000 = 19,400."
+},
+{
+"id": "accounting-1-107",
+"t": "C8",
+"q": "The receivables ledger opens with debit balances of £41,200 and credit balances of £900. During the year: credit sales £150,000; receipts £146,300; discounts allowed £700; refunds to customers £600; irrecoverable debts written off £1,100. What is the net closing balance?",
+"o": [
+"£42,800",
+"£43,900",
+"£41,600",
+"£43,700"
+],
+"a": 0,
+"e": "Net opening 40,300 + 150,000 − 146,300 − 700 + 600 − 1,100 = 42,800. Refunds are debits (they reduce credit balances)."
+},
+{
+"id": "accounting-1-108",
+"t": "C8",
+"q": "The allowance was £27,000 last year. Debts of £25,500 are written off and the allowance is adjusted to £19,500. What is the irrecoverable debts expense?",
+"o": [
+"£25,500",
+"£18,000",
+"£45,000",
+"£33,000"
+],
+"a": 1,
+"e": "25,500 − decrease of 7,500 = 18,000."
+},
+{
+"id": "accounting-1-109",
+"t": "C8",
+"q": "The allowance at the start of the year was £12,000. Debts of £19,000 are written off and the allowance is adjusted to £14,750. What is the irrecoverable debts expense?",
+"o": [
+"£21,750",
+"£33,750",
+"£16,250",
+"£19,000"
+],
+"a": 0,
+"e": "19,000 + increase of 2,750 = 21,750."
+},
+{
+"id": "accounting-1-110",
+"t": "C8",
+"q": "The allowance brought forward is £16,000. Debts of £21,800 are written off and the allowance required is £15,400. What is the total charge for irrecoverable debts?",
+"o": [
+"£15,400",
+"£21,200",
+"£22,400",
+"£37,200"
+],
+"a": 1,
+"e": "21,800 − decrease of 600 = 21,200."
+},
+{
+"id": "accounting-1-111",
+"t": "C8",
+"q": "Which THREE items could appear on the credit side of a receivables control account?",
+"o": [
+"Cash received from customers, irrecoverable debts written off and sales returns",
+"Increase in the allowance for receivables, discounts received and sales returns",
+"Credit sales, cash received and refunds to customers",
+"Discounts received, credit sales and irrecoverable debts written off"
+],
+"a": 0,
+"e": "Credits reduce what customers owe. Credit sales and refunds are debits; discounts received belong to payables; the allowance is a separate account."
 }
 ]
