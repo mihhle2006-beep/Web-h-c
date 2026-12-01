@@ -50,7 +50,7 @@ h1 { font-size: clamp(28px, 4vw, 36px); line-height: 1.2; font-weight: 700; marg
 }
 
 article { min-width: 0; }
-section { padding: 30px 0 34px; border-top: 1px solid var(--line); scroll-margin-top: 12px; display: grid; gap: 14px; min-width: 0; }
+section { grid-template-columns: minmax(0, 1fr); padding: 30px 0 34px; border-top: 1px solid var(--line); scroll-margin-top: 12px; display: grid; gap: 14px; min-width: 0; }
 section:first-child { border-top: none; padding-top: 0; }
 .part { font-size: 15px; font-weight: 700; color: var(--muted); margin: 0 0 -8px; }
 h2 { font-size: clamp(22px, 2.6vw, 27px); line-height: 1.3; font-weight: 700; color: var(--green-dark); margin: 0 0 2px; text-wrap: balance; }
@@ -63,7 +63,14 @@ ul, ol { margin: 0; padding-left: 24px; display: grid; gap: 5px; max-width: 74ch
 .box { border-radius: 6px; padding: 14px 18px; display: grid; gap: 8px; min-width: 0; background: var(--green-soft); }
 .box > b:first-child { color: var(--green-dark); }
 .box > * { min-width: 0; }
-.box p, .box li, section > ul li { overflow-x: auto; overflow-y: hidden; }
+.box p, .box li, section > p, section > ul li, section > ol li { overflow-x: auto; overflow-y: hidden; }
+/* li có overflow (để công thức dài cuộn ngang) làm mất dấu đầu dòng mặc định, nên tự vẽ dấu bên trong li */
+.box li, section > ul > li, section > ol > li { list-style: none; position: relative; padding-left: 22px; }
+.box ul, .box ol, section > ul, section > ol { padding-left: 2px; }
+.box ul > li::before, section > ul > li::before { content: ""; position: absolute; left: 6px; top: .72em; width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+.box ol, section > ol { counter-reset: n; }
+.box ol > li, section > ol > li { counter-increment: n; }
+.box ol > li::before, section > ol > li::before { content: counter(n) "."; position: absolute; left: 0; font-weight: 600; color: var(--green-dark); }
 .example { background: var(--bg); border: 1px solid var(--line); }
 .example .ans { border-top: 1px solid var(--line); padding-top: 8px; }
 .trap { background: var(--green-pale); border: 1px solid #c3e0cd; }
@@ -97,6 +104,14 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
   html { scroll-behavior: auto; }
 }
 .vt { margin: -10px 0 0; font-size: 16px; font-weight: 600; color: var(--muted); }
+.cover { display: grid; gap: 2px; color: var(--muted); font-size: 15px; padding-bottom: 20px; }
+.cover p { max-width: none; }
+h4 { font-size: 17px; line-height: 1.4; font-weight: 700; color: var(--green-dark); margin: 6px 0 0; }
+.key ol { padding-left: 22px; }
+code { font: 14px/1.4 ui-monospace, Consolas, monospace; background: var(--green-soft); padding: 1px 5px; border-radius: 4px; }
+td ul { padding-left: 18px; gap: 2px; }
+@media (max-width: 600px) { th, td { min-width: 7.5em; padding: 8px 10px; } }
+td img { display: block; max-width: 320px; }
 .vn { font-style: italic; color: #3f5247; border-left: 3px solid #c3e0cd; padding: 2px 0 2px 12px; }
 .drill{margin:-4px 0 2px;display:flex;flex-wrap:wrap;gap:6px}.drill a{display:inline-block;font-weight:600;font-size:14px;padding:6px 12px;border-radius:999px;background:var(--green-soft);color:var(--green-dark);text-decoration:none}.drill a:hover{background:#d5ecdd}@media print{.drill{display:none}}
 .fig { margin: 4px 0; display: grid; gap: 6px; min-width: 0; }
@@ -169,7 +184,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&d.open){d.open=fals
       <h1>Derivatives</h1>
       <p>Sổ tay CFA Level I, chương trình 2027. Phái sinh: forward, futures, swap, quyền chọn, put–call parity và mô hình nhị thức.</p>
     </div>
-    <div class="links"><a class="btn" href="luyen-de-derivatives.html">Luyện trắc nghiệm (70 câu)</a><a class="btn alt" href="so-tay-derivatives.pdf" download>Tải bản PDF</a></div>
+    <div class="links"><a class="btn" href="luyen-de-derivatives.html">Luyện trắc nghiệm (70 câu)</a><a class="btn alt" href="so-tay-derivatives.pdf" download>Tải bản PDF</a><a class="btn alt" href="guide-derivatives.docx" download>Tải bản Word gốc</a></div>
   </div>
 </header>
 
@@ -187,216 +202,557 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&d.open){d.open=fals
       <li><a href="#lm8">LM8. Pricing and Valuation of Options</a></li>
       <li><a href="#lm9">LM9. Option Replication Using Put–Call Parity</a></li>
       <li><a href="#lm10">LM10. Valuing a Derivative Using a One-Period Binomial Model</a></li>
+      <li><a href="#phan-1">Formula Sheet – All Derivatives Formulas</a></li>
     </ol>
   </nav>
 
   <article>
+<div class="cover"><p><b>Study Guide &amp; Worked Examples</b></p><p><i>Tổng hợp kiến thức &amp; bài tập mẫu – LM1 to LM10 (Readings 70–79)</i></p><p>Based on the lecture notes of Tran Trong Kien, CFA (Readings 68–77 in his numbering) and Kaplan Schweser Notes 2027, Book 3</p><p>Prepared for Lê Minh · November 2026</p><p>Inside: contents with key ideas per module · 10 learning modules with 18 original worked examples (new numbers, so none of the review or practice questions is given away) · redrawn payoff diagrams and charts · native tables · Word equations · BA II Plus keystrokes · formula sheet · exam points · list of tables and figures.</p><p><b>How to read: </b>shaded boxes = points examiners test; italic “VN” lines = Vietnamese notes; blue mono text = calculator keystrokes; “(redrawn)” = figure re-plotted for sharp print. Reading numbers follow the 2027 curriculum (R70–R79 = R68–R77 in the lecture notes).</p></div>
 <section id="lm1">
   <p class="part">Reading 70</p>
   <h2>LM1. Derivative Instrument and Derivative Market Features</h2>
   <p class="drill"><a href="luyen-de-derivatives.html#LM1">Luyện 5 câu của LM1</a></p>
-  <ul>
-    <li>A derivative's value comes from an underlying (equity, bond, rate, currency, commodity, credit). Forward and futures prices are set so the contract is worth zero at initiation.</li>
-    <li><b>Exchange-traded</b>: standardised, transparent, with a clearinghouse as counterparty to both sides (novation) and daily margining, so counterparty risk is very low.</li>
-    <li><b>OTC</b>: customised, less transparent, with counterparty credit risk. The central clearing mandate moves many standard OTC contracts through clearinghouses.</li>
-  </ul>
-  <div class="tbl"><table>
-    <thead><tr><th>Feature</th><th>Exchange-traded</th><th>OTC</th></tr></thead>
-    <tbody>
-      <tr><td>Terms (điều khoản)</td><td>Standardised</td><td>Customised</td></tr>
-      <tr><td>Counterparty risk (rủi ro đối tác)</td><td>Very low (clearinghouse)</td><td>Present, reduced by central clearing</td></tr>
-      <tr><td>Transparency</td><td>High</td><td>Lower</td></tr>
-      <tr><td>Liquidity</td><td>Usually higher</td><td>Lower</td></tr>
-    </tbody>
-  </table></div>
-  <div class="box trap"><b>Exam point</b><p>"Exchange-traded derivatives have high counterparty risk" is a favourite least-accurate statement.</p></div>
-  <p class="vn">VN: Phái sinh trên sàn có clearinghouse đứng giữa nên rủi ro đối tác rất thấp; OTC linh hoạt nhưng có rủi ro đối tác.</p>
+  <div class="box key"><b>Key ideas</b><ol><li>A derivative's value comes from an underlying; price is set so value = 0 at initiation.</li><li>Exchange-traded: standardized, clearinghouse (novation) + margin → minimal counterparty risk.</li><li>OTC: customized, less transparent, counterparty risk — reduced by the central clearing mandate.</li></ol></div>
+  <h3>1. What a derivative is</h3>
+  <p>A <b>derivative</b> is a contract whose value is <b>derived from</b> the value or return of an <b>underlying</b> (an asset, a rate or an index) at a specified future date <i>(công cụ phái sinh: giá trị phụ thuộc vào tài sản cơ sở)</i>.</p>
+  <p class="flabel"><b>Table 1.1: </b>Basic features of a derivative contract (example: forward to buy 100 Acme shares at $30 in three months)</p>
+  <div class="tbl"><table><thead><tr><th><b>Feature</b></th><th><b>Meaning in the example</b></th></tr></thead><tbody><tr><td><b>Underlying</b> <i>(tài sản cơ sở)</i></td><td>Acme shares</td></tr><tr><td><b>Price</b> (forward price) <i>(giá kỳ hạn)</i></td><td>$30 per share — set so the contract has <b>zero value to both parties at initiation</b>; neither side pays anything up front</td></tr><tr><td><b>Contract size</b> <i>(quy mô hợp đồng)</i></td><td>100 shares</td></tr><tr><td><b>Settlement (maturity) date</b> <i>(ngày thanh toán)</i></td><td>The date three months from now when shares are exchanged for cash</td></tr><tr><td><b>Settlement method</b> <i>(phương thức thanh toán)</i></td><td><b>Deliverable</b> <i>(giao nhận vật chất)</i> (underlying actually changes hands) or <b>cash-settled</b> <i>(thanh toán bù trừ bằng tiền)</i> (only the net gain/loss is paid)</td></tr></tbody></table></div>
+<ul><li>
+<b>Buyer</b> = long position (holder); <b>seller</b> = short position (writer for options).
+</li><li>
+<b>Hedging</b> <i>(phòng ngừa rủi ro)</i>: a party with an existing risk transfers it to someone else (fully or <b>partially hedged</b>). <b>Speculating</b> <i>(đầu cơ)</i>: taking on a risk you did not have before.
+</li></ul>
+  <p><b>Advantages over cash-market transactions:</b></p>
+<ol><li>
+<b>Low cost / high leverage</b> — exposure to a risk for a small cash outlay.
+</li><li>
+<b>Lower transaction costs</b> than the equivalent cash trade.
+</li><li>
+<b>Less market impact</b> than trading the underlying directly.
+</li></ol>
+  <p class="flabel"><b>Table 1.2: </b>Types of underlying</p>
+  <div class="tbl"><table><thead><tr><th><b>Underlying</b></th><th><b>Examples</b></th></tr></thead><tbody><tr><td>Equities <i>(cổ phiếu)</i></td><td>Single stocks, equity indexes</td></tr><tr><td>Fixed income and interest rates <i>(lãi suất)</i></td><td>Bonds, market reference rates (MRR)</td></tr><tr><td>Currencies <i>(ngoại tệ)</i></td><td>Exchange rates (FX forwards, currency swaps)</td></tr><tr><td>Commodities <i>(hàng hóa)</i></td><td><b>Hard</b> (mined/extracted: gold, oil) and <b>soft</b> (grown: coffee, cotton, cattle)</td></tr><tr><td>Credit <i>(tín dụng)</i></td><td>Default risk of a reference entity (credit default swaps)</td></tr><tr><td>Other</td><td>Weather, energy, freight — anything with a measurable value</td></tr></tbody></table></div>
+  <p class="vn"><b><i>VN: </i></b><i>Phái sinh là hợp đồng có giá trị phụ thuộc vào tài sản cơ sở. Giá kỳ hạn được chọn sao cho lúc ký hợp đồng giá trị bằng 0 với cả hai bên, nên không ai phải trả tiền ban đầu. Phòng ngừa (hedge) là giảm rủi ro mình đang có; đầu cơ là nhận thêm rủi ro mình chưa có.</i></p>
+  <h3>2. Exchange-traded vs over-the-counter (OTC) markets</h3>
+<figure class="fig"><div class="svg"><img src="hinh/g-derivatives-image1.png" alt="Figure 1.1: Exchange-traded market with a central clearinghouse vs OTC dealer network (redrawn)" loading="lazy"></div><figcaption><b>Figure 1.1: </b>Exchange-traded market with a central clearinghouse vs OTC dealer network (redrawn)</figcaption></figure>
+<ul><li>
+<b>Clearing</b> <i>(bù trừ)</i>: the exchange verifies the trade and records who the participants are. <b>Settlement</b> <i>(thanh toán)</i>: money is transferred between participants.
+</li><li>
+<b>Central clearinghouse (CCH)</b> <i>(trung tâm thanh toán bù trừ)</i> takes the opposite side of every trade — <b>novation</b> <i>(thế vị)</i> — and guarantees performance. It requires <b>margin deposits</b> from both sides at initiation and more when a position loses value.
+</li><li>
+<b>OTC markets</b>: informal dealer network (mostly banks, members of ISDA); contracts are <b>customized</b> (size, underlying, settlement date, delivery vs cash).
+</li><li>
+After 2007–2009, regulators introduced a <b>central clearing mandate</b> <i>(yêu cầu bù trừ tập trung)</i> for many OTC derivatives (e.g., swaps) → those OTC trades now have reduced counterparty risk and more disclosure, but remain customizable.
+</li></ul>
+  <p class="flabel"><b>Table 1.3: </b>Exchange-traded vs OTC derivatives</p>
+  <div class="tbl"><table><thead><tr><th></th><th><b>Exchange-traded (futures, listed options)</b></th><th><b>OTC (forwards, swaps, OTC options)</b></th></tr></thead><tbody><tr><td><b>Terms</b> <i>(điều khoản)</i></td><td><b>Standardized</b> → lower trading costs, more liquid</td><td><b>Customized</b> → flexible</td></tr><tr><td><b>Counterparty risk</b> <i>(rủi ro đối tác)</i></td><td>Minimal — CCH guarantee + margin</td><td>Present (unless centrally cleared)</td></tr><tr><td><b>Transparency</b> <i>(minh bạch)</i></td><td>High — trades known to exchange/regulators; less privacy</td><td>Lower — more privacy</td></tr><tr><td><b>Regulation</b> <i>(quản lý)</i></td><td>More regulated</td><td>Lighter regulation</td></tr><tr><td><b>Collateral</b> <i>(tài sản ký quỹ)</i></td><td>Deposits by both parties; added when a position falls</td><td>Traditionally no deposit requirement</td></tr><tr><td><b>Trading cost</b> <i>(chi phí giao dịch)</i></td><td>Lower</td><td>Higher</td></tr></tbody></table></div>
+  <div class="box trap"><p><b>Exam point: </b>Exchange-traded derivatives have <b>low</b> default (counterparty) risk because the clearinghouse stands between the parties — a favorite "least accurate" trap.</p></div>
+  <p class="vn"><b><i>VN: </i></b><i>Sàn giao dịch: chuẩn hóa, có trung tâm thanh toán bù trừ đứng giữa làm đối tác của cả hai bên (thế vị), ký quỹ hằng ngày nên rủi ro đối tác rất thấp. OTC: may đo theo nhu cầu, kém minh bạch, có rủi ro đối tác (trừ khi bị bắt buộc bù trừ tập trung).</i></p>
+  <div class="box example"><b>Example contract specification (from the lecture notes): LME lithium futures</b>
+  <p class="flabel"><b>Table 1.4: </b>LME lithium hydroxide futures contract specifications</p>
+  <div class="tbl"><table><thead><tr><th><b>Term</b></th><th><b>Specification</b></th></tr></thead><tbody><tr><td>Contract maturities</td><td>Monthly, from 1 to 15 months</td></tr><tr><td>Contract size</td><td>One metric ton</td></tr><tr><td>Delivery type</td><td><b>Cash settled</b></td></tr><tr><td>Price quotation</td><td>USD per metric ton</td></tr><tr><td>Final maturity</td><td>Last LME business day of the contract month</td></tr><tr><td>Daily settlement</td><td>LME calculates daily settlement values (mark-to-market)</td></tr><tr><td>Final settlement</td><td>Arithmetic monthly average of a published battery-grade lithium spot price (cif China, Japan, Korea)</td></tr></tbody></table></div>
+</div>
 </section>
-
 <section id="lm2">
   <p class="part">Reading 71</p>
   <h2>LM2. Forward Commitment and Contingent Claim Features and Instruments</h2>
   <p class="drill"><a href="luyen-de-derivatives.html#LM2">Luyện 12 câu của LM2</a></p>
-  <div class="tbl"><table>
-    <thead><tr><th></th><th>Forward commitment</th><th>Contingent claim</th></tr></thead>
-    <tbody>
-      <tr><td>Instruments</td><td>Forwards, futures, swaps</td><td>Options, credit default swaps</td></tr>
-      <tr><td>Payoff</td><td>Linear, symmetric</td><td>Non-linear, asymmetric</td></tr>
-      <tr><td>Initial cost</td><td>None (value zero at initiation)</td><td>Buyer pays a premium</td></tr>
-      <tr><td>Who can default</td><td>Either party</td><td>Only the short (writer)</td></tr>
-    </tbody>
-  </table></div>
-  <ul>
-    <li>Futures are standardised forwards with daily mark-to-market. Initial margin (ký quỹ ban đầu), maintenance margin (ký quỹ duy trì); a margin call restores the balance to the <b>initial</b> margin.</li>
-    <li>Payoff ignores the premium; profit = payoff − premium (long) or premium − payoff (short).</li>
-  </ul>
-  <div class="tbl"><table>
-    <thead><tr><th></th><th>Payoff at expiration</th><th>Breakeven</th><th>Max gain (long)</th><th>Max loss (long)</th></tr></thead>
-    <tbody>
-      <tr><th>Long forward</th><td>\(S_T - F_0(T)\)</td><td>\(F_0(T)\)</td><td>Unlimited</td><td>\(F_0(T)\)</td></tr>
-      <tr><th>Long call</th><td>\(\max(0, S_T - X)\)</td><td>\(X + c_0\)</td><td>Unlimited</td><td>\(c_0\)</td></tr>
-      <tr><th>Long put</th><td>\(\max(0, X - S_T)\)</td><td>\(X - p_0\)</td><td>\(X - p_0\)</td><td>\(p_0\)</td></tr>
-    </tbody>
-  </table></div>
-  <figure class="fig"><div class="svg"><svg viewBox="0 0 560 300" role="img" aria-label="Payoff theo Underlying price at expiration, S(T)"><line class="gr" x1="58" x2="542" y1="243.3" y2="243.3"/><text x="50" y="247.3" text-anchor="end">-20</text><line class="gr" x1="58" x2="542" y1="189.6" y2="189.6"/><text x="50" y="193.6" text-anchor="end">-10</text><line class="gr" x1="58" x2="542" y1="136.0" y2="136.0"/><text x="50" y="140.0" text-anchor="end">0</text><line class="gr" x1="58" x2="542" y1="82.4" y2="82.4"/><text x="50" y="86.4" text-anchor="end">10</text><line class="gr" x1="58" x2="542" y1="28.7" y2="28.7"/><text x="50" y="32.7" text-anchor="end">20</text><line class="gr" y1="18" y2="254" x1="58.0" x2="58.0"/><text x="58.0" y="272" text-anchor="middle">30</text><line class="gr" y1="18" y2="254" x1="179.0" x2="179.0"/><text x="179.0" y="272" text-anchor="middle">40</text><line class="gr" y1="18" y2="254" x1="300.0" x2="300.0"/><text x="300.0" y="272" text-anchor="middle">50</text><line class="gr" y1="18" y2="254" x1="421.0" x2="421.0"/><text x="421.0" y="272" text-anchor="middle">60</text><line class="gr" y1="18" y2="254" x1="542.0" x2="542.0"/><text x="542.0" y="272" text-anchor="middle">70</text><line class="ax" x1="58" x2="542" y1="254" y2="254"/><line class="ax" x1="58" x2="58" y1="18" y2="254"/><text x="300" y="292" text-anchor="middle" class="lab">Underlying price at expiration, S(T)</text><text transform="translate(14 136) rotate(-90)" text-anchor="middle" class="lab">Payoff</text><line class="ref" x1="58" x2="542" y1="136.0" y2="136.0"/><text x="538" y="130.0" text-anchor="end" class="note"></text><line class="ref" y1="18" y2="254" x1="300.0" x2="300.0"/><text x="305.0" y="30" class="note"></text><path class="s1" d="M58.0,243.3 L542.0,28.7"/><path class="s2" d="M58.0,28.7 L542.0,243.3"/><text x="312.1" y="227.2" text-anchor="start" class="note">F₀(T) = 50</text><rect x="232.5" y="21" width="135" height="17" rx="3" class="lgbg"/><line class="s1" x1="238.5" x2="262.5" y1="29" y2="29"/><text x="268.5" y="33">Long forward</text><rect x="232.5" y="39" width="135" height="17" rx="3" class="lgbg"/><line class="s2" x1="238.5" x2="262.5" y1="47" y2="47"/><text x="268.5" y="51">Short forward</text></svg></div><figcaption>Forward payoffs at expiration are linear and symmetric.</figcaption></figure>
-  <figure class="fig"><div class="svg"><svg viewBox="0 0 560 300" role="img" aria-label="Long call theo Underlying price at expiration"><line class="gr" x1="58" x2="542" y1="245.6" y2="245.6"/><text x="50" y="249.6" text-anchor="end">-5</text><line class="gr" x1="58" x2="542" y1="203.4" y2="203.4"/><text x="50" y="207.4" text-anchor="end">0</text><line class="gr" x1="58" x2="542" y1="161.3" y2="161.3"/><text x="50" y="165.3" text-anchor="end">5</text><line class="gr" x1="58" x2="542" y1="119.1" y2="119.1"/><text x="50" y="123.1" text-anchor="end">10</text><line class="gr" x1="58" x2="542" y1="77.0" y2="77.0"/><text x="50" y="81.0" text-anchor="end">15</text><line class="gr" x1="58" x2="542" y1="34.9" y2="34.9"/><text x="50" y="38.9" text-anchor="end">20</text><line class="gr" y1="18" y2="254" x1="58.0" x2="58.0"/><text x="58.0" y="272" text-anchor="middle">30</text><line class="gr" y1="18" y2="254" x1="179.0" x2="179.0"/><text x="179.0" y="272" text-anchor="middle">40</text><line class="gr" y1="18" y2="254" x1="300.0" x2="300.0"/><text x="300.0" y="272" text-anchor="middle">50</text><line class="gr" y1="18" y2="254" x1="421.0" x2="421.0"/><text x="421.0" y="272" text-anchor="middle">60</text><line class="gr" y1="18" y2="254" x1="542.0" x2="542.0"/><text x="542.0" y="272" text-anchor="middle">70</text><line class="ax" x1="58" x2="542" y1="254" y2="254"/><line class="ax" x1="58" x2="58" y1="18" y2="254"/><text x="300" y="292" text-anchor="middle" class="lab">Underlying price at expiration</text><text transform="translate(14 136) rotate(-90)" text-anchor="middle" class="lab">Long call</text><line class="ref" x1="58" x2="542" y1="203.4" y2="203.4"/><text x="538" y="197.4" text-anchor="end" class="note"></text><path class="s1" d="M58.0,203.4 L64.0,203.4 L70.1,203.4 L76.2,203.4 L82.2,203.4 L88.2,203.4 L94.3,203.4 L100.3,203.4 L106.4,203.4 L112.5,203.4 L118.5,203.4 L124.6,203.4 L130.6,203.4 L136.7,203.4 L142.7,203.4 L148.8,203.4 L154.8,203.4 L160.8,203.4 L166.9,203.4 L172.9,203.4 L179.0,203.4 L185.1,203.4 L191.1,203.4 L197.1,203.4 L203.2,203.4 L209.2,203.4 L215.3,203.4 L221.4,203.4 L227.4,203.4 L233.4,203.4 L239.5,203.4 L245.6,203.4 L251.6,203.4 L257.6,203.4 L263.7,203.4 L269.8,203.4 L275.8,203.4 L281.9,203.4 L287.9,203.4 L293.9,203.4 L300.0,203.4 L306.0,199.2 L312.1,195.0 L318.1,190.8 L324.2,186.6 L330.2,182.4 L336.3,178.1 L342.4,173.9 L348.4,169.7 L354.5,165.5 L360.5,161.3 L366.5,157.1 L372.6,152.9 L378.6,148.6 L384.7,144.4 L390.8,140.2 L396.8,136.0 L402.9,131.8 L408.9,127.6 L415.0,123.4 L421.0,119.1 L427.0,114.9 L433.1,110.7 L439.1,106.5 L445.2,102.3 L451.2,98.1 L457.3,93.9 L463.4,89.6 L469.4,85.4 L475.5,81.2 L481.5,77.0 L487.5,72.8 L493.6,68.6 L499.6,64.4 L505.7,60.1 L511.8,55.9 L517.8,51.7 L523.9,47.5 L529.9,43.3 L536.0,39.1 L542.0,34.9"/><path class="s2 dash" d="M58.0,228.7 L64.0,228.7 L70.1,228.7 L76.2,228.7 L82.2,228.7 L88.2,228.7 L94.3,228.7 L100.3,228.7 L106.4,228.7 L112.5,228.7 L118.5,228.7 L124.6,228.7 L130.6,228.7 L136.7,228.7 L142.7,228.7 L148.8,228.7 L154.8,228.7 L160.8,228.7 L166.9,228.7 L172.9,228.7 L179.0,228.7 L185.1,228.7 L191.1,228.7 L197.1,228.7 L203.2,228.7 L209.2,228.7 L215.3,228.7 L221.4,228.7 L227.4,228.7 L233.4,228.7 L239.5,228.7 L245.6,228.7 L251.6,228.7 L257.6,228.7 L263.7,228.7 L269.8,228.7 L275.8,228.7 L281.9,228.7 L287.9,228.7 L293.9,228.7 L300.0,228.7 L306.0,224.5 L312.1,220.3 L318.1,216.1 L324.2,211.9 L330.2,207.6 L336.3,203.4 L342.4,199.2 L348.4,195.0 L354.5,190.8 L360.5,186.6 L366.5,182.4 L372.6,178.1 L378.6,173.9 L384.7,169.7 L390.8,165.5 L396.8,161.3 L402.9,157.1 L408.9,152.9 L415.0,148.6 L421.0,144.4 L427.0,140.2 L433.1,136.0 L439.1,131.8 L445.2,127.6 L451.2,123.4 L457.3,119.1 L463.4,114.9 L469.4,110.7 L475.5,106.5 L481.5,102.3 L487.5,98.1 L493.6,93.9 L499.6,89.6 L505.7,85.4 L511.8,81.2 L517.8,77.0 L523.9,72.8 L529.9,68.6 L536.0,64.4 L542.0,60.1"/><circle class="pt" cx="336.3" cy="203.4" r="4"/><text x="342.3" y="195.4" text-anchor="start" class="note">Breakeven 53</text><rect x="70" y="21" width="191" height="17" rx="3" class="lgbg"/><line class="s1" x1="76" x2="100" y1="29" y2="29"/><text x="106" y="33">Payoff max(0, S − 50)</text><rect x="70" y="39" width="191" height="17" rx="3" class="lgbg"/><line class="s2 dash" x1="76" x2="100" y1="47" y2="47"/><text x="106" y="51">Profit (premium 3)</text></svg></div><figcaption>Long call (X = 50, premium 3): payoff ignores the premium, profit subtracts it.</figcaption></figure>
-  <figure class="fig"><div class="svg"><svg viewBox="0 0 560 300" role="img" aria-label="Long put theo Underlying price at expiration"><line class="gr" x1="58" x2="542" y1="245.6" y2="245.6"/><text x="50" y="249.6" text-anchor="end">-5</text><line class="gr" x1="58" x2="542" y1="203.4" y2="203.4"/><text x="50" y="207.4" text-anchor="end">0</text><line class="gr" x1="58" x2="542" y1="161.3" y2="161.3"/><text x="50" y="165.3" text-anchor="end">5</text><line class="gr" x1="58" x2="542" y1="119.1" y2="119.1"/><text x="50" y="123.1" text-anchor="end">10</text><line class="gr" x1="58" x2="542" y1="77.0" y2="77.0"/><text x="50" y="81.0" text-anchor="end">15</text><line class="gr" x1="58" x2="542" y1="34.9" y2="34.9"/><text x="50" y="38.9" text-anchor="end">20</text><line class="gr" y1="18" y2="254" x1="58.0" x2="58.0"/><text x="58.0" y="272" text-anchor="middle">30</text><line class="gr" y1="18" y2="254" x1="179.0" x2="179.0"/><text x="179.0" y="272" text-anchor="middle">40</text><line class="gr" y1="18" y2="254" x1="300.0" x2="300.0"/><text x="300.0" y="272" text-anchor="middle">50</text><line class="gr" y1="18" y2="254" x1="421.0" x2="421.0"/><text x="421.0" y="272" text-anchor="middle">60</text><line class="gr" y1="18" y2="254" x1="542.0" x2="542.0"/><text x="542.0" y="272" text-anchor="middle">70</text><line class="ax" x1="58" x2="542" y1="254" y2="254"/><line class="ax" x1="58" x2="58" y1="18" y2="254"/><text x="300" y="292" text-anchor="middle" class="lab">Underlying price at expiration</text><text transform="translate(14 136) rotate(-90)" text-anchor="middle" class="lab">Long put</text><line class="ref" x1="58" x2="542" y1="203.4" y2="203.4"/><text x="538" y="197.4" text-anchor="end" class="note"></text><path class="s1" d="M58.0,34.9 L64.0,39.1 L70.1,43.3 L76.2,47.5 L82.2,51.7 L88.2,55.9 L94.3,60.1 L100.3,64.4 L106.4,68.6 L112.5,72.8 L118.5,77.0 L124.6,81.2 L130.6,85.4 L136.7,89.6 L142.7,93.9 L148.8,98.1 L154.8,102.3 L160.8,106.5 L166.9,110.7 L172.9,114.9 L179.0,119.1 L185.1,123.4 L191.1,127.6 L197.1,131.8 L203.2,136.0 L209.2,140.2 L215.3,144.4 L221.4,148.6 L227.4,152.9 L233.4,157.1 L239.5,161.3 L245.6,165.5 L251.6,169.7 L257.6,173.9 L263.7,178.1 L269.8,182.4 L275.8,186.6 L281.9,190.8 L287.9,195.0 L293.9,199.2 L300.0,203.4 L306.0,203.4 L312.1,203.4 L318.1,203.4 L324.2,203.4 L330.2,203.4 L336.3,203.4 L342.4,203.4 L348.4,203.4 L354.5,203.4 L360.5,203.4 L366.5,203.4 L372.6,203.4 L378.6,203.4 L384.7,203.4 L390.8,203.4 L396.8,203.4 L402.9,203.4 L408.9,203.4 L415.0,203.4 L421.0,203.4 L427.0,203.4 L433.1,203.4 L439.1,203.4 L445.2,203.4 L451.2,203.4 L457.3,203.4 L463.4,203.4 L469.4,203.4 L475.5,203.4 L481.5,203.4 L487.5,203.4 L493.6,203.4 L499.6,203.4 L505.7,203.4 L511.8,203.4 L517.8,203.4 L523.9,203.4 L529.9,203.4 L536.0,203.4 L542.0,203.4"/><path class="s2 dash" d="M58.0,51.7 L64.0,55.9 L70.1,60.1 L76.2,64.4 L82.2,68.6 L88.2,72.8 L94.3,77.0 L100.3,81.2 L106.4,85.4 L112.5,89.6 L118.5,93.9 L124.6,98.1 L130.6,102.3 L136.7,106.5 L142.7,110.7 L148.8,114.9 L154.8,119.1 L160.8,123.4 L166.9,127.6 L172.9,131.8 L179.0,136.0 L185.1,140.2 L191.1,144.4 L197.1,148.6 L203.2,152.9 L209.2,157.1 L215.3,161.3 L221.4,165.5 L227.4,169.7 L233.4,173.9 L239.5,178.1 L245.6,182.4 L251.6,186.6 L257.6,190.8 L263.7,195.0 L269.8,199.2 L275.8,203.4 L281.9,207.6 L287.9,211.9 L293.9,216.1 L300.0,220.3 L306.0,220.3 L312.1,220.3 L318.1,220.3 L324.2,220.3 L330.2,220.3 L336.3,220.3 L342.4,220.3 L348.4,220.3 L354.5,220.3 L360.5,220.3 L366.5,220.3 L372.6,220.3 L378.6,220.3 L384.7,220.3 L390.8,220.3 L396.8,220.3 L402.9,220.3 L408.9,220.3 L415.0,220.3 L421.0,220.3 L427.0,220.3 L433.1,220.3 L439.1,220.3 L445.2,220.3 L451.2,220.3 L457.3,220.3 L463.4,220.3 L469.4,220.3 L475.5,220.3 L481.5,220.3 L487.5,220.3 L493.6,220.3 L499.6,220.3 L505.7,220.3 L511.8,220.3 L517.8,220.3 L523.9,220.3 L529.9,220.3 L536.0,220.3 L542.0,220.3"/><circle class="pt" cx="275.8" cy="203.4" r="4"/><text x="269.8" y="219.4" text-anchor="end" class="note">Breakeven 48</text><rect x="349" y="21" width="191" height="17" rx="3" class="lgbg"/><line class="s1" x1="355" x2="379" y1="29" y2="29"/><text x="385" y="33">Payoff max(0, 50 − S)</text><rect x="349" y="39" width="191" height="17" rx="3" class="lgbg"/><line class="s2 dash" x1="355" x2="379" y1="47" y2="47"/><text x="385" y="51">Profit (premium 2)</text></svg></div><figcaption>Long put (X = 50, premium 2).</figcaption></figure>
-  <div class="box example"><b>Worked example: option profit and margin call</b>
-    <p>(a) Buy a call with X = 50 for 3; at expiration S = 56. (b) Initial margin 2,000, maintenance 1,500, balance falls to 1,300.</p>
-    <p class="ans">(a) Payoff 6, profit 3, breakeven 53. (b) Margin call: deposit \(2{,}000 - 1{,}300 = 700\), not 200.</p>
-  </div>
-  <figure class="fig"><div class="svg"><svg viewBox="0 0 560 300" role="img" aria-label="Margin balance ($) theo Trading day"><line class="gr" x1="58" x2="542" y1="254.0" y2="254.0"/><text x="50" y="258.0" text-anchor="end">1,000</text><line class="gr" x1="58" x2="542" y1="169.7" y2="169.7"/><text x="50" y="173.7" text-anchor="end">1,500</text><line class="gr" x1="58" x2="542" y1="85.4" y2="85.4"/><text x="50" y="89.4" text-anchor="end">2,000</text><line class="gr" y1="18" y2="254" x1="58.0" x2="58.0"/><text x="58.0" y="272" text-anchor="middle">0</text><line class="gr" y1="18" y2="254" x1="179.0" x2="179.0"/><text x="179.0" y="272" text-anchor="middle">1</text><line class="gr" y1="18" y2="254" x1="300.0" x2="300.0"/><text x="300.0" y="272" text-anchor="middle">2</text><line class="gr" y1="18" y2="254" x1="421.0" x2="421.0"/><text x="421.0" y="272" text-anchor="middle">3</text><line class="gr" y1="18" y2="254" x1="542.0" x2="542.0"/><text x="542.0" y="272" text-anchor="middle">4</text><line class="ax" x1="58" x2="542" y1="254" y2="254"/><line class="ax" x1="58" x2="58" y1="18" y2="254"/><text x="300" y="292" text-anchor="middle" class="lab">Trading day</text><text transform="translate(14 136) rotate(-90)" text-anchor="middle" class="lab">Margin balance ($)</text><line class="ref" x1="58" x2="542" y1="85.4" y2="85.4"/><text x="538" y="79.4" text-anchor="end" class="note">Initial margin 2,000</text><line class="ref" x1="58" x2="542" y1="169.7" y2="169.7"/><text x="538" y="163.7" text-anchor="end" class="note">Maintenance margin 1,500</text><path class="s1" d="M58.0,85.4 L179.0,136.0 L300.0,203.4 L300.0,85.4 L421.0,51.7 L542.0,68.6"/><circle class="pt" cx="300.0" cy="203.4" r="4"/><text x="308.0" y="217.4" text-anchor="start" class="note">Call: deposit 700</text></svg></div><figcaption>Futures margin: when the balance falls below maintenance, deposit enough to return to the initial margin.</figcaption></figure>
-  <p class="vn">VN: "Value at expiration" là payoff, chưa trừ phí; "profit" mới trừ phí.</p>
+  <div class="box key"><b>Key ideas</b><ol><li>Forward commitments (forwards, futures, swaps): linear payoff, both sides can default.</li><li>Futures = standardized forwards with daily mark-to-market; margin call restores INITIAL margin.</li><li>Contingent claims (options, CDS): asymmetric payoff; only the short can default.</li><li>Payoff ignores the premium; profit = payoff − premium (long) or + premium (short).</li></ol></div>
+  <h3>1. Forward commitments vs contingent claims</h3>
+  <p class="flabel"><b>Table 2.1: </b>Forward commitments vs contingent claims</p>
+  <div class="tbl"><table><thead><tr><th></th><th><b>Forward commitment</b></th><th><b>Contingent claim</b></th></tr></thead><tbody><tr><td><b>Definition</b> <i>(định nghĩa)</i></td><td>Legally binding promise to perform an action in the future</td><td>Right (not obligation) to a payoff that depends on an event</td></tr><tr><td><b>Instruments</b> <i>(công cụ)</i></td><td>Forwards, futures, swaps</td><td>Options (calls, puts); credit derivatives (CDS)</td></tr><tr><td><b>Payoff</b> <i>(lợi ích khi đáo hạn)</i></td><td><b>Linear, symmetric</b></td><td><b>Non-linear, asymmetric</b></td></tr><tr><td><b>Initial cost</b> <i>(chi phí ban đầu)</i></td><td>Zero value at initiation — no payment</td><td>Buyer pays a <b>premium</b></td></tr><tr><td><b>Who can default</b> <i>(bên có thể vỡ nợ)</i></td><td><b>Either</b> party</td><td>Only the <b>short</b> (writer) — the long has already paid</td></tr><tr><td><b>Max loss of the long</b> <i>(lỗ tối đa bên mua)</i></td><td>Large (price falls to 0)</td><td>Limited to the premium</td></tr></tbody></table></div>
+  <h3>2. Forward contracts</h3>
+  <p>One party agrees to <b>buy</b> (long) and the other to <b>sell</b> (short) an asset at the <b>forward price</b> \({F}_{0}\left( T \right)\) on a future date <i>(hợp đồng kỳ hạn)</i>.</p>
+<ul><li>
+<b>Deliverable</b> forward: the short delivers the asset. <b>Cash-settled</b> forward (contract for differences, <b>non-deliverable forward – NDF</b>): only the difference between spot and forward price is paid.
+</li><li>
+Private, customized, OTC, no daily settlement, <b>counterparty credit risk</b>, used for hedging or speculation.
+</li></ul>
+  <div class="math">\[\text{Long payoff}={S}_{T}-{F}_{0}\left( T \right) \text{Short payoff}={F}_{0}\left( T \right)-{S}_{T}\]</div>
+<figure class="fig"><div class="svg"><img src="hinh/g-derivatives-image2.png" alt="Figure 2.1: Payoff at expiration of long and short forward positions (redrawn)" loading="lazy"></div><figcaption><b>Figure 2.1: </b>Payoff at expiration of long and short forward positions (redrawn)</figcaption></figure>
+  <h3>3. Futures contracts</h3>
+  <p>A <b>futures contract</b> is a forward that is <b>standardized</b> and <b>exchange-traded</b>, with a <b>clearinghouse</b> as counterparty and <b>daily settlement</b> <i>(hợp đồng tương lai)</i>.</p>
+  <p class="flabel"><b>Table 2.2: </b>Futures vs forwards</p>
+  <div class="tbl"><table><thead><tr><th><b>Feature</b></th><th><b>Futures</b></th><th><b>Forwards</b></th></tr></thead><tbody><tr><td>Trading venue <i>(nơi giao dịch)</i></td><td>Organized exchange</td><td>Private (OTC)</td></tr><tr><td>Terms</td><td>Standardized</td><td>Customized</td></tr><tr><td>Counterparty</td><td>Clearinghouse</td><td>The other party → credit risk</td></tr><tr><td>Gains/losses <i>(lãi/lỗ)</i></td><td><b>Marked to market daily</b></td><td>Realized only at settlement</td></tr><tr><td>Regulation</td><td>Government-regulated</td><td>Largely unregulated, more privacy</td></tr><tr><td>Common</td><td>Both deliverable or cash-settled; both have zero value at initiation</td><td>(same)</td></tr></tbody></table></div>
+  <p><b>Key futures terms:</b></p>
+<ul><li>
+<b>Open interest</b> <i>(khối lượng mở)</i> — number of contracts of a given type outstanding.
+</li><li>
+<b>Settlement price</b> <i>(giá thanh toán cuối ngày)</i> — average of trade prices in the closing period (not simply the last trade); on the final day it equals the spot price.
+</li><li>
+<b>Mark to market (daily settlement)</b> <i>(điều chỉnh theo giá thị trường hằng ngày)</i> — each day gains are credited and losses debited based on the new settlement price.
+</li><li>
+<b>Initial margin</b> <i>(ký quỹ ban đầu)</i> — deposit required before trading. <b>Maintenance margin</b> <i>(ký quỹ duy trì)</i> — minimum balance (always <b>below</b> initial margin).
+</li><li>
+<b>Margin call</b> <i>(lệnh gọi ký quỹ)</i> — when the balance falls <b>below maintenance</b>, the trader must deposit <b>variation margin</b> <i>(ký quỹ bổ sung)</i> to bring it back <b>up to the initial margin</b> (not just to maintenance).
+</li><li>
+<b>Price limits</b> <i>(biên độ giá)</i> — <b>limit up / limit down</b> bands around the prior settlement price; <b>locked limit</b> when trading stops because the price hits the band.
+</li></ul>
+  <div class="box example"><b>Worked example: futures margin account</b>
+  <p>A trader <b>buys</b> one futures contract on 1,000 units at 52.00. Initial margin $4,000; maintenance margin $3,000. Settlement prices: Day 1 = 51.40, Day 2 = 50.80, Day 3 = 51.60.</p>
+  <p class="flabel"><b>Table 2.3: </b>Long position margin account</p>
+  <div class="tbl"><table><thead><tr><th><b>Day</b></th><th><b>Settlement</b></th><th><b>Daily gain/loss</b></th><th><b>Balance</b></th><th><b>Action</b></th></tr></thead><tbody><tr><td>0</td><td>52.00</td><td>—</td><td>4,000</td><td>Initial margin deposited</td></tr><tr><td>1</td><td>51.40</td><td>(51.40 − 52.00) × 1,000 = −600</td><td>3,400</td><td>Above 3,000: no call</td></tr><tr><td>2</td><td>50.80</td><td>−600</td><td>2,800 → <b>4,000</b></td><td>Below 3,000 → <b>margin call: deposit 1,200</b> (back to initial)</td></tr><tr><td>3</td><td>51.60</td><td>(51.60 − 50.80) × 1,000 = +800</td><td>4,800</td><td>—</td></tr></tbody></table></div>
+  <p>Check: total P/L = (51.60 − 52.00) × 1,000 = −400 = ending balance 4,800 − deposits (4,000 + 1,200).</p>
+<figure class="fig"><div class="svg"><img src="hinh/g-derivatives-image3.png" alt="Figure 2.2: Long&#x27;s margin balance with a margin call on Day 2 (worked example)" loading="lazy"></div><figcaption><b>Figure 2.2: </b>Long's margin balance with a margin call on Day 2 (worked example)</figcaption></figure>
+</div>
+  <div class="box trap"><p><b>Exam point: </b>A margin call restores the account to the <b>initial</b> margin, not to the maintenance margin.</p></div>
+  <p class="vn"><b><i>VN: </i></b><i>Lệnh gọi ký quỹ xảy ra khi số dư rơi xuống DƯỚI mức ký quỹ duy trì, và phải nộp tiền đưa số dư về lại mức ký quỹ BAN ĐẦU, không phải chỉ về mức duy trì.</i></p>
+  <h3>4. Swaps</h3>
+  <p>A <b>swap</b> is an agreement to exchange a <b>series of payments</b> on periodic settlement dates; payments are <b>netted</b> so only one party pays at each date <i>(hợp đồng hoán đổi)</i>.</p>
+  <p>Swaps are like a <b>series of forwards</b>: no payment at initiation (zero value), custom OTC instruments, no organized secondary market, largely unregulated, <b>default risk matters</b>, participants are mostly large institutions.</p>
+  <p><b>Plain vanilla interest rate swap</b> <i>(hoán đổi lãi suất cơ bản)</i><b>:</b> the <b>fixed-rate payer</b> <i>(bên trả lãi cố định)</i> pays a fixed <b>swap rate</b> on a <b>notional principal</b> <i>(vốn danh nghĩa)</i>; the <b>floating-rate payer</b> <i>(bên trả lãi thả nổi)</i> pays a floating <b>market reference rate (MRR)</b>. Notional is never exchanged.</p>
+<figure class="fig"><div class="svg"><img src="hinh/g-derivatives-image4.png" alt="Figure 2.3: Using a pay-fixed interest rate swap to convert a floating-rate loan to a fixed rate (redrawn)" loading="lazy"></div><figcaption><b>Figure 2.3: </b>Using a pay-fixed interest rate swap to convert a floating-rate loan to a fixed rate (redrawn)</figcaption></figure>
+  <h3>5. Credit derivatives: credit default swaps (CDS)</h3>
+  <p>A <b>credit derivative</b> transfers credit risk from a <b>protection buyer</b> to a <b>protection seller</b>. In a <b>CDS</b>, the buyer pays periodic premiums (the <b>CDS spread</b>) and receives a payment equal to the <b>loss given default × notional</b> if the reference entity defaults <i>(hoán đổi rủi ro tín dụng)</i>.</p>
+<ul><li>
+The CDS spread behaves like a bond's credit spread: it rises with the <b>probability of default (POD)</b> and <b>loss given default (LGD)</b>.
+</li><li>
+Higher CDS spread ↔ greater issuer distress ↔ <b>lower</b> cash bond price.
+</li></ul>
+<figure class="fig"><div class="svg"><img src="hinh/g-derivatives-image5.png" alt="Figure 2.4: Credit default swap cash flows (redrawn)" loading="lazy"></div><figcaption><b>Figure 2.4: </b>Credit default swap cash flows (redrawn)</figcaption></figure>
+  <h3>6. Options: payoff and profit at expiration</h3>
+  <p>An <b>option</b> gives the <b>buyer (long, holder)</b> the <b>right but not the obligation</b> to buy (<b>call</b>) or sell (<b>put</b>) the underlying at the <b>exercise (strike) price</b> <i>(giá thực hiện)</i> X; the <b>seller (writer, short)</b> receives the <b>premium</b> <i>(phí quyền chọn)</i> and must perform if exercised <i>(quyền chọn)</i>.</p>
+<ul><li>
+<b>American</b> options <i>(quyền chọn kiểu Mỹ)</i>: exercisable any time up to expiration. <b>European</b> <i>(kiểu Châu Âu)</i>: only at expiration.
+</li><li>
+Only the <b>short</b> can default (the long has already paid).
+</li></ul>
+  <p class="flabel"><b>Table 2.4: </b>Option payoff (value at expiration) and profit</p>
+  <div class="tbl"><table><thead><tr><th><b>Position</b></th><th><b>Payoff at T</b></th><th><b>Profit</b></th></tr></thead><tbody><tr><td><b>Long call</b></td><td>\(\displaystyle {c}_{T}=\text{Max}\left( 0,{S}_{T}-X \right)\)</td><td>\(\displaystyle Π=\text{Max}\left( 0,{S}_{T}-X \right)-{c}_{0}\)</td></tr><tr><td><b>Short call</b></td><td>\(\displaystyle -{c}_{T}=-\text{Max}\left( 0,{S}_{T}-X \right)\)</td><td>\(\displaystyle Π=-\text{Max}\left( 0,{S}_{T}-X \right)+{c}_{0}\)</td></tr><tr><td><b>Long put</b></td><td>\(\displaystyle {p}_{T}=\text{Max}\left( 0,X-{S}_{T} \right)\)</td><td>\(\displaystyle Π=\text{Max}\left( 0,X-{S}_{T} \right)-{p}_{0}\)</td></tr><tr><td><b>Short put</b></td><td>\(\displaystyle -{p}_{T}=-\text{Max}\left( 0,X-{S}_{T} \right)\)</td><td>\(\displaystyle Π=-\text{Max}\left( 0,X-{S}_{T} \right)+{p}_{0}\)</td></tr></tbody></table></div>
+  <p class="flabel"><b>Table 2.5: </b>Breakeven, maximum gain and maximum loss</p>
+  <div class="tbl"><table><thead><tr><th><b>Position</b></th><th><b>Breakeven </b>\({S}_{T}\)</th><th><b>Maximum gain</b></th><th><b>Maximum loss</b></th></tr></thead><tbody><tr><td>Long call</td><td>\(\displaystyle X+{c}_{0}\)</td><td>Unlimited</td><td>\(\displaystyle {c}_{0}\)</td></tr><tr><td>Short call</td><td>\(\displaystyle X+{c}_{0}\)</td><td>\(\displaystyle {c}_{0}\)</td><td>Unlimited</td></tr><tr><td>Long put</td><td>\(\displaystyle X-{p}_{0}\)</td><td>\(\displaystyle X-{p}_{0}\)</td><td>\(\displaystyle {p}_{0}\)</td></tr><tr><td>Short put</td><td>\(\displaystyle X-{p}_{0}\)</td><td>\(\displaystyle {p}_{0}\)</td><td>\(\displaystyle X-{p}_{0}\)</td></tr></tbody></table></div>
+  <div class="box example"><b>Worked example: option payoff and profit</b>
+  <p>Call and put on the same stock, both with X = 80; call premium $4.50; put premium $3.20. Price at expiration: (a) \({S}_{T}\) = 88; (b) \({S}_{T}\) = 74.</p>
+  <p class="flabel"><b>Table 2.6: </b>Payoff and profit for each position</p>
+  <div class="tbl"><table><thead><tr><th><b>Position</b></th><th><b>Payoff (a) 88</b></th><th><b>Profit (a)</b></th><th><b>Payoff (b) 74</b></th><th><b>Profit (b)</b></th></tr></thead><tbody><tr><td>Long call</td><td>88 − 80 = 8.00</td><td>8.00 − 4.50 = <b>3.50</b></td><td>0</td><td>−4.50</td></tr><tr><td>Short call</td><td>−8.00</td><td><b>−3.50</b></td><td>0</td><td>+4.50</td></tr><tr><td>Long put</td><td>0</td><td>−3.20</td><td>80 − 74 = 6.00</td><td>6.00 − 3.20 = <b>2.80</b></td></tr><tr><td>Short put</td><td>0</td><td>+3.20</td><td>−6.00</td><td><b>−2.80</b></td></tr></tbody></table></div>
+  <p>Breakevens: call 80 + 4.50 = <b>84.50</b>; put 80 − 3.20 = <b>76.80</b>. Options are a <b>zero-sum game</b>: long profit = − short profit.</p>
+<figure class="fig"><div class="svg"><img src="hinh/g-derivatives-image6.png" alt="Figure 2.5: Payoff and profit diagrams for the worked example: long/short call and long/short put (redrawn)" loading="lazy"></div><figcaption><b>Figure 2.5: </b>Payoff and profit diagrams for the worked example: long/short call and long/short put (redrawn)</figcaption></figure>
+</div>
+  <div class="box trap"><p><b>Exam point: Payoff</b> (value at expiration) ignores the premium; <b>profit</b> subtracts (long) or adds (short) the premium. Read the question carefully: "value at expiration" ≠ "profit".</p></div>
+  <p class="vn"><b><i>VN: </i></b><i>Bên mua quyền chọn trả phí để có quyền (không bắt buộc), lỗ tối đa bằng phí. Bên bán nhận phí, có nghĩa vụ thực hiện, nên chỉ bên bán mới có thể vỡ nợ. Hòa vốn: call = X + phí; put = X − phí.</i></p>
 </section>
-
 <section id="lm3">
   <p class="part">Reading 72</p>
   <h2>LM3. Derivative Benefits, Risks, and Issuer and Investor Uses</h2>
   <p class="drill"><a href="luyen-de-derivatives.html#LM3">Luyện 5 câu của LM3</a></p>
-  <ul>
-    <li>Benefits: risk transfer, price discovery, cheap shorting, leverage, liquidity, lower transaction costs, operational efficiency.</li>
-    <li>Risks: high leverage; <b>basis risk</b> (mismatch in value between hedge and hedged item); <b>liquidity risk</b> (mismatch in cash flow timing, e.g. margin calls before the hedged asset pays); counterparty risk; systemic risk.</li>
-    <li>Issuers use hedge accounting: cash flow hedge (future cash flows, e.g. floating-rate debt), fair value hedge (value of an existing asset or fixed-rate liability), net investment hedge (equity in a foreign subsidiary).</li>
-    <li>Investors use derivatives to change portfolio exposures (beta, duration, currency) without trading the underlying.</li>
-  </ul>
-  <div class="box trap"><b>Exam point</b><p>Basis risk = mismatch in value; liquidity risk = mismatch in timing of cash flows.</p></div>
-  <p class="vn">VN: Basis risk là lệch về giá trị, liquidity risk là lệch về thời điểm dòng tiền.</p>
+  <div class="box key"><b>Key ideas</b><ol><li>Benefits: transfer risk, price discovery, cheap shorting, leverage, liquidity, efficiency.</li><li>Basis risk = mismatch in value; liquidity risk = mismatch in cash flow timing.</li><li>Issuers: cash flow, fair value and net investment hedges; investors modify portfolio exposure.</li></ol></div>
+  <h3>1. Benefits of derivatives</h3>
+<ol><li>
+<b>Change, transfer and manage risk</b> <i>(chuyển giao và quản lý rủi ro)</i> — e.g., an index manager changes market exposure; a manufacturer hedges FX on future receipts; a floating-rate issuer converts to fixed with a swap; a shareholder buys puts as a price floor; an investor buys calls for upside without downside.
+</li><li>
+<b>Information discovery</b> <i>(khám phá thông tin, giá)</i> — futures/forward prices reveal expected prices of the underlying; option prices reveal expected <b>volatility</b>.
+</li><li>
+<b>Operational advantages</b> <i>(lợi thế vận hành)</i> — <b>ease of short sales</b> (sell a forward/futures instead of borrowing the asset); <b>lower transaction costs</b> (no storage, transport, insurance; a swap is cheaper than retiring and reissuing debt); <b>greater leverage</b>; <b>greater liquidity</b>.
+</li><li>
+<b>Improved market efficiency</b> <i>(nâng cao hiệu quả thị trường)</i> — cheap, liquid, leveraged trades make it less costly to exploit mispricing.
+</li></ol>
+  <p><b>Case from the lecture notes – negative oil futures (April 2020):</b> COVID-19 lockdowns collapsed demand while producers could not cut output fast enough; storage at Cushing, Oklahoma (delivery point of the NYMEX WTI contract, 1,000 barrels) filled up. As the May contract neared expiration, holders avoided physical delivery because storage costs soared, and the price closed at <b>−USD37.63 on 20 April 2020</b>. Producers and refiners used this price signal to cut supply quickly — derivatives as <b>price discovery</b>.</p>
+  <h3>2. Risks of derivatives</h3>
+  <p class="flabel"><b>Table 3.1: </b>Risks of derivative instruments</p>
+  <div class="tbl"><table><thead><tr><th><b>Risk</b></th><th><b>Description</b></th></tr></thead><tbody><tr><td><b>Implicit leverage / speculative use</b> <i>(đòn bẩy ngầm, đầu cơ)</i></td><td>Small cash outlay controls a large exposure → losses can lead to financial distress</td></tr><tr><td><b>Lack of transparency</b> <i>(thiếu minh bạch)</i></td><td>Complex exposures not well understood by stakeholders</td></tr><tr><td><b>Basis risk</b> <i>(rủi ro cơ sở)</i></td><td>Divergence between the <b>value</b> of the derivative and the hedged position — different underlying (S&amp;P 500 forward hedging a 50-stock portfolio) or different dates (corn harvest on Sep 15 hedged with futures settling Oct 1)</td></tr><tr><td><b>Liquidity risk</b> <i>(rủi ro thanh khoản)</i></td><td>Divergence in <b>cash flow timing</b> — e.g., daily futures margin calls on a hedge whose offsetting gain arrives only later</td></tr><tr><td><b>Counterparty credit risk</b> <i>(rủi ro tín dụng đối tác)</i></td><td>The other party may not pay what it owes (mainly OTC contracts)</td></tr><tr><td><b>Destabilization and systemic risk</b> <i>(rủi ro hệ thống)</i></td><td>Excessive leverage and speculation can spread stress across markets (2008 crisis) → regulators require central clearing of swaps</td></tr></tbody></table></div>
+  <div class="box trap"><p><b>Exam point: Basis risk</b> = mismatch in <b>value</b>; <b>liquidity risk</b> = mismatch in <b>cash flow timing</b>.</p></div>
+  <p class="vn"><b><i>VN: </i></b><i>Rủi ro cơ sở là lệch về GIÁ TRỊ giữa công cụ phái sinh và vị thế được phòng ngừa (khác tài sản cơ sở hoặc khác ngày đáo hạn). Rủi ro thanh khoản là lệch về THỜI ĐIỂM dòng tiền, ví dụ phải nộp ký quỹ hằng ngày trong khi khoản lãi bù đắp đến sau.</i></p>
+  <h3>3. Uses by issuers and investors</h3>
+  <p><b>Issuers</b> (non-financial corporations) use derivatives to reduce volatility of earnings, assets and liabilities. <b>Hedge accounting</b> <i>(kế toán phòng ngừa)</i> lets them recognize gains/losses on qualifying hedges at the same time as the offsetting changes in the hedged item.</p>
+  <p class="flabel"><b>Table 3.2: </b>Types of hedges under hedge accounting</p>
+  <div class="tbl"><table><thead><tr><th><b>Hedge type</b></th><th><b>Description</b></th><th><b>Examples</b></th></tr></thead><tbody><tr><td><b>Cash flow hedge</b> <i>(phòng ngừa dòng tiền)</i></td><td>Absorbs variable cash flows of a floating-rate asset/liability or a <b>forecasted</b> transaction</td><td>Pay-fixed swap on floating-rate debt; FX forward on forecasted sales</td></tr><tr><td><b>Fair value hedge</b> <i>(phòng ngừa giá trị hợp lý)</i></td><td>Offsets changes in the <b>fair value</b> of an asset or liability</td><td>Receive-fixed swap converting fixed-rate debt to floating; commodity futures on inventory</td></tr><tr><td><b>Net investment hedge</b> <i>(phòng ngừa khoản đầu tư thuần ở nước ngoài)</i></td><td>Offsets FX risk of the <b>equity of a foreign subsidiary</b></td><td>Currency swap; currency forward</td></tr></tbody></table></div>
+  <p><b>Investors</b> use derivatives to <b>hedge, modify or increase</b> exposure:</p>
+<ul><li>
+Buy silver forwards to gain silver exposure with little or no initial funding.
+</li><li>
+<b>Increase portfolio duration</b> by entering a swap as <b>receive-fixed / pay-floating</b> (like issuing a floater and buying a fixed-rate bond).
+</li><li>
+Temporarily raise (buy) or lower (sell) market exposure with <b>equity index futures</b>, or buy <b>index puts</b> to cut downside while keeping upside.
+</li></ul>
+  <div class="box trap"><p><b>Exam point: </b>Hedging inventory value or a foreign subsidiary's equity is an <b>issuer</b> use; <b>modifying a securities portfolio's risk</b> is an <b>investor</b> use.</p></div>
+  <figure class="fig"><div class="svg"><svg viewBox="0 0 560 250" role="img" aria-label="Three types of hedge accounting"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahd"/></marker></defs><rect class="bx3" x="10" y="10" width="170" height="36" rx="8"/><text x="95.0" y="32.0" text-anchor="middle" class="bt">Cash flow hedge</text><text x="95" y="66" text-anchor="middle" class="note">Hedged item</text><rect class="bx2" x="10" y="74" width="170" height="46" rx="8"/><text x="95.0" y="92.0" text-anchor="middle" class="bt">Floating-rate debt</text><text x="95.0" y="110.0" text-anchor="middle" class="note">interest varies</text><line class="arw" x1="95" y1="122" x2="95" y2="148" marker-end="url(#ah)"/><rect class="bx" x="10" y="150" width="170" height="46" rx="8"/><text x="95.0" y="168.0" text-anchor="middle" class="bt">Pay-fixed swap</text><text x="95.0" y="186.0" text-anchor="middle" class="note">floating → fixed</text><text x="95" y="220" text-anchor="middle" class="note">Stabilises future</text><text x="95" y="235" text-anchor="middle" class="note">interest payments</text><rect class="bx3" x="195" y="10" width="170" height="36" rx="8"/><text x="280.0" y="32.0" text-anchor="middle" class="bt">Fair value hedge</text><text x="280" y="66" text-anchor="middle" class="note">Hedged item</text><rect class="bx2" x="195" y="74" width="170" height="46" rx="8"/><text x="280.0" y="92.0" text-anchor="middle" class="bt">Fixed-rate bond</text><text x="280.0" y="110.0" text-anchor="middle" class="note">value moves with rates</text><line class="arw" x1="280" y1="122" x2="280" y2="148" marker-end="url(#ah)"/><rect class="bx" x="195" y="150" width="170" height="46" rx="8"/><text x="280.0" y="168.0" text-anchor="middle" class="bt">Receive-fixed swap</text><text x="280.0" y="186.0" text-anchor="middle" class="note">fixed → floating</text><text x="280" y="220" text-anchor="middle" class="note">Stabilises the item&#x27;s</text><text x="280" y="235" text-anchor="middle" class="note">fair value</text><rect class="bx3" x="380" y="10" width="170" height="36" rx="8"/><text x="465.0" y="32.0" text-anchor="middle" class="bt">Net investment hedge</text><text x="465" y="66" text-anchor="middle" class="note">Hedged item</text><rect class="bx2" x="380" y="74" width="170" height="46" rx="8"/><text x="465.0" y="92.0" text-anchor="middle" class="bt">Foreign subsidiary</text><text x="465.0" y="110.0" text-anchor="middle" class="note">equity in foreign currency</text><line class="arw" x1="465" y1="122" x2="465" y2="148" marker-end="url(#ah)"/><rect class="bx" x="380" y="150" width="170" height="46" rx="8"/><text x="465.0" y="168.0" text-anchor="middle" class="bt">FX forward</text><text x="465.0" y="186.0" text-anchor="middle" class="note">or foreign-currency debt</text><text x="465" y="220" text-anchor="middle" class="note">Stabilises the home-currency</text><text x="465" y="235" text-anchor="middle" class="note">value of the investment</text></svg></div><figcaption>Hedge accounting: the three types and a typical derivative for each.</figcaption></figure>
 </section>
-
 <section id="lm4">
   <p class="part">Reading 73</p>
   <h2>LM4. Arbitrage, Replication, and the Cost of Carry in Pricing Derivatives</h2>
   <p class="drill"><a href="luyen-de-derivatives.html#LM4">Luyện 10 câu của LM4</a></p>
-  <ul>
-    <li>No arbitrage: identical payoffs must have identical prices; a riskless position earns the risk-free rate.</li>
-    <li>A long forward is replicated by borrowing to buy the underlying today and holding it: \(F_0(T) = S_0(1 + r)^T\) with no carry.</li>
-    <li>Costs of carry (storage, insurance) raise the forward price; benefits (dividends, coupons, convenience yield) lower it.</li>
-  </ul>
-  <div class="math">\[F_0(T) = \big[S_0 - PV_0(I) + PV_0(C)\big](1 + r)^T \qquad F_0(T) = S_0\,e^{(r + c - i)T} \qquad F_{p/b} = S_{p/b} \times \frac{1 + r_{\text{price}}}{1 + r_{\text{base}}}\]</div>
-  <div class="box example"><b>Worked example: forward prices</b>
-    <p>(a) Stock at 50, PV of dividends 1.50, r = 4%, 1-year forward. (b) Spot 1.10 USD/EUR, USD rate 5%, EUR rate 3%, 1 year.</p>
-    <p class="ans">(a) \(F = (50 - 1.5) \times 1.04 = 50.44\). (b) \(F = 1.10 \times 1.05/1.03 = 1.1214\) USD/EUR; the lower-rate currency (EUR) trades at a forward premium.</p>
-  </div>
-  <p class="vn">VN: Chi phí nắm giữ làm giá forward cao hơn; lợi ích nắm giữ (cổ tức, convenience yield) làm giá forward thấp hơn.</p>
+  <div class="box key"><b>Key ideas</b><ol><li>No arbitrage: identical payoffs → identical prices; known future value → PV at r.</li><li>Long forward = borrow and buy the asset → F₀(T) = S₀(1 + r)ᵀ.</li><li>Costs (storage) raise the forward price; benefits (dividends, convenience yield) lower it.</li><li>FX forward: F = S × (1 + r_price)/(1 + r_base).</li></ol></div>
+  <h3>1. Arbitrage and the law of one price</h3>
+  <p><b>Arbitrage</b> = buying an asset or portfolio and simultaneously selling another with <b>identical future payoffs</b> at a higher price, locking in a <b>risk-free profit with no net investment</b> <i>(kinh doanh chênh lệch giá phi rủi ro)</i>. In well-functioning markets, arbitrage opportunities are small and disappear quickly.</p>
+  <p>Two no-arbitrage rules used to price derivatives on an underlying with no additional cash flows:</p>
+<ol><li>
+Assets with <b>identical cash flows</b> must have the <b>same price</b>: \({S}_{0}^{A}={S}_{0}^{B}\).
+</li><li>
+An asset with a <b>known future price</b> must trade today at that price <b>discounted at the risk-free rate</b>: \({S}_{0}={S}_{T}{\left( 1+r \right)}^{-T}\).
+</li></ol>
+  <div class="box example"><b>Worked example: exploiting a mispriced forward</b>
+  <p>Spot price 80; 9-month forward price 83.50; risk-free rate 4% (annual compounding); no costs or benefits of holding the asset.</p>
+  <div class="math">\[{F}_{0}\left( T \right)={S}_{0}{\left( 1+r \right)}^{T}=80\times {1.04}^{0.75}=82.39\]</div>
+  <p>The market forward (83.50) is <b>too high</b> → sell the overpriced forward and buy the asset with borrowed money (<b>cash-and-carry arbitrage</b> <i>(mua giao ngay, bán kỳ hạn)</i>):</p>
+  <p class="flabel"><b>Table 4.1: </b>Cash-and-carry arbitrage</p>
+  <div class="tbl"><table><thead><tr><th><b>Transaction</b></th><th><b>t = 0</b></th><th><b>t = T (9 months)</b></th></tr></thead><tbody><tr><td>Borrow 80 at 4%</td><td>+80.00</td><td>Repay 80 × 1.04^0.75 = −82.39</td></tr><tr><td>Buy the asset at spot</td><td>−80.00</td><td>Deliver asset into the forward</td></tr><tr><td>Sell (short) the forward at 83.50</td><td>0</td><td>Receive +83.50</td></tr><tr><td><b>Net</b></td><td><b>0</b></td><td><b>+1.11 risk-free profit</b></td></tr></tbody></table></div>
+  <p>If instead the forward were <b>too low</b>, reverse it: short the asset, lend the proceeds, buy the forward (<b>reverse cash-and-carry</b> <i>(bán giao ngay, mua kỳ hạn)</i>).</p>
+  <p class="vn"><b><i>VN: </i></b><i>Kinh doanh chênh lệch giá: nếu giá kỳ hạn thị trường cao hơn giá lý thuyết S₀(1 + r)ᵀ thì vay tiền mua tài sản và bán kỳ hạn (cash-and-carry); nếu thấp hơn thì bán khống tài sản, gửi tiền và mua kỳ hạn.</i></p>
+</div>
+  <h3>2. Replication</h3>
+  <p><b>Replication</b> <i>(mô phỏng/nhân bản)</i> recreates a derivative's payoff using the <b>underlying plus borrowing or lending</b> at the risk-free rate. It is used to price (or offset) a derivative when the law of one price holds.</p>
+<figure class="fig"><div class="svg"><img src="hinh/g-derivatives-image7.png" alt="Figure 4.1: Replicating a long forward: borrow S₀ and buy the asset today (redrawn)" loading="lazy"></div><figcaption><b>Figure 4.1: </b>Replicating a long forward: borrow S₀ and buy the asset today (redrawn)</figcaption></figure>
+  <p class="flabel"><b>Table 4.2: </b>Replication building blocks (no costs or benefits)</p>
+  <div class="tbl"><table><thead><tr><th><b>Position</b></th><th><b>Replicated by</b></th></tr></thead><tbody><tr><td><b>Long forward</b> <i>(mua kỳ hạn)</i></td><td>Long asset + borrow PV of the forward price</td></tr><tr><td><b>Short forward</b> <i>(bán kỳ hạn)</i></td><td>Short asset + lend PV of the forward price</td></tr><tr><td><b>Long asset</b> <i>(mua tài sản)</i></td><td>Long forward + long risk-free bond (lend \({F}_{0}\left( T \right){\left( 1+r \right)}^{-T}\))</td></tr><tr><td><b>Risk-free bond</b> <i>(trái phiếu phi rủi ro)</i></td><td>Long asset + short forward</td></tr></tbody></table></div>
+  <h3>3. Spot vs forward price and the cost of carry</h3>
+  <p>The <b>net cost of carry</b> (carry) = <b>benefits</b> of holding the asset − <b>costs</b> of holding it (including the opportunity cost of funds) <i>(chi phí nắm giữ ròng)</i>.</p>
+  <p class="flabel"><b>Table 4.3: </b>Factors that move the forward price away from the spot price</p>
+  <div class="tbl"><table><thead><tr><th><b>Factor</b></th><th><b>Examples</b></th><th><b>Effect on </b>\({F}_{0}\left( T \right)\)<b> vs </b>\({S}_{0}\)</th></tr></thead><tbody><tr><td><b>Opportunity cost</b> <i>(chi phí cơ hội)</i> (risk-free rate r)</td><td>Applies to every asset</td><td>Raises F — higher r, larger gap</td></tr><tr><td><b>Costs of ownership</b> <i>(chi phí nắm giữ)</i> (C, c, θ)</td><td>Storage, insurance, transport, spoilage</td><td>Raises F</td></tr><tr><td><b>Benefits of ownership</b> <i>(lợi ích nắm giữ)</i> (I, i, b, γ)</td><td>Dividends, coupons, <b>convenience yield</b></td><td>Lowers F</td></tr></tbody></table></div>
+  <p><b>Convenience yield</b> = non-monetary benefit of physically owning a commodity (e.g., when inventories are very low or the asset is hard to short) <i>(lợi suất tiện ích)</i>.</p>
+  <p><b>Discrete compounding</b> (PV amounts of costs and benefits):</p>
+  <div class="math">\[{F}_{0}\left( T \right)=\left[ {S}_{0}+{\text{PV}}_{0}\left( C \right)-{\text{PV}}_{0}\left( I \right) \right]{\left( 1+r \right)}^{T}\]</div>
+  <p><b>Continuous compounding</b> (costs c and benefits b as continuous annual rates):</p>
+  <div class="math">\[{F}_{0}\left( T \right)={S}_{0}{e}^{\text{rT}} {F}_{0}\left( T \right)={S}_{0}{e}^{\left( r+c \right)T} {F}_{0}\left( T \right)={S}_{0}{e}^{\left( r+\text{c-b} \right)T}\]</div>
+<figure class="fig"><div class="svg"><img src="hinh/g-derivatives-image8.png" alt="Figure 4.2: Forward vs spot price: costs push the forward price up, benefits pull it down (redrawn)" loading="lazy"></div><figcaption><b>Figure 4.2: </b>Forward vs spot price: costs push the forward price up, benefits pull it down (redrawn)</figcaption></figure>
+  <p class="flabel"><b>Table 4.4: </b>Forward vs spot price</p>
+  <div class="tbl"><table><thead><tr><th><b>Cost vs benefit</b></th><th><b>Forward vs spot</b></th></tr></thead><tbody><tr><td>Opportunity and other costs &gt; benefits</td><td>\(\displaystyle {F}_{0}\left( T \right)&gt;{S}_{0}\)</td></tr><tr><td>Opportunity and other costs &lt; benefits</td><td>\(\displaystyle {F}_{0}\left( T \right)&lt;{S}_{0}\)</td></tr><tr><td>Opportunity and other costs = benefits</td><td>\(\displaystyle {F}_{0}\left( T \right)={S}_{0}\)</td></tr></tbody></table></div>
+  <p class="vn"><b><i>VN: </i></b><i>Chi phí nắm giữ (lưu kho, bảo hiểm) làm giá kỳ hạn TĂNG; lợi ích nắm giữ (cổ tức, coupon, lợi suất tiện ích) làm giá kỳ hạn GIẢM. Lợi suất tiện ích là lợi ích phi tiền tệ khi có sẵn hàng thật trong tay, nhất là khi tồn kho khan hiếm.</i></p>
+  <div class="box example"><b>Worked example: no-arbitrage forward prices with carry</b>
+  <p><b>(a) Commodity with storage cost:</b> spot 60; PV of storage costs 1.20; r = 5%; T = 1 year.</p>
+  <div class="math">\[{F}_{0}\left( 1 \right)=\left( 60+1.20 \right)\times 1.05=64.26\]</div>
+  <p><b>(b) Stock paying a dividend:</b> spot 45; dividend 0.80 in 6 months; r = 4%; T = 1 year.</p>
+  <div class="math">\[{\text{PV}}_{0}\left( I \right)=\frac{0.80}{{1.04}^{0.5}}=0.7845 {F}_{0}\left( 1 \right)=\left( 45-0.7845 \right)\times 1.04=45.98\]</div>
+  <p><b>(c) Equity index, continuous rates:</b> index 4,200; dividend yield 1.8%; r = 4.5% (both continuously compounded); T = 9 months.</p>
+  <div class="math">\[{F}_{0}\left( T \right)=4{,}200\times {e}^{\left( 0.045-0.018 \right)\times 0.75}=4{,}285.92\]</div>
+  <p><b>Bấm BA II Plus (c):</b> <code>0.045 [−] 0.018 [=] [×] 0.75 [=] [2nd][eˣ] [×] 4200 [=]</code> → 4,285.92 (eˣ is above LN).</p>
+</div>
+  <h3>4. Forward contracts on currencies</h3>
+  <p>The no-arbitrage FX forward rate follows <b>covered interest rate parity</b> <i>(ngang giá lãi suất có phòng ngừa)</i> (quote convention price/base):</p>
+  <div class="math">\[{F}_{\text{p/b}}={S}_{\text{p/b}}\times \frac{1+{r}_{\text{price}}}{1+{r}_{\text{base}}}\]</div>
+  <p>A <b>long</b> FX forward position = buying the <b>base</b> currency and selling the price currency at the forward rate.</p>
+  <div class="box example"><b>Worked example: FX forward</b>
+  <p>Spot USD/EUR = 1.0850 (USD per EUR: USD is the price currency, EUR the base); 1-year rates: USD 4.5%, EUR 3.0%.</p>
+  <div class="math">\[F=1.0850\times \frac{1.045}{1.030}=1.1008\]</div>
+  <p>The currency with the <b>higher</b> interest rate (USD) trades at a <b>forward discount</b> — each euro buys more dollars forward than spot.</p>
+</div>
 </section>
-
 <section id="lm5">
   <p class="part">Reading 74</p>
   <h2>LM5. Pricing and Valuation of Forward Contracts and for an Underlying with Varying Maturities</h2>
   <p class="drill"><a href="luyen-de-derivatives.html#LM5">Luyện 8 câu của LM5</a></p>
-  <ul>
-    <li>The forward <b>price</b> is fixed; the forward <b>value</b> is zero at initiation, changes during the life, and equals \(S_T - F_0(T)\) at expiration (for the long).</li>
-    <li>If rates rise after initiation, the PV of the forward price falls, so the value to the long rises.</li>
-    <li>Implied forward rates link spot rates of different maturities.</li>
-    <li>A long FRA is the fixed-rate payer and gains when MRR rises; settlement is discounted at MRR to the start of the period.</li>
-  </ul>
-  <div class="math">\[V_t(T) = \big[S_t - PV_t(I) + PV_t(C)\big] - F_0(T)(1 + r)^{-(T - t)}\]</div>
-  <div class="math">\[(1 + z_B)^B = (1 + z_A)^A (1 + IFR_{A,B-A})^{B-A} \qquad \text{FRA (long)} = \frac{(MRR - IFR) \times \text{Notional} \times \text{Period}}{1 + MRR \times \text{Period}}\]</div>
-  <div class="box example"><b>Worked example: forward value and FRA</b>
-    <p>(a) Forward price 52 with 6 months left, spot 55, r = 4%. (b) FRA notional 10 million, IFR 3%, MRR 3.5%, 90-day period.</p>
-    <p class="ans">(a) \(V = 55 - 52/1.04^{0.5} = 4.01\) to the long. (b) The long receives \(\dfrac{0.005 \times 10{,}000{,}000 \times 0.25}{1 + 0.035 \times 0.25} = 12{,}392\).</p>
-  </div>
-  <p class="vn">VN: Giá forward cố định, giá trị forward thay đổi theo thị trường. Bên mua FRA có lợi khi lãi suất tăng.</p>
+  <div class="box key"><b>Key ideas</b><ol><li>Forward price is fixed; value is 0 at start, Sₜ − PV(F₀(T)) during the life, S_T − F₀(T) at the end.</li><li>Implied forward rate = break-even rate linking short and long zero rates.</li><li>Long FRA = fixed payer, gains when MRR rises; settled at A on a PV basis.</li></ol></div>
+  <h3>1. Price vs value</h3>
+<ul><li>
+<b>Price</b> <i>(giá)</i> \({F}_{0}\left( T \right)\): the fixed price written into the contract at initiation; it <b>never changes</b> during the life of the contract.
+</li><li>
+<b>Value</b> <i>(giá trị)</i> \({V}_{t}\left( T \right)\): what the contract is worth to a party today; <b>zero at initiation</b>, then fluctuates with the underlying <i>(giá kỳ hạn cố định; giá trị hợp đồng thay đổi)</i>.
+</li></ul>
+  <p class="flabel"><b>Table 5.1: </b>Value of a long forward position (no costs or benefits)</p>
+  <div class="tbl"><table><thead><tr><th><b>Point in time</b></th><th><b>Value to the long</b></th><th><b>Comment</b></th></tr></thead><tbody><tr><td><b>Initiation</b> (t = 0) <i>(lúc ký)</i></td><td>\(\displaystyle {V}_{0}\left( T \right)=0\)</td><td>Price set at \({F}_{0}\left( T \right)={S}_{0}{\left( 1+r \right)}^{T}\)</td></tr><tr><td><b>During the life</b> (0 &lt; t &lt; T) <i>(trong kỳ)</i></td><td>\(\displaystyle {V}_{t}\left( T \right)={S}_{t}-{F}_{0}\left( T \right){\left( 1+r \right)}^{-\left( \text{T-t} \right)}\)</td><td>Spot today minus PV of the price to be paid</td></tr><tr><td><b>At expiration</b> (t = T) <i>(đáo hạn)</i></td><td>\(\displaystyle {V}_{T}\left( T \right)={S}_{T}-{F}_{0}\left( T \right)\)</td><td>Value = payoff</td></tr></tbody></table></div>
+  <p>With <b>costs and benefits</b> of holding the underlying:</p>
+  <div class="math">\[{F}_{0}\left( T \right)=\left[ {S}_{0}-{\text{PV}}_{0}\left( I \right)+{\text{PV}}_{0}\left( C \right) \right]{\left( 1+r \right)}^{T}\]</div>
+  <div class="math">\[{V}_{t}\left( T \right)=\left[ {S}_{t}-{\text{PV}}_{t}\left( I \right)+{\text{PV}}_{t}\left( C \right) \right]-{F}_{0}\left( T \right){\left( 1+r \right)}^{-\left( \text{T-t} \right)}\]</div>
+  <p>The <b>short</b> position's value is always the negative of the long's.</p>
+  <div class="box example"><b>Worked example: valuing a forward during its life</b>
+  <p>A 1-year forward on a non-dividend stock is initiated with \({S}_{0}\) = 50 and r = 5%. Four months later (8 months remain) the stock is at 54.</p>
+  <div class="math">\[{F}_{0}\left( 1 \right)=50\times 1.05=52.50\]</div>
+  <div class="math">\[{V}_{t}=54-\frac{52.50}{{1.05}^{8/12}}=54-50.82=3.18\]</div>
+  <p>The long has a gain of 3.18 (the short a loss of 3.18).</p>
+  <p>At expiration, if \({S}_{T}\) = 51: \({V}_{T}=51-52.50=-1.50\) to the long (+1.50 to the short).</p>
+  <p><b>Bấm BA II Plus:</b> <code>1.05 [yˣ] 0.6667 [=]</code> → 1.0331; <code>52.5 [÷] 1.0331 [=]</code> → 50.82; <code>[+/-] [+] 54 [=]</code> → 3.18.</p>
+</div>
+  <div class="box trap"><p><b>Exam point: </b>If the risk-free rate <b>rises</b> after initiation, PV of the forward price falls → value to the <b>long rises</b> and value to the <b>short (seller) falls</b>.</p></div>
+  <p class="vn"><b><i>VN: </i></b><i>Giá kỳ hạn được cố định từ lúc ký và không đổi; giá trị hợp đồng thì thay đổi theo giá giao ngay. Giá trị bên mua trong kỳ = giá giao ngay hiện tại − hiện giá của giá kỳ hạn.</i></p>
+  <h3>2. Forward rates and the term structure</h3>
+  <p><b>Notation:</b> "AyBy" or \({F}_{A,B}\) = a <b>B-year</b> rate starting <b>A years</b> from today. 2y3y = 3-year rate beginning in 2 years (covers years 2 → 5). Money market: 3m6m = 6-month rate starting in 3 months.</p>
+<figure class="fig"><div class="svg"><img src="hinh/g-derivatives-image9.png" alt="Figure 5.1: Forward rate notation on a timeline (redrawn)" loading="lazy"></div><figcaption><b>Figure 5.1: </b>Forward rate notation on a timeline (redrawn)</figcaption></figure>
+  <p>An <b>implied forward rate (IFR)</b> is the <b>break-even reinvestment rate</b>: investing to year A and rolling over at the forward rate gives the same result as investing straight to year B <i>(lãi suất kỳ hạn ngầm định)</i>.</p>
+  <div class="math">\[{\left( 1+{z}_{B} \right)}^{B}={\left( 1+{z}_{A} \right)}^{A}{\left( 1+{\text{IFR}}_{A,\text{B-A}} \right)}^{\text{B-A}}\]</div>
+  <div class="box example"><b>Worked example: implied forward rates</b>
+  <p>Zero (spot) rates: \({z}_{1}\) = 3.0%, \({z}_{2}\) = 3.6%, \({z}_{3}\) = 4.0%.</p>
+  <div class="math">\[1y1y: \frac{{1.036}^{2}}{1.03}-1=4.20\% 2y1y: \frac{{1.04}^{3}}{{1.036}^{2}}-1=4.80\%\]</div>
+  <div class="math">\[1y2y: {\left( \frac{{1.04}^{3}}{1.03} \right)}^{1/2}-1=4.50\%\]</div>
+  <p>Upward-sloping spot curve → forward rates <b>above</b> spot rates.</p>
+  <p><b>Bấm BA II Plus (1y2y):</b> <code>1.04 [yˣ] 3 [÷] 1.03 [=] [√x] [−] 1 [=]</code> → 0.0450.</p>
+  <p class="vn"><b><i>VN: </i></b><i>Ký hiệu AyBy: bắt đầu sau A năm, kéo dài B năm. Ví dụ 2y3y là lãi suất 3 năm bắt đầu từ năm thứ 2 (năm 2 → năm 5). Lãi suất kỳ hạn ngầm định là mức lãi suất tái đầu tư hòa vốn giữa đầu tư ngắn rồi tái đầu tư và đầu tư dài hạn ngay từ đầu.</i></p>
+</div>
+  <h3>3. Forward rate agreements (FRAs)</h3>
+  <p>An <b>FRA</b> is a forward contract on an interest rate. The <b>long (fixed-rate payer)</b> pays the fixed FRA rate and receives the floating MRR on a notional principal; only the <b>net</b> amount is exchanged, <b>settled at time A on a present-value basis</b> <i>(hợp đồng lãi suất kỳ hạn)</i>.</p>
+<figure class="fig"><div class="svg"><img src="hinh/g-derivatives-image10.png" alt="Figure 5.2: FRA mechanics: fixed rate set at 0, MRR observed at A, cash settlement at A (redrawn)" loading="lazy"></div><figcaption><b>Figure 5.2: </b>FRA mechanics: fixed rate set at 0, MRR observed at A, cash settlement at A (redrawn)</figcaption></figure>
+  <div class="math">\[\text{Payment to long}=\frac{\left( \text{MRR-IFR} \right)\times \text{Notional}\times \text{Period}}{1+\text{MRR}\times \text{Period}}\]</div>
+<ul><li>
+Long FRA gains when <b>MRR rises</b> (hedges a future <b>borrowing</b>); short FRA gains when MRR falls (hedges a future <b>deposit/loan asset</b>).
+</li><li>
+Discounting: the interest difference would be paid at B, but settlement occurs at A.
+</li><li>
+An FRA is equivalent to a <b>single-period swap</b>; FRAs are the building blocks of swaps.
+</li></ul>
+  <div class="box example"><b>Worked example: pricing and settling an FRA</b>
+  <p>Current 3-month MRR = 2.0%; 9-month MRR = 2.6% (money market rates, 30/360). Notional $10,000,000.</p>
+  <p><b>Step 1 – no-arbitrage FRA rate (3m6m):</b></p>
+  <div class="math">\[\left( 1+0.026\times 0.75 \right)=\left( 1+0.020\times 0.25 \right)\left( 1+F\times 0.5 \right)\Rightarrow F=\left( \frac{1.0195}{1.005}-1 \right)\times 2=2.886\%\]</div>
+  <p><b>Step 2 – settlement in 3 months</b> if 6-month MRR is then 3.2%:</p>
+  <div class="math">\[\frac{\left( 0.032-0.02886 \right)\times 0.5\times 10{,}000{,}000}{1+0.032\times 0.5}=\frac{15{,}721}{1.016}=\$15{,}474\]</div>
+  <p>The long (fixed payer) <b>receives</b> $15,474 at time A.</p>
+  <p class="vn"><b><i>VN: </i></b><i>Bên mua FRA (trả cố định) có lợi khi MRR tăng, dùng để phòng ngừa chi phí đi vay trong tương lai. Thanh toán diễn ra tại thời điểm A nên phải chiết khấu chênh lệch lãi về A.</i></p>
+</div>
 </section>
-
 <section id="lm6">
   <p class="part">Reading 75</p>
   <h2>LM6. Pricing and Valuation of Futures Contracts</h2>
   <p class="drill"><a href="luyen-de-derivatives.html#LM6">Luyện 5 câu của LM6</a></p>
-  <ul>
-    <li>Futures prices follow the forward pricing formula. Futures value resets to zero after each daily settlement; the daily gain per unit is \(f_t - f_{t-1}\).</li>
-    <li>Interest rate futures price \(= 100 - 100 \times MRR\). When rates rise the futures price falls, so a short futures position behaves like a long FRA.</li>
-    <li>Basis point value of a contract: \(BPV = \text{Notional} \times \text{Period} \times 0.01\%\) (a 1 million, 3-month contract: 25 per bp).</li>
-    <li>When futures prices are positively correlated with interest rates, futures prices exceed forward prices; with negative correlation, the reverse.</li>
-  </ul>
-  <div class="math">\[f_0(T) = \big[S_0 - PV_0(I) + PV_0(C)\big](1 + r)^T \qquad \text{IR futures price} = 100 - 100 \times MRR\]</div>
-  <p class="vn">VN: Bán futures lãi suất tương đương mua FRA, vì lãi suất tăng thì giá futures giảm.</p>
+  <div class="box key"><b>Key ideas</b><ol><li>Futures price = forward price formula; futures value resets to zero after each daily settlement.</li><li>IR futures price = 100 − 100 × MRR: short futures ≈ long FRA (both gain when rates rise).</li><li>Futures &gt; forward price when futures prices and rates are positively correlated.</li></ol></div>
+  <h3>1. Futures price and value</h3>
+  <p>At initiation, futures and forwards have the <b>same price</b> formulas and <b>zero value</b>:</p>
+  <div class="math">\[{f}_{0}\left( T \right)={S}_{0}{\left( 1+r \right)}^{T} {f}_{0}\left( T \right)=\left[ {S}_{0}-{\text{PV}}_{0}\left( I \right)+{\text{PV}}_{0}\left( C \right) \right]{\left( 1+r \right)}^{T}\]</div>
+  <p class="flabel"><b>Table 6.1: </b>Forward vs futures: price and value</p>
+  <div class="tbl"><table><thead><tr><th></th><th><b>Forward</b></th><th><b>Futures</b></th></tr></thead><tbody><tr><td><b>Price</b> <i>(giá)</i></td><td>Fixed at \({F}_{0}\left( T \right)\) until maturity</td><td><b>Changes daily</b> — reset to each day's settlement price</td></tr><tr><td><b>Value</b> <i>(giá trị)</i></td><td>Builds up over the life; realized at maturity</td><td>Gains/losses <b>paid daily</b> → value <b>resets to zero</b> after each settlement</td></tr><tr><td><b>Total gain at maturity</b> <i>(tổng lãi khi đáo hạn)</i></td><td>\({S}_{T}-{F}_{0}\left( T \right)\) at the end</td><td>Sum of daily changes \({f}_{T}\left( T \right)-{f}_{0}\left( T \right)={S}_{T}-{f}_{0}\left( T \right)\), spread over time</td></tr></tbody></table></div>
+  <div class="box example"><b>Worked example: daily mark-to-market of a futures position</b>
+  <p>Buy one futures contract on 100 barrels of crude at $75.00. Settlement prices: Day 1 = 75.80; Day 2 = 74.60.</p>
+  <p class="flabel"><b>Table 6.2: </b>Price and value of a long futures position</p>
+  <div class="tbl"><table><thead><tr><th><b>Day</b></th><th><b>Settlement price</b></th><th><b>MTM value before settlement</b></th><th><b>After settlement</b></th></tr></thead><tbody><tr><td>0</td><td>75.00</td><td>0</td><td>Price = 75.00, value = 0</td></tr><tr><td>1</td><td>75.80</td><td>(75.80 − 75.00) × 100 = <b>+$80</b></td><td>$80 credited to margin; new price 75.80; value = 0</td></tr><tr><td>2</td><td>74.60</td><td>(74.60 − 75.80) × 100 = <b>−$120</b></td><td>$120 debited; new price 74.60; value = 0</td></tr></tbody></table></div>
+</div>
+  <h3>2. Interest rate futures</h3>
+  <p>Interest rate futures are the <b>exchange-traded equivalent of FRAs</b>, but quoted on a <b>price basis</b>:</p>
+  <div class="math">\[\text{Futures price}=100-\left( 100\times {\text{MRR}}_{A,\text{B-A}} \right)\]</div>
+  <p>A futures price of 97 implies MRR = 3%. Because price moves <b>opposite</b> to the rate:</p>
+<ul><li>
+<b>Long futures</b> (like a lender) gains when MRR <b>falls</b>; <b>short futures</b> (like a borrower) gains when MRR <b>rises</b>.
+</li></ul>
+  <p><b>Basis point value</b> <i>(giá trị một điểm cơ bản)</i>:</p>
+  <div class="math">\[\text{BPV}=\text{Notional}\times \text{Period}\times 0.01\%\]</div>
+  <p class="flabel"><b>Table 6.3: </b>Interest rate futures vs FRAs</p>
+  <div class="tbl"><table><thead><tr><th><b>Contract</b></th><th><b>Gains from rising MRR</b></th><th><b>Gains from falling MRR</b></th></tr></thead><tbody><tr><td>Interest rate futures</td><td><b>Short</b> futures</td><td><b>Long</b> futures</td></tr><tr><td>FRA</td><td><b>Long</b> FRA (fixed-rate payer)</td><td><b>Short</b> FRA (fixed-rate receiver)</td></tr></tbody></table></div>
+  <div class="box trap"><p><b>Exam point: </b>A <b>long FRA ≈ short interest rate futures</b> — both gain when rates rise. Hedging a future borrowing cost: go long the FRA or <b>sell</b> the futures.</p></div>
+  <div class="box example"><b>Worked example: hedging with interest rate futures</b>
+  <p>A borrower <b>sells</b> a 3-month MRR futures contract (notional $1,000,000) at 96.50 (MRR 3.50%). At expiration the contract settles at 96.10 (MRR 3.90%).</p>
+  <div class="math">\[\text{BPV}=1{,}000{,}000\times \frac{3}{12}\times 0.0001=\$25 \text{Gain}=40 \text{bps}\times \$25=\$1{,}000\]</div>
+  <p>The $1,000 futures gain offsets the higher borrowing cost from the 40 bp rise in MRR.</p>
+  <p class="vn"><b><i>VN: </i></b><i>Giá hợp đồng tương lai lãi suất = 100 − 100 × MRR, nên giá đi ngược chiều lãi suất. Bán hợp đồng tương lai lãi suất có lợi khi lãi suất tăng, tương đương mua FRA.</i></p>
+</div>
+  <h3>3. Why forward and futures prices differ</h3>
+  <p>Daily settlement makes futures cash flows occur earlier, so their value depends on how <b>futures prices and interest rates are correlated</b>:</p>
+  <p class="flabel"><b>Table 6.4: </b>Forward vs futures prices</p>
+  <div class="tbl"><table><thead><tr><th><b>Situation</b></th><th><b>Relationship</b></th></tr></thead><tbody><tr><td>Interest rates constant or uncorrelated with futures prices</td><td>\(\displaystyle {f}_{0}\left( T \right)={F}_{0}\left( T \right)\)</td></tr><tr><td><b>Positive</b> correlation: daily gains arrive when rates are high (reinvest at more), losses when rates are low</td><td>Futures more attractive → \({f}_{0}\left( T \right)&gt;{F}_{0}\left( T \right)\)</td></tr><tr><td><b>Negative</b> correlation</td><td>Futures less attractive → \({f}_{0}\left( T \right)&lt;{F}_{0}\left( T \right)\)</td></tr></tbody></table></div>
+  <p><b>Convexity bias</b> <i>(độ lệch do độ lồi)</i> for interest rate contracts: an FRA's price/rate relationship is <b>non-linear</b> while a futures price is <b>linear</b> in the MRR, so implied forward and futures rates diverge, especially when rates are volatile and maturities are long.</p>
+<figure class="fig"><div class="svg"><img src="hinh/g-derivatives-image11.png" alt="Figure 6.1: Convexity bias: non-linear forward vs linear futures price/yield relationship (redrawn)" loading="lazy"></div><figcaption><b>Figure 6.1: </b>Convexity bias: non-linear forward vs linear futures price/yield relationship (redrawn)</figcaption></figure>
+  <p class="vn"><b><i>VN: </i></b><i>Nếu giá hợp đồng tương lai tương quan DƯƠNG với lãi suất thì lãi hằng ngày được nhận lúc lãi suất cao (tái đầu tư có lợi), nên hợp đồng tương lai hấp dẫn hơn và giá cao hơn giá kỳ hạn.</i></p>
+<ul><li>
+The cumulative gain or loss is <b>approximately equal</b> for forwards and futures at maturity; they differ in <b>timing</b> (daily vs at the end).
+</li><li>
+The <b>central clearing mandate</b> and collateral requirements for OTC derivatives have <b>reduced</b> the cash-flow differences between forwards and futures.
+</li></ul>
 </section>
-
 <section id="lm7">
   <p class="part">Reading 76</p>
   <h2>LM7. Pricing and Valuation of Interest Rate and Other Swaps</h2>
   <p class="drill"><a href="luyen-de-derivatives.html#LM7">Luyện 7 câu của LM7</a></p>
-  <ul>
-    <li>An interest rate swap is a series of FRAs at one fixed rate, so each embedded FRA is off-market while the swap as a whole is worth zero at initiation.</li>
-    <li>The <b>par swap rate</b> equates the PV of the fixed leg with the PV of the floating leg.</li>
-    <li>The swap rate is fixed; the swap's value changes. The fixed-rate payer gains when rates rise.</li>
-    <li>Periodic settlement to the fixed-rate payer: \((MRR - s) \times \text{Notional} \times \text{Period}\); if MRR is below the swap rate, the fixed payer pays the difference.</li>
-  </ul>
-  <div class="math">\[s_N = \frac{1 - DF_N}{\sum_{i=1}^{N} DF_i} \qquad DF_i = \frac{1}{(1 + z_i)^i}\]</div>
-  <div class="box example"><b>Worked example: par swap rate</b>
-    <p>Spot rates for 1, 2 and 3 years are 2%, 2.5% and 3%. Find the 3-year annual-pay swap rate.</p>
-    <p class="ans">\(DF = 0.98039,\ 0.95181,\ 0.91514\). \(s_3 = (1 - 0.91514)/(0.98039 + 0.95181 + 0.91514) = 2.980\%\).</p>
-  </div>
-  <p class="vn">VN: Swap là chuỗi FRA dùng chung một lãi suất cố định. Bên trả lãi cố định có lợi khi lãi suất tăng.</p>
+  <div class="box key"><b>Key ideas</b><ol><li>A swap = a series of FRAs at one constant fixed rate → embedded off-market forwards.</li><li>Par swap rate: PV(fixed) = PV(floating), s = (1 − DF_N)/ΣDF.</li><li>Swap price (fixed rate) is constant; value changes — pay-fixed gains when rates rise.</li></ol></div>
+  <h3>1. A swap as a series of forward contracts</h3>
+  <p>In a fixed-for-floating swap, the buyer (fixed-rate payer) pays a fixed amount \({\text{FS}}_{0}\left( n,T \right)\) at each of n dates and receives a floating amount \({S}_{1},{S}_{2},\ldots ,{S}_{n}\). Each net payment \({S}_{i}-{\text{FS}}_{0}\left( n,T \right)\) is like the payoff of a <b>forward (FRA) expiring on that date</b>.</p>
+<ul><li>
+The <b>first</b> payment is known at t = 0 (MRR is set at the start of the period, paid in arrears).
+</li><li>
+Each later payment = a <b>long FRA</b> with contract rate equal to the swap fixed rate.
+</li></ul>
+  <p><b>Similarities to forwards:</b> no payment at initiation (zero value), OTC and customized, counterparty risk, linear payoff.</p>
+  <p><b>Key difference:</b> the forward rates for different maturities are <b>not equal</b> because of the term structure, \({F}_{0}\left( {t}_{1} \right)\ne {F}_{0}\left( {t}_{2} \right)\ne \ldots \ne {F}_{0}\left( {t}_{n} \right)\), but a swap uses <b>one constant fixed rate</b> for all periods. The individual FRAs embedded in a swap are therefore <b>off-market forwards</b> <i>(hợp đồng kỳ hạn lệch giá thị trường)</i> (non-zero value at initiation), even though the <b>swap as a whole</b> has zero value.</p>
+  <h3>2. The par swap rate</h3>
+  <p>The <b>par swap rate</b> is the fixed rate that makes the <b>PV of fixed payments = PV of expected floating payments</b> (floating payments expected to equal the implied forward rates) <i>(lãi suất hoán đổi ngang giá)</i>:</p>
+  <div class="math">\[\sum_{i=1}^{N} \frac{{\text{IFR}}_{i}}{{\left( 1+{z}_{i} \right)}^{i}}=\sum_{i=1}^{N} \frac{{s}_{N}}{{\left( 1+{z}_{i} \right)}^{i}}\]</div>
+  <p>Equivalent shortcut (same as the par rate of a bond): with discount factors \({\text{DF}}_{i}={\left( 1+{z}_{i} \right)}^{-i}\),</p>
+  <div class="math">\[{s}_{N}=\frac{1-{\text{DF}}_{N}}{{\text{DF}}_{1}+{\text{DF}}_{2}+\ldots +{\text{DF}}_{N}}\]</div>
+  <div class="box example"><b>Worked example: par swap rate from zero rates</b>
+  <p>Annual-pay 3-year swap; zero rates \({z}_{1}\) = 2.5%, \({z}_{2}\) = 3.1%, \({z}_{3}\) = 3.6%.</p>
+  <p class="flabel"><b>Table 7.1: </b>Building blocks of the 3-year swap rate</p>
+  <div class="tbl"><table><thead><tr><th><b>Year</b></th><th><b>Zero rate</b></th><th><b>Discount factor</b></th><th><b>Implied forward rate</b></th></tr></thead><tbody><tr><td>1</td><td>2.5%</td><td>1/1.025 = 0.97561</td><td>\({\text{IFR}}_{0{,}1}\) = 2.500%</td></tr><tr><td>2</td><td>3.1%</td><td>1/1.031² = 0.94077</td><td>\({\text{IFR}}_{1{,}1}\) = 1.031²/1.025 − 1 = 3.704%</td></tr><tr><td>3</td><td>3.6%</td><td>1/1.036³ = 0.89933</td><td>\({\text{IFR}}_{2{,}1}\) = 1.036³/1.031² − 1 = 4.607%</td></tr><tr><td>Sum</td><td></td><td>2.81571</td><td></td></tr></tbody></table></div>
+  <div class="math">\[{s}_{3}=\frac{1-0.89933}{2.81571}=\frac{0.10067}{2.81571}=3.575\%\]</div>
+  <p>Check: PV(floating) = 0.025(0.97561) + 0.03704(0.94077) + 0.04607(0.89933) = 0.10067 = 3.575% × 2.81571 ✓</p>
+<figure class="fig"><div class="svg"><img src="hinh/g-derivatives-image12.png" alt="Figure 7.1: One constant swap rate vs rising implied forward rates (worked example)" loading="lazy"></div><figcaption><b>Figure 7.1: </b>One constant swap rate vs rising implied forward rates (worked example)</figcaption></figure>
+  <p>With an upward-sloping curve, the fixed payer <b>overpays</b> relative to the forward rate in early periods and <b>underpays</b> later — that is why the embedded FRAs are off-market.</p>
+  <p class="vn"><b><i>VN: </i></b><i>Lãi suất hoán đổi ngang giá là mức lãi cố định làm cho hiện giá các khoản trả cố định bằng hiện giá các khoản thả nổi kỳ vọng (theo lãi suất kỳ hạn ngầm định). Khi đường cong lãi suất dốc lên, bên trả cố định trả nhiều hơn lãi suất kỳ hạn ở các kỳ đầu và ít hơn ở các kỳ sau.</i></p>
+</div>
+  <h3>3. Price vs value of a swap</h3>
+<ul><li>
+<b>Swap price</b> <i>(giá hoán đổi)</i> = the fixed swap rate — <b>constant</b> over the life of the contract.
+</li><li>
+<b>Swap value</b> <i>(giá trị hoán đổi)</i> = PV of expected future net payments — <b>zero at initiation</b>, then changes as time passes and expected rates change.
+</li></ul>
+  <div class="math">\[\text{Periodic settlement value}=\left( \text{MRR}-{s}_{N} \right)\times \text{Notional}\times \text{Period}\]</div>
+  <p>(from the <b>fixed-rate payer's</b> perspective; positive = receives)</p>
+<ul><li>
+<b>Expected future MRR rises</b> → value of the <b>pay-fixed</b> position <b>rises</b> (receives more floating); receive-fixed loses.
+</li><li>
+<b>Pay-fixed, receive-floating swap ≈ long a floating-rate note + short a fixed-rate bond</b> (coupon = swap rate) → <b>negative duration</b>, gains when rates rise.
+</li><li>
+<b>Receive-fixed, pay-floating swap ≈ long a fixed-rate bond + short an FRN</b> → <b>increases duration</b>, gains when rates fall.
+</li></ul>
+  <div class="box example"><b>Worked example: periodic settlement</b>
+  <p>An investor enters a pay-fixed, $50,000,000 swap at 2.80% against 6-month MRR, semiannual settlement. The MRR for the next period sets at 3.40%.</p>
+  <div class="math">\[\left( 0.034-0.028 \right)\times 50{,}000{,}000\times 0.5=+\$150{,}000\]</div>
+  <p>The fixed-rate payer <b>receives</b> $150,000 (net) at the end of the period.</p>
+</div>
+  <div class="box trap"><p><b>Exam point: </b>Sign check: for the <b>fixed payer</b>, settlement = (MRR − fixed rate). If MRR &lt; fixed rate, the fixed payer <b>pays</b> the difference.</p></div>
+  <p class="vn"><b><i>VN: </i></b><i>Giá hoán đổi (lãi suất cố định) giữ nguyên suốt hợp đồng; giá trị hoán đổi thay đổi. Bên trả cố định, nhận thả nổi có lợi khi lãi suất tăng, tương đương mua trái phiếu thả nổi và bán trái phiếu lãi cố định (kỳ hạn hiệu dụng âm).</i></p>
+  <h3>4. Other swaps (brief)</h3>
+<ul><li>
+<b>Currency swap</b> <i>(hoán đổi tiền tệ)</i>: exchange of payments in two currencies; notional principals are usually <b>exchanged</b> at the start and end (unlike an interest rate swap).
+</li><li>
+<b>Equity (index) swap</b> <i>(hoán đổi cổ phiếu/chỉ số)</i>: one leg pays the return on an equity index; the other pays a fixed or floating rate (or another index return).
+</li><li>
+<b>Credit default swap</b> <i>(hoán đổi rủi ro tín dụng)</i>: periodic premium vs contingent default payment (LM2).
+</li></ul>
 </section>
-
 <section id="lm8">
   <p class="part">Reading 77</p>
   <h2>LM8. Pricing and Valuation of Options</h2>
   <p class="drill"><a href="luyen-de-derivatives.html#LM8">Luyện 5 câu của LM8</a></p>
-  <ul>
-    <li>Option premium = exercise value + time value. Time value decays to zero at expiration.</li>
-    <li>Options cannot be priced by static replication because payoffs are non-linear; no-arbitrage gives bounds based on \(PV(X)\).</li>
-  </ul>
-  <div class="tbl"><table>
-    <thead><tr><th>Increase in</th><th>Call value</th><th>Put value</th></tr></thead>
-    <tbody>
-      <tr><td>Underlying price</td><td>Up</td><td>Down</td></tr>
-      <tr><td>Exercise price</td><td>Down</td><td>Up</td></tr>
-      <tr><td>Volatility</td><td>Up</td><td>Up</td></tr>
-      <tr><td>Risk-free rate</td><td>Up</td><td>Down</td></tr>
-      <tr><td>Time to expiration</td><td>Up</td><td>Usually up (European puts can be an exception)</td></tr>
-      <tr><td>Benefits of holding (dividends)</td><td>Down</td><td>Up</td></tr>
-    </tbody>
-  </table></div>
-  <div class="math">\[\max\big(0,\, S_t - X(1 + r)^{-(T - t)}\big) \le c_t \le S_t \qquad \max\big(0,\, X(1 + r)^{-(T - t)} - S_t\big) \le p_t \le X(1 + r)^{-(T - t)}\]</div>
+  <div class="box key"><b>Key ideas</b><ol><li>Option premium = exercise value + time value; time value decays to zero at expiration.</li><li>Options can't be priced by static replication — no-arbitrage gives bounds using PV(X).</li><li>Volatility raises both calls and puts; r raises calls and lowers puts.</li></ol></div>
+  <h3>1. Moneyness, exercise value and time value</h3>
+  <p class="flabel"><b>Table 8.1: </b>Moneyness of options</p>
+  <div class="tbl"><table><thead><tr><th><b>Moneyness</b></th><th><b>Call</b></th><th><b>Put</b></th></tr></thead><tbody><tr><td><b>In the money</b> (ITM) <i>(có lời)</i></td><td>\(\displaystyle \text{S-X}&gt;0\)</td><td>\(\displaystyle \text{X-S}&gt;0\)</td></tr><tr><td><b>At the money</b> (ATM) <i>(ngang giá)</i></td><td>\(\displaystyle S=X\)</td><td>\(\displaystyle S=X\)</td></tr><tr><td><b>Out of the money</b> (OTM) <i>(không có lời)</i></td><td>\(\displaystyle \text{S-X}&lt;0\)</td><td>\(\displaystyle \text{X-S}&lt;0\)</td></tr></tbody></table></div>
+<ul><li>
+<b>Exercise (intrinsic) value</b> = Max(0, amount the option is in the money) <i>(giá trị nội tại)</i>.
+</li><li>
+<b>Time value</b> <i>(giá trị thời gian)</i> = option premium − exercise value (also called <b>speculative value</b>); it <b>decays to zero</b> at expiration (<b>time value decay</b> <i>(hao mòn giá trị thời gian)</i>).
+</li></ul>
+  <div class="math">\[\text{Option premium}=\text{Exercise value}+\text{Time value}\]</div>
+  <div class="box example"><b>Worked example: moneyness and time value</b>
+  <p>Stock at 63. A call with X = 60 trades at 5.10.</p>
+<ul><li>
+Call X = 60: ITM by 3 → exercise value 3.00, <b>time value = 5.10 − 3.00 = 2.10</b>.
+</li><li>
+Put X = 60: OTM by 3 → exercise value 0 (all of its premium is time value).
+</li><li>
+Call X = 65: OTM by 2; put X = 65: ITM by 2.
+</li></ul>
+<figure class="fig"><div class="svg"><img src="hinh/g-derivatives-image13.png" alt="Figure 8.1: Call value before expiration = exercise value + time value (illustration)" loading="lazy"></div><figcaption><b>Figure 8.1: </b>Call value before expiration = exercise value + time value (illustration)</figcaption></figure>
+  <p class="vn"><b><i>VN: </i></b><i>Phí quyền chọn = giá trị nội tại + giá trị thời gian. Giá trị nội tại là phần có lời nếu thực hiện ngay; giá trị thời gian giảm dần về 0 khi đến ngày đáo hạn.</i></p>
+</div>
+  <h3>2. Arbitrage and replication: forward commitments vs contingent claims</h3>
+<ul><li>
+<b>Forward commitments</b> are priced by <b>static replication</b> <i>(nhân bản tĩnh)</i>: the underlying plus risk-free borrowing/lending replicates the payoff for <b>every</b> outcome, giving a single no-arbitrage price.
+</li><li>
+<b>Options</b> have an <b>asymmetric</b> payoff, so a fixed position in the underlying cannot replicate them. No-arbitrage gives only <b>bounds</b>, and exact pricing needs a model (binomial, LM10) with a <b>hedge ratio</b> that changes as the price moves.
+</li></ul>
+  <p class="flabel"><b>Table 8.2: </b>Bounds for European options (t = today, T = expiration)</p>
+  <div class="tbl"><table><thead><tr><th><b>Option</b></th><th><b>Lower bound</b></th><th><b>Upper bound</b></th></tr></thead><tbody><tr><td><b>Call</b></td><td>\(\displaystyle {c}_{t}\ge \text{Max}\left( 0,{S}_{t}-X{\left( 1+r \right)}^{-\left( \text{T-t} \right)} \right)\)</td><td>\(\displaystyle {c}_{t}\le {S}_{t}\)</td></tr><tr><td><b>Put</b></td><td>\(\displaystyle {p}_{t}\ge \text{Max}\left( 0,X{\left( 1+r \right)}^{-\left( \text{T-t} \right)}-{S}_{t} \right)\)</td><td>\({p}_{t}\le X\) (tighter for a European put: \(X{\left( 1+r \right)}^{-\left( \text{T-t} \right)}\))</td></tr></tbody></table></div>
+  <p>Before expiration, a European option's value is <b>above</b> its lower bound because of time value. The lower bound uses <b>PV(X)</b>, not X — the minimum value is the exercise value adjusted for the time value of money.</p>
   <div class="box example"><b>Worked example: lower bound of a call</b>
-    <p>S = 61, X = 55, r = 4.5%, one year to expiration, European call.</p>
-    <p class="ans">Lower bound \(= 61 - 55/1.045 = 8.37\). Using \(S - X = 6\) forgets to discount X.</p>
-  </div>
-  <div class="box trap"><b>Exam point</b><p>Volatility is the only factor that raises both calls and puts.</p></div>
-  <p class="vn">VN: Biến động tăng làm cả call và put tăng giá. Lãi suất tăng làm call tăng, put giảm.</p>
+  <p>S = 63, X = 60, r = 4%, 6 months to expiration.</p>
+  <div class="math">\[c\ge 63-\frac{60}{{1.04}^{0.5}}=63-58.83=4.17\]</div>
+  <p>A market price of 5.10 respects the bound; a price below 4.17 would allow arbitrage (buy the call, short the stock, lend PV(X)).</p>
+</div>
+  <h3>3. Factors that determine option value</h3>
+  <p class="flabel"><b>Table 8.3: </b>Effect of an increase in each factor on option value</p>
+  <div class="tbl"><table><thead><tr><th><b>Factor ↑</b></th><th><b>Call</b></th><th><b>Put</b></th><th><b>Why</b></th></tr></thead><tbody><tr><td>Value of the underlying (S) <i>(giá tài sản cơ sở)</i></td><td>+</td><td>−</td><td>Call pays S − X; put pays X − S</td></tr><tr><td>Exercise price (X) <i>(giá thực hiện)</i></td><td>−</td><td>+</td><td>Opposite of S</td></tr><tr><td>Time to expiration (T) <i>(thời gian đáo hạn)</i></td><td>+</td><td>+/−</td><td>More time = more chance to move; but a deep ITM European put waits longer for X</td></tr><tr><td>Risk-free rate (r) <i>(lãi suất phi rủi ro)</i></td><td>+</td><td>−</td><td>Higher r lowers PV(X): call holder pays X later, put holder receives X later</td></tr><tr><td>Volatility of the underlying (σ) <i>(độ biến động)</i></td><td>+</td><td>+</td><td>Asymmetric payoff: upside counts, downside is capped</td></tr><tr><td><b>Benefits</b> of holding the underlying (dividends, coupons) <i>(lợi ích nắm giữ)</i></td><td>−</td><td>+</td><td>Benefits lower the forward price of the underlying</td></tr><tr><td><b>Costs</b> of holding the underlying (storage) <i>(chi phí nắm giữ)</i></td><td>+</td><td>−</td><td>Costs raise the forward price of the underlying</td></tr></tbody></table></div>
+  <div class="box trap"><p><b>Exam point: Volatility</b> is the only factor that raises <b>both</b> calls and puts. The investor's own wealth, risk aversion or the share of assets in the option do <b>not</b> affect option value.</p></div>
+  <p class="vn"><b><i>VN: </i></b><i>Mẹo nhớ: biến động tăng thì cả call lẫn put đều tăng giá trị. Lãi suất tăng thì call tăng, put giảm (vì hiện giá của X nhỏ đi). Cổ tức tăng thì call giảm, put tăng.</i></p>
+  <p><b>Why a European put can lose value with more time:</b> a put at X = 20 on a stock that has fallen to 1 has exercise value 19 — the upside is almost exhausted, the downside (price rebound) is large, and the holder must wait longer to receive X, so its PV falls.</p>
 </section>
-
 <section id="lm9">
   <p class="part">Reading 78</p>
   <h2>LM9. Option Replication Using Put–Call Parity</h2>
   <p class="drill"><a href="luyen-de-derivatives.html#LM9">Luyện 6 câu của LM9</a></p>
-  <div class="math">\[S_0 + p_0 = c_0 + X(1 + r)^{-T} \qquad F_0(T)(1 + r)^{-T} + p_0 = c_0 + X(1 + r)^{-T}\]</div>
-  <ul>
-    <li>Fiduciary call (call + zero-coupon bond paying X) = protective put (stock + put).</li>
-    <li>Rearrange to build synthetics: put = call − stock + bond; call = stock + put − bond; stock = call − put + bond.</li>
-    <li>Put–call–forward parity replaces the stock with the PV of the forward price.</li>
-    <li>Equity is a call on the firm's assets with exercise price equal to the face value of debt; risky debt = risk-free debt − a put on the firm's assets.</li>
-  </ul>
-  <div class="box example"><b>Worked example: put–call parity</b>
-    <p>S = 40, X = 40, r = 5%, T = 1, call price 4.50. Find the put price.</p>
-    <p class="ans">\(p = 4.50 + 40/1.05 - 40 = 2.60\).</p>
-  </div>
-  <p class="vn">VN: Cổ phiếu + put = call + trái phiếu zero mệnh giá X. Vốn chủ sở hữu giống quyền chọn mua trên tài sản công ty.</p>
+  <div class="box key"><b>Key ideas</b><ol><li>Fiduciary call = protective put: S + p = c + PV(X).</li><li>Rearrange parity to build a synthetic stock, put, call or bond.</li><li>Put–call–forward parity: p − c = [X − F₀(T)]/(1 + r)ᵀ; equity = call on firm value.</li></ol></div>
+  <h3>1. Fiduciary call and protective put</h3>
+<ul><li>
+<b>Fiduciary call</b> = long call (exercise price X) + risk-free zero-coupon bond paying X at expiration <i>(quyền chọn mua bảo chứng)</i>.
+</li><li>
+<b>Protective put</b> = long share of stock + long put (exercise price X) <i>(quyền chọn bán bảo vệ)</i>.
+</li></ul>
+  <p class="flabel"><b>Table 9.1: </b>Both portfolios pay the greater of the stock price and X at expiration</p>
+  <div class="tbl"><table><thead><tr><th></th><th><b>Put expires ITM (</b>\({S}_{T}&lt;X\)<b>)</b></th><th><b>Call expires ITM (</b>\({S}_{T}\ge X\)<b>)</b></th></tr></thead><tbody><tr><td><b>Protective put:</b> stock</td><td>\(\displaystyle {S}_{T}\)</td><td>\(\displaystyle {S}_{T}\)</td></tr><tr><td>long put</td><td>\(\displaystyle X-{S}_{T}\)</td><td>0</td></tr><tr><td><b>Total</b></td><td><b>X</b></td><td>\(\displaystyle {S}_{T}\)</td></tr><tr><td><b>Fiduciary call:</b> long call</td><td>0</td><td>\(\displaystyle {S}_{T}-X\)</td></tr><tr><td>risk-free bond</td><td>X</td><td>X</td></tr><tr><td><b>Total</b></td><td><b>X</b></td><td>\(\displaystyle {S}_{T}\)</td></tr></tbody></table></div>
+<figure class="fig"><div class="svg"><img src="hinh/g-derivatives-image14.png" alt="Figure 9.1: Protective put and fiduciary call have identical payoffs (redrawn)" loading="lazy"></div><figcaption><b>Figure 9.1: </b>Protective put and fiduciary call have identical payoffs (redrawn)</figcaption></figure>
+  <p>Identical payoffs → identical cost today (European options, same X and T) — <b>put–call parity</b>:</p>
+  <div class="math">\[{S}_{0}+{p}_{0}={c}_{0}+\frac{X}{{\left( 1+r \right)}^{T}}\]</div>
+  <p class="vn"><b><i>VN: </i></b><i>Quyền chọn mua bảo chứng (call + trái phiếu trả X) và quyền chọn bán bảo vệ (cổ phiếu + put) cho cùng kết quả khi đáo hạn là max(S_T, X), nên chi phí hôm nay phải bằng nhau: S + p = c + PV(X).</i></p>
+  <h3>2. Synthetic positions</h3>
+  <p>Rearranging parity creates any instrument from the other three:</p>
+  <p class="flabel"><b>Table 9.2: </b>Synthetic equivalents from put–call parity</p>
+  <div class="tbl"><table><thead><tr><th><b>Instrument</b></th><th><b>Synthetic equivalent</b></th><th><b>Formula</b></th></tr></thead><tbody><tr><td><b>Synthetic stock</b> <i>(cổ phiếu tổng hợp)</i></td><td>Long call + short put + long bond</td><td>\(\displaystyle S=\text{c-p}+X{\left( 1+r \right)}^{-T}\)</td></tr><tr><td><b>Synthetic put</b> <i>(quyền chọn bán tổng hợp)</i></td><td>Long call + short stock + long bond</td><td>\(\displaystyle p=\text{c-S}+X{\left( 1+r \right)}^{-T}\)</td></tr><tr><td><b>Synthetic call</b> <i>(quyền chọn mua tổng hợp)</i></td><td>Long put + long stock + short bond (borrow)</td><td>\(\displaystyle c=S+\text{p-X}{\left( 1+r \right)}^{-T}\)</td></tr><tr><td><b>Synthetic bond</b> <i>(trái phiếu tổng hợp)</i></td><td>Long stock + long put + short call</td><td>\(\displaystyle X{\left( 1+r \right)}^{-T}=S+\text{p-c}\)</td></tr></tbody></table></div>
+  <p><b>Covered call</b> <i>(bán quyền chọn mua có bảo đảm)</i> (long stock + short call) = long bond + short put. Rule of thumb: a "+" in the formula = <b>buy</b>, a "−" = <b>sell/borrow</b>.</p>
+  <div class="box example"><b>Worked example: synthetic call and an arbitrage</b>
+  <p>S = 48; 6-month European put with X = 50 costs 3.40; r = 3% (annual). No call quote is available.</p>
+  <div class="math">\[c=S+p-\frac{X}{{\left( 1+r \right)}^{T}}=48+3.40-\frac{50}{{1.03}^{0.5}}=51.40-49.27=2.13\]</div>
+  <p>If the call actually trades at <b>2.60</b> (overpriced by 0.47): <b>sell</b> the call and <b>buy</b> the synthetic call — buy the stock (48), buy the put (3.40), borrow 49.27 — locking in about <b>0.47</b> today with no risk at expiration.</p>
+  <p><b>Bấm BA II Plus:</b> <code>1.03 [√x] [=]</code> → 1.01489; <code>50 [÷] 1.01489 [=]</code> → 49.27; <code>[+/-] [+] 48 [+] 3.4 [=]</code> → 2.13.</p>
+</div>
+  <h3>3. Put–call–forward parity</h3>
+  <p>Replace the stock in the protective put with a <b>forward contract</b> plus a risk-free bond paying \({F}_{0}\left( T \right)\): at T, bond pays \({F}_{0}\left( T \right)\) and the forward pays \({S}_{T}-{F}_{0}\left( T \right)\), so together they are worth \({S}_{T}\) — the same as holding the stock.</p>
+  <div class="math">\[\frac{{F}_{0}\left( T \right)}{{\left( 1+r \right)}^{T}}+{p}_{0}={c}_{0}+\frac{X}{{\left( 1+r \right)}^{T}}\]</div>
+  <div class="math">\[{p}_{0}-{c}_{0}=\frac{X-{F}_{0}\left( T \right)}{{\left( 1+r \right)}^{T}}\]</div>
+  <div class="box example"><b>Worked example: put–call–forward parity</b>
+  <p>Same data: S = 48, r = 3%, T = 0.5, X = 50.</p>
+  <div class="math">\[{F}_{0}\left( T \right)=48\times {1.03}^{0.5}=48.71 {p}_{0}-{c}_{0}=\frac{50-48.71}{{1.03}^{0.5}}=1.27\]</div>
+  <p>Consistent with the previous example: 3.40 − 2.13 = 1.27 ✓</p>
+  <p class="vn"><b><i>VN: </i></b><i>Ngang giá put–call–kỳ hạn: thay cổ phiếu bằng hợp đồng kỳ hạn cộng trái phiếu trả F₀(T). Hiệu p − c bằng hiện giá của (X − F₀(T)).</i></p>
+</div>
+  <h3>4. Application to corporate finance</h3>
+  <p>A firm with value \({V}_{T}\) and zero-coupon debt with face value D:</p>
+  <p class="flabel"><b>Table 9.3: </b>Equity and debt as options on the firm's value</p>
+  <div class="tbl"><table><thead><tr><th><b>Claim</b></th><th><b>Payoff at T</b></th><th><b>Option equivalent</b></th></tr></thead><tbody><tr><td><b>Equity</b> <i>(vốn chủ sở hữu)</i></td><td>\(\displaystyle \text{Max}\left( 0,{V}_{T}-D \right)\)</td><td><b>Long call</b> on firm value with X = D</td></tr><tr><td><b>Debt</b> <i>(nợ)</i></td><td>\(\displaystyle \text{Min}\left( {V}_{T},D \right)\)</td><td><b>Risk-free bond paying D − put</b> on firm value with X = D</td></tr></tbody></table></div>
+<ul><li>
+If \({V}_{T}&gt;D\): equity holders receive \({V}_{T}-D\), debt holders receive D.
+</li><li>
+If \({V}_{T}&lt;D\): the firm is insolvent — equity gets nothing; debt holders get \({V}_{T}\) (they have effectively <b>sold a put</b> to shareholders, losing \(D-{V}_{T}\)).
+</li><li>
+Higher firm volatility <b>raises</b> equity value (long call) and <b>lowers</b> debt value (short put) → a source of shareholder–creditor conflict.
+</li></ul>
+  <p class="vn"><b><i>VN: </i></b><i>Vốn chủ sở hữu giống quyền chọn mua trên giá trị doanh nghiệp với giá thực hiện bằng nợ D; chủ nợ giống người nắm trái phiếu phi rủi ro và đã bán quyền chọn bán cho cổ đông. Vì vậy cổ đông thích rủi ro cao, chủ nợ thì không.</i></p>
 </section>
-
 <section id="lm10">
   <p class="part">Reading 79</p>
   <h2>LM10. Valuing a Derivative Using a One-Period Binomial Model</h2>
   <p class="drill"><a href="luyen-de-derivatives.html#LM10">Luyện 7 câu của LM10</a></p>
-  <div class="math">\[h = \frac{c^u - c^d}{S^u - S^d} \qquad \pi_u = \frac{1 + r - R^d}{R^u - R^d} \qquad c_0 = \frac{\pi_u c^u + (1 - \pi_u) c^d}{1 + r}\]</div>
-  <ul>
-    <li>Buying h shares and writing one call creates a riskless portfolio that earns r; this pins down the call price.</li>
-    <li>Risk-neutral valuation: take the expected payoff with \(\pi_u\) and discount at the risk-free rate.</li>
-    <li>Real-world probabilities, the stock's expected return and investors' risk preferences do not affect the value.</li>
-  </ul>
-  <figure class="fig"><div class="svg"><svg viewBox="0 0 560 230" role="img" aria-label="One-period binomial tree"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahd"/></marker></defs><rect class="bx" x="30" y="85" width="150" height="60" rx="8"/><text x="105.0" y="110.0" text-anchor="middle" class="bt">S₀ = 50</text><text x="105.0" y="128.0" text-anchor="middle" class="note">c₀ = 4.76</text><rect class="bx" x="360" y="12" width="170" height="60" rx="8"/><text x="445.0" y="37.0" text-anchor="middle" class="bt">Sᵘ = 60 (u = 1.2)</text><text x="445.0" y="55.0" text-anchor="middle" class="note">cᵘ = max(0, 60 − 50) = 10</text><rect class="bx" x="360" y="158" width="170" height="60" rx="8"/><text x="445.0" y="183.0" text-anchor="middle" class="bt">Sᵈ = 45 (d = 0.9)</text><text x="445.0" y="201.0" text-anchor="middle" class="note">cᵈ = 0</text><line class="arw" x1="180" y1="105" x2="358" y2="45" marker-end="url(#ah)"/><text x="269.0" y="67.0" text-anchor="middle" class="note">πᵤ = 0.5</text><line class="arw" x1="180" y1="125" x2="358" y2="188" marker-end="url(#ah)"/><text x="269.0" y="174.5" text-anchor="middle" class="note">1 − πᵤ = 0.5</text><text x="270" y="122" text-anchor="middle" class="note">r = 5%, X = 50</text></svg></div><figcaption>One-period binomial model from the worked example.</figcaption></figure>
-  <div class="box example"><b>Worked example: one-period binomial call</b>
-    <p>S = 50, up to 60 or down to 45, X = 50, r = 5%.</p>
-    <p class="ans">\(c^u = 10\), \(c^d = 0\), \(h = 10/15 = 0.667\). \(\pi_u = (1.05 - 0.9)/(1.2 - 0.9) = 0.5\); \(c_0 = 0.5 \times 10/1.05 = 4.76\).</p>
-  </div>
-  <div class="box trap"><b>Exam point</b><p>A "probability of an up move" given in the question is usually a distractor; compute \(\pi_u\) from the formula and discount at the risk-free rate.</p></div>
-  <p class="vn">VN: Dùng xác suất trung hòa rủi ro và chiết khấu bằng lãi suất phi rủi ro; xác suất thực tế không ảnh hưởng tới giá.</p>
+  <div class="box key"><b>Key ideas</b><ol><li>Hedge ratio h = (cᵘ − cᵈ)/(Sᵘ − Sᵈ) builds a riskless portfolio earning r.</li><li>Risk-neutral π_u = (1 + r − Rᵈ)/(Rᵘ − Rᵈ); value = expected payoff discounted at r.</li><li>Real-world probabilities and risk preferences do not matter.</li></ol></div>
+  <h3>1. Setting up the one-period binomial model</h3>
+  <p>Inputs <i>(dữ liệu đầu vào)</i>: the underlying's price today \({S}_{0}\); the exercise price X; the <b>up factor</b> <i>(hệ số tăng)</i> \({R}^{u}\) and <b>down factor</b> <i>(hệ số giảm)</i> \({R}^{d}\); the risk-free rate r for the period. Actual probabilities of up and down moves are <b>not needed</b>.</p>
+  <div class="math">\[{S}_{1}^{u}={S}_{0}\times {R}^{u} {S}_{1}^{d}={S}_{0}\times {R}^{d}\]</div>
+<figure class="fig"><div class="svg"><img src="hinh/g-derivatives-image15.png" alt="Figure 10.1: One-period binomial tree for the worked example: S₀ = 40, Rᵘ = 1.25, Rᵈ = 0.80, X = 42, r = 4%" loading="lazy"></div><figcaption><b>Figure 10.1: </b>One-period binomial tree for the worked example: S₀ = 40, Rᵘ = 1.25, Rᵈ = 0.80, X = 42, r = 4%</figcaption></figure>
+  <h3>2. Method 1 – no-arbitrage hedge portfolio</h3>
+  <p>Buy <b>h</b> units of the underlying and <b>sell one call</b> so that the portfolio has the <b>same value in both states</b> — it is riskless, so it must earn the risk-free rate.</p>
+  <div class="math">\[{h}^{*}=\frac{{c}_{1}^{u}-{c}_{1}^{d}}{{S}_{1}^{u}-{S}_{1}^{d}}\]</div>
+  <div class="math">\[{V}_{1}={\text{hS}}_{1}^{u}-{c}_{1}^{u}={\text{hS}}_{1}^{d}-{c}_{1}^{d} {c}_{0}={\text{hS}}_{0}-\frac{{V}_{1}}{1+r}\]</div>
+  <p><b>h</b> is the <b>hedge ratio</b>: units of the underlying bought per call sold <i>(tỷ lệ phòng hộ)</i>.</p>
+  <div class="box example"><b>Worked example: call value with the hedge portfolio</b>
+  <p>\({S}_{0}\) = 40; \({R}^{u}\) = 1.25 → \({S}^{u}\) = 50; \({R}^{d}\) = 0.80 → \({S}^{d}\) = 32; call X = 42; r = 4%.</p>
+  <div class="math">\[{c}^{u}=\text{Max}\left( 0{,}50-42 \right)=8 {c}^{d}=\text{Max}\left( 0{,}32-42 \right)=0\]</div>
+  <div class="math">\[{h}^{*}=\frac{8-0}{50-32}=0.4444\]</div>
+  <div class="math">\[{V}_{1}=0.4444\times 32-0=14.222 \left( =0.4444\times 50-8 \right)\]</div>
+  <div class="math">\[{c}_{0}=0.4444\times 40-\frac{14.222}{1.04}=17.778-13.675=4.10\]</div>
+  <p>For each call written, buy 0.4444 shares (or for each share bought, write 2.25 calls).</p>
+  <p class="vn"><b><i>VN: </i></b><i>Tỷ lệ phòng hộ h = (cᵘ − cᵈ)/(Sᵘ − Sᵈ): mua h cổ phiếu và bán 1 quyền chọn mua thì danh mục không còn rủi ro, nên phải sinh lời đúng bằng lãi suất phi rủi ro.</i></p>
+</div>
+  <h3>3. Method 2 – risk-neutral probabilities</h3>
+  <div class="math">\[{π}_{u}=\frac{1+r-{R}^{d}}{{R}^{u}-{R}^{d}} {π}_{d}=1-{π}_{u}\]</div>
+  <div class="math">\[{c}_{0}=\frac{{π}_{u}{c}^{u}+{π}_{d}{c}^{d}}{1+r} {p}_{0}=\frac{{π}_{u}{p}^{u}+{π}_{d}{p}^{d}}{1+r}\]</div>
+  <p>Three steps: (1) payoffs at expiration in each state; (2) <b>risk-neutral expected payoff</b>; (3) <b>discount at the risk-free rate</b>.</p>
+  <div class="box example"><b>Worked example: call and put with risk-neutral probabilities</b>
+  <p>Same tree.</p>
+  <div class="math">\[{π}_{u}=\frac{1.04-0.80}{1.25-0.80}=\frac{0.24}{0.45}=0.5333 {π}_{d}=0.4667\]</div>
+  <div class="math">\[{c}_{0}=\frac{0.5333\times 8+0.4667\times 0}{1.04}=4.10\]</div>
+  <p>Same value as Method 1.</p>
+  <p>Put with X = 42: \({p}^{u}\) = Max(0, 42 − 50) = 0; \({p}^{d}\) = Max(0, 42 − 32) = 10.</p>
+  <div class="math">\[{p}_{0}=\frac{0.5333\times 0+0.4667\times 10}{1.04}=4.49\]</div>
+  <p><b>Check with put–call parity:</b> \({c}_{0}-{p}_{0}\) = 4.10 − 4.49 = −0.38; \({S}_{0}-X/\left( 1+r \right)\) = 40 − 42/1.04 = −0.38 ✓</p>
+  <p><b>Bấm BA II Plus:</b> <code>1.04 [−] 0.8 [=] [÷] 0.45 [=]</code> → 0.5333 (π_u); <code>[×] 8 [÷] 1.04 [=]</code> → 4.10 (call).</p>
+</div>
+  <h3>4. The concept of risk neutrality</h3>
+<ul><li>
+Option value comes from <b>no-arbitrage</b> (a riskless hedge portfolio), so it does <b>not</b> depend on investors' risk preferences or the <b>actual</b> probabilities of up and down moves.
+</li><li>
+<b>Risk-neutral probabilities</b> <i>(xác suất trung lập rủi ro)</i> are not real-world forecasts. They are the probabilities that make the expected return on the underlying equal to the <b>risk-free rate</b>, so expected payoffs can be discounted at r.
+</li><li>
+<b>Risk-neutral pricing</b> <i>(định giá trung lập rủi ro)</i> = expected payoff using risk-neutral probabilities, discounted at the risk-free rate. It gives the <b>same</b> value as the hedge portfolio.
+</li></ul>
+  <p class="vn"><b><i>VN: </i></b><i>Xác suất trung lập rủi ro không phải xác suất thực tế; nó là xác suất làm cho lợi suất kỳ vọng của tài sản cơ sở bằng lãi suất phi rủi ro. Giá trị quyền chọn = kỳ vọng kết quả theo xác suất này, chiết khấu bằng lãi suất phi rủi ro.</i></p>
+  <div class="box trap"><p><b>Exam point: </b>Discount at the <b>risk-free rate</b>, never at a risk-adjusted rate, and use π_u from the formula — not a "real" probability given in the question (often a distractor).</p></div>
 </section>
-
-      <p class="foot">Tổng hợp từ bộ tài liệu ôn CFA Level I chương trình 2027. Số liệu trong các ví dụ là tự đặt.</p>
+<section id="phan-1">
+  <h2>Formula Sheet – All Derivatives Formulas</h2>
+  <p>Notation: \({S}_{0}\) = spot price today; \({F}_{0}\left( T \right)\) = forward price; \({f}_{0}\left( T \right)\) = futures price; r = risk-free rate; T = time to expiration (years); X = exercise price; \(c\), \(p\) = call and put prices; I = benefits (income), C = costs of holding the underlying.</p>
+  <h3>Forwards, futures and cost of carry (LM2, LM4–LM6)</h3>
+  <p class="flabel"><b>Table F.1: </b>Formula sheet: forward commitments</p>
+  <div class="tbl"><table><thead><tr><th><b>Formula</b></th><th><b>Expression</b></th></tr></thead><tbody><tr><td><b>Forward payoff at T</b></td><td>Long: \({S}_{T}-{F}_{0}\left( T \right)\); short: \({F}_{0}\left( T \right)-{S}_{T}\)</td></tr><tr><td><b>No-arbitrage spot price</b></td><td>\(\displaystyle {S}_{0}={S}_{T}{\left( 1+r \right)}^{-T}\)</td></tr><tr><td><b>Forward price, no carry</b></td><td>\(\displaystyle {F}_{0}\left( T \right)={S}_{0}{\left( 1+r \right)}^{T}\)</td></tr><tr><td><b>Forward price with costs and benefits</b></td><td>\(\displaystyle {F}_{0}\left( T \right)=\left[ {S}_{0}+{\text{PV}}_{0}\left( C \right)-{\text{PV}}_{0}\left( I \right) \right]{\left( 1+r \right)}^{T}\)</td></tr><tr><td><b>Continuous compounding</b></td><td>\(\displaystyle {F}_{0}\left( T \right)={S}_{0}{e}^{\left( r+\text{c-b} \right)T}\)</td></tr><tr><td><b>FX forward (price/base)</b></td><td>\(\displaystyle {F}_{\text{p/b}}={S}_{\text{p/b}}\times \frac{1+{r}_{\text{price}}}{1+{r}_{\text{base}}}\)</td></tr><tr><td><b>Forward value at initiation</b></td><td>\(\displaystyle {V}_{0}\left( T \right)=0\)</td></tr><tr><td><b>Forward value during the life (long)</b></td><td>\(\displaystyle {V}_{t}\left( T \right)=\left[ {S}_{t}-{\text{PV}}_{t}\left( I \right)+{\text{PV}}_{t}\left( C \right) \right]-{F}_{0}\left( T \right){\left( 1+r \right)}^{-\left( \text{T-t} \right)}\)</td></tr><tr><td><b>Forward value at expiration (long)</b></td><td>\(\displaystyle {V}_{T}\left( T \right)={S}_{T}-{F}_{0}\left( T \right)\)</td></tr><tr><td><b>Implied forward rate</b></td><td>\(\displaystyle {\left( 1+{z}_{B} \right)}^{B}={\left( 1+{z}_{A} \right)}^{A}{\left( 1+{\text{IFR}}_{A,\text{B-A}} \right)}^{\text{B-A}}\)</td></tr><tr><td><b>FRA settlement to the long</b></td><td>\(\displaystyle \frac{\left( \text{MRR-IFR} \right)\times \text{Notional}\times \text{Period}}{1+\text{MRR}\times \text{Period}}\)</td></tr><tr><td><b>Futures price</b></td><td>\(\displaystyle {f}_{0}\left( T \right)=\left[ {S}_{0}-{\text{PV}}_{0}\left( I \right)+{\text{PV}}_{0}\left( C \right) \right]{\left( 1+r \right)}^{T}\)</td></tr><tr><td><b>Daily futures gain (long)</b></td><td>\({f}_{t}\left( T \right)-{f}_{t-1}\left( T \right)\) per unit</td></tr><tr><td><b>Interest rate futures price</b></td><td>\(\displaystyle 100-\left( 100\times {\text{MRR}}_{A,\text{B-A}} \right)\)</td></tr><tr><td><b>Basis point value</b></td><td>\(\displaystyle \text{BPV}=\text{Notional}\times \text{Period}\times 0.01\%\)</td></tr></tbody></table></div>
+  <h3>Swaps (LM7)</h3>
+  <p class="flabel"><b>Table F.2: </b>Formula sheet: swaps</p>
+  <div class="tbl"><table><thead><tr><th><b>Formula</b></th><th><b>Expression</b></th></tr></thead><tbody><tr><td><b>Par swap rate</b></td><td>\(\displaystyle \sum_{i=1}^{N} \frac{{\text{IFR}}_{i}}{{\left( 1+{z}_{i} \right)}^{i}}=\sum_{i=1}^{N} \frac{{s}_{N}}{{\left( 1+{z}_{i} \right)}^{i}}\)</td></tr><tr><td><b>Par swap rate (shortcut)</b></td><td>\({s}_{N}=\frac{1-{\text{DF}}_{N}}{\sum_{i=1}^{N} {\text{DF}}_{i}}\), with \({\text{DF}}_{i}={\left( 1+{z}_{i} \right)}^{-i}\)</td></tr><tr><td><b>Periodic settlement (fixed payer)</b></td><td>\(\displaystyle \left( \text{MRR}-{s}_{N} \right)\times \text{Notional}\times \text{Period}\)</td></tr></tbody></table></div>
+  <h3>Options (LM2, LM8–LM10)</h3>
+  <p class="flabel"><b>Table F.3: </b>Formula sheet: options</p>
+  <div class="tbl"><table><thead><tr><th><b>Formula</b></th><th><b>Expression</b></th></tr></thead><tbody><tr><td><b>Call payoff / profit</b></td><td>\({c}_{T}=\text{Max}\left( 0,{S}_{T}-X \right)\); \(Π={c}_{T}-{c}_{0}\)</td></tr><tr><td><b>Put payoff / profit</b></td><td>\({p}_{T}=\text{Max}\left( 0,X-{S}_{T} \right)\); \(Π={p}_{T}-{p}_{0}\)</td></tr><tr><td><b>Breakeven</b></td><td>Call: \(X+{c}_{0}\); put: \(X-{p}_{0}\)</td></tr><tr><td><b>Option premium</b></td><td>Exercise value + time value</td></tr><tr><td><b>Call bounds</b></td><td>\(\displaystyle \text{Max}\left( 0,{S}_{t}-X{\left( 1+r \right)}^{-\left( \text{T-t} \right)} \right)\le {c}_{t}\le {S}_{t}\)</td></tr><tr><td><b>Put bounds</b></td><td>\(\displaystyle \text{Max}\left( 0,X{\left( 1+r \right)}^{-\left( \text{T-t} \right)}-{S}_{t} \right)\le {p}_{t}\le X\)</td></tr><tr><td><b>Put–call parity</b></td><td>\(\displaystyle {S}_{0}+{p}_{0}={c}_{0}+X{\left( 1+r \right)}^{-T}\)</td></tr><tr><td><b>Put–call–forward parity</b></td><td>\(\displaystyle {F}_{0}\left( T \right){\left( 1+r \right)}^{-T}+{p}_{0}={c}_{0}+X{\left( 1+r \right)}^{-T}\)</td></tr><tr><td><b>Hedge ratio</b></td><td>\(\displaystyle {h}^{*}=\frac{{c}_{1}^{u}-{c}_{1}^{d}}{{S}_{1}^{u}-{S}_{1}^{d}}\)</td></tr><tr><td><b>Call via hedge portfolio</b></td><td>\({c}_{0}={\text{hS}}_{0}-{V}_{1}{\left( 1+r \right)}^{-1}\), with \({V}_{1}={\text{hS}}_{1}^{u}-{c}_{1}^{u}\)</td></tr><tr><td><b>Risk-neutral probability</b></td><td>\({π}_{u}=\frac{1+r-{R}^{d}}{{R}^{u}-{R}^{d}}\); \({π}_{d}=1-{π}_{u}\)</td></tr><tr><td><b>Option value (risk-neutral)</b></td><td>\({c}_{0}=\frac{{π}_{u}{c}^{u}+{π}_{d}{c}^{d}}{1+r}\); \({p}_{0}=\frac{{π}_{u}{p}^{u}+{π}_{d}{p}^{d}}{1+r}\)</td></tr><tr><td><b>Equity and debt as options</b></td><td>Equity = \(\text{Max}\left( 0,{V}_{T}-D \right)\); debt = \(\text{Min}\left( {V}_{T},D \right)\) = D − put</td></tr></tbody></table></div>
+</section>
+      <p class="foot">Nội dung lấy từ Study Guide CFA Level I 2027 (bản Word gốc tải ở đầu trang).</p>
   </article>
 </div>
 

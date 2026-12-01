@@ -50,7 +50,7 @@ h1 { font-size: clamp(28px, 4vw, 36px); line-height: 1.2; font-weight: 700; marg
 }
 
 article { min-width: 0; }
-section { padding: 30px 0 34px; border-top: 1px solid var(--line); scroll-margin-top: 12px; display: grid; gap: 14px; min-width: 0; }
+section { grid-template-columns: minmax(0, 1fr); padding: 30px 0 34px; border-top: 1px solid var(--line); scroll-margin-top: 12px; display: grid; gap: 14px; min-width: 0; }
 section:first-child { border-top: none; padding-top: 0; }
 .part { font-size: 15px; font-weight: 700; color: var(--muted); margin: 0 0 -8px; }
 h2 { font-size: clamp(22px, 2.6vw, 27px); line-height: 1.3; font-weight: 700; color: var(--green-dark); margin: 0 0 2px; text-wrap: balance; }
@@ -63,7 +63,14 @@ ul, ol { margin: 0; padding-left: 24px; display: grid; gap: 5px; max-width: 74ch
 .box { border-radius: 6px; padding: 14px 18px; display: grid; gap: 8px; min-width: 0; background: var(--green-soft); }
 .box > b:first-child { color: var(--green-dark); }
 .box > * { min-width: 0; }
-.box p, .box li, section > ul li { overflow-x: auto; overflow-y: hidden; }
+.box p, .box li, section > p, section > ul li, section > ol li { overflow-x: auto; overflow-y: hidden; }
+/* li có overflow (để công thức dài cuộn ngang) làm mất dấu đầu dòng mặc định, nên tự vẽ dấu bên trong li */
+.box li, section > ul > li, section > ol > li { list-style: none; position: relative; padding-left: 22px; }
+.box ul, .box ol, section > ul, section > ol { padding-left: 2px; }
+.box ul > li::before, section > ul > li::before { content: ""; position: absolute; left: 6px; top: .72em; width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+.box ol, section > ol { counter-reset: n; }
+.box ol > li, section > ol > li { counter-increment: n; }
+.box ol > li::before, section > ol > li::before { content: counter(n) "."; position: absolute; left: 0; font-weight: 600; color: var(--green-dark); }
 .example { background: var(--bg); border: 1px solid var(--line); }
 .example .ans { border-top: 1px solid var(--line); padding-top: 8px; }
 .trap { background: var(--green-pale); border: 1px solid #c3e0cd; }
@@ -97,6 +104,14 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
   html { scroll-behavior: auto; }
 }
 .vt { margin: -10px 0 0; font-size: 16px; font-weight: 600; color: var(--muted); }
+.cover { display: grid; gap: 2px; color: var(--muted); font-size: 15px; padding-bottom: 20px; }
+.cover p { max-width: none; }
+h4 { font-size: 17px; line-height: 1.4; font-weight: 700; color: var(--green-dark); margin: 6px 0 0; }
+.key ol { padding-left: 22px; }
+code { font: 14px/1.4 ui-monospace, Consolas, monospace; background: var(--green-soft); padding: 1px 5px; border-radius: 4px; }
+td ul { padding-left: 18px; gap: 2px; }
+@media (max-width: 600px) { th, td { min-width: 7.5em; padding: 8px 10px; } }
+td img { display: block; max-width: 320px; }
 .vn { font-style: italic; color: #3f5247; border-left: 3px solid #c3e0cd; padding: 2px 0 2px 12px; }
 .drill{margin:-4px 0 2px;display:flex;flex-wrap:wrap;gap:6px}.drill a{display:inline-block;font-weight:600;font-size:14px;padding:6px 12px;border-radius:999px;background:var(--green-soft);color:var(--green-dark);text-decoration:none}.drill a:hover{background:#d5ecdd}@media print{.drill{display:none}}
 .fig { margin: 4px 0; display: grid; gap: 6px; min-width: 0; }
@@ -169,7 +184,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&d.open){d.open=fals
       <h1>Alternative Investments</h1>
       <p>Sổ tay CFA Level I, chương trình 2027. Đầu tư thay thế: cấu trúc và phí, private capital, bất động sản, hạ tầng, tài nguyên, hedge fund, tài sản số.</p>
     </div>
-    <div class="links"><a class="btn" href="luyen-de-alternatives.html">Luyện trắc nghiệm (47 câu)</a><a class="btn alt" href="so-tay-alternatives.pdf" download>Tải bản PDF</a></div>
+    <div class="links"><a class="btn" href="luyen-de-alternatives.html">Luyện trắc nghiệm (47 câu)</a><a class="btn alt" href="so-tay-alternatives.pdf" download>Tải bản PDF</a><a class="btn alt" href="guide-alternatives.docx" download>Tải bản Word gốc</a></div>
   </div>
 </header>
 
@@ -184,140 +199,384 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&d.open){d.open=fals
       <li><a href="#lm5">LM5. Natural Resources</a></li>
       <li><a href="#lm6">LM6. Hedge Funds</a></li>
       <li><a href="#lm7">LM7. Introduction to Digital Assets</a></li>
+      <li><a href="#phan-1">Formula Sheet – All Alternative Investments Formulas</a></li>
     </ol>
   </nav>
 
   <article>
+<div class="cover"><p><b>Study Guide &amp; Worked Examples</b></p><p><i>Tổng hợp kiến thức &amp; bài tập mẫu – LM1 to LM7 (Readings 80–86)</i></p><p>Based on the lecture slides of Nguyen Vu Thai Son and Kaplan Schweser Notes 2027, Book 4</p><p>Prepared for Lê Minh · November 2026</p><p>Inside: contents with key ideas per module · 7 learning modules with 6 original worked examples (new numbers, so none of the slides' practice questions is given away) · redrawn charts and diagrams · native tables · Word equations · BA II Plus keystrokes · formula sheet · exam points · list of tables and figures.</p><p><b>How to read: </b>shaded boxes = points examiners test; italic “VN” lines = Vietnamese notes; blue mono text = calculator keystrokes; “(redrawn)” = figure re-plotted for sharp print. Reading numbers follow the 2027 curriculum (R80–R86).</p></div>
 <section id="lm1">
   <p class="part">Reading 80</p>
   <h2>LM1. Alternative Investment Features, Methods, and Structures</h2>
   <p class="drill"><a href="luyen-de-alternatives.html#LM1">Luyện 11 câu của LM1</a></p>
-  <h3>1. What makes an investment alternative</h3>
-  <div class="tbl"><table>
-    <thead><tr><th>Feature</th><th>Traditional</th><th>Alternative (đầu tư thay thế)</th></tr></thead>
-    <tbody>
-      <tr><td>Manager expertise</td><td>Lower</td><td>Specialised</td></tr>
-      <tr><td>Liquidity (thanh khoản)</td><td>High</td><td>Low (illiquid assets, lockups)</td></tr>
-      <tr><td>Horizon</td><td>Short to medium</td><td>Long</td></tr>
-      <tr><td>Minimum commitment</td><td>Small</td><td>Large</td></tr>
-      <tr><td>Correlation with stocks and bonds</td><td>—</td><td>Low on average, rises in stress</td></tr>
-      <tr><td>Valuation</td><td>Market prices</td><td>Appraisals and models</td></tr>
-    </tbody>
-  </table></div>
-  <h3>2. Methods and structures</h3>
-  <ul>
-    <li>Fund investing → co-investing → direct investing: fees fall, while control and required expertise rise.</li>
-    <li>Limited partnership: the GP manages and has unlimited liability; LPs provide capital with limited liability. Side letters give some LPs special terms.</li>
-  </ul>
-  <h3>3. Fees</h3>
-  <ul>
-    <li>Management fee on AUM (hedge funds) or committed capital (PE). Incentive fee on profits, calculated independently of or net of the management fee.</li>
-    <li><b>Hard hurdle</b>: incentive fee only on returns above the hurdle (favours LPs). <b>Soft hurdle</b>: once the hurdle is passed, the fee applies to the whole return (favours the GP). A catch-up lets the GP earn most of the profit just above the hurdle until the agreed split is reached.</li>
-    <li><b>High-water mark</b> (mốc đỉnh): incentive fee only on gains above the highest previous fee-paying value. <b>Clawback</b>: the GP returns incentive fees if later losses mean it was overpaid.</li>
-    <li>Waterfalls: deal-by-deal (American, favours the GP) or whole-of-fund (European, favours LPs).</li>
-  </ul>
-  <div class="math">\[\text{Hard hurdle fee} = p \times \max(0, \text{Gain} - \text{Hurdle}) \qquad \text{HWM fee} = p \times \max(0, \text{NAV}_{\text{net of mgmt fee}} - \text{HWM})\]</div>
-  <figure class="fig"><div class="svg"><svg viewBox="0 0 560 300" role="img" aria-label="Incentive fee (% of capital) theo Gross return (%)"><line class="gr" x1="58" x2="542" y1="254.0" y2="254.0"/><text x="50" y="258.0" text-anchor="end">0</text><line class="gr" x1="58" x2="542" y1="181.4" y2="181.4"/><text x="50" y="185.4" text-anchor="end">2</text><line class="gr" x1="58" x2="542" y1="108.8" y2="108.8"/><text x="50" y="112.8" text-anchor="end">4</text><line class="gr" x1="58" x2="542" y1="36.2" y2="36.2"/><text x="50" y="40.2" text-anchor="end">6</text><line class="gr" y1="18" y2="254" x1="58.0" x2="58.0"/><text x="58.0" y="272" text-anchor="middle">0</text><line class="gr" y1="18" y2="254" x1="187.1" x2="187.1"/><text x="187.1" y="272" text-anchor="middle">8</text><line class="gr" y1="18" y2="254" x1="300.0" x2="300.0"/><text x="300.0" y="272" text-anchor="middle">15</text><line class="gr" y1="18" y2="254" x1="380.7" x2="380.7"/><text x="380.7" y="272" text-anchor="middle">20</text><line class="gr" y1="18" y2="254" x1="542.0" x2="542.0"/><text x="542.0" y="272" text-anchor="middle">30</text><line class="ax" x1="58" x2="542" y1="254" y2="254"/><line class="ax" x1="58" x2="58" y1="18" y2="254"/><text x="300" y="292" text-anchor="middle" class="lab">Gross return (%)</text><text transform="translate(14 136) rotate(-90)" text-anchor="middle" class="lab">Incentive fee (% of capital)</text><line class="ref" y1="18" y2="254" x1="187.1" x2="187.1"/><text x="192.1" y="30" class="note"></text><path class="s2" d="M58.0,254.0 L62.0,254.0 L66.1,254.0 L70.1,254.0 L74.1,254.0 L78.2,254.0 L82.2,254.0 L86.2,254.0 L90.3,254.0 L94.3,254.0 L98.3,254.0 L102.4,254.0 L106.4,254.0 L110.4,254.0 L114.5,254.0 L118.5,254.0 L122.5,254.0 L126.6,254.0 L130.6,254.0 L134.6,254.0 L138.7,254.0 L142.7,254.0 L146.7,254.0 L150.8,254.0 L154.8,254.0 L158.8,254.0 L162.9,254.0 L166.9,254.0 L170.9,254.0 L175.0,254.0 L179.0,254.0 L183.0,254.0 L187.1,254.0 L191.1,194.1 L195.1,192.3 L199.2,190.5 L203.2,188.6 L207.2,186.8 L211.3,185.0 L215.3,183.2 L219.3,181.4 L223.4,179.6 L227.4,177.8 L231.4,175.9 L235.5,174.1 L239.5,172.3 L243.5,170.5 L247.6,168.7 L251.6,166.9 L255.6,165.0 L259.7,163.2 L263.7,161.4 L267.7,159.6 L271.8,157.8 L275.8,156.0 L279.8,154.2 L283.9,152.3 L287.9,150.5 L291.9,148.7 L296.0,146.9 L300.0,145.1 L304.0,143.3 L308.1,141.4 L312.1,139.6 L316.1,137.8 L320.2,136.0 L324.2,134.2 L328.2,132.4 L332.3,130.6 L336.3,128.7 L340.3,126.9 L344.4,125.1 L348.4,123.3 L352.4,121.5 L356.5,119.7 L360.5,117.8 L364.5,116.0 L368.6,114.2 L372.6,112.4 L376.6,110.6 L380.7,108.8 L384.7,107.0 L388.7,105.1 L392.8,103.3 L396.8,101.5 L400.8,99.7 L404.9,97.9 L408.9,96.1 L412.9,94.2 L417.0,92.4 L421.0,90.6 L425.0,88.8 L429.1,87.0 L433.1,85.2 L437.1,83.4 L441.2,81.5 L445.2,79.7 L449.2,77.9 L453.3,76.1 L457.3,74.3 L461.3,72.5 L465.4,70.6 L469.4,68.8 L473.4,67.0 L477.5,65.2 L481.5,63.4 L485.5,61.6 L489.6,59.8 L493.6,57.9 L497.6,56.1 L501.7,54.3 L505.7,52.5 L509.7,50.7 L513.8,48.9 L517.8,47.0 L521.8,45.2 L525.9,43.4 L529.9,41.6 L533.9,39.8 L538.0,38.0 L542.0,36.2"/><path class="s1" d="M58.0,254.0 L62.0,254.0 L66.1,254.0 L70.1,254.0 L74.1,254.0 L78.2,254.0 L82.2,254.0 L86.2,254.0 L90.3,254.0 L94.3,254.0 L98.3,254.0 L102.4,254.0 L106.4,254.0 L110.4,254.0 L114.5,254.0 L118.5,254.0 L122.5,254.0 L126.6,254.0 L130.6,254.0 L134.6,254.0 L138.7,254.0 L142.7,254.0 L146.7,254.0 L150.8,254.0 L154.8,254.0 L158.8,254.0 L162.9,254.0 L166.9,254.0 L170.9,254.0 L175.0,254.0 L179.0,254.0 L183.0,254.0 L187.1,254.0 L191.1,252.2 L195.1,250.4 L199.2,248.6 L203.2,246.7 L207.2,244.9 L211.3,243.1 L215.3,241.3 L219.3,239.5 L223.4,237.7 L227.4,235.8 L231.4,234.0 L235.5,232.2 L239.5,230.4 L243.5,228.6 L247.6,226.8 L251.6,225.0 L255.6,223.1 L259.7,221.3 L263.7,219.5 L267.7,217.7 L271.8,215.9 L275.8,214.1 L279.8,212.2 L283.9,210.4 L287.9,208.6 L291.9,206.8 L296.0,205.0 L300.0,203.2 L304.0,201.4 L308.1,199.5 L312.1,197.7 L316.1,195.9 L320.2,194.1 L324.2,192.3 L328.2,190.5 L332.3,188.6 L336.3,186.8 L340.3,185.0 L344.4,183.2 L348.4,181.4 L352.4,179.6 L356.5,177.8 L360.5,175.9 L364.5,174.1 L368.6,172.3 L372.6,170.5 L376.6,168.7 L380.7,166.9 L384.7,165.0 L388.7,163.2 L392.8,161.4 L396.8,159.6 L400.8,157.8 L404.9,156.0 L408.9,154.2 L412.9,152.3 L417.0,150.5 L421.0,148.7 L425.0,146.9 L429.1,145.1 L433.1,143.3 L437.1,141.4 L441.2,139.6 L445.2,137.8 L449.2,136.0 L453.3,134.2 L457.3,132.4 L461.3,130.6 L465.4,128.7 L469.4,126.9 L473.4,125.1 L477.5,123.3 L481.5,121.5 L485.5,119.7 L489.6,117.8 L493.6,116.0 L497.6,114.2 L501.7,112.4 L505.7,110.6 L509.7,108.8 L513.8,107.0 L517.8,105.1 L521.8,103.3 L525.9,101.5 L529.9,99.7 L533.9,97.9 L538.0,96.1 L542.0,94.2"/><text x="193.5" y="126.9" text-anchor="start" class="note">8% hurdle</text><rect x="229.0" y="21" width="142" height="17" rx="3" class="lgbg"/><line class="s2" x1="235.0" x2="259.0" y1="29" y2="29"/><text x="265.0" y="33">Soft hurdle 8%</text><rect x="229.0" y="39" width="142" height="17" rx="3" class="lgbg"/><line class="s1" x1="235.0" x2="259.0" y1="47" y2="47"/><text x="265.0" y="51">Hard hurdle 8%</text></svg></div><figcaption>20% incentive fee with an 8% hurdle: soft vs hard hurdle.</figcaption></figure>
-  <div class="box example"><b>Worked example: hurdles</b>
-    <p>A fund of 100 million earns 20 million; incentive fee 20%, hurdle 8%.</p>
-    <p class="ans">Hard hurdle: \(20\% \times (20 - 8) = 2.4\) million. Soft hurdle: return exceeds 8%, so \(20\% \times 20 = 4.0\) million.</p>
-  </div>
-  <div class="box trap"><b>Exam point</b><p>Correlations with traditional assets can rise sharply in a crisis, exactly when diversification is needed most.</p></div>
-  <p class="vn">VN: Hard hurdle có lợi cho LP, soft hurdle có lợi cho GP. High-water mark chỉ tính thưởng trên phần vượt đỉnh cũ.</p>
+  <div class="box key"><b>Key ideas</b><ol><li>Alternatives: specialized, illiquid, long-horizon, low correlation — but hard to appraise.</li><li>Fund → co-investing → direct: fees fall, control and required expertise rise.</li><li>GP manages and has unlimited liability; LPs have limited liability; side letters give special terms.</li><li>Soft hurdle favors the GP, hard hurdle favors LPs; HWM and clawback protect LPs.</li></ol></div>
+  <h3>1. What makes an investment &quot;alternative&quot;</h3>
+  <p><b>Traditional investments</b> = long-only positions in cash and publicly traded stocks and bonds. <b>Alternative investments</b> are everything else: hedge funds, private equity and private debt, real estate, infrastructure, natural resources (commodities, farmland, timberland) and digital assets. They are usually <b>actively managed</b> <i>(đầu tư thay thế)</i>.</p>
+  <p class="flabel"><b>Table 1.1: </b>Traditional vs alternative investments</p>
+  <div class="tbl"><table><thead><tr><th><b>Feature</b></th><th><b>Traditional investments</b></th><th><b>Alternative investments</b></th></tr></thead><tbody><tr><td>Manager expertise <i>(chuyên môn quản lý)</i></td><td>Lower, broadly accessible</td><td><b>Higher, specialized</b> knowledge needed</td></tr><tr><td>Liquidity <i>(thanh khoản)</i></td><td>High</td><td><b>Low</b> (illiquid assets, lockups)</td></tr><tr><td>Time horizon <i>(kỳ hạn đầu tư)</i></td><td>Short to medium term</td><td><b>Long</b> term</td></tr><tr><td>Capital commitment <i>(vốn cam kết)</i></td><td>Smaller</td><td><b>Larger</b> minimum amounts</td></tr><tr><td>Correlation with stocks/bonds <i>(tương quan)</i></td><td>—</td><td><b>Relatively low</b> (but rises in periods of stress)</td></tr><tr><td>Fees <i>(phí)</i></td><td>Lower</td><td>Higher, incentive-based</td></tr><tr><td>Transparency / data <i>(minh bạch)</i></td><td>High</td><td>Limited — <b>performance is hard to appraise</b></td></tr></tbody></table></div>
+  <p><b>Perceived benefits</b> <i>(lợi ích kỳ vọng)</i><b>:</b> (1) <b>risk reduction from diversification</b> <i>(giảm rủi ro nhờ đa dạng hóa)</i> (low correlation with traditional assets); (2) possibly <b>higher returns</b> from holding illiquid assets <i>(phần bù thanh khoản)</i> and from less efficient markets.</p>
+  <p><b>Resulting characteristics:</b> structures that allow <b>direct investment</b> by managers; <b>information asymmetry</b> <i>(bất cân xứng thông tin)</i> between managers and investors (addressed with <b>incentive-based fees</b>); <b>difficulty in appraising performance</b> <i>(khó đánh giá hiệu quả)</i> (sparse return and volatility data).</p>
+  <p class="vn"><b><i>VN: </i></b><i>Đầu tư thay thế = mọi thứ ngoài "mua và nắm giữ" tiền mặt, cổ phiếu, trái phiếu niêm yết. Đổi lại lợi ích đa dạng hóa và lợi suất cao hơn, nhà đầu tư chịu thanh khoản thấp, phí cao, kỳ hạn dài và khó đánh giá hiệu quả.</i></p>
+  <div class="box trap"><p><b>Exam point: </b>Correlations with traditional assets may be low on average but can <b>increase sharply during economic stress</b> — just when diversification is needed most.</p></div>
+  <h3>2. Methods of investing: fund, co-investing, direct</h3>
+  <p class="flabel"><b>Table 1.2: </b>Fund investing vs co-investing vs direct investing</p>
+  <div class="tbl"><table><thead><tr><th></th><th><b>Fund investing </b><b><i>(đầu tư qua quỹ)</i></b></th><th><b>Co-investing </b><b><i>(đồng đầu tư)</i></b></th><th><b>Direct investing </b><b><i>(đầu tư trực tiếp)</i></b></th></tr></thead><tbody><tr><td>How <i>(cách thức)</i></td><td>Invest in a pool run by a fund manager under an agreed strategy (term sheet)</td><td>Invest in the fund <b>and</b> directly alongside it in selected deals</td><td>Buy assets yourself (no fund)</td></tr><tr><td>Fees <i>(phí)</i></td><td>Highest — management + incentive fees</td><td>Lower overall fees</td><td><b>No outside manager fees</b></td></tr><tr><td>Control <i>(quyền kiểm soát)</i></td><td>Least</td><td>Some</td><td><b>Most</b></td></tr><tr><td>Expertise / due diligence <i>(thẩm định)</i></td><td>Manager does it — least required of investor</td><td>Investor must evaluate individual deals</td><td><b>Greatest</b> expertise required</td></tr><tr><td>Minimum size <i>(vốn tối thiểu)</i></td><td>Lower</td><td>Medium</td><td><b>Highest</b></td></tr><tr><td>Other <i>(khác)</i></td><td>Larger capital for longer periods; less information on positions; term sheet sets policy, fees, requirements</td><td>Uses manager's expertise; expands fund's capacity and diversification</td><td>Typical of large institutions (pension funds, sovereign wealth funds)</td></tr></tbody></table></div>
+  <p class="vn"><b><i>VN: </i></b><i>Càng tự làm (direct) thì càng ít phí, càng nhiều quyền kiểm soát, nhưng càng cần nhiều vốn và chuyên môn. Đầu tư qua quỹ thì ngược lại.</i></p>
+  <h3>3. Ownership structure: the limited partnership</h3>
+<figure class="fig"><div class="svg"><img src="hinh/g-alternatives-image1.png" alt="Figure 1.1: Limited partnership structure of an alternative investment fund (redrawn)" loading="lazy"></div><figcaption><b>Figure 1.1: </b>Limited partnership structure of an alternative investment fund (redrawn)</figcaption></figure>
+<ul><li>
+<b>General partner (GP)</b> <i>(thành viên hợp danh)</i>: the fund manager — makes all investment decisions, has <b>unlimited liability</b>.
+</li><li>
+<b>Limited partners (LPs)</b> <i>(thành viên góp vốn)</i>: the investors — own shares proportional to their investment, <b>liability limited</b> to the amount invested.
+</li><li>
+Usually limited to a <b>maximum number of LPs</b> and to <b>accredited investors</b> <i>(nhà đầu tư đủ điều kiện)</i> (enough wealth to bear risk and enough sophistication to understand it).
+</li><li>
+<b>Limited partnership agreement (LPA)</b> <i>(thỏa thuận hợp danh)</i>: rules and operational details of the partnership.
+</li><li>
+<b>Side letters</b> <i>(thư thỏa thuận riêng)</i>: special terms for <b>one</b> LP — e.g., <b>excusal right</b> <i>(quyền miễn tham gia)</i> (opt out of specific investments) or <b>most-favored-nation clause</b> <i>(điều khoản đối xử tối huệ quốc)</i> (receive any better terms offered to other LPs).
+</li><li>
+<b>Master limited partnership (MLP)</b> <i>(hợp danh niêm yết)</i>: a partnership that is <b>publicly traded</b> — most common in natural resources and real estate.
+</li></ul>
+  <p class="vn"><b><i>VN: </i></b><i>GP là người quản lý quỹ, ra mọi quyết định đầu tư, chịu trách nhiệm vô hạn. LP là nhà đầu tư góp vốn, chỉ chịu trách nhiệm trong phạm vi vốn góp và không tham gia điều hành.</i></p>
+  <h3>4. Fee structures</h3>
+<figure class="fig"><div class="svg"><img src="hinh/g-alternatives-image2.png" alt="Figure 1.2: Components and terms of alternative investment fees (redrawn)" loading="lazy"></div><figcaption><b>Figure 1.2: </b>Components and terms of alternative investment fees (redrawn)</figcaption></figure>
+  <p><b>Management fee</b> <i>(phí quản lý)</i> — fixed percentage, typically 1%–2% per year:</p>
+<ul><li>
+<b>Hedge funds</b>: % of <b>assets under management (AUM)</b> (net asset value of the fund).
+</li><li>
+<b>Private equity funds</b>: % of <b>committed capital</b>, even though committed capital is <b>drawn down</b> <i>(giải ngân dần)</i> over 3–5 years as deals are found. Committed capital not yet invested is <b>dry powder</b> <i>(vốn cam kết chưa giải ngân)</i>.
+</li></ul>
+  <p><b>Performance fee</b> <i>(phí thưởng hiệu quả)</i> (incentive fee, <b>carried interest</b>) — a share of profits (e.g., "2 and 20"), calculated either <b>independently</b> of or <b>net of</b> the management fee.</p>
+  <p class="flabel"><b>Table 1.3: </b>Terms that determine the performance fee</p>
+  <div class="tbl"><table><thead><tr><th><b>Term</b></th><th><b>Meaning</b></th></tr></thead><tbody><tr><td><b>Hurdle rate</b> <i>(ngưỡng lợi nhuận tối thiểu)</i></td><td>Minimum return the fund must earn before any performance fee is paid</td></tr><tr><td><b>Soft hurdle</b> <i>(ngưỡng mềm)</i></td><td>Once the hurdle is beaten, the fee applies to the <b>entire</b> gain</td></tr><tr><td><b>Hard hurdle</b> <i>(ngưỡng cứng)</i></td><td>The fee applies <b>only to gains above</b> the hurdle</td></tr><tr><td><b>Catch-up clause</b> <i>(điều khoản bắt kịp)</i></td><td>After LPs receive the hurdle return, the GP receives <b>100% of the next profits</b> until it has its full share of total profit; profits beyond that are split normally</td></tr><tr><td><b>High-water mark (HWM)</b> <i>(mốc đỉnh cao nhất)</i></td><td>No performance fee on gains that merely <b>recover prior losses</b>; fee only when value exceeds the highest previous net-of-fee value</td></tr><tr><td><b>Waterfall</b> <i>(thứ tự phân chia lợi nhuận)</i></td><td>Order in which profits are distributed between GP and LPs</td></tr><tr><td><b>American (deal-by-deal) waterfall</b> <i>(chia theo từng thương vụ)</i></td><td>Profits distributed (and fees paid) as <b>each deal</b> is sold — favors the GP</td></tr><tr><td><b>European (whole-of-fund) waterfall</b> <i>(chia theo toàn quỹ)</i></td><td>LPs receive all distributions until they get <b>100% of invested capital + hurdle</b>; only then does the GP share — favors LPs</td></tr><tr><td><b>Clawback provision</b> <i>(điều khoản thu hồi phí)</i></td><td>LPs can <b>recover</b> performance fees paid on earlier gains that are later reversed by losses</td></tr></tbody></table></div>
+  <p class="vn"><b><i>VN: </i></b><i>Phí quản lý của quỹ PE tính trên vốn </i><b><i>cam kết</i></b><i> (kể cả phần chưa giải ngân), còn quỹ hedge tính trên </i><b><i>AUM</i></b><i>. High-water mark và clawback đều để bảo vệ LP: không trả phí thưởng hai lần cho cùng một khoản lãi.</i></p>
+  <div class="box example"><b>Worked example: soft hurdle vs hard hurdle vs catch-up</b>
+  <p>An LP invests $2,000. Hurdle rate 6% ($120); performance fee 20%; no management fee. Case (a): gross profit 18% ($360). Case (b): gross profit 7% ($140).</p>
+  <p class="flabel"><b>Table 1.4: </b>Performance fee under each hurdle term</p>
+  <div class="tbl"><table><thead><tr><th><b>Case</b></th><th><b>Soft hurdle</b></th><th><b>Hard hurdle</b></th><th><b>Full catch-up</b></th></tr></thead><tbody><tr><td><b>(a) Profit $360</b></td><td>360 × 20% = <b>$72</b></td><td>(360 − 120) × 20% = <b>$48</b></td><td>LP first $120; GP catch-up 120 × 20/80 = $30; then (360 − 120 − 30) × 20% = $42 → <b>$72</b></td></tr><tr><td><b>(b) Profit $140</b></td><td>140 × 20% = <b>$28</b></td><td>(140 − 120) × 20% = <b>$4</b></td><td>LP first $120; GP gets all remaining $20 (catch-up needs $30) → <b>$20</b></td></tr></tbody></table></div>
+<figure class="fig"><div class="svg"><img src="hinh/g-alternatives-image3.png" alt="Figure 1.3: Performance fee under soft hurdle, hard hurdle and full catch-up (worked example)" loading="lazy"></div><figcaption><b>Figure 1.3: </b>Performance fee under soft hurdle, hard hurdle and full catch-up (worked example)</figcaption></figure>
+</div>
+  <div class="box trap"><p><b>Exam point: Hard hurdle protects LPs most</b>; a <b>soft hurdle</b> gives the GP the most. A full <b>catch-up</b> lets the GP reach the soft-hurdle fee once profits are large enough (case a), but not when profits are only slightly above the hurdle (case b).</p></div>
+  <p class="vn"><b><i>VN: </i></b><i>Catch-up: sau khi LP nhận đủ phần hurdle, GP được lấy 100% lợi nhuận tiếp theo cho đến khi phần của GP bằng đúng 20% tổng lợi nhuận đã chia; từ đó trở đi chia 80/20 bình thường.</i></p>
 </section>
-
 <section id="lm2">
   <p class="part">Reading 81</p>
   <h2>LM2. Alternative Investment Performance and Returns</h2>
   <p class="drill"><a href="luyen-de-alternatives.html#LM2">Luyện 11 câu của LM2</a></p>
-  <ul>
-    <li><b>J-curve</b>: PE returns are negative in early years (fees, capital deployment) and turn positive as investments are exited.</li>
-    <li>IRR suits PE because the manager controls the timing of capital calls and distributions. MOIC ignores timing.</li>
-    <li>Level 3 (model-based) appraisals are infrequent and anchored to cost, so reported returns are smoothed: volatility and correlation are understated.</li>
-    <li>Apply terms in order when computing net returns: management fee, hurdle, high-water mark, waterfall.</li>
-  </ul>
-  <figure class="fig"><div class="svg"><svg viewBox="0 0 560 300" role="img" aria-label="Cumulative cash flow (% of commitment) theo Fund year"><line class="gr" x1="58" x2="542" y1="242.2" y2="242.2"/><text x="50" y="246.2" text-anchor="end">-40</text><line class="gr" x1="58" x2="542" y1="195.0" y2="195.0"/><text x="50" y="199.0" text-anchor="end">-20</text><line class="gr" x1="58" x2="542" y1="147.8" y2="147.8"/><text x="50" y="151.8" text-anchor="end">0</text><line class="gr" x1="58" x2="542" y1="100.6" y2="100.6"/><text x="50" y="104.6" text-anchor="end">20</text><line class="gr" x1="58" x2="542" y1="53.4" y2="53.4"/><text x="50" y="57.4" text-anchor="end">40</text><line class="gr" y1="18" y2="254" x1="58.0" x2="58.0"/><text x="58.0" y="272" text-anchor="middle">0</text><line class="gr" y1="18" y2="254" x1="154.8" x2="154.8"/><text x="154.8" y="272" text-anchor="middle">2</text><line class="gr" y1="18" y2="254" x1="251.6" x2="251.6"/><text x="251.6" y="272" text-anchor="middle">4</text><line class="gr" y1="18" y2="254" x1="348.4" x2="348.4"/><text x="348.4" y="272" text-anchor="middle">6</text><line class="gr" y1="18" y2="254" x1="445.2" x2="445.2"/><text x="445.2" y="272" text-anchor="middle">8</text><line class="gr" y1="18" y2="254" x1="542.0" x2="542.0"/><text x="542.0" y="272" text-anchor="middle">10</text><line class="ax" x1="58" x2="542" y1="254" y2="254"/><line class="ax" x1="58" x2="58" y1="18" y2="254"/><text x="300" y="292" text-anchor="middle" class="lab">Fund year</text><text transform="translate(14 136) rotate(-90)" text-anchor="middle" class="lab">Cumulative cash flow (% of commitment)</text><line class="ref" x1="58" x2="542" y1="147.8" y2="147.8"/><text x="538" y="141.8" text-anchor="end" class="note"></text><path class="s1" d="M58.0,147.8 L106.4,176.1 L154.8,209.2 L203.2,230.4 L251.6,235.1 L300.0,218.6 L348.4,185.6 L396.8,140.7 L445.2,95.9 L493.6,58.1 L542.0,34.5"/><text x="116.1" y="242.2" text-anchor="start" class="note">Fees and capital calls</text><text x="406.5" y="77.0" text-anchor="end" class="note">Exits and distributions</text></svg></div><figcaption>Private equity J-curve: cumulative net cash flow to investors (illustrative).</figcaption></figure>
-  <div class="math">\[R_{GP} = m \times P_1 + p \times \max(0, P_1 - P_0) \qquad R_{\text{investor}} = \frac{P_1 - P_0 - R_{GP}}{P_0} \qquad MOIC = \frac{\text{Realized} + \text{Unrealized}}{\text{Invested capital}}\]</div>
-  <div class="box example"><b>Worked example: net return after fees</b>
-    <p>A fund grows from 100 to 120 million before fees; 2% management fee on year-end assets and 20% incentive fee.</p>
-    <p class="ans">Management fee \(= 2.4\). Incentive fee calculated independently \(= 20\% \times 20 = 4.0\); net return \(= (20 - 6.4)/100 = 13.6\%\). If the incentive fee is net of the management fee: \(20\% \times (120 - 2.4 - 100) = 3.52\); net return \(= 14.08\%\).</p>
-  </div>
-  <p class="vn">VN: J-curve: những năm đầu lợi nhuận âm, sau đó dương khi thoái vốn. Định giá thẩm định làm lợi nhuận trông ổn định hơn thực tế.</p>
+  <div class="box key"><b>Key ideas</b><ol><li>J-curve: negative early (commitment, deployment), positive at distribution.</li><li>IRR fits because managers control cash-flow timing; MOIC ignores timing.</li><li>Level 3 appraisals smooth returns → risk and correlation understated.</li><li>Net return = (P₁ − P₀ − fees)/P₀; apply HWM, hurdle and waterfall terms in order.</li></ol></div>
+  <h3>1. Why performance appraisal is harder</h3>
+  <p>Alternative investments are customized, so performance is hard to compare across funds and asset classes because of:</p>
+<ol><li>
+The <b>timing of cash inflows and outflows</b> over a long investment life cycle.
+</li><li>
+The <b>use of borrowed funds</b> (leverage).
+</li><li>
+The <b>valuation of illiquid positions</b> in different phases of the life cycle.
+</li><li>
+<b>Complex fee structures</b> and tax and accounting treatment.
+</li></ol>
+  <h3>2. Investment life cycle and the J-curve</h3>
+  <p class="flabel"><b>Table 2.1: </b>Phases of an alternative investment fund</p>
+  <div class="tbl"><table><thead><tr><th><b>Phase</b></th><th><b>What happens</b></th><th><b>Typical return</b></th></tr></thead><tbody><tr><td><b>Capital commitment</b> <i>(giai đoạn cam kết vốn)</i></td><td>Managers identify investments and make <b>capital calls</b> <i>(lệnh gọi vốn)</i> on LPs; fees and expenses incurred immediately; little income</td><td><b>Negative</b></td></tr><tr><td><b>Capital deployment</b> <i>(giai đoạn giải ngân)</i></td><td>Fund invests (often taking an active role in portfolio firms); cash outflows exceed inflows; fees continue</td><td>Negative, improving</td></tr><tr><td><b>Capital distribution</b> <i>(giai đoạn phân phối)</i></td><td>Investments generate income; fund <b>exits</b> and realizes capital gains</td><td><b>Positive</b> — successful funds earn most of their return here</td></tr></tbody></table></div>
+<figure class="fig"><div class="svg"><img src="hinh/g-alternatives-image4.png" alt="Figure 2.1: The J-curve: cumulative net cash flows over the life of a fund (illustration)" loading="lazy"></div><figcaption><b>Figure 2.1: </b>The J-curve: cumulative net cash flows over the life of a fund (illustration)</figcaption></figure>
+  <p class="vn"><b><i>VN: </i></b><i>Đường cong chữ J: những năm đầu quỹ phải gọi vốn và trả phí nên dòng tiền lũy kế âm; khi các khoản đầu tư bắt đầu thoái vốn có lãi thì đường cong đi lên.</i></p>
+  <p><b>Return measures</b> <i>(thước đo lợi suất)</i><b>:</b></p>
+<ul><li>
+<b>IRR</b> <i>(tỷ suất hoàn vốn nội bộ)</i> — the appropriate measure because managers control the <b>timing</b> of cash flows (capital calls and distributions); it requires assumptions about the cost of capital and the reinvestment rate for interim cash flows.
+</li><li>
+<b>MOIC (multiple of invested capital)</b> <i>(bội số vốn đầu tư)</i> — a simple shortcut that <b>ignores timing</b>:
+</li></ul>
+  <div class="math">\[\text{MOIC}=\frac{\text{Realized value}+\text{Unrealized value}}{\text{Total invested capital}}\]</div>
+  <div class="box example"><b>Worked example: IRR and MOIC of a private equity commitment</b>
+  <p>An LP pays capital calls of $100M (t = 0) and $50M (t = 1), and receives distributions of $20M (t = 2), $40M (t = 3) and $160M (t = 4).</p>
+  <div class="math">\[\text{MOIC}=\frac{20+40+160}{100+50}=\frac{220}{150}=1.47\times \]</div>
+  <div class="math">\[0=-100-\frac{50}{1+\text{IRR}}+\frac{20}{{\left( 1+\text{IRR} \right)}^{2}}+\frac{40}{{\left( 1+\text{IRR} \right)}^{3}}+\frac{160}{{\left( 1+\text{IRR} \right)}^{4}} \Rightarrow \text{IRR}=12.34\%\]</div>
+  <p><b>Bấm BA II Plus:</b> <code>[CF] [2nd][CLR WORK]</code> CF0 = <code>100 [+/-] [ENTER] [↓]</code>, C01 = <code>50 [+/-] [ENTER] [↓][↓]</code>, C02 = <code>20 [ENTER] [↓][↓]</code>, C03 = <code>40 [ENTER] [↓][↓]</code>, C04 = <code>160 [ENTER]</code>, then <code>[IRR] [CPT]</code> → 12.34.</p>
+</div>
+  <h3>3. Leverage and valuation</h3>
+  <p><b>Leverage</b> <i>(đòn bẩy)</i> magnifies both gains and losses. Hedge funds borrow through <b>prime brokers</b> <i>(môi giới chính)</i> (margin financing) or use derivatives; some strategies exploit small mispricings that only pay off when leveraged. Risk: <b>margin calls</b> <i>(lệnh gọi ký quỹ)</i> if the fund's equity falls, forcing sales at bad prices.</p>
+  <p class="flabel"><b>Table 2.2: </b>Fair value hierarchy</p>
+  <div class="tbl"><table><thead><tr><th><b>Level</b></th><th><b>Basis of fair value</b></th><th><b>Example</b></th></tr></thead><tbody><tr><td><b>1</b> <i>(Cấp 1)</i></td><td>Quoted prices in active markets</td><td>Listed stocks, ETFs</td></tr><tr><td><b>2</b> <i>(Cấp 2)</i></td><td>No quoted price, but observable inputs (directly or indirectly)</td><td>Derivatives priced with models using market quotes</td></tr><tr><td><b>3</b> <i>(Cấp 3)</i></td><td><b>Unobservable inputs</b> <i>(dữ liệu không quan sát được)</i> (manager estimates, appraisals)</td><td>Real estate, private equity</td></tr></tbody></table></div>
+  <div class="box trap"><p><b>Exam point: </b>Level 3 values are updated infrequently and <b>anchor near initial cost</b> → reported returns look <b>smoother</b>: volatility and correlation with public markets are <b>understated</b> (returns biased up, risk biased down). The true risk may appear only when assets must be sold.</p></div>
+  <p class="vn"><b><i>VN: </i></b><i>Tài sản Cấp 3 được định giá theo ước tính của nhà quản lý, cập nhật thưa nên lợi suất trông "mượt", độ biến động và tương quan với thị trường bị đánh giá thấp hơn thực tế.</i></p>
+  <h3>4. Redemptions and custom fee arrangements</h3>
+<ul><li>
+<b>Redemptions</b> <i>(rút vốn)</i> may force the manager to sell positions at bad prices, so funds use <b>redemption fees</b> <i>(phí rút vốn)</i>, a <b>lockup period</b> <i>(thời gian khóa vốn)</i> (no redemptions, or redemptions only with significant fees, for a period after the initial investment) and a <b>notice period</b> <i>(thời hạn báo trước)</i> (typically 30–90 days' notice before redeeming).
+</li><li>
+Fees are negotiable and can differ by <b>when</b> an investor commits → the same fund can give different investors different returns.
+</li><li>
+<b>Founders shares</b> <i>(cổ phần nhà sáng lập)</i>: better terms for early investors. <b>Either-or fees</b> <i>(phí chọn mức cao hơn)</i>: the investor pays the <b>higher</b> of the management fee or the incentive fee.
+</li></ul>
+  <h3>5. Calculating returns before and after fees</h3>
+  <div class="math">\[{R}_{\text{GP}}=\left( {P}_{1}\times m \right)+\text{Max}\left[ 0,\left( {P}_{1}-{P}_{0} \right)\times p \right]\]</div>
+  <div class="math">\[{R}_{i}=\frac{{P}_{1}-{P}_{0}-{R}_{\text{GP}}}{{P}_{0}}\]</div>
+  <p>\({P}_{0}\), \({P}_{1}\) = beginning and end-of-period value (AUM); m = management fee %; p = performance fee %. If the performance fee is calculated <b>net of the management fee</b>, replace \(\left( {P}_{1}-{P}_{0} \right)\) with \(\left( {P}_{1}-{P}_{1}m-{P}_{0} \right)\).</p>
+  <p class="vn"><b><i>VN: </i></b><i>Thứ tự tính: phí quản lý trước → xác định mức giá trị để tính phí thưởng (độc lập hay sau phí quản lý) → điều chỉnh theo HWM, hurdle, catch-up → phí thưởng → AUM ròng cuối kỳ → lợi suất của LP.</i></p>
+  <p><b>Steps for a fee calculation</b> <i>(các bước tính phí)</i><b>:</b> (1) note AUM, fee rates, hurdle, catch-up, HWM, clawback; (2) management fee; (3) value used for the incentive fee (beginning/ending; independent or net); (4) adjust for HWM/clawback; (5) adjust for hurdle and catch-up; (6) incentive fee; (7) ending net-of-fee AUM = next period's beginning AUM; (8) return = ending net AUM ÷ beginning AUM − 1.</p>
+  <div class="box example"><b>Worked example: hedge fund return after fees</b>
+  <p>Beginning AUM $250M; end-of-year value before fees $290M (gross return 16%). Management fee 1.5% of <b>year-end</b> AUM; performance fee 20%.</p>
+  <div class="math">\[\text{Management fee}=1.5\%\times 290=4.35\]</div>
+  <p class="flabel"><b>Table 2.3: </b>Fees and net return under different terms ($ millions)</p>
+  <div class="tbl"><table><thead><tr><th><b>Terms</b></th><th><b>Performance fee</b></th><th><b>Total fees</b></th><th><b>Ending net AUM</b></th><th><b>Net return</b></th></tr></thead><tbody><tr><td>(a) Fees independent</td><td>20% × (290 − 250) = 8.00</td><td>12.35</td><td>277.65</td><td><b>11.06%</b></td></tr><tr><td>(b) Incentive net of management fee</td><td>20% × (290 − 4.35 − 250) = 7.13</td><td>11.48</td><td>278.52</td><td><b>11.41%</b></td></tr><tr><td>(c) (b) + hard hurdle 5%</td><td>20% × (285.65 − 262.50) = 4.63</td><td>8.98</td><td>281.02</td><td><b>12.41%</b></td></tr><tr><td>(d) (b) + soft hurdle 5%</td><td>14.26% &gt; 5% → fee on all gains = 7.13</td><td>11.48</td><td>278.52</td><td><b>11.41%</b></td></tr></tbody></table></div>
+</div>
+  <div class="box example"><b>Worked example: high-water mark over two years</b>
+  <p>Same fund (fees as in (b)). Year 1: value falls from $250M to $230M before fees. Year 2: value rises to $275M before fees.</p>
+<ul><li>
+<b>Year 1:</b> management fee 1.5% × 230 = 3.45 → net AUM 226.55; <b>no performance fee</b>; return −9.38%. HWM stays at <b>250</b>.
+</li><li>
+<b>Year 2:</b> management fee 1.5% × 275 = 4.125 → 270.875. Performance fee only on value above the HWM: 20% × (270.875 − 250) = <b>4.175</b>.
+</li></ul>
+  <div class="math">\[\text{Ending net AUM}=275-4.125-4.175=266.70 {R}_{2}=\frac{266.70}{226.55}-1=17.72\%\]</div>
+  <p>Without a HWM the fee would be 20% × (270.875 − 226.55) = 8.865 — the HWM stops the GP from being paid twice for recovering the same loss.</p>
+</div>
+  <div class="box example"><b>Worked example: American vs European waterfall and clawback</b>
+  <p>A PE fund invests $150M in Deal X (sold for $210M) and $150M in Deal Y (sold for $120M), both in the same year; performance fee 20%.</p>
+  <p class="flabel"><b>Table 2.4: </b>Performance fee and LP return by waterfall type</p>
+  <div class="tbl"><table><thead><tr><th><b>Structure</b></th><th><b>Performance fee</b></th><th><b>LP return</b></th></tr></thead><tbody><tr><td><b>American (deal-by-deal)</b> <i>(theo thương vụ)</i></td><td>Deal X: 20% × 60 = 12; Deal Y: 0 → <b>12</b></td><td>(330 − 12)/300 − 1 = <b>6.0%</b></td></tr><tr><td><b>European (whole-of-fund)</b> <i>(toàn quỹ)</i></td><td>20% × (330 − 300) = <b>6</b></td><td>(330 − 6)/300 − 1 = <b>8.0%</b></td></tr><tr><td><b>American + clawback</b> <i>(có thu hồi phí)</i></td><td>12 − 20% × 30 clawed back = <b>6</b></td><td><b>8.0%</b> — same as European</td></tr></tbody></table></div>
+<figure class="fig"><div class="svg"><img src="hinh/g-alternatives-image5.png" alt="Figure 2.2: Performance fees under different waterfall structures (worked example)" loading="lazy"></div><figcaption><b>Figure 2.2: </b>Performance fees under different waterfall structures (worked example)</figcaption></figure>
+  <p class="vn"><b><i>VN: </i></b><i>Kiểu Mỹ (deal-by-deal) trả phí thưởng ngay khi từng thương vụ có lãi nên có lợi cho GP; kiểu Châu Âu chỉ chia khi LP đã nhận đủ vốn gốc cộng hurdle nên có lợi cho LP. Thêm điều khoản clawback vào kiểu Mỹ thì kết quả cuối cùng giống kiểu Châu Âu.</i></p>
+</div>
+  <h3>6. Biases in reported alternative investment returns</h3>
+  <p class="flabel"><b>Table 2.5: </b>Biases in alternative investment indexes</p>
+  <div class="tbl"><table><thead><tr><th><b>Bias</b></th><th><b>Effect</b></th></tr></thead><tbody><tr><td><b>Survivorship bias</b> <i>(thiên lệch sống sót)</i></td><td>Failed funds drop out of the database → index <b>overstates returns, understates risk</b> (many hedge funds fail within three years)</td></tr><tr><td><b>Backfill bias</b> <i>(thiên lệch bổ sung dữ liệu quá khứ)</i></td><td>When a fund joins an index, its past (usually strong) returns are added retroactively → historical index performance <b>inflated</b></td></tr><tr><td><b>Selection bias</b> <i>(thiên lệch lựa chọn)</i></td><td>Funds choose whether to report, and index providers classify or include funds inconsistently</td></tr><tr><td><b>Smoothing (Level 3 valuations)</b> <i>(làm mượt lợi suất)</i></td><td>Infrequent appraisals → volatility and correlations <b>understated</b></td></tr></tbody></table></div>
 </section>
-
 <section id="lm3">
   <p class="part">Reading 82</p>
   <h2>LM3. Investments in Private Capital: Equity and Debt</h2>
   <p class="drill"><a href="luyen-de-alternatives.html#LM3">Luyện 5 câu của LM3</a></p>
-  <ul>
-    <li>Private equity: LBOs (MBO by existing managers, MBI by outside managers), minority stakes, PIPEs, venture capital by stage (pre-seed, seed, early stage, later stage).</li>
-    <li>Exit routes: IPO (usually the highest valuation, but costly and market-dependent), direct listing, SPAC, trade sale, secondary sale to another fund, write-off.</li>
-    <li>Private debt, from lower to higher risk: senior direct lending, venture debt, mezzanine (subordinated, often with warrants), distressed debt.</li>
-    <li>Risks: illiquidity, high leverage, valuation difficulty, dependence on the GP's skill.</li>
-  </ul>
-  <p class="vn">VN: IPO thường cho giá thoái vốn cao nhất. Mezzanine là nợ thứ cấp, thường kèm warrant.</p>
+  <div class="box key"><b>Key ideas</b><ol><li>Private equity: LBO (MBO/MBI), minority stakes, PIPE, venture capital by stage.</li><li>Exits: IPO (highest price), direct listing, SPAC, trade sale, secondary sale, write-off.</li><li>Private debt risk rises from senior direct lending to mezzanine to distressed debt.</li></ol></div>
+  <h3>1. Private capital and private equity categories</h3>
+  <p><b>Private capital</b> = funding to companies <b>not raised in public markets</b>; it includes <b>private equity</b> and <b>private debt</b> <i>(vốn tư nhân: vốn cổ phần tư nhân và nợ tư nhân)</i>. The companies a fund invests in are its <b>portfolio companies</b> <i>(công ty trong danh mục)</i>.</p>
+<ul><li>
+<b>Return:</b> higher-return opportunities than traditional investments. <b>Risk:</b> higher — especially <b>illiquidity</b> and <b>leverage</b> risk.
+</li></ul>
+  <p class="flabel"><b>Table 3.1: </b>Private equity investment categories</p>
+  <div class="tbl"><table><thead><tr><th><b>Category</b></th><th><b>Description</b></th></tr></thead><tbody><tr><td><b>Leveraged buyout (LBO)</b> <i>(mua lại bằng đòn bẩy)</i></td><td>Acquire a public company with a <b>large share of debt</b> → the company "<b>goes private</b>"; the PE firm improves or restructures operations so cash flows can repay the debt</td></tr><tr><td><b>Management buyout (MBO)</b> <i>(ban điều hành mua lại)</i></td><td>LBO in which the <b>existing management team</b> participates in the purchase</td></tr><tr><td><b>Management buy-in (MBI)</b> <i>(ban điều hành mới mua vào)</i></td><td>LBO in which the PE manager <b>replaces</b> current management with a new team</td></tr><tr><td><b>Minority equity investing</b> <i>(đầu tư thiểu số)</i></td><td>Buy a <b>less-than-controlling</b> stake in a public company that needs capital to expand</td></tr><tr><td><b>PIPE</b> <i>(phát hành riêng lẻ của công ty niêm yết)</i></td><td>Private investment in public equity: a listed firm sells shares privately to institutions — <b>faster, cheaper, fewer disclosures</b> than a public offering</td></tr><tr><td><b>Venture capital (VC)</b> <i>(đầu tư mạo hiểm)</i></td><td>Financing for <b>early-stage</b> companies; VC funds usually receive common equity (sometimes convertible debt or convertible preferred) and are <b>actively involved</b> (board seats, key roles)</td></tr></tbody></table></div>
+  <h3>2. Venture capital stages</h3>
+<figure class="fig"><div class="svg"><img src="hinh/g-alternatives-image6.png" alt="Figure 3.1: Stages of venture capital financing (redrawn)" loading="lazy"></div><figcaption><b>Figure 3.1: </b>Stages of venture capital financing (redrawn)</figcaption></figure>
+  <p class="flabel"><b>Table 3.2: </b>Stages of VC financing</p>
+  <div class="tbl"><table><thead><tr><th><b>Stage</b></th><th><b>Purpose</b></th></tr></thead><tbody><tr><td><b>Pre-seed / angel investing</b> <i>(vốn thiên thần)</i></td><td><b>Idea stage</b>: small amounts from individuals ("angels") for business plans and assessing market potential</td></tr><tr><td><b>Seed stage</b> <i>(vốn hạt giống)</i></td><td>Product development, marketing and market research — <b>first stage at which VC funds usually invest</b></td></tr><tr><td><b>Early stage (start-up)</b> <i>(giai đoạn khởi nghiệp)</i></td><td>Lead-up to production and sales</td></tr><tr><td><b>Later stage (expansion)</b> <i>(giai đoạn mở rộng)</i></td><td>Initial growth, expansion, product improvement; founders often <b>sell control</b> to VC investors</td></tr><tr><td><b>Mezzanine stage</b> <i>(giai đoạn tiền IPO)</i></td><td>Prepare the firm for an <b>IPO</b></td></tr></tbody></table></div>
+  <p>The first three stages together are the <b>formative stage</b> <i>(giai đoạn hình thành)</i>.</p>
+  <p class="vn"><b><i>VN: </i></b><i>LBO nhắm vào công ty đã trưởng thành, có dòng tiền ổn định để trả nợ vay; VC nhắm vào công ty mới thành lập, rủi ro cao, nhà đầu tư thường tham gia điều hành. MBO là ban điều hành cũ cùng mua; MBI là thay ban điều hành mới.</i></p>
+  <h3>3. Private equity exit strategies</h3>
+  <p class="flabel"><b>Table 3.3: </b>Exit routes for a private equity investment</p>
+  <div class="tbl"><table><thead><tr><th><b>Exit</b></th><th><b>Description</b></th><th><b>Advantages</b></th><th><b>Disadvantages</b></th></tr></thead><tbody><tr><td><b>IPO</b> <i>(phát hành lần đầu ra công chúng)</i></td><td>Investment banks underwrite a public offering</td><td>Typically <b>highest price</b></td><td>High transaction and compliance costs; may not be well received</td></tr><tr><td><b>Direct listing</b> <i>(niêm yết trực tiếp)</i></td><td>Shares listed without underwriters; less frequent</td><td><b>Lower cost</b></td><td><b>Raises no new capital</b> for the company</td></tr><tr><td><b>SPAC</b> <i>(công ty mua lại với mục đích đặc biệt)</i></td><td>A "blank check" company already listed (via IPO) acquires the private firm within a set period, otherwise returns capital</td><td>More flexible than an IPO; less valuation uncertainty</td><td>Overhang from shareholders selling after the deal; dilution from SPAC shares and warrants</td></tr><tr><td><b>Trade sale</b> <i>(bán cho nhà đầu tư chiến lược)</i></td><td>Sell to a <b>strategic buyer</b> by direct sale or auction</td><td>Buyer pays a <b>premium for synergies</b>; faster, cheaper than IPO</td><td>Regulatory approval, management/employee resistance, few buyers</td></tr><tr><td><b>Secondary sale</b> <i>(bán thứ cấp)</i></td><td>Sell to <b>another PE firm</b> or investor group</td><td>Quick, private</td><td>Price may be lower</td></tr><tr><td><b>Write-off / liquidation</b> <i>(xóa sổ, thanh lý)</i></td><td>Reassess and take the loss on an unsuccessful investment</td><td>—</td><td>Loss realized</td></tr></tbody></table></div>
+  <p><b>Recapitalization</b> <i>(tái cấu trúc vốn)</i> is <b>not an exit</b>: the company issues debt to pay a dividend to the equity holders, and the fund keeps control.</p>
+  <h3>4. Private debt</h3>
+  <p><b>Private debt</b> = debt provided by investors <b>directly to private entities</b> <i>(nợ tư nhân)</i>. Higher yields for fixed-income investors, with higher <b>illiquidity</b> and <b>default</b> risk.</p>
+  <p class="flabel"><b>Table 3.4: </b>Categories of private debt</p>
+  <div class="tbl"><table><thead><tr><th><b>Category</b></th><th><b>Features</b></th></tr></thead><tbody><tr><td><b>Direct lending</b> <i>(cho vay trực tiếp)</i></td><td>Loans made directly to a private company without an intermediary; usually <b>senior, secured, with covenants</b>. A <b>leveraged loan</b> is a direct loan funded with money the private debt fund itself borrowed</td></tr><tr><td><b>Venture debt</b> <i>(nợ mạo hiểm)</i></td><td>For start-ups not yet profitable; often <b>convertible</b> or with <b>warrants</b>; founders like it because it <b>preserves ownership and control</b></td></tr><tr><td><b>Mezzanine debt</b> <i>(nợ lửng)</i></td><td>Finances LBOs, recapitalizations, acquisitions; <b>subordinated</b> to senior secured debt (riskier); often with warrants or conversion rights</td></tr><tr><td><b>Distressed debt</b> <i>(nợ của doanh nghiệp kiệt quệ)</i></td><td>Debt of mature companies in financial trouble (bankruptcy, default) bought cheaply</td></tr><tr><td><b>Unitranche debt</b> <i>(khoản vay hợp nhất)</i></td><td>Secured and unsecured tranches combined in <b>one loan with one blended rate</b></td></tr><tr><td><b>Specialty loans</b> <i>(khoản vay chuyên biệt)</i></td><td>Niche situations, e.g., funding a plaintiff's legal costs in exchange for a share of the judgment</td></tr></tbody></table></div>
+  <h3>5. Risk, return and diversification of private capital</h3>
+<ul><li>
+<b>Private equity</b>: historically higher returns than public equity, but returns are hard to measure (Level 3 valuations, smoothing) and depend heavily on <b>manager selection</b> — the spread between top- and bottom-quartile funds is wide.
+</li><li>
+<b>Private debt</b>: higher yield than public bonds; risk rises down the capital structure — <b>senior direct lending (lowest risk) → mezzanine → distressed (highest)</b>.
+</li><li>
+<b>Diversification</b>: low <b>reported</b> correlation with public markets helps, but part of this comes from appraisal smoothing; illiquidity and leverage risks remain.
+</li></ul>
+  <p class="vn"><b><i>VN: </i></b><i>Thứ tự rủi ro và lợi suất của nợ tư nhân: cho vay trực tiếp có bảo đảm (thấp nhất) → nợ lửng (thứ cấp, kèm chứng quyền) → nợ của doanh nghiệp kiệt quệ (cao nhất). Recapitalization không phải là thoái vốn vì quỹ vẫn nắm quyền kiểm soát.</i></p>
 </section>
-
 <section id="lm4">
   <p class="part">Reading 83</p>
   <h2>LM4. Real Estate and Infrastructure</h2>
   <p class="drill"><a href="luyen-de-alternatives.html#LM4">Luyện 5 câu của LM4</a></p>
-  <ul>
-    <li>Direct real estate: control and tax benefits, but illiquid, management-intensive and lumpy. Indirect: REITs (liquid but equity-like), real estate funds, CMBS.</li>
-    <li>Strategy ladder from low to high risk: core, core-plus, value-add, opportunistic. Debt positions (first mortgages, investment-grade CMBS) sit at the low-risk, bond-like end.</li>
-    <li>Infrastructure risk falls from greenfield (new construction) to brownfield (existing assets needing improvement) to secondary-stage (established operations).</li>
-    <li>Stable infrastructure cash flows come from availability payments, usage-based payments and take-or-pay contracts.</li>
-  </ul>
-  <figure class="fig"><div class="svg"><svg viewBox="0 0 560 300" role="img" aria-label="Expected return (%) theo Risk"><line class="gr" x1="58" x2="542" y1="238.3" y2="238.3"/><text x="50" y="242.3" text-anchor="end">4</text><line class="gr" x1="58" x2="542" y1="175.3" y2="175.3"/><text x="50" y="179.3" text-anchor="end">8</text><line class="gr" x1="58" x2="542" y1="112.4" y2="112.4"/><text x="50" y="116.4" text-anchor="end">12</text><line class="gr" x1="58" x2="542" y1="49.5" y2="49.5"/><text x="50" y="53.5" text-anchor="end">16</text><line class="ax" x1="58" x2="542" y1="254" y2="254"/><line class="ax" x1="58" x2="58" y1="18" y2="254"/><text x="300" y="292" text-anchor="middle" class="lab">Risk</text><text transform="translate(14 136) rotate(-90)" text-anchor="middle" class="lab">Expected return (%)</text><path class="s1 dash" d="M102.0,222.5 L489.2,49.5"/><circle class="pt" cx="146.0" cy="206.8" r="4"/><text x="154.0" y="210.8" text-anchor="start" class="note">Core</text><circle class="pt" cx="242.8" cy="175.3" r="4"/><text x="250.8" y="179.3" text-anchor="start" class="note">Core-plus</text><circle class="pt" cx="348.4" cy="128.1" r="4"/><text x="356.4" y="132.1" text-anchor="start" class="note">Value-add</text><circle class="pt" cx="454.0" cy="65.2" r="4"/><text x="446.0" y="57.2" text-anchor="end" class="note">Opportunistic</text></svg></div><figcaption>Real estate strategies from core to opportunistic (illustrative).</figcaption></figure>
-  <p class="vn">VN: Core rủi ro thấp nhất, opportunistic cao nhất. Greenfield là dự án xây mới nên rủi ro cao nhất.</p>
+  <div class="box key"><b>Key ideas</b><ol><li>Direct real estate: control and tax benefits but illiquid; REITs liquid but equity-like.</li><li>Risk-return ladder: core → core-plus → value-add → opportunistic.</li><li>Infrastructure risk falls from greenfield to brownfield to secondary-stage.</li><li>Availability, usage-based and take-or-pay payments make infrastructure cash flows stable.</li></ol></div>
+  <h3>1. Real estate: features and forms of investment</h3>
+  <p><b>Real estate</b> = land and buildings (commercial or residential) that provide <b>rental income</b> and potential <b>price appreciation</b> <i>(bất động sản)</i>. Key features: <b>large initial investment</b>, <b>heterogeneous</b> (no two properties are alike), many property types.</p>
+  <p class="flabel"><b>Table 4.1: </b>Direct vs indirect real estate investment</p>
+  <div class="tbl"><table><thead><tr><th></th><th><b>Direct </b><b><i>(đầu tư trực tiếp)</i></b></th><th><b>Indirect </b><b><i>(đầu tư gián tiếp)</i></b></th></tr></thead><tbody><tr><td>Vehicles</td><td>Buying properties yourself</td><td>REITs, limited partnerships, mutual funds, real estate equities, ETFs</td></tr><tr><td>Advantages</td><td><b>Control</b>; <b>tax benefits</b> (depreciation and interest expense reduce taxable income); diversification</td><td>Smaller amounts, <b>liquidity</b>, transparency, professional management</td></tr><tr><td>Disadvantages</td><td>Complexity; specialized knowledge; large capital; <b>concentration risk</b>; <b>illiquidity</b></td><td>Less control; listed vehicles are <b>more correlated with public equities</b></td></tr></tbody></table></div>
+  <p><b>Real estate investment trusts (REITs)</b> <i>(quỹ tín thác đầu tư bất động sản)</i>:</p>
+<ul><li>
+<b>Equity REITs</b> own properties; <b>mortgage REITs</b> lend for real estate or hold MBS/CMBS; <b>hybrid REITs</b> do both.
+</li><li>
+<b>Avoid double taxation</b>: no corporate tax if they distribute about <b>90%–100% of taxable income</b> as dividends.
+</li><li>
+Solve many problems of direct ownership (transparency, liquidity), but <b>correlate more with public equity markets</b>.
+</li></ul>
+  <h3>2. Real estate strategies on the risk–return spectrum</h3>
+<figure class="fig"><div class="svg"><img src="hinh/g-alternatives-image7.png" alt="Figure 4.1: Real estate risk–return spectrum (redrawn)" loading="lazy"></div><figcaption><b>Figure 4.1: </b>Real estate risk–return spectrum (redrawn)</figcaption></figure>
+  <p class="flabel"><b>Table 4.2: </b>Real estate investment strategies</p>
+  <div class="tbl"><table><thead><tr><th><b>Strategy</b></th><th><b>Structure</b></th><th><b>Description</b></th></tr></thead><tbody><tr><td><b>Core</b> <i>(cốt lõi)</i></td><td>Open-end</td><td>High-quality, fully leased commercial and residential properties with <b>stable income</b></td></tr><tr><td><b>Core-plus</b> <i>(cốt lõi mở rộng)</i></td><td>Closed-end</td><td>Needs <b>modest</b> redevelopment or upgrades</td></tr><tr><td><b>Value-add</b> <i>(gia tăng giá trị)</i></td><td>Closed-end</td><td><b>Larger-scale</b> redevelopment and repositioning of existing assets</td></tr><tr><td><b>Opportunistic</b> <i>(cơ hội)</i></td><td>Closed-end</td><td>Major redevelopment, repurposing, large vacancies, or speculation on better market conditions — highest return and risk</td></tr></tbody></table></div>
+  <p><b>Open-end</b> funds <i>(quỹ mở)</i> have indefinite lives and allow investment or redemption at any time; <b>closed-end</b> funds <i>(quỹ đóng)</i> have a fixed life, higher target returns and more risk.</p>
+  <div class="box trap"><p><b>Exam point: </b>Debt positions (first mortgages, investment-grade CMBS) sit at the <b>low-risk, bond-like</b> end; opportunistic equity sits at the high-risk, equity-like end.</p></div>
+  <p class="vn"><b><i>VN: </i></b><i>Đầu tư trực tiếp được lợi thuế (khấu hao và lãi vay được trừ khi tính thu nhập chịu thuế) và có quyền kiểm soát, nhưng cần vốn lớn, kém thanh khoản và rủi ro tập trung. REIT thanh khoản và minh bạch hơn nhưng biến động theo thị trường cổ phiếu nhiều hơn.</i></p>
+  <h3>3. Infrastructure: features and categories</h3>
+  <p><b>Infrastructure</b> = real, <b>capital-intensive, long-lived</b> assets for <b>public use</b> that provide essential services — airports, toll roads, utilities, hospitals, water treatment <i>(cơ sở hạ tầng)</i>.</p>
+  <p class="flabel"><b>Table 4.3: </b>Categories, stages and contract types of infrastructure</p>
+  <div class="tbl"><table><thead><tr><th><b>Item</b></th><th><b>Description</b></th></tr></thead><tbody><tr><td><b>Economic infrastructure</b> <i>(hạ tầng kinh tế)</i></td><td>Supports economic activity: <b>transportation</b>, information and communication technology (ICT), <b>utilities and energy</b></td></tr><tr><td><b>Social infrastructure</b> <i>(hạ tầng xã hội)</i></td><td>Supports human activities: education, health care, social housing</td></tr><tr><td><b>Greenfield</b> <i>(dự án mới)</i></td><td>Develop <b>new</b> assets (e.g., build-operate-transfer, BOT) — highest risk</td></tr><tr><td><b>Brownfield</b> <i>(dự án hiện hữu)</i></td><td>Expand existing facilities; may involve privatization of public assets or a sale-leaseback of completed projects</td></tr><tr><td><b>Secondary-stage</b> <i>(giai đoạn vận hành ổn định)</i></td><td>Assets needing <b>no further investment or development</b> — lowest risk</td></tr><tr><td><b>Public-private partnership (PPP)</b> <i>(hợp tác công tư)</i></td><td>Long-term partnership in which the private sector delivers a project or service traditionally provided by the public sector</td></tr></tbody></table></div>
+  <p><b>Investor exit/operation choices:</b> lease the asset back to the government, sell newly built assets to the government, or operate the assets to operational maturity or longer.</p>
+  <p><b>Contractual payments</b> <i>(cơ chế thanh toán)</i>:</p>
+<ul><li>
+<b>Availability payments</b> <i>(thanh toán theo mức sẵn sàng)</i>: paid for making the facility <b>available</b>, regardless of use.
+</li><li>
+<b>Usage-based payments</b> <i>(thanh toán theo mức sử dụng)</i>: tolls and fees for using the facility.
+</li><li>
+<b>Take-or-pay arrangements</b> <i>(bao tiêu)</i>: the buyer pays a <b>minimum price for a pre-agreed volume</b> whether or not it takes delivery.
+</li></ul>
+  <h3>4. Investment characteristics of infrastructure</h3>
+<ul><li>
+<b>Direct</b> investment <i>(trực tiếp)</i>: control and full value capture, long horizon → usually groups of strategic investors (large pension funds, sovereign wealth funds). <b>Indirect</b> <i>(gián tiếp)</i>: infrastructure funds, ETFs, listed infrastructure companies, MLPs.
+</li><li>
+<b>Equity</b> cash flows are <b>stable</b> and have <b>low correlation with public equities</b> → diversification. <b>Infrastructure debt</b> tends to be safer and less cyclical.
+</li><li>
+Risks: <b>regulatory risk</b>, <b>financial leverage</b> risk, and <b>cash flows lower than expected</b> (e.g., traffic below forecast).
+</li></ul>
+  <p class="vn"><b><i>VN: </i></b><i>Rủi ro giảm dần: greenfield (xây mới) → brownfield (mở rộng, tư nhân hóa) → secondary-stage (đã vận hành ổn định). Hợp đồng "take-or-pay" buộc bên mua trả tiền cho một sản lượng tối thiểu dù có nhận hàng hay không, nên dòng tiền rất ổn định.</i></p>
 </section>
-
 <section id="lm5">
   <p class="part">Reading 84</p>
   <h2>LM5. Natural Resources</h2>
   <p class="drill"><a href="luyen-de-alternatives.html#LM5">Luyện 5 câu của LM5</a></p>
-  <ul>
-    <li>Commodities (energy, metals, agriculture), farmland and timberland. Timberland has a flexibility option on harvest timing (trees keep growing); farmland must be harvested each season.</li>
-    <li>Contango (\(F &gt; S\)) hurts long-only investors through negative roll yield; backwardation (\(F &lt; S\)) helps. Commodities can hedge inflation.</li>
-    <li>Commodity futures return = price return + roll return + collateral return.</li>
-  </ul>
-  <figure class="fig"><div class="svg"><svg viewBox="0 0 560 300" role="img" aria-label="Futures price theo Months to delivery"><line class="gr" x1="58" x2="542" y1="254.0" y2="254.0"/><text x="50" y="258.0" text-anchor="end">70</text><line class="gr" x1="58" x2="542" y1="195.0" y2="195.0"/><text x="50" y="199.0" text-anchor="end">75</text><line class="gr" x1="58" x2="542" y1="136.0" y2="136.0"/><text x="50" y="140.0" text-anchor="end">80</text><line class="gr" x1="58" x2="542" y1="77.0" y2="77.0"/><text x="50" y="81.0" text-anchor="end">85</text><line class="gr" x1="58" x2="542" y1="18.0" y2="18.0"/><text x="50" y="22.0" text-anchor="end">90</text><line class="gr" y1="18" y2="254" x1="58.0" x2="58.0"/><text x="58.0" y="272" text-anchor="middle">0</text><line class="gr" y1="18" y2="254" x1="179.0" x2="179.0"/><text x="179.0" y="272" text-anchor="middle">3</text><line class="gr" y1="18" y2="254" x1="300.0" x2="300.0"/><text x="300.0" y="272" text-anchor="middle">6</text><line class="gr" y1="18" y2="254" x1="421.0" x2="421.0"/><text x="421.0" y="272" text-anchor="middle">9</text><line class="gr" y1="18" y2="254" x1="542.0" x2="542.0"/><text x="542.0" y="272" text-anchor="middle">12</text><line class="ax" x1="58" x2="542" y1="254" y2="254"/><line class="ax" x1="58" x2="58" y1="18" y2="254"/><text x="300" y="292" text-anchor="middle" class="lab">Months to delivery</text><text transform="translate(14 136) rotate(-90)" text-anchor="middle" class="lab">Futures price</text><line class="ref" x1="58" x2="542" y1="136.0" y2="136.0"/><text x="538" y="130.0" text-anchor="end" class="note">Spot 80</text><path class="s2" d="M58.0,136.0 L179.0,116.5 L300.0,97.1 L421.0,77.6 L542.0,58.1"/><path class="s3" d="M58.0,136.0 L179.0,157.2 L300.0,178.5 L421.0,199.7 L542.0,221.0"/><rect x="70" y="21" width="191" height="17" rx="3" class="lgbg"/><line class="s2" x1="76" x2="100" y1="29" y2="29"/><text x="106" y="33">Contango (F &gt; S)</text><rect x="70" y="39" width="191" height="17" rx="3" class="lgbg"/><line class="s3" x1="76" x2="100" y1="47" y2="47"/><text x="106" y="51">Backwardation (F &lt; S)</text></svg></div><figcaption>Futures curves in contango and backwardation.</figcaption></figure>
-  <div class="math">\[F \approx S \times (1 + r_f) + \text{Storage costs} - \text{Convenience yield}\]</div>
+  <div class="box key"><b>Key ideas</b><ol><li>Timberland has a flexibility option on harvest timing; farmland does not.</li><li>Futures ≈ spot × (1 + r) + storage − convenience yield.</li><li>Contango hurts long-only investors, backwardation helps; commodities hedge inflation.</li></ol></div>
+  <h3>1. Land: raw land, farmland and timberland</h3>
+  <p><b>Natural resources</b> = commodities plus land used for agriculture and timber <i>(tài nguyên thiên nhiên)</i>. They can be held <b>directly</b> or <b>indirectly</b> (ETFs, REITs, limited partnerships, swaps, futures) and require <b>specialized knowledge</b>.</p>
+  <p class="flabel"><b>Table 5.1: </b>Raw land, farmland and timberland</p>
+  <div class="tbl"><table><thead><tr><th></th><th><b>Farmland </b><b><i>(đất nông nghiệp)</i></b></th><th><b>Timberland </b><b><i>(đất rừng trồng)</i></b></th></tr></thead><tbody><tr><td>Typical owner</td><td>Mostly <b>individuals / families</b></td><td>Mostly <b>institutions</b> (via <b>TIMOs</b>)</td></tr><tr><td>Income</td><td>Lease income, crop sales, land appreciation</td><td>Timber sales, land appreciation</td></tr><tr><td>Flexibility</td><td>Crops must be harvested <b>when ready</b></td><td><b>Flexibility option</b>: trees can be left to grow and cut when timber prices are high</td></tr><tr><td>Key value drivers</td><td>Soil quality, climate, crop prices</td><td>Lumber prices, growth of the trees, how much has been harvested</td></tr></tbody></table></div>
+  <p>Common features of land <i>(đặc điểm chung)</i>: <b>unique and illiquid</b> (like real estate); value depends on <b>soil, climate, geology</b> rather than buildings; <b>fewer financing options</b> (mainly bank loans or private debt). <b>Raw land</b> <i>(đất thô)</i> earns no income and is held for appreciation or future development. <b>TIMOs</b> (timberland investment management organizations) analyze, acquire and manage timberland for institutional investors.</p>
+  <p>Risks: <b>low liquidity</b>, cash flows that depend on <b>weather</b>, and losses from <b>natural disasters</b> or disease.</p>
+  <h3>2. Commodities: features and ways to invest</h3>
+  <p><b>Hard commodities</b> <i>(hàng hóa cứng)</i> are mined or extracted (oil, metals); <b>soft commodities</b> <i>(hàng hóa mềm)</i> are grown (grains, coffee, livestock). Commodities <b>generate no cash flows</b> and usually <b>cost money to hold</b> (storage, transport, insurance), so investors seek <b>price appreciation</b>.</p>
+  <p class="flabel"><b>Table 5.2: </b>Ways to invest in commodities</p>
+  <div class="tbl"><table><thead><tr><th><b>Method</b></th><th><b>Features</b></th></tr></thead><tbody><tr><td><b>Direct (physical)</b> <i>(nắm giữ hàng thật)</i></td><td>Pays the full <b>cost of carry</b>; little transparency</td></tr><tr><td><b>Derivatives</b> <i>(phái sinh)</i></td><td>Futures, forwards, options on futures — the <b>most common</b> route; exchange-traded futures have minimal counterparty risk</td></tr><tr><td><b>Exchange-traded products</b> <i>(sản phẩm giao dịch trên sàn)</i></td><td>Commodity <b>ETFs</b> and <b>ETNs</b> — low minimums, liquid</td></tr><tr><td><b>Commodity trading advisers (CTAs)</b> <i>(nhà tư vấn giao dịch hàng hóa)</i></td><td>Actively managed futures funds, or <b>separately managed accounts (SMAs)</b> customized for large investors</td></tr><tr><td><b>Specialized funds</b> <i>(quỹ chuyên ngành)</i></td><td>Focus on one sector: energy, grains, precious or industrial metals</td></tr></tbody></table></div>
+  <h3>3. Commodity pricing: contango and backwardation</h3>
+  <div class="math">\[\text{Futures price}\approx \text{Spot price}\times \left( 1+{r}_{f} \right)+\text{Storage costs-Convenience yield}\]</div>
+  <p><b>Convenience yield</b> <i>(lợi suất tiện ích)</i> = the non-monetary value of <b>having the physical commodity</b> available for use during the contract period (high when inventories are low).</p>
+  <p class="flabel"><b>Table 5.3: </b>Contango vs backwardation</p>
+  <div class="tbl"><table><thead><tr><th><b>Situation</b></th><th><b>Condition</b></th><th><b>Effect on a long-only investor rolling futures</b></th></tr></thead><tbody><tr><td><b>Contango</b> <i>(thị trường bù hoãn mua)</i></td><td>Futures &gt; spot — little or no convenience yield (cost of carry &gt; convenience yield)</td><td><b>Lowers</b> returns (sell cheap expiring contract, buy dearer one)</td></tr><tr><td><b>Backwardation</b> <i>(thị trường bù hoãn bán)</i></td><td>Futures &lt; spot — convenience yield &gt; cost of carry</td><td><b>Raises</b> returns</td></tr></tbody></table></div>
+<figure class="fig"><div class="svg"><img src="hinh/g-alternatives-image8.png" alt="Figure 5.1: Futures curves in contango and backwardation (illustration)" loading="lazy"></div><figcaption><b>Figure 5.1: </b>Futures curves in contango and backwardation (illustration)</figcaption></figure>
   <div class="box example"><b>Worked example: commodity futures price</b>
-    <p>Spot 80, \(r_f = 4\%\), storage costs 2, convenience yield 3.</p>
-    <p class="ans">\(F \approx 80 \times 1.04 + 2 - 3 = 82.2\). Since \(F &gt; S\), the market is in contango.</p>
-  </div>
-  <p class="vn">VN: Contango (F > S) bất lợi cho người chỉ mua; backwardation có lợi.</p>
+  <p>Spot price 80; risk-free rate 4%; storage cost for the year 2.50.</p>
+<ul><li>
+Convenience yield 1.20: futures ≈ 80 × 1.04 + 2.50 − 1.20 = <b>84.50</b> &gt; 80 → <b>contango</b>.
+</li><li>
+Convenience yield 7.00 (inventories very tight): futures ≈ 83.20 + 2.50 − 7.00 = <b>78.70</b> &lt; 80 → <b>backwardation</b>.
+</li></ul>
+</div>
+  <h3>4. Sources of risk, return and diversification</h3>
+<ul><li>
+<b>Spot prices</b> depend on <b>supply and demand</b>. Demand: end users and global growth. Supply: production, storage costs, inventories. Supply is <b>inelastic in the short run</b> (long lead times to drill or plant) → prices are <b>volatile</b> and sensitive to <b>geopolitical and weather</b> shocks.
+</li><li>
+<b>Farmland/timberland</b> returns: output sales + land price changes; timberland also benefits from biological growth and the flexibility to delay harvests.
+</li><li>
+<b>Diversification</b>: commodities have <b>low correlation</b> with global stocks and bonds.
+</li><li>
+<b>Inflation hedge</b> <i>(phòng ngừa lạm phát)</i>: commodity prices tend to <b>move with inflation</b>.
+</li></ul>
+  <p class="vn"><b><i>VN: </i></b><i>Contango = giá tương lai cao hơn giá giao ngay (tiện ích nắm giữ thấp), nên nhà đầu tư mua dài hạn khi "roll" hợp đồng bị thiệt. Backwardation thì ngược lại (hàng khan hiếm, tiện ích nắm giữ cao), nên roll có lợi.</i></p>
 </section>
-
 <section id="lm6">
   <p class="part">Reading 85</p>
   <h2>LM6. Hedge Funds</h2>
   <p class="drill"><a href="luyen-de-alternatives.html#LM6">Luyện 5 câu của LM6</a></p>
-  <ul>
-    <li>Lightly regulated, use leverage and short selling, with lockups (thời gian khóa vốn), notice periods and gates (giới hạn rút vốn).</li>
-    <li>Vehicles: master-feeder (pools onshore and offshore money for tax efficiency and scale), separately managed account (customised and transparent), fund of funds (access and diversification, but an extra layer of fees).</li>
-    <li>Strategy groups: equity hedge (long/short, market neutral), event-driven (merger arbitrage, distressed), relative value (convertible arbitrage, fixed-income arbitrage), opportunistic (global macro, managed futures).</li>
-    <li>Return = market beta + strategy beta + alpha. Index returns are biased upward by survivorship bias and backfill bias.</li>
-  </ul>
-  <div class="box trap"><b>Exam point</b><p>Merger arbitrage is event-driven; convertible arbitrage is relative value; global macro is opportunistic.</p></div>
-  <p class="vn">VN: Chỉ số hedge fund bị lệch lên do survivorship bias và backfill bias. Fund of funds chịu hai lớp phí.</p>
+  <div class="box key"><b>Key ideas</b><ol><li>Hedge funds: lightly regulated, leverage, long/short, lockups and gates.</li><li>Vehicles: master-feeder (tax, scale), SMA (custom), fund of funds (access, extra fees).</li><li>Four strategy groups: equity hedge, event-driven, relative value, opportunistic.</li><li>Return = market beta + strategy beta + alpha; index returns are biased upward.</li></ol></div>
+  <h3>1. Features of hedge funds</h3>
+  <p>A <b>hedge fund</b> is a <b>private pooled vehicle</b> (usually a limited partnership) open only to <b>accredited / high-net-worth and institutional investors</b>, often with a cap on the number of investors, and <b>lightly regulated</b> <i>(quỹ phòng hộ)</i>. Managers have wide freedom; the main return drivers are <b>market inefficiency</b> and <b>price volatility</b>.</p>
+<ul><li>
+Typical tools: <b>leverage</b>, <b>long and short positions</b>, <b>derivatives</b> for speculation or hedging.
+</li><li>
+<b>Less liquid</b> than traditional funds: <b>lockup period</b> <i>(thời gian khóa vốn)</i>, <b>notice period</b> <i>(thời hạn báo trước)</i>, <b>liquidity gates</b> <i>(giới hạn rút vốn)</i> that cap redemptions in any period.
+</li><li>
+Fees: management fee on AUM + performance fee, often with a high-water mark (LM1–LM2).
+</li><li>
+Usually judged on <b>absolute or risk-adjusted return</b> rather than against a benchmark.
+</li></ul>
+  <h3>2. Investment forms and vehicles</h3>
+<figure class="fig"><div class="svg"><img src="hinh/g-alternatives-image9.png" alt="Figure 6.1: Master-feeder structure of a commingled hedge fund (redrawn)" loading="lazy"></div><figcaption><b>Figure 6.1: </b>Master-feeder structure of a commingled hedge fund (redrawn)</figcaption></figure>
+  <p class="flabel"><b>Table 6.1: </b>Hedge fund investment vehicles</p>
+  <div class="tbl"><table><thead><tr><th><b>Vehicle</b></th><th><b>Advantages</b></th><th><b>Disadvantages</b></th></tr></thead><tbody><tr><td><b>Commingled fund</b> <i>(quỹ góp chung)</i>, often <b>master-feeder</b> <i>(cấu trúc quỹ mẹ – quỹ con)</i></td><td><b>Tax efficient</b>; <b>economies of scale</b>; accepts funding from <b>global investors</b></td><td>Standard terms for all investors</td></tr><tr><td><b>Separately managed account (SMA)</b> <i>(tài khoản quản lý riêng)</i></td><td><b>Customized</b> to one investor's objectives; <b>lower negotiated fees</b>; transparency</td><td>Manager has <b>no stake</b> → interests less aligned; investor may get only the manager's <b>most liquid trades</b></td></tr><tr><td><b>Fund of funds (FoF)</b> <i>(quỹ của các quỹ)</i></td><td>Access for <b>smaller investors</b>; manager selection <b>expertise</b>; diversification; <b>greater liquidity</b></td><td><b>Additional layer of fees</b></td></tr></tbody></table></div>
+  <h3>3. Hedge fund strategies</h3>
+<figure class="fig"><div class="svg"><img src="hinh/g-alternatives-image10.png" alt="Figure 6.2: Hedge fund strategy categories (redrawn)" loading="lazy"></div><figcaption><b>Figure 6.2: </b>Hedge fund strategy categories (redrawn)</figcaption></figure>
+  <p class="flabel"><b>Table 6.2: </b>Equity hedge strategies (long/short positions in public equities) – chiến lược cổ phiếu</p>
+  <div class="tbl"><table><thead><tr><th><b>Strategy</b></th><th><b>Description</b></th></tr></thead><tbody><tr><td><b>Market neutral</b> <i>(trung lập thị trường)</i></td><td>Long undervalued and short overvalued stocks in <b>about equal amounts</b> → profit from relative moves with <b>little market exposure</b></td></tr><tr><td><b>Fundamental growth</b> <i>(tăng trưởng cơ bản)</i></td><td>Long high-growth companies (and short low-growth ones), using fundamental analysis</td></tr><tr><td><b>Fundamental value</b> <i>(giá trị cơ bản)</i></td><td>Long undervalued stocks; sometimes short an index or overvalued stocks</td></tr><tr><td><b>Fundamental long/short</b> <i>(mua/bán khống cơ bản)</i></td><td>Long undervalued securities while holding a short position in a portfolio or index; usually <b>net long</b></td></tr><tr><td><b>Short bias</b> <i>(thiên về bán khống)</i></td><td>Predominantly <b>short</b> positions in overvalued equities</td></tr></tbody></table></div>
+  <p class="flabel"><b>Table 6.3: </b>Event-driven strategies (corporate events; typically long-biased) – chiến lược theo sự kiện</p>
+  <div class="tbl"><table><thead><tr><th><b>Strategy</b></th><th><b>Description</b></th></tr></thead><tbody><tr><td><b>Merger arbitrage</b> <i>(kinh doanh chênh lệch sáp nhập)</i></td><td><b>Buy the target, short the acquirer</b>; risk that terms change or the deal fails</td></tr><tr><td><b>Distressed / restructuring</b> <i>(doanh nghiệp kiệt quệ, tái cấu trúc)</i></td><td>Buy undervalued securities of distressed firms expected to gain from a successful restructuring; possibly short overvalued ones</td></tr><tr><td><b>Activist shareholder</b> <i>(cổ đông chủ động)</i></td><td>Buy enough shares to <b>influence policy</b> (restructuring, strategy, management, capital return)</td></tr><tr><td><b>Special situations</b> <i>(tình huống đặc biệt)</i></td><td>Firms issuing or repurchasing securities, spinning off divisions, selling assets or distributing capital</td></tr></tbody></table></div>
+  <p class="flabel"><b>Table 6.4: </b>Relative value strategies (buy one security, short a related one) – chiến lược giá trị tương đối</p>
+  <div class="tbl"><table><thead><tr><th><b>Strategy</b></th><th><b>Description</b></th></tr></thead><tbody><tr><td><b>Convertible arbitrage</b> <i>(kinh doanh chênh lệch trái phiếu chuyển đổi)</i></td><td>Exploit mispricing between <b>convertible bonds</b>, the issuer's <b>common stock</b> and <b>options</b> on it</td></tr><tr><td><b>Specific fixed income</b> <i>(thu nhập cố định chuyên biệt)</i></td><td>Mispricing among <b>MBS</b> or <b>ABS</b></td></tr><tr><td><b>General fixed income</b> <i>(thu nhập cố định tổng hợp)</i></td><td>Mispricing among fixed-income securities of various issuers and types</td></tr><tr><td><b>Multi-strategy</b> <i>(đa chiến lược)</i></td><td>Mispricing across other asset classes and markets</td></tr></tbody></table></div>
+  <p class="flabel"><b>Table 6.5: </b>Opportunistic strategies (macro events, commodities) – chiến lược cơ hội</p>
+  <div class="tbl"><table><thead><tr><th><b>Strategy</b></th><th><b>Description</b></th></tr></thead><tbody><tr><td><b>Global macro</b> <i>(vĩ mô toàn cầu)</i></td><td>Long or short positions in equities, fixed income, currencies or commodities based on <b>global economic trends and events</b></td></tr><tr><td><b>Managed futures</b> <i>(hợp đồng tương lai được quản lý)</i></td><td>Trade commodity and financial <b>futures</b> (often run by CTAs, trend-following)</td></tr></tbody></table></div>
+  <h3>4. Sources of return and risk</h3>
+  <div class="math">\[\text{Hedge fund return}=\text{Market beta}+\text{Strategy beta}+\text{Alpha}\]</div>
+<figure class="fig"><div class="svg"><img src="hinh/g-alternatives-image11.png" alt="Figure 6.3: Decomposing a hedge fund return (illustration)" loading="lazy"></div><figcaption><b>Figure 6.3: </b>Decomposing a hedge fund return (illustration)</figcaption></figure>
+<ul><li>
+<b>Market beta</b> <i>(beta thị trường)</i>: return from broad market exposure — available cheaply through index funds.
+</li><li>
+<b>Strategy beta</b> <i>(beta chiến lược)</i>: return from exposure to specific sectors, factors or strategies.
+</li><li>
+<b>Alpha</b>: the extra return from the manager's <b>skill</b> in security selection — the only part worth paying high fees for.
+</li></ul>
+  <p>Index-based hedge fund performance is usually <b>overstated</b> because of <b>survivorship bias</b>, <b>backfill bias</b> and <b>selection bias</b> (LM2). Hedge fund risks include <b>leverage</b>, <b>illiquidity</b>, <b>redemption risk</b> and <b>lack of transparency</b>; diversification benefits can <b>shrink in crises</b> when correlations rise.</p>
+  <p class="vn"><b><i>VN: </i></b><i>Lợi suất quỹ phòng hộ gồm ba phần: beta thị trường (mua quỹ chỉ số là có), beta chiến lược (phơi nhiễm theo ngành, theo yếu tố) và alpha (tài năng của nhà quản lý). Chỉ phần alpha mới xứng đáng với mức phí cao. Merger arbitrage: mua công ty bị thâu tóm, bán khống công ty đi thâu tóm.</i></p>
 </section>
-
 <section id="lm7">
   <p class="part">Reading 86</p>
   <h2>LM7. Introduction to Digital Assets</h2>
   <p class="drill"><a href="luyen-de-alternatives.html#LM7">Luyện 5 câu của LM7</a></p>
-  <ul>
-    <li>Distributed ledger technology: a shared, immutable ledger; permissionless (anyone can join) or permissioned. Proof of work uses computing power and energy; proof of stake uses staked assets as collateral.</li>
-    <li>Types: cryptocurrencies, stablecoins, tokens (utility, security), NFTs, central bank digital currencies.</li>
-    <li>Digital assets generate no cash flows, so they cannot be valued with DCF; prices depend on scarcity, adoption and use as a medium of exchange, and are very volatile.</li>
-    <li>Access: directly through a wallet, or indirectly through coin trusts, futures, ETPs, related company shares and hedge funds.</li>
-  </ul>
-  <p class="vn">VN: Giữ coin trong ví, tự đào coin là đầu tư trực tiếp; mua ETP, quỹ, futures là gián tiếp.</p>
+  <div class="box key"><b>Key ideas</b><ol><li>DLT is a shared, immutable ledger; PoW uses energy, PoS uses staked collateral.</li><li>Digital assets have no cash flows, so no fundamental value; prices are very volatile.</li><li>Access directly (wallet) or indirectly via coin trusts, futures, ETPs, stocks, hedge funds.</li></ol></div>
+  <h3>1. Distributed ledger technology (DLT)</h3>
+  <p><b>DLT</b> = a <b>database shared</b> among many participants (<b>nodes</b>), where records are validated across the network instead of by a central hub <i>(công nghệ sổ cái phân tán)</i>.</p>
+<ul><li>
+<b>Cryptography</b> <i>(mật mã học)</i> secures data and verifies identities; <b>peer-to-peer</b> interaction allows assets to be created and traded directly.
+</li><li>
+<b>Smart contracts</b> <i>(hợp đồng thông minh)</i>: programs that <b>automatically execute</b> agreed terms between parties.
+</li></ul>
+  <p class="flabel"><b>Table 7.1: </b>Benefits and drawbacks of DLT</p>
+  <div class="tbl"><table><thead><tr><th><b>Benefits </b><b><i>(lợi ích)</i></b></th><th><b>Drawbacks </b><b><i>(hạn chế)</i></b></th></tr></thead><tbody><tr><td><b>Accuracy</b>: records are immutable once validated</td><td>Immutability conflicts with data protection ("<b>right to be forgotten</b>")</td></tr><tr><td><b>Transparency</b>: all participants see the same ledger</td><td><b>Privacy</b> risks on public blockchains</td></tr><tr><td><b>Fast</b> transfer of ownership</td><td><b>High computing and energy</b> demands</td></tr></tbody></table></div>
+  <p><b>Blockchain</b> <i>(chuỗi khối)</i>: transactions are recorded in <b>blocks</b>; each block contains the <b>hash of the previous block</b>, so altering one past transaction would require changing every later block → effectively <b>immutable</b>.</p>
+<figure class="fig"><div class="svg"><img src="hinh/g-alternatives-image12.png" alt="Figure 7.1: Blocks linked by cryptographic hashes (illustration)" loading="lazy"></div><figcaption><b>Figure 7.1: </b>Blocks linked by cryptographic hashes (illustration)</figcaption></figure>
+  <p class="flabel"><b>Table 7.2: </b>Consensus protocols</p>
+  <div class="tbl"><table><thead><tr><th></th><th><b>Proof of work (PoW) </b><b><i>(bằng chứng công việc)</i></b></th><th><b>Proof of stake (PoS) </b><b><i>(bằng chứng cổ phần)</i></b></th></tr></thead><tbody><tr><td>Mechanism</td><td><b>Miners</b> solve complex cryptographic puzzles</td><td><b>Validators</b> lock up (stake) digital collateral</td></tr><tr><td>Energy use</td><td><b>Very high</b></td><td>Low</td></tr><tr><td>Reward</td><td>Block rewards and transaction fees</td><td>Return on staked collateral</td></tr></tbody></table></div>
+<ul><li>
+<b>Permissionless</b> networks <i>(mạng không cần cấp phép)</i>: open to everyone (e.g., Bitcoin); decentralized, no trust needed between parties.
+</li><li>
+<b>Permissioned</b> networks <i>(mạng cần cấp phép)</i>: restrict who can do what; cheaper to run with stronger controls (e.g., among banks).
+</li></ul>
+  <h3>2. Types of digital assets</h3>
+  <p class="flabel"><b>Table 7.3: </b>Categories of digital assets</p>
+  <div class="tbl"><table><thead><tr><th><b>Category</b></th><th><b>Description</b></th></tr></thead><tbody><tr><td><b>Cryptocurrencies</b> <i>(tiền mã hóa)</i></td><td>Privately issued digital currencies (Bitcoin, Ether); near real-time transfer without intermediaries; supply limits; <b>volatile</b></td></tr><tr><td><b>Stablecoins</b> <i>(đồng tiền ổn định)</i></td><td>Linked to an asset such as the USD to reduce volatility; <b>algorithmic</b> stablecoins adjust supply to demand</td></tr><tr><td><b>Meme coins</b></td><td>Created for fun; highly speculative</td></tr><tr><td><b>Central bank digital currencies (CBDCs)</b> <i>(tiền số của ngân hàng trung ương)</i></td><td>Digital versions of <b>fiat currency</b> issued by central banks</td></tr><tr><td><b>Non-fungible tokens (NFTs)</b> <i>(token không thể thay thế)</i></td><td>Represent <b>unique</b> items (e.g., digital art)</td></tr><tr><td><b>Security tokens</b> <i>(token chứng khoán)</i></td><td>Digital record of ownership of securities (e.g., raised through ICOs)</td></tr><tr><td><b>Utility tokens</b> <i>(token tiện ích)</i></td><td>Give access to network services (payments, fees)</td></tr><tr><td><b>Governance tokens</b> <i>(token quản trị)</i></td><td>Give <b>voting rights</b> over the network's operation</td></tr><tr><td><b>Asset-backed tokens</b> <i>(token bảo chứng bằng tài sản)</i></td><td>Digital ownership of physical or financial assets (real estate, gold); transparency, lower cost, <b>fractional ownership</b>; regulated as <b>securities</b></td></tr></tbody></table></div>
+  <p><b>Decentralized finance (DeFi)</b> <i>(tài chính phi tập trung)</i> uses decentralized applications (dApps) to offer financial products without intermediaries — so far mainly for speculation on digital assets.</p>
+  <h3>3. Digital assets vs other asset classes</h3>
+  <p class="flabel"><b>Table 7.4: </b>How digital assets differ from traditional assets</p>
+  <div class="tbl"><table><thead><tr><th><b>Feature</b></th><th><b>Traditional assets</b></th><th><b>Digital assets</b></th></tr></thead><tbody><tr><td><b>Inherent value</b> <i>(giá trị nội tại)</i></td><td>Backed by cash flows or real assets</td><td><b>No cash flows or assets</b> → no fundamental value; price driven by scarcity and potential as a means of value transfer</td></tr><tr><td><b>Transaction validation</b> <i>(xác thực giao dịch)</i></td><td>Centralized, private ledgers</td><td><b>Decentralized</b> public ledgers</td></tr><tr><td><b>Medium of exchange</b> <i>(phương tiện trao đổi)</i></td><td>Fiat currency is legal tender</td><td>Alternative to fiat, but high costs, <b>no legal tender status</b></td></tr><tr><td><b>Regulation</b> <i>(quy định pháp lý)</i></td><td>Clear rules</td><td><b>Inconsistent</b> across countries → risk of manipulation and fraud</td></tr></tbody></table></div>
+  <h3>4. Investment forms and vehicles</h3>
+  <p><b>Direct</b> <i>(trực tiếp)</i>: buy on an exchange and hold in a <b>crypto wallet</b>; risks of fraud, scams, manipulation, theft and <b>lost passkeys</b>.</p>
+  <p><b>Indirect</b> <i>(gián tiếp)</i>:</p>
+<ol><li>
+<b>Coin trusts</b> <i>(quỹ tín thác tiền mã hóa)</i>: closed-end funds holding cryptocurrencies; transparent but <b>high fees</b>, can trade away from NAV.
+</li><li>
+<b>Futures</b> <i>(hợp đồng tương lai)</i>: <b>cash-settled</b>, leveraged, volatile, less liquid than traditional futures.
+</li><li>
+<b>Exchange-traded products</b> <i>(sản phẩm giao dịch trên sàn)</i>: track crypto prices, often via futures.
+</li><li>
+<b>Cryptocurrency stocks</b> <i>(cổ phiếu liên quan tiền mã hóa)</i>: companies linked to blockchain or crypto.
+</li><li>
+<b>Hedge funds</b>: discretionary long/short, arbitrage, even Bitcoin mining.
+</li></ol>
+  <h3>5. Risk, return and diversification</h3>
+<ul><li>
+<b>Bitcoin as "digital gold"</b>: supply capped at <b>21 million</b> units; very high returns but <b>extreme volatility</b> (from about $0.05 in 2010 to about $65,000 in 2021, then below $20,000 in 2022).
+</li><li>
+<b>Volatility</b> reflects uncertainty about adoption, regulation and fraud.
+</li><li>
+<b>Correlation</b> with traditional assets has been low → diversification potential, but it can <b>rise in periods of market stress</b>.
+</li><li>
+Prices are driven by <b>market adoption, speculation, technological change, regulation and risk appetite</b>.
+</li></ul>
+  <div class="box trap"><p><b>Exam point: </b>Digital assets have <b>no cash flows</b> → they cannot be valued with DCF; their value rests on scarcity, adoption and their use as a medium of exchange.</p></div>
+  <p class="vn"><b><i>VN: </i></b><i>Tài sản số không tạo dòng tiền nên không có giá trị nội tại theo nghĩa truyền thống; giá phụ thuộc vào độ khan hiếm, mức độ chấp nhận và tâm lý thị trường. PoW tốn nhiều năng lượng (thợ đào giải bài toán), PoS tiết kiệm năng lượng (người xác thực đặt cọc tài sản số).</i></p>
 </section>
-
-      <p class="foot">Tổng hợp từ bộ tài liệu ôn CFA Level I chương trình 2027. Số liệu trong các ví dụ là tự đặt.</p>
+<section id="phan-1">
+  <h2>Formula Sheet – All Alternative Investments Formulas</h2>
+  <h3>Fees and returns (LM1–LM2)</h3>
+  <p class="flabel"><b>Table F.1: </b>Formula sheet: fees and returns</p>
+  <div class="tbl"><table><thead><tr><th><b>Formula</b></th><th><b>Expression</b></th></tr></thead><tbody><tr><td><b>Management fee</b> <i>(phí quản lý)</i></td><td>Hedge fund: \(m\times \text{AUM}\); PE fund: \(m\times \text{Committed capital}\)</td></tr><tr><td><b>Performance fee, independent</b></td><td>\(\displaystyle \text{Max}\left[ 0,\left( {P}_{1}-{P}_{0} \right)\times p \right]\)</td></tr><tr><td><b>Performance fee, net of management fee</b></td><td>\(\displaystyle \text{Max}\left[ 0,\left( {P}_{1}-{\text{mP}}_{1}-{P}_{0} \right)\times p \right]\)</td></tr><tr><td><b>Soft hurdle</b> <i>(ngưỡng mềm)</i></td><td>If return &gt; hurdle: \(p\times \text{Total gain}\)</td></tr><tr><td><b>Hard hurdle</b> <i>(ngưỡng cứng)</i></td><td>\(\displaystyle p\times \text{Max}\left( 0,\text{Gain-Hurdle amount} \right)\)</td></tr><tr><td><b>High-water mark</b> <i>(mốc đỉnh)</i></td><td>\(\displaystyle p\times \text{Max}\left( 0,{\text{Value}}_{\text{net of mgmt fee}}-\text{HWM} \right)\)</td></tr><tr><td><b>Total fee to GP</b></td><td>\(\displaystyle {R}_{\text{GP}}=\left( {P}_{1}\times m \right)+\text{Max}\left[ 0,\left( {P}_{1}-{P}_{0} \right)\times p \right]\)</td></tr><tr><td><b>Investor return after fees</b></td><td>\(\displaystyle {R}_{i}=\frac{{P}_{1}-{P}_{0}-{R}_{\text{GP}}}{{P}_{0}}\)</td></tr><tr><td><b>Multiple of invested capital</b></td><td>\(\displaystyle \text{MOIC}=\frac{\text{Realized value}+\text{Unrealized value}}{\text{Total invested capital}}\)</td></tr><tr><td><b>IRR</b></td><td>\(\displaystyle 0=\sum_{t=0}^{N} \frac{{\text{CF}}_{t}}{{\left( 1+\text{IRR} \right)}^{t}}\)</td></tr></tbody></table></div>
+  <h3>Natural resources (LM5)</h3>
+  <p class="flabel"><b>Table F.2: </b>Formula sheet: commodities</p>
+  <div class="tbl"><table><thead><tr><th><b>Formula</b></th><th><b>Expression</b></th></tr></thead><tbody><tr><td><b>Commodity futures price</b> <i>(giá tương lai hàng hóa)</i></td><td>\(\displaystyle F\approx S\times \left( 1+{r}_{f} \right)+\text{Storage costs-Convenience yield}\)</td></tr><tr><td><b>Contango</b> <i>(bù hoãn mua)</i></td><td>\(F&gt;S\) — cost of carry &gt; convenience yield</td></tr><tr><td><b>Backwardation</b> <i>(bù hoãn bán)</i></td><td>\(F&lt;S\) — convenience yield &gt; cost of carry</td></tr></tbody></table></div>
+  <h3>Hedge funds (LM6)</h3>
+  <p class="flabel"><b>Table F.3: </b>Formula sheet: hedge fund returns</p>
+  <div class="tbl"><table><thead><tr><th><b>Formula</b></th><th><b>Expression</b></th></tr></thead><tbody><tr><td><b>Sources of return</b> <i>(nguồn lợi suất)</i></td><td>\(\displaystyle \text{Return}=\text{Market beta}+\text{Strategy beta}+\text{Alpha}\)</td></tr></tbody></table></div>
+</section>
+      <p class="foot">Nội dung lấy từ Study Guide CFA Level I 2027 (bản Word gốc tải ở đầu trang).</p>
   </article>
 </div>
 
