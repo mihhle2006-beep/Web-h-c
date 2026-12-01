@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>html{-webkit-text-size-adjust:100%}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Lý thuyết phân tích tài chính, Sổ tay ôn thi</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+:root {
+  --bg: #ffffff; --ink: #1c2620; --muted: #56645b; --line: #d9e6de;
+  --green: #1f7a4d; --green-dark: #155a38; --green-soft: #ecf6f0; --green-pale: #f6fbf8;
+  --font: "Noto Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--bg); color: var(--ink); font: 17px/1.75 var(--font); }
+a { color: var(--green); }
+a:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+
+.band { background: var(--green); color: #fff; }
+.band .in, .wrap {
+  max-width: 1100px; margin: 0 auto;
+  padding-left: max(18px, env(safe-area-inset-left, 0px));
+  padding-right: max(18px, env(safe-area-inset-right, 0px));
+}
+.band .in { padding-block: 30px 28px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 24px; }
+h1 { font-size: clamp(28px, 4vw, 36px); line-height: 1.2; font-weight: 700; margin: 0 0 6px; }
+.band p { margin: 0; color: #dcefe4; max-width: 60ch; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { display: inline-block; text-decoration: none; font-weight: 600; font-size: 15px; padding: 9px 16px; border-radius: 6px; background: #fff; color: var(--green-dark); border: 1px solid #fff; }
+.btn.alt { background: transparent; color: #fff; }
+
+.wrap { padding-block: 32px 64px; display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 40px; align-items: start; }
+.toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 20px); max-height: calc(100vh - 40px); overflow-y: auto; font-size: 15px; line-height: 1.45; }
+.toc p { font-weight: 700; margin: 14px 0 6px; color: var(--green-dark); }
+.toc p:first-child { margin-top: 0; }
+.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; max-width: none; }
+.toc a { display: block; padding: 4px 8px; border-radius: 4px; color: var(--ink); text-decoration: none; }
+.toc a:hover { background: var(--green-soft); color: var(--green-dark); }
+@media (max-width: 860px) {
+  .wrap { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .toc { position: static; max-height: none; border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; }
+  .toc ol { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+}
+
+article { min-width: 0; }
+section { grid-template-columns: minmax(0, 1fr); padding: 30px 0 34px; border-top: 1px solid var(--line); scroll-margin-top: 12px; display: grid; gap: 14px; min-width: 0; }
+section:first-child { border-top: none; padding-top: 0; }
+.part { font-size: 15px; font-weight: 700; color: var(--muted); margin: 0 0 -8px; }
+h2 { font-size: clamp(22px, 2.6vw, 27px); line-height: 1.3; font-weight: 700; color: var(--green-dark); margin: 0 0 2px; text-wrap: balance; }
+h3 { font-size: 19px; line-height: 1.4; font-weight: 700; color: var(--green-dark); margin: 12px 0 0; }
+p { margin: 0; max-width: 74ch; }
+ul, ol { margin: 0; padding-left: 24px; display: grid; gap: 5px; max-width: 74ch; }
+
+.math { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+.flabel { font-weight: 600; margin-bottom: -10px; }
+.box { border-radius: 6px; padding: 14px 18px; display: grid; gap: 8px; min-width: 0; background: var(--green-soft); }
+.box > b:first-child { color: var(--green-dark); }
+.box > * { min-width: 0; }
+.box p, .box li, section > p, section > ul li, section > ol li { overflow-x: auto; overflow-y: hidden; }
+/* li có overflow (để công thức dài cuộn ngang) làm mất dấu đầu dòng mặc định, nên tự vẽ dấu bên trong li */
+.box li, section > ul > li, section > ol > li { list-style: none; position: relative; padding-left: 22px; }
+.box ul, .box ol, section > ul, section > ol { padding-left: 2px; }
+.box ul > li::before, section > ul > li::before { content: ""; position: absolute; left: 6px; top: .72em; width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+.box ol, section > ol { counter-reset: n; }
+.box ol > li, section > ol > li { counter-increment: n; }
+.box ol > li::before, section > ol > li::before { content: counter(n) "."; position: absolute; left: 0; font-weight: 600; color: var(--green-dark); }
+.example { background: var(--bg); border: 1px solid var(--line); }
+.example .ans { border-top: 1px solid var(--line); padding-top: 8px; }
+.trap { background: var(--green-pale); border: 1px solid #c3e0cd; }
+
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; }
+table { border-collapse: collapse; width: 100%; font-size: 15.5px; line-height: 1.55; }
+th, td { text-align: left; padding: 10px 13px; border-top: 1px solid var(--line); vertical-align: top; }
+thead th { border-top: none; background: var(--green-soft); color: var(--green-dark); font-weight: 700; }
+tbody th { font-weight: 600; }
+.foot { font-size: 14px; color: var(--muted); padding-top: 18px; border-top: 1px solid var(--line); }
+mjx-container { max-width: 100%; }
+mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
+
+@page { size: A4; margin: 15mm 15mm 16mm; }
+@media print {
+  body { font-size: 11pt; line-height: 1.6; }
+  .band { background: none; color: var(--ink); }
+  .band .in { padding: 0 0 4mm; display: block; border-bottom: 2px solid var(--green); }
+  .band h1 { color: var(--green-dark); }
+  .band p { color: var(--muted); }
+  .links, .toc { display: none !important; }
+  .wrap { display: block; padding: 6mm 0 0; max-width: none; }
+  section { border: none; padding: 0; margin: 0 0 6mm; }
+  section + section { break-before: page; }
+  h1 { font-size: 22pt; }
+  h2 { font-size: 16pt; break-after: avoid; }
+  h3 { font-size: 12.5pt; break-after: avoid; }
+  .box, .tbl, .math, tr, li { break-inside: avoid; }
+  .tbl, .math { overflow: visible; }
+  a { color: inherit; text-decoration: none; }
+  html { scroll-behavior: auto; }
+}
+.vt { margin: -10px 0 0; font-size: 16px; font-weight: 600; color: var(--muted); }
+.cover { display: grid; gap: 2px; color: var(--muted); font-size: 15px; padding-bottom: 20px; }
+.cover p { max-width: none; }
+h4 { font-size: 17px; line-height: 1.4; font-weight: 700; color: var(--green-dark); margin: 6px 0 0; }
+.key ol { padding-left: 22px; }
+code { font: 14px/1.4 ui-monospace, Consolas, monospace; background: var(--green-soft); padding: 1px 5px; border-radius: 4px; }
+td ul { padding-left: 18px; gap: 2px; }
+@media (max-width: 600px) { th, td { min-width: 7.5em; padding: 8px 10px; } }
+td img { display: block; max-width: 320px; }
+.vn { font-style: italic; color: #3f5247; border-left: 3px solid #c3e0cd; padding: 2px 0 2px 12px; }
+.drill{margin:-4px 0 2px;display:flex;flex-wrap:wrap;gap:6px}.drill a{display:inline-block;font-weight:600;font-size:14px;padding:6px 12px;border-radius:999px;background:var(--green-soft);color:var(--green-dark);text-decoration:none}.drill a:hover{background:#d5ecdd}@media print{.drill{display:none}}
+.fig { margin: 4px 0; display: grid; gap: 6px; min-width: 0; }
+.fig .svg { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 6px; }
+.fig svg { display: block; width: 100%; min-width: 420px; height: auto; }
+.fig figcaption { font-size: 14px; color: var(--muted); }
+.fig img { display: block; width: 100%; max-width: 760px; height: auto; margin: 0 auto; }
+.fig svg text { font: 12px "Noto Sans", system-ui, sans-serif; fill: #3f5247; }
+.fig svg .lab { font-weight: 600; }
+.fig svg .note { font-size: 11.5px; fill: #3f5247; }
+.fig svg .bt { font-weight: 700; fill: #155a38; }
+.fig .gr { stroke: #e6efe9; } .fig .ax { stroke: #8aa595; stroke-width: 1.2; }
+.fig .ref { stroke: #9fb3a6; stroke-dasharray: 5 4; }
+.fig .s1, .fig .s2, .fig .s3 { fill: none; stroke-width: 2.6; stroke-linejoin: round; }
+.fig .s1 { stroke: #1f7a4d; } .fig .s2 { stroke: #c27c12; } .fig .s3 { stroke: #2f68ad; }
+.fig .dash { stroke-dasharray: 7 5; }
+.fig .pt { fill: #1f7a4d; } .fig .lgbg { fill: #fff; opacity: .9; }
+.fig .bx { fill: #ecf6f0; stroke: #8cc4a3; } .fig .bx2 { fill: #f4f8f5; stroke: #b9d4c3; } .fig .bx3 { fill: #fdf3e6; stroke: #e3b46b; }
+.fig .arw { stroke: #5a7a66; stroke-width: 1.6; } .fig .ahd { fill: #5a7a66; }
+.fig path.arw { fill: none; } .fig .dl { stroke-dasharray: 5 4; }
+@media print { .fig .svg { border: none; padding: 0; } .fig svg { min-width: 0; } .fig { break-inside: avoid; } }
+/* Sổ tay các môn chia theo chương: câu hỏi ôn tự luận bấm để mở gợi ý trả lời; bản in mở sẵn mọi câu. */
+details.qa { border: 1px solid var(--line); border-radius: 8px; background: var(--green-pale); min-width: 0; }
+details.qa > summary { cursor: pointer; list-style: none; position: relative; padding: 11px 16px 11px 42px; font-weight: 600; line-height: 1.55; }
+details.qa > summary::-webkit-details-marker { display: none; }
+details.qa > summary::before { content: "+"; position: absolute; left: 14px; top: 10px; width: 20px; height: 20px; border-radius: 50%; background: var(--green); color: #fff; font: 700 15px/20px var(--font); text-align: center; }
+details.qa[open] > summary::before { content: "−"; }
+details.qa > summary:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; border-radius: 8px; }
+details.qa > div { padding: 2px 16px 12px; border-top: 1px solid var(--line); display: grid; gap: 8px; min-width: 0; overflow-x: auto; }
+details.qa > div > p, details.qa > div > ul, details.qa > div > ol { margin: 8px 0 0; }
+details.qa ul, details.qa ol { padding-left: 22px; }
+.qa-list { display: grid; gap: 10px; }
+@media print {
+  details.qa { break-inside: avoid; background: none; }
+  details.qa > summary::before { display: none; }
+  details.qa > summary { padding-left: 16px; }
+  details.qa::details-content { content-visibility: visible; display: block; }
+}
+
+</style>
+
+
+<style>/* Thanh điều hướng chung: đổi môn (giữ nguyên chức năng đang dùng) và đổi giữa Sổ tay, Luyện đề, PDF của môn đang xem */
+.tn { background: #0f3b29; color: #fff; font: 600 14px/1.2 "Noto Sans", "Segoe UI", system-ui, sans-serif; position: relative; z-index: 30; }
+.tn-in { max-width: 1160px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.tn a { text-decoration: none; }
+.tn a:focus-visible { outline: 2px solid #9fdcb8; outline-offset: 2px; }
+.tn-home { color: #fff; font-weight: 800; font-size: 16px; padding: 6px 2px; }
+.tn-pick { position: relative; }
+.tn-pick summary { list-style: none; cursor: pointer; color: #fff; background: rgba(255, 255, 255, .1); padding: 7px 14px; border-radius: 999px; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; }
+.tn-pick summary::-webkit-details-marker { display: none; }
+.tn-pick summary::after { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); }
+.tn-pick[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+.tn-pick summary:hover { background: rgba(255, 255, 255, .16); }
+.tn-pick summary:focus-visible { outline: 2px solid #9fdcb8; outline-offset: 2px; }
+.tn-k { color: #9fdcb8; font-weight: 600; }
+.tn-menu { position: absolute; top: calc(100% + 8px); left: 0; z-index: 40; width: min(320px, calc(100vw - 32px)); max-height: min(70vh, 480px); overflow-y: auto; background: #fff; color: #13201a; border-radius: 12px; box-shadow: 0 12px 32px rgba(0, 0, 0, .22); padding: 10px; display: grid; gap: 6px; }
+.tn-menu input { font: 400 15px "Noto Sans", system-ui, sans-serif; padding: 8px 10px; border: 1px solid #d5e4db; border-radius: 8px; width: 100%; color: #13201a; background: #f6faf7; }
+.tn-g p { margin: 6px 8px 2px; font-size: 12px; font-weight: 700; color: #5a6a61; text-transform: uppercase; letter-spacing: .05em; }
+.tn-g a { display: block; padding: 8px 10px; border-radius: 8px; color: #13201a; font-weight: 600; }
+.tn-g a:hover { background: #eef5f1; }
+.tn-g a[aria-current] { background: #d4f0df; color: #0f3b29; }
+.tn-g a:focus-visible { outline-color: #1e7b4c; }
+.tn-func { display: flex; gap: 2px; background: rgba(255, 255, 255, .08); border-radius: 999px; padding: 3px; }
+.tn-f { color: #cfe9da; padding: 6px 13px; border-radius: 999px; white-space: nowrap; }
+.tn-f:hover { color: #fff; }
+.tn-f[aria-current] { background: #9fdcb8; color: #0f3b29; }
+.tn-func { margin-left: auto; }
+@media (max-width: 520px) { .tn-func { margin-left: 0; } }
+@media (min-width: 860px) {
+  .tn { position: sticky; top: env(safe-area-inset-top, 0px); }
+  .rail { top: calc(env(safe-area-inset-top, 0px) + 72px); }
+  .toc { top: calc(env(safe-area-inset-top, 0px) + 76px); max-height: calc(100vh - 100px); }
+  article section, main section { scroll-margin-top: 72px; }
+}
+@media print { .tn { display: none; } }
+</style>
+<nav class="tn" aria-label="Chuyển môn và chức năng"><div class="tn-in"><a class="tn-home" href="index.html">Góc ôn thi</a><details class="tn-pick"><summary><span class="tn-k">Tài chính – kế toán</span>Phân tích tài chính</summary><div class="tn-menu"><input type="search" placeholder="Tìm môn…" aria-label="Tìm môn"><div class="tn-g"><p>Toán – thống kê</p><a href="so-tay.html" data-ten="kinh tế lượng kinh tế lượng toán – thống kê">Kinh tế lượng</a><a href="so-tay-xstk.html" data-ten="lý thuyết xác suất và thống kê toán xác suất thống kê toán – thống kê">Xác suất thống kê</a></div><div class="tn-g"><p>CFA Level I</p><a href="so-tay-equity.html" data-ten="equity equity cfa level i">Equity</a><a href="so-tay-fixed-income.html" data-ten="fixed income fixed income cfa level i">Fixed Income</a><a href="so-tay-derivatives.html" data-ten="derivatives derivatives cfa level i">Derivatives</a><a href="so-tay-alternatives.html" data-ten="alternative investments alternatives cfa level i">Alternatives</a></div><div class="tn-g"><p>Tài chính – kế toán</p><a href="so-tay-pttc.html" aria-current="page" data-ten="lý thuyết phân tích tài chính phân tích tài chính tài chính – kế toán">Phân tích tài chính</a><a href="so-tay-accounting-1.html" data-ten="accounting 1 (cfab) accounting 1 tài chính – kế toán">Accounting 1</a><a href="so-tay-qltcc.html" data-ten="quản lý tài chính công quản lý tài chính công tài chính – kế toán">Quản lý tài chính công</a></div><div class="tn-g"><p>Luật &amp; đạo đức nghề nghiệp</p><a href="so-tay-law-1.html" data-ten="law 1 (cfab) luật 1 luật &amp; đạo đức nghề nghiệp">Luật 1</a><a href="so-tay-ethics.html" data-ten="ethics and professional standards ethics luật &amp; đạo đức nghề nghiệp">Ethics</a></div></div></details><div class="tn-func"><a class="tn-f" href="so-tay-pttc.html" aria-current="page">Sổ tay</a><a class="tn-f" href="luyen-de-pttc.html">Luyện đề</a><a class="tn-f" href="so-tay-pttc.pdf" download>PDF</a></div></div></nav>
+<script>(()=>{const d=document.querySelector(".tn-pick");if(!d)return;const f=d.querySelector("input");
+f.addEventListener("input",()=>{const q=f.value.trim().toLowerCase();d.querySelectorAll(".tn-g").forEach(g=>{let any=false;g.querySelectorAll("a").forEach(a=>{const ok=!q||a.dataset.ten.includes(q);a.hidden=!ok;any=any||ok;});g.hidden=!any;});});
+d.addEventListener("toggle",()=>{if(d.open&&matchMedia("(hover: hover)").matches)setTimeout(()=>f.focus(),0);});
+document.addEventListener("click",e=>{if(d.open&&!d.contains(e.target))d.open=false;});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&d.open){d.open=false;d.querySelector("summary").focus();}});})();</script>
+<script>try{localStorage.setItem("on-thi-gan-day",JSON.stringify({href:location.pathname.split("/").pop()||"index.html",title:document.title}))}catch(_){}</script>
+<header class="band">
+  <div class="in">
+    <div>
+      <h1>Lý thuyết phân tích tài chính</h1>
+      <p>Financial Analysis Theory: nguyên tắc, phương pháp so sánh, tỷ số, Dupont, thay thế liên hoàn, dự báo; tài liệu, tổ chức và báo cáo phân tích.</p>
+    </div>
+    <div class="links"><a class="btn" href="luyen-de-pttc.html">Luyện trắc nghiệm (57 câu)</a><a class="btn alt" href="so-tay-pttc.pdf" download>Tải bản PDF</a></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="toc" aria-label="Mục lục">
+    <p>Mục lục</p>
+    <ol>
+      <li><a href="#c1">Chapter 1. Overview of Financial Analysis</a></li>
+      <li><a href="#c2">Chapter 2. Financial Analysis Methods</a></li>
+      <li><a href="#c3">Chapter 3. Documents for Financial Analysis</a></li>
+      <li><a href="#c4">Chapter 4. Organising Financial Analysis</a></li>
+      <li><a href="#c5">Chapter 5. Financial Analysis Reports</a></li>
+    </ol>
+  </nav>
+
+  <article>
+<section id="c1">
+  <h2>Chapter 1. Overview of Financial Analysis</h2>
+  <p class="drill"><a href="luyen-de-pttc.html#C1">Luyện 10 câu của Chapter 1</a></p>
+  <div class="box key"><b>Key ideas</b><ol>
+    <li>Financial analysis = methods and techniques to collect and process data, evaluate the past and present financial situation, forecast, and give stakeholders information for decisions.</li>
+    <li>Three principles: comprehensive, scientific and objective information; professional management of the analysis; compliance with 6 codes and 5 standards.</li>
+    <li>An indicator has 6 elements: name, formula, database, economic content, numerical value, unit of measurement.</li>
+  </ol></div>
+
+  <h3>1. Formation and development</h3>
+  <ul>
+    <li>Reasons it formed: the requirements of economic management (unlimited needs vs limited resources), the social division of labour (management science splits into statistics, accounting, finance, analysis), and the development of management methods.</li>
+    <li>Development: in the world, with capitalism, financial markets, globalisation and professional associations of analysts; in Vietnam, with the market economy and the need to train managers and leaders.</li>
+  </ul>
+
+  <h3>2. Concepts and principles</h3>
+  <ul>
+    <li><b>Analysis</b>: dividing a research object into groups on different bases to study relationships and find its nature.</li>
+    <li><b>Finance</b>: the system of economic relationships in acquiring, allocating and using money resources to meet stakeholders' needs.</li>
+    <li><b>Financial analysis</b>: the total of methods and techniques to collect and process data on an entity's finance; objectively evaluate its past and current situation and forecast; provide relevant information for effective management decisions.</li>
+  </ul>
+  <div class="tbl"><table>
+    <thead><tr><th>Principle</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td>1. Information</td><td>Collecting, processing and providing information must be <b>comprehensive, scientific and objective</b></td></tr>
+      <tr><td>2. Management</td><td>Managing and evaluating the effectiveness of analysis must be <b>professional</b></td></tr>
+      <tr><td>3. Ethics</td><td>Analysts comply with <b>6 codes</b> (objectivity, integrity, independence, competence and due care, confidentiality, professional behaviour) and <b>5 standards</b> (professionalism, integrity of capital markets, duties to clients, employers and institutes, compliance with procedures, conflicts of interest)</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>3. Objectives and influencing factors</h3>
+  <ul>
+    <li>Internal stakeholders (managers, owners): financial management decisions for the entity's own goals. External stakeholders (creditors, investors, suppliers, customers, the State): funding, investment, partnership, supervision and macro-management decisions.</li>
+  </ul>
+  <div class="tbl"><table>
+    <thead><tr><th>Subjective factors (inside the entity)</th><th>Objective factors (outside)</th></tr></thead>
+    <tbody>
+      <tr><td>Managers' view of financial analysis</td><td>Development of science and technology</td></tr>
+      <tr><td>Quality of the people doing the analysis</td><td>Government control and professional associations</td></tr>
+      <tr><td>Efficiency of organising the analysis</td><td>Database system (availability of data)</td></tr>
+      <tr><td>Management structure, industry characteristics</td><td></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>4. Research objects and contents</h3>
+  <p>The object is the whole financial situation and activity of entities, from past to future: the financial relationships (shown through indicators), the factors affecting them, and financial and non-financial solutions.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Classifying</th><th>Basis</th><th>Groups</th></tr></thead>
+    <tbody>
+      <tr><td rowspan="4">Indicators</td><td>Quantity vs quality</td><td>Quantitative, qualitative</td></tr>
+      <tr><td>Scope</td><td>General, specific</td></tr>
+      <tr><td>Calculation and expression</td><td>Absolute, relative, average</td></tr>
+      <tr><td>Database</td><td>Planning, actual</td></tr>
+      <tr><td rowspan="5">Factors</td><td>Quantity vs quality</td><td>Quantitative, structural, qualitative</td></tr>
+      <tr><td>Cause and effect</td><td>Causal, affected</td></tr>
+      <tr><td>Direction</td><td>Positive, negative</td></tr>
+      <tr><td>Impact level</td><td>Primary, secondary</td></tr>
+      <tr><td>Controllability</td><td>Subjective, objective</td></tr>
+      <tr><td rowspan="6">Contents of analysis</td><td>Universality</td><td>General, specific</td></tr>
+      <tr><td>Financial cycle</td><td>Capital mobilisation; investment and use of capital; business efficiency; distribution of results</td></tr>
+      <tr><td>Object and scope</td><td>Macroeconomic, industry, company</td></tr>
+      <tr><td>Management requirement</td><td>Financing policy, financial potential, efficiency, growth, financial risk</td></tr>
+      <tr><td>Method</td><td>Fundamental vs technical; qualitative vs quantitative</td></tr>
+      <tr><td>Assumption</td><td>Sensitivity vs fixed (static) analysis</td></tr>
+    </tbody>
+  </table></div>
+  <p class="vn">VN: Chỉ tiêu có 6 yếu tố: tên, công thức, cơ sở dữ liệu, nội dung kinh tế, trị số, đơn vị tính. Đề lý thuyết câu 1 hay hỏi khái niệm, nguyên tắc, mục tiêu theo từng đối tượng.</p>
+</section>
+
+<section id="c2">
+  <h2>Chapter 2. Financial Analysis Methods</h2>
+  <p class="drill"><a href="luyen-de-pttc.html#C2">Luyện 26 câu của Chapter 2</a></p>
+  <div class="box key"><b>Key ideas</b><ol>
+    <li>Three groups by objective: assessment methods, factor analysis methods, forecasting methods.</li>
+    <li>Sequential replacement for products and quotients (quantity factors first); the balance method for sums and differences.</li>
+    <li>The sum of factor effects must equal the total change in the indicator.</li>
+  </ol></div>
+
+  <h3>1. Classification</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Basis</th><th>Methods</th></tr></thead>
+    <tbody>
+      <tr><td>Investors' decision</td><td>Fundamental analysis (intrinsic value from financial statements and environment); technical analysis (prices and volume)</td></tr>
+      <tr><td>Objective</td><td>Assessment; factor analysis; forecasting</td></tr>
+      <tr><td>Data and models</td><td>Qualitative (words, observations); quantitative (numbers, statistics, econometrics)</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>2. Assessment methods</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Method</th><th>Use it to</th><th>Conditions, notes</th></tr></thead>
+    <tbody>
+      <tr><td><b>Comparative</b></td><td>Assess the current situation and its trend</td><td>At least two comparable indicators, consistent in scope, content, calculation, time and unit. Absolute vs relative; with industry average; horizontal (over time) vs vertical (proportions)</td></tr>
+      <tr><td><b>Division</b></td><td>Evaluate the <i>distribution</i> of an object by component, time or place</td><td>The object must be an aggregate indicator; choose suitable criteria</td></tr>
+      <tr><td><b>Correlation / ranking</b></td><td>Evaluate an object through its economic and financial <i>relationships</i> with related parties; rank it</td><td>Example: credit scoring, 0–30 macro and industry + 0–30 liquidity and solvency + 0–40 financial statements; ≥ 70 low risk, 50–70 medium, &lt; 50 high</td></tr>
+      <tr><td><b>Graph / trend</b></td><td>Show the current situation and trend, especially the general market trend or price of an asset, and forecast</td><td>Needs enough data over time; charts, patterns, indicators</td></tr>
+      <tr><td><b>SWOT</b></td><td>Strengths and weaknesses (internal), opportunities and threats (external)</td><td>Combine with the other methods</td></tr>
+    </tbody>
+  </table></div>
+  <div class="box example"><b>Worked example: horizontal and vertical comparison</b>
+    <p>Total assets rise from 128,000 to 136,000 (VND million). Current assets fall from 48,000 to 44,000; long-term assets rise from 80,000 to 92,000.</p>
+    <p class="ans">Total assets +8,000 (+6.25%). Current assets −4,000 (−8.33%), share falls from 37.50% to 32.35% (−5.15 points). Long-term assets +12,000 (+15%), share rises from 62.50% to 67.65%. Comment: the firm is shifting investment towards long-term assets, which raises capacity but lowers liquidity; check whether long-term funding grew to match.</p>
+  </div>
+
+  <h4>Technical analysis tools</h4>
+  <ul>
+    <li><b>Charts</b>: line (closing prices), bar (high, low, open tick left, close tick right), candlestick (body = open to close; white or green = close above open, bullish), volume.</li>
+    <li><b>Reversal patterns</b>: head and shoulders (and inverse), double top, triple top. <b>Continuation patterns</b>: triangles (ascending bullish, descending bearish, symmetrical neutral), rectangles.</li>
+    <li><b>Indicators</b>: moving averages (short MA crossing above long MA = golden cross, buy; crossing below = death cross, sell), Bollinger bands (±2 standard deviations around a simple MA; near the upper band = overbought), oscillators (ROC, RSI).</li>
+  </ul>
+  <figure class="fig"><div class="svg"><svg viewBox="0 0 560 300" role="img" aria-label="Price (thousand VND) theo Time"><line class="gr" x1="58" x2="542" y1="232.5" y2="232.5"/><text x="50" y="236.5" text-anchor="end">30</text><line class="gr" x1="58" x2="542" y1="211.1" y2="211.1"/><text x="50" y="215.1" text-anchor="end">32</text><line class="gr" x1="58" x2="542" y1="168.2" y2="168.2"/><text x="50" y="172.2" text-anchor="end">36</text><line class="gr" x1="58" x2="542" y1="125.3" y2="125.3"/><text x="50" y="129.3" text-anchor="end">40</text><line class="gr" x1="58" x2="542" y1="82.4" y2="82.4"/><text x="50" y="86.4" text-anchor="end">44</text><line class="gr" x1="58" x2="542" y1="39.5" y2="39.5"/><text x="50" y="43.5" text-anchor="end">48</text><line class="ax" x1="58" x2="542" y1="254" y2="254"/><line class="ax" x1="58" x2="58" y1="18" y2="254"/><text x="300" y="292" text-anchor="middle" class="lab">Time</text><text transform="translate(14 136) rotate(-90)" text-anchor="middle" class="lab">Price (thousand VND)</text><line class="ref" x1="58" x2="542" y1="125.3" y2="125.3"/><text x="538" y="119.3" text-anchor="end" class="note">Neckline 40</text><line class="ref" x1="58" x2="542" y1="211.1" y2="211.1"/><text x="538" y="205.1" text-anchor="end" class="note">Target = 40 − (48 − 40) = 32</text><path class="s1" d="M58.0,189.6 L90.3,146.7 L122.5,82.4 L154.8,125.3 L187.1,60.9 L219.3,114.5 L251.6,125.3 L283.9,39.5 L316.1,93.1 L348.4,125.3 L380.7,71.6 L412.9,114.5 L445.2,125.3 L477.5,168.2 L509.7,200.4 L542.0,211.1"/><circle class="pt" cx="187.1" cy="60.9" r="4"/><text x="187.1" y="50.9" text-anchor="middle" class="note">Left shoulder</text><circle class="pt" cx="283.9" cy="39.5" r="4"/><text x="283.9" y="29.5" text-anchor="middle" class="note">Head 48</text><circle class="pt" cx="380.7" cy="71.6" r="4"/><text x="380.7" y="61.6" text-anchor="middle" class="note">Right shoulder</text><circle class="pt" cx="445.2" cy="125.3" r="4"/><text x="451.2" y="141.3" text-anchor="start" class="note">Breakout: sell</text></svg></div><figcaption>Head and shoulders: when price breaks below the neckline, the target is neckline − (head − neckline).</figcaption></figure>
+  <div class="tbl"><table>
+    <thead><tr><th>Pattern</th><th>Price target</th></tr></thead>
+    <tbody>
+      <tr><td>Head and shoulders</td><td>Neckline − (Head − Neckline)</td></tr>
+      <tr><td>Inverse head and shoulders</td><td>Neckline + (Neckline − Head)</td></tr>
+      <tr><td>Triangle, upward breakout</td><td>Breakout level + (Highest point − Lowest point)</td></tr>
+      <tr><td>Triangle, downward breakout</td><td>Breakout level − (Highest point − Lowest point)</td></tr>
+      <tr><td>Rectangle, upward breakout</td><td>Upper boundary + (Upper − Lower)</td></tr>
+      <tr><td>Rectangle, downward breakout</td><td>Lower boundary − (Upper − Lower)</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>3. Factor analysis methods</h3>
+  <p>Factor analysis measures the impact of each factor while holding the others constant, combining qualitative and quantitative techniques, and leads to solutions.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Tool</th><th>Identifies</th></tr></thead>
+    <tbody>
+      <tr><td><b>PESTEL</b></td><td>External factors in the macro environment: political, economic, social, technological, environmental, legal</td></tr>
+      <tr><td><b>Porter's five forces</b></td><td>External factors in the industry: rivalry, new entrants, substitutes, buyer power, supplier power</td></tr>
+      <tr><td><b>Value chain</b></td><td>Activities that add the most value and those that are less efficient</td></tr>
+      <tr><td><b>Dupont</b></td><td>Drivers of efficiency and profitability, by splitting a ratio into linked components</td></tr>
+    </tbody>
+  </table></div>
+  <figure class="fig"><div class="svg"><svg viewBox="0 0 560 206" role="img" aria-label="Dupont decomposition of ROE"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahd"/></marker></defs><rect class="bx3" x="200" y="6" width="160" height="40" rx="8"/><text x="280.0" y="21.0" text-anchor="middle" class="bt">ROE</text><text x="280.0" y="39.0" text-anchor="middle" class="note">NI / Equity</text><line class="arw" x1="240" y1="46" x2="100" y2="80" marker-end="url(#ah)"/><line class="arw" x1="280" y1="46" x2="280" y2="80" marker-end="url(#ah)"/><line class="arw" x1="320" y1="46" x2="460" y2="80" marker-end="url(#ah)"/><rect class="bx" x="20" y="82" width="160" height="46" rx="8"/><text x="100.0" y="100.0" text-anchor="middle" class="bt">ROS</text><text x="100.0" y="118.0" text-anchor="middle" class="note">NI / Revenue</text><rect class="bx" x="200" y="82" width="160" height="46" rx="8"/><text x="280.0" y="100.0" text-anchor="middle" class="bt">TATO</text><text x="280.0" y="118.0" text-anchor="middle" class="note">Revenue / Assets</text><rect class="bx" x="380" y="82" width="160" height="46" rx="8"/><text x="460.0" y="100.0" text-anchor="middle" class="bt">Leverage = 1/SFR</text><text x="460.0" y="118.0" text-anchor="middle" class="note">Assets / Equity</text><text x="100" y="150" text-anchor="middle" class="note">profitability:</text><text x="100" y="165" text-anchor="middle" class="note">cost control, pricing</text><text x="280" y="150" text-anchor="middle" class="note">efficiency:</text><text x="280" y="165" text-anchor="middle" class="note">use of assets</text><text x="460" y="150" text-anchor="middle" class="note">financial structure:</text><text x="460" y="165" text-anchor="middle" class="note">more debt, higher ROE and risk</text><text x="280" y="196" text-anchor="middle" class="bt">ROE = ROS × TATO × Assets/Equity;   ROA = ROS × TATO</text></svg></div><figcaption>Dupont tree: ROE comes from margin, asset turnover and leverage.</figcaption></figure>
+  <div class="math">\[\text{ROE} = \frac{\text{NI}}{\text{Equity}} = \underbrace{\frac{\text{NI}}{\text{Revenue}}}_{\text{ROS}} \times \underbrace{\frac{\text{Revenue}}{\text{Assets}}}_{\text{TATO}} \times \underbrace{\frac{\text{Assets}}{\text{Equity}}}_{1/\text{SFR}}\]</div>
+  <p>Five-part version: ROE = tax burden (NI/EBT) × interest burden (EBT/EBIT) × EBIT margin × asset turnover × leverage.</p>
+
+  <h4>Sequential replacement (thay thế liên hoàn)</h4>
+  <p>For \(Q = a \times b \times c\), order the factors: <b>quantity factors first, then quality</b>; among several, primary before secondary. Replace one factor at a time with its actual value, keeping replaced factors at actual values.</p>
+  <div class="math">\[\Delta Q_a = a_1 b_0 c_0 - a_0 b_0 c_0, \quad \Delta Q_b = a_1 b_1 c_0 - a_1 b_0 c_0, \quad \Delta Q_c = a_1 b_1 c_1 - a_1 b_1 c_0, \quad \Delta Q = \Delta Q_a + \Delta Q_b + \Delta Q_c\]</div>
+  <p>The <b>method of differences</b> is a shortcut for products: \(\Delta Q_a = (a_1 - a_0) b_0 c_0\), \(\Delta Q_b = a_1 (b_1 - b_0) c_0\), \(\Delta Q_c = a_1 b_1 (c_1 - c_0)\).</p>
+  <div class="box example"><b>Worked example: current asset turnover</b>
+    <p>Revenue (b): 1,200,000 in year N−1 and 1,380,000 in year N. Average current assets (a): 400,000 and 450,000. \(V = b/a\); days \(K = 360/V\). Replace a first, then b.</p>
+    <p class="ans">\(V_0 = 3.0000\), \(V_1 = 3.0667\), \(\Delta V = +0.0667\).<br>
+    \(V(a) = 1{,}200{,}000/450{,}000 - 3.0000 = 2.6667 - 3.0000 = -0.3333\) (more current assets slow turnover).<br>
+    \(V(b) = 3.0667 - 2.6667 = +0.4000\). Check: \(-0.3333 + 0.4000 = 0.0667\).<br>
+    \(K_0 = 120\) days, \(K_1 = 117.39\) days. \(K(a) = 135 - 120 = +15\) days; \(K(b) = 117.39 - 135 = -17.61\) days; total \(-2.61\) days.</p>
+  </div>
+  <div class="box example"><b>Worked example: ROE with three factors (order SFR, TATO, ROS)</b>
+    <p>Year N−1: NI 30,000; revenue 600,000; average assets 500,000; average equity 200,000. Year N: NI 43,200; revenue 720,000; average assets 540,000; average equity 240,000.</p>
+    <p class="ans">ROS 0.0500 → 0.0600; TATO 1.2000 → 1.3333; SFR 0.4000 → 0.4444; ROE 0.1500 → 0.1800 (+0.0300).<br>
+    \(\Delta \text{ROE}(\text{SFR}) = 0.05 \times 1.2 \times (1/0.4444 - 1/0.4) = 0.06 \times (2.25 - 2.5) = -0.0150\).<br>
+    \(\Delta \text{ROE}(\text{TATO}) = 0.05 \times (1.3333 - 1.2) \times 2.25 = +0.0150\).<br>
+    \(\Delta \text{ROE}(\text{ROS}) = (0.06 - 0.05) \times 1.3333 \times 2.25 = +0.0300\).<br>
+    Sum \(= +0.0300\). The higher equity ratio (less leverage) cut ROE; better turnover and margin raised it.</p>
+  </div>
+
+  <h4>Method of balance (phương pháp cân đối)</h4>
+  <p>For sums and differences, e.g. \(M = a + b - c\): \(\Delta M_a = a_1 - a_0\), \(\Delta M_b = b_1 - b_0\), \(\Delta M_c = -(c_1 - c_0)\). Watch the sign of cost items.</p>
+  <div class="box example"><b>Worked example: operating profit</b>
+    <p>Net revenue 900 → 1,000; COGS 700 → 760; selling expenses 60 → 70; admin expenses 40 → 45. Operating profit = revenue − COGS − selling − admin.</p>
+    <p class="ans">Profit 100 → 125 (+25). Revenue +100; COGS −60; selling −10; admin −5. Sum +25.</p>
+  </div>
+  <div class="box trap"><b>Exam point</b><p>Write the formula before substituting numbers, keep the factor order the question gives (or quantity before quality), round to 4 decimal places, and always check that the effects add up to the total change. For a cost ratio factor, e.g. ROA = TATO × (1 − CR), the effect is \(\Delta \text{ROA}(\text{CR}) = -\text{TATO} \times (\text{CR}_1 - \text{CR}_0)\) using the TATO already replaced.</p></div>
+  <p>Finally, analyse the effects: direction and size, subjective and objective causes, evaluation, recommendations.</p>
+
+  <h3>4. Forecasting methods</h3>
+  <ul>
+    <li><b>Regression</b>: estimate \(Y = \beta_0 + \beta_1 X_1 + \dots + u\) (OLS), check assumptions, then plug forecast values of X into the fitted model.</li>
+    <li><b>Probabilistic method</b>: values in each scenario → probabilities → expected value \(E(X) = \sum p_i x_i\) → standard deviation \(\sigma\) (risk) → if means differ, compare the coefficient of variation \(CV = \sigma / E(X)\); lower CV means lower relative risk.</li>
+    <li><b>Sensitivity analysis</b>: a dynamic "if … then" analysis: set the base case, change one or more drivers (for example discount rate 6–12%, growth 0–5% in a dividend model), and read the range of outcomes.</li>
+  </ul>
+  <div class="box example"><b>Worked example: probabilistic forecast of EPS</b>
+    <p>Good economy (p = 0.3): EPS 3,000; normal (0.5): 2,000; bad (0.2): 500.</p>
+    <p class="ans">\(E = 900 + 1{,}000 + 100 = 2{,}000\). \(\sigma^2 = 0.3(1{,}000)^2 + 0.5(0)^2 + 0.2(1{,}500)^2 = 750{,}000\), \(\sigma = 866\). \(CV = 866/2{,}000 = 0.433\).</p>
+  </div>
+</section>
+
+<section id="c3">
+  <h2>Chapter 3. Documents for Financial Analysis</h2>
+  <p class="drill"><a href="luyen-de-pttc.html#C3">Luyện 7 câu của Chapter 3</a></p>
+  <div class="box key"><b>Key ideas</b><ol>
+    <li>Documents must be complete, timely, relevant to the content and up to date.</li>
+    <li>Four bases of classification: content, provider, legality, method of collecting and processing.</li>
+    <li>Accounting documents (vouchers, books, financial statements, management accounting reports, audit reports) carry legal value; they must be read, checked and corrected before use.</li>
+  </ol></div>
+  <h3>1. Requirements of documents</h3>
+  <ul>
+    <li><b>Complete</b>: enough data over different periods, points in time and places to compute indicators and factor effects.</li>
+    <li><b>Timely</b>: available in line with the schedule of the analysis process.</li>
+    <li><b>Relevant</b>: allow the analyst to measure the financial content being analysed.</li>
+    <li><b>Updated</b>: reflect the latest developments of the entity, market and economy.</li>
+  </ul>
+  <h3>2. Classification</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Basis</th><th>Types</th></tr></thead>
+    <tbody>
+      <tr><td>Content</td><td>Economic, political, social, environmental documents</td></tr>
+      <tr><td>Provider</td><td>State bodies (policies, laws), industry documents, the entity's own documents, mass media</td></tr>
+      <tr><td>Legality</td><td>Ordinance (binding), instruction, reference documents</td></tr>
+      <tr><td>Collecting, processing, archiving</td><td>Accounting documents (financial accounting and management accounting) and non-accounting documents (statistical and other)</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li>Financial accounting: statement of financial position, income statement, cash flow statement, notes (Circular 200/2014/TT-BTC for enterprises; separate regimes for small firms, banks, the public sector).</li>
+    <li>Management accounting: detailed reports on changes in equity, compliance with inventory norms, labour use and productivity, cost reports.</li>
+    <li>Statistical: estimated, preliminary and official figures. Other: macroeconomic, local and industry data, business characteristics.</li>
+    <li>Accounting vouchers are the legal basis for all accounting figures, for checking compliance with policies and for settling disputes (Law on Accounting 2015).</li>
+  </ul>
+  <p class="vn">VN: Trước khi dùng phải đọc, kiểm tra (tính hợp pháp, khớp số giữa các báo cáo, ý kiến kiểm toán) và điều chỉnh số liệu (loại khoản bất thường, đưa về cùng phương pháp tính) để so sánh được.</p>
+</section>
+
+<section id="c4">
+  <h2>Chapter 4. Organising Financial Analysis</h2>
+  <p class="drill"><a href="luyen-de-pttc.html#C4">Luyện 8 câu của Chapter 4</a></p>
+  <div class="box key"><b>Key ideas</b><ol>
+    <li>Organisation = setting up a model and a process suited to the context to reach the analysis goal.</li>
+    <li>Internal models: centralised, decentralised, combination. External (professional) model: independent service providers.</li>
+    <li>Process: plan → implement → finish (report, present, archive).</li>
+  </ol></div>
+  <h3>1. Internal models</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Model</th><th>How it works</th><th>Advantages</th><th>Disadvantages, fits</th></tr></thead>
+    <tbody>
+      <tr><td><b>Centralised</b></td><td>A separate specialised department under the head of the unit; full-time staff, proper equipment, integrated database; comprehensive analysis for top managers</td><td>Top managers get regular, complete results and decide quickly with unified leadership</td><td>Hard to get timely data from distant units; relatively costly. Fits large, centrally run, single-sector entities</td></tr>
+      <tr><td><b>Decentralised</b></td><td>Analysis done in each functional department by part-time staff with on-site data; ad hoc teams when needed</td><td>Regular, quick response in each department; lowest cost</td><td>Overlap, poor coordination; hard to build a systematic whole-entity view; quality limited. Fits multi-sector, dispersed entities with limited finance</td></tr>
+      <tr><td><b>Combination</b></td><td>A specialised department at head office plus part-time staff in divisions and distant subsidiaries who report periodically</td><td>Balances depth at the top with on-site advice</td><td>Needs clear responsibilities and reporting</td></tr>
+    </tbody>
+  </table></div>
+  <h3>2. Professional (external) model</h3>
+  <p>Independent providers (for example auditing and consulting firms) specialise by client type, size and location; the service is supervised by State bodies and professional associations. Analysts need qualifications in accounting, auditing, finance or tax; knowledge of Vietnamese law and international practice; languages and IT; updated knowledge of securities, tax and accounting; understanding of the business; and professional ethics.</p>
+  <h3>3. The analysis process</h3>
+  <figure class="fig"><div class="svg"><svg viewBox="0 0 560 130" role="img" aria-label="Financial analysis process"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahd"/></marker></defs><rect class="bx" x="10" y="14" width="160" height="42" rx="8"/><text x="90.0" y="39.0" text-anchor="middle" class="bt">1. Planning</text><text x="90" y="78" text-anchor="middle" class="note">objectives, scope, time;</text><text x="90" y="93" text-anchor="middle" class="note">indicators, methods;</text><text x="90" y="108" text-anchor="middle" class="note">documents, people</text><line class="arw" x1="170" y1="35" x2="198" y2="35" marker-end="url(#ah)"/><rect class="bx3" x="200" y="14" width="160" height="42" rx="8"/><text x="280.0" y="39.0" text-anchor="middle" class="bt">2. Implementation</text><text x="280" y="78" text-anchor="middle" class="note">collect, check, adjust data;</text><text x="280" y="93" text-anchor="middle" class="note">compute, factor effects;</text><text x="280" y="108" text-anchor="middle" class="note">causes, solutions</text><line class="arw" x1="360" y1="35" x2="388" y2="35" marker-end="url(#ah)"/><rect class="bx" x="390" y="14" width="160" height="42" rx="8"/><text x="470.0" y="39.0" text-anchor="middle" class="bt">3. Completion</text><text x="470" y="78" text-anchor="middle" class="note">write the report;</text><text x="470" y="93" text-anchor="middle" class="note">present results;</text><text x="470" y="108" text-anchor="middle" class="note">finalise and archive</text></svg></div><figcaption>The three stages of the financial analysis process.</figcaption></figure>
+  <ul>
+    <li><b>Planning</b>: objectives, scope and timing; content, indicators and methods; documents to collect; people and tools.</li>
+    <li><b>Implementation</b>: collect, select, check, adjust and process documents; compute indicators and apply methods: evaluate results, measure factor effects, analyse direction, causes and solutions.</li>
+    <li><b>Completion</b>: write the report, present the results, finalise and archive the file.</li>
+  </ul>
+</section>
+
+<section id="c5">
+  <h2>Chapter 5. Financial Analysis Reports</h2>
+  <p class="drill"><a href="luyen-de-pttc.html#C5">Luyện 6 câu của Chapter 5</a></p>
+  <div class="box key"><b>Key ideas</b><ol>
+    <li>The report is the product of the process and the main channel to communicate results to stakeholders.</li>
+    <li>Three parties: the analyst (1st), the accounting entity analysed (2nd), the users (3rd).</li>
+    <li>Structure: general information, detailed information, confirmation of the parties.</li>
+  </ol></div>
+  <h3>1. Parties and requirements</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Party</th><th>Role</th></tr></thead>
+    <tbody>
+      <tr><td>1st: subject of the analysis</td><td>Independent provider or internal unit; performs the analysis under a service contract or internal assignment</td></tr>
+      <tr><td>2nd: accounting entity analysed</td><td>Provides documents and explanations; implements the recommendations</td></tr>
+      <tr><td>3rd: users (stakeholders)</td><td>Set goals and tasks through a contract or plan; receive the report, settle the contract and pay</td></tr>
+    </tbody>
+  </table></div>
+  <p>Requirements: present the whole financial position honestly and fairly; be reliable, useful, comparable and understandable; comply with the service contract or internal management requirements.</p>
+  <h3>2. Classification</h3>
+  <ul>
+    <li>By who organises it: independent (external) vs internal reports.</li>
+    <li>By object: macro-financial (whole economy) vs micro-financial (an entity or group).</li>
+    <li>By user: for external stakeholders vs internal management.</li>
+    <li>By scope: thematic vs comprehensive. By timing: regular (ad hoc) vs periodic.</li>
+  </ul>
+  <h3>3. Structure and content</h3>
+  <ul>
+    <li><b>Section 1, general information</b>: report number, date, name; overview of the parties.</li>
+    <li><b>Section 2, detailed information</b>: objectives, scope and process; characteristics of the entity; specific analyses (indicators, data, factor analysis and causes, solutions); synthesis and recommendations.</li>
+    <li><b>Section 3, confirmation</b>: names, signatures and seals of the party preparing the report, the party responsible for its legality, and the party receiving and keeping it.</li>
+    <li>Content summarised: macro analysis (PESTEL) → industry or local analysis (five forces) → entity analysis (general analysis with history and SWOT; specific analysis of indicators and factors; conclusions and recommendations).</li>
+  </ul>
+</section>
+
+      <p class="foot">Tổng hợp từ slide, giáo trình và tài liệu ôn tập của môn. Ví dụ, số liệu và câu hỏi là tự đặt.</p>
+  </article>
+</div>
+
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] },
+  svg: { fontCache: "global" },
+  options: { enableMenu: false }
+};
+</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+<script>addEventListener("beforeprint", () => document.querySelectorAll("details").forEach(d => d.open = true));</script>
+
+</html>

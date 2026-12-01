@@ -1,0 +1,834 @@
+[
+{
+"id": "xstk-1",
+"t": "C1",
+"q": "Một công ty dự thầu ba dự án. Gọi \\(A_i\\) là biến cố “trúng thầu dự án thứ \\(i\\)”. Biến cố \\(A_1 + A_2 + A_3\\) là:",
+"o": [
+"Công ty trúng thầu ít nhất một dự án",
+"Công ty trúng thầu ít nhất hai dự án",
+"Công ty trúng thầu cả ba dự án",
+"Công ty trúng thầu đúng một dự án"
+],
+"a": 0,
+"e": "Tổng các biến cố xảy ra khi ít nhất một biến cố thành phần xảy ra. “Cả ba” là tích \\(A_1A_2A_3\\)."
+},
+{
+"id": "xstk-2",
+"t": "C1",
+"q": "Một hành khách chọn ngẫu nhiên một trong ba hãng bay. \\(A_i\\): “chọn hãng \\(i\\)”. Khẳng định nào đúng?",
+"o": [
+"\\(A_1, A_2, A_3\\) độc lập và lập thành hệ đầy đủ",
+"\\(A_1, A_2, A_3\\) lập thành một hệ đầy đủ các biến cố",
+"\\(A_1, A_2, A_3\\) không xung khắc từng đôi",
+"\\(A_1, A_2, A_3\\) độc lập với nhau"
+],
+"a": 1,
+"e": "Chọn đúng một hãng nên các \\(A_i\\) xung khắc từng đôi và tổng của chúng chắc chắn xảy ra: hệ đầy đủ. Chúng không độc lập: biết \\(A_1\\) xảy ra thì \\(P(A_2 \\mid A_1) = 0\\)."
+},
+{
+"id": "xstk-3",
+"t": "C1",
+"q": "Ba người, mỗi người bắn một viên. \\(A_i\\): “người \\(i\\) bắn trúng”. Biến cố “không ai bắn trúng” là:",
+"o": [
+"\\(\\bar A_1 \\bar A_2 \\bar A_3\\)",
+"\\(A_1 + A_2 + A_3\\)",
+"\\(\\overline{A_1 A_2 A_3}\\)",
+"\\(\\bar A_1 + \\bar A_2 + \\bar A_3\\)"
+],
+"a": 0,
+"e": "Không ai trúng nghĩa là cả ba cùng trượt: tích \\(\\bar A_1\\bar A_2\\bar A_3 = \\overline{A_1 + A_2 + A_3}\\). Còn \\(\\overline{A_1A_2A_3}\\) là “có ít nhất một người trượt”."
+},
+{
+"id": "xstk-4",
+"t": "C1",
+"q": "Máy có ba bộ phận, \\(A_i\\): “bộ phận \\(i\\) hỏng”. Biến cố “có đúng một bộ phận hỏng” là:",
+"o": [
+"\\(A_1 + A_2 + A_3\\)",
+"\\(\\bar A_1 \\bar A_2 + \\bar A_2 \\bar A_3 + \\bar A_1 \\bar A_3\\)",
+"\\(A_1 A_2 A_3\\)",
+"\\(A_1\\bar A_2\\bar A_3 + \\bar A_1 A_2 \\bar A_3 + \\bar A_1 \\bar A_2 A_3\\)"
+],
+"a": 3,
+"e": "Đúng một hỏng: một bộ phận hỏng và hai bộ phận kia tốt, cộng ba trường hợp xung khắc."
+},
+{
+"id": "xstk-5",
+"t": "C1",
+"q": "Cho \\(P(A) = 0{,}5\\), \\(P(B) = 0{,}4\\), \\(P(AB) = 0{,}2\\). Tính \\(P(A + B)\\).",
+"o": [
+"0,7",
+"0,5",
+"0,2",
+"0,9"
+],
+"a": 0,
+"e": "\\(P(A + B) = P(A) + P(B) - P(AB) = 0{,}5 + 0{,}4 - 0{,}2 = 0{,}7\\)."
+},
+{
+"id": "xstk-6",
+"t": "C1",
+"q": "\\(A\\) và \\(B\\) độc lập, \\(P(A) = 0{,}6\\), \\(P(B) = 0{,}5\\). Tính \\(P(A + B)\\).",
+"o": [
+"0,9",
+"0,5",
+"0,8",
+"0,3"
+],
+"a": 2,
+"e": "\\(P(AB) = 0{,}6 \\cdot 0{,}5 = 0{,}3\\); \\(P(A + B) = 0{,}6 + 0{,}5 - 0{,}3 = 0{,}8\\). Cách khác: \\(1 - 0{,}4 \\cdot 0{,}5 = 0{,}8\\)."
+},
+{
+"id": "xstk-7",
+"t": "C1",
+"q": "\\(A\\) và \\(B\\) xung khắc, \\(P(A) > 0\\), \\(P(B) > 0\\). Khẳng định nào đúng?",
+"o": [
+"\\(P(A + B) = P(A) + P(B) - P(A)P(B)\\)",
+"\\(A\\) và \\(B\\) không độc lập",
+"\\(P(AB) = P(A)P(B)\\)",
+"\\(A\\) và \\(B\\) độc lập"
+],
+"a": 1,
+"e": "Xung khắc thì \\(P(AB) = 0 \\ne P(A)P(B) > 0\\), nên không độc lập. Xung khắc và độc lập là hai khái niệm khác nhau."
+},
+{
+"id": "xstk-8",
+"t": "C1",
+"q": "Cho \\(P(A) = 0{,}5\\), \\(P(AB) = 0{,}2\\). Tính \\(P(B \\mid A)\\).",
+"o": [
+"0,4",
+"0,25",
+"0,1",
+"0,2"
+],
+"a": 0,
+"e": "\\(P(B \\mid A) = P(AB)/P(A) = 0{,}2 / 0{,}5 = 0{,}4\\)."
+},
+{
+"id": "xstk-9",
+"t": "C1",
+"q": "Lô hàng 10 sản phẩm có 3 phế phẩm. Lấy ngẫu nhiên không hoàn lại 2 sản phẩm. Xác suất cả hai đều tốt là:",
+"o": [
+"0,5333",
+"0,4667",
+"0,0667",
+"0,49"
+],
+"a": 1,
+"e": "\\(P = C_7^2 / C_{10}^2 = 21/45 \\approx 0{,}4667\\). Lấy không hoàn lại nên không dùng \\(0{,}7^2 = 0{,}49\\)."
+},
+{
+"id": "xstk-10",
+"t": "C1",
+"q": "Bắn độc lập 3 viên, xác suất trúng mỗi viên 0,8. Xác suất có ít nhất một viên trúng là:",
+"o": [
+"0,384",
+"0,896",
+"0,992",
+"0,512"
+],
+"a": 2,
+"e": "\\(1 - 0{,}2^3 = 1 - 0{,}008 = 0{,}992\\)."
+},
+{
+"id": "xstk-11",
+"t": "C1",
+"q": "Bắn độc lập 3 viên, xác suất trúng mỗi viên 0,8. Xác suất có đúng 2 viên trúng là:",
+"o": [
+"0,64",
+"0,512",
+"0,384",
+"0,128"
+],
+"a": 2,
+"e": "Bernoulli: \\(P_3(2) = C_3^2 \\cdot 0{,}8^2 \\cdot 0{,}2 = 3 \\cdot 0{,}64 \\cdot 0{,}2 = 0{,}384\\)."
+},
+{
+"id": "xstk-12",
+"t": "C1",
+"q": "Một xạ thủ bắn 10 phát độc lập, xác suất trúng mỗi phát 0,9. Số phát trúng có khả năng xảy ra nhiều nhất là:",
+"o": [
+"8",
+"10",
+"7",
+"9"
+],
+"a": 3,
+"e": "\\(np - q \\le k_0 \\le np + p\\): \\(9 - 0{,}1 \\le k_0 \\le 9 + 0{,}9\\), tức \\(8{,}9 \\le k_0 \\le 9{,}9\\), nên \\(k_0 = 9\\)."
+},
+{
+"id": "xstk-13",
+"t": "C1",
+"q": "Phân xưởng I làm 60% sản phẩm, phân xưởng II làm 40%; tỷ lệ phế phẩm lần lượt 3% và 5%. Lấy ngẫu nhiên một sản phẩm. Xác suất đó là phế phẩm:",
+"o": [
+"0,038",
+"0,08",
+"0,035",
+"0,04"
+],
+"a": 0,
+"e": "Công thức đầy đủ: \\(0{,}6 \\cdot 0{,}03 + 0{,}4 \\cdot 0{,}05 = 0{,}018 + 0{,}02 = 0{,}038\\)."
+},
+{
+"id": "xstk-14",
+"t": "C1",
+"q": "Như câu trên, sản phẩm lấy ra là phế phẩm. Xác suất nó do phân xưởng II làm là:",
+"o": [
+"0,5263",
+"0,05",
+"0,4",
+"0,4737"
+],
+"a": 0,
+"e": "Bayes: \\(0{,}02 / 0{,}038 \\approx 0{,}5263\\). Phân xưởng II làm ít hơn nhưng tỷ lệ phế phẩm cao hơn, nên chiếm hơn nửa số phế phẩm."
+},
+{
+"id": "xstk-15",
+"t": "C1",
+"q": "Biến cố \\(\\overline{A + B}\\) tương đương với:",
+"o": [
+"\\(\\overline{AB}\\)",
+"\\(\\bar A\\,\\bar B\\)",
+"\\(\\bar A + \\bar B\\)",
+"\\(AB\\)"
+],
+"a": 1,
+"e": "Luật De Morgan: \\(\\overline{A + B} = \\bar A\\,\\bar B\\) (không \\(A\\) và không \\(B\\))."
+},
+{
+"id": "xstk-16",
+"t": "C2",
+"q": "ĐLNN \\(X\\) nhận các giá trị 1; 2; 3 với xác suất 0,2; \\(p\\); 0,5. Tính \\(E(X)\\).",
+"o": [
+"2",
+"1,9",
+"2,3",
+"2,5"
+],
+"a": 2,
+"e": "\\(p = 1 - 0{,}2 - 0{,}5 = 0{,}3\\). \\(E(X) = 1 \\cdot 0{,}2 + 2 \\cdot 0{,}3 + 3 \\cdot 0{,}5 = 2{,}3\\)."
+},
+{
+"id": "xstk-17",
+"t": "C2",
+"q": "Với \\(X\\) ở câu trên (giá trị 1; 2; 3, xác suất 0,2; 0,3; 0,5), \\(\\text{Mod}(X)\\) bằng:",
+"o": [
+"1",
+"2,3",
+"3",
+"2"
+],
+"a": 2,
+"e": "Mốt là giá trị có xác suất lớn nhất: \\(P(X = 3) = 0{,}5\\)."
+},
+{
+"id": "xstk-18",
+"t": "C2",
+"q": "\\(X\\) nhận các giá trị −1; 0; 2 với xác suất 0,3; 0,2; 0,5. Tính \\(D(X)\\).",
+"o": [
+"1,81",
+"2,3",
+"0,7",
+"1,61"
+],
+"a": 0,
+"e": "\\(E(X) = -0{,}3 + 1 = 0{,}7\\); \\(E(X^2) = 0{,}3 + 2 = 2{,}3\\); \\(D(X) = 2{,}3 - 0{,}49 = 1{,}81\\)."
+},
+{
+"id": "xstk-19",
+"t": "C2",
+"q": "Biết \\(D(X) = 4\\). Tính \\(D(2X - 3)\\).",
+"o": [
+"16",
+"13",
+"8",
+"5"
+],
+"a": 0,
+"e": "\\(D(aX + b) = a^2 D(X) = 4 \\cdot 4 = 16\\); hằng số không làm đổi phương sai."
+},
+{
+"id": "xstk-20",
+"t": "C2",
+"q": "Biết \\(E(X) = 5\\). Tính \\(E(3X + 2)\\).",
+"o": [
+"45",
+"15",
+"47",
+"17"
+],
+"a": 3,
+"e": "\\(E(3X + 2) = 3E(X) + 2 = 17\\)."
+},
+{
+"id": "xstk-21",
+"t": "C2",
+"q": "\\(X, Y\\) độc lập, \\(D(X) = 4\\), \\(D(Y) = 9\\). Tính \\(D(X - Y)\\).",
+"o": [
+"5",
+"−5",
+"36",
+"13"
+],
+"a": 3,
+"e": "Khi độc lập \\(D(X - Y) = D(X) + (-1)^2 D(Y) = 13\\). Phương sai không bao giờ âm."
+},
+{
+"id": "xstk-22",
+"t": "C2",
+"q": "ĐLNN liên tục \\(X\\) có hàm mật độ \\(f(x) = kx\\) với \\(x \\in [0;\\, 2]\\), \\(f(x) = 0\\) ngoài đoạn đó. Hằng số \\(k\\) bằng:",
+"o": [
+"1",
+"0,5",
+"0,25",
+"2"
+],
+"a": 1,
+"e": "\\(\\int_0^2 kx\\,dx = 2k = 1\\), nên \\(k = 0{,}5\\)."
+},
+{
+"id": "xstk-23",
+"t": "C2",
+"q": "Với \\(f(x) = x/2\\) trên \\([0;\\, 2]\\), \\(E(X)\\) bằng:",
+"o": [
+"0,6667",
+"1,3333",
+"1,5",
+"1"
+],
+"a": 1,
+"e": "\\(E(X) = \\int_0^2 x \\cdot \\frac{x}{2}\\,dx = \\frac{1}{2} \\cdot \\frac{8}{3} = \\frac{4}{3} \\approx 1{,}3333\\)."
+},
+{
+"id": "xstk-24",
+"t": "C2",
+"q": "Biết \\(E(X) = E(Y) = 2\\), \\(E(XY) = 5\\), \\(D(X) = 1\\), \\(D(Y) = 4\\). Hệ số tương quan \\(\\rho_{XY}\\) bằng:",
+"o": [
+"1",
+"0,2",
+"0,5",
+"0,25"
+],
+"a": 2,
+"e": "\\(\\mathrm{cov} = 5 - 2 \\cdot 2 = 1\\); \\(\\rho = 1/(1 \\cdot 2) = 0{,}5\\)."
+},
+{
+"id": "xstk-25",
+"t": "C2",
+"q": "Bảng phân phối đồng thời: \\(P(X=1, Y=0) = 0{,}1\\); \\(P(X=1, Y=1) = 0{,}3\\); \\(P(X=2, Y=0) = 0{,}2\\); \\(P(X=2, Y=1) = 0{,}4\\). Tính \\(\\mathrm{cov}(X, Y)\\).",
+"o": [
+"0,02",
+"1,1",
+"−0,02",
+"0"
+],
+"a": 2,
+"e": "\\(E(X) = 1 \\cdot 0{,}4 + 2 \\cdot 0{,}6 = 1{,}6\\); \\(E(Y) = 0{,}7\\); \\(E(XY) = 1 \\cdot 0{,}3 + 2 \\cdot 0{,}4 = 1{,}1\\). \\(\\mathrm{cov} = 1{,}1 - 1{,}12 = -0{,}02\\): hai biến không độc lập, tương quan âm rất yếu."
+},
+{
+"id": "xstk-26",
+"t": "C2",
+"q": "Hệ số tương quan \\(\\rho_{XY} = 0\\). Kết luận nào đúng?",
+"o": [
+"\\(X\\) và \\(Y\\) chắc chắn độc lập",
+"\\(X\\) và \\(Y\\) không có tương quan tuyến tính",
+"\\(\\mathrm{cov}(X, Y) = 1\\)",
+"\\(D(X + Y) = D(X) - D(Y)\\)"
+],
+"a": 1,
+"e": "Độc lập kéo theo \\(\\rho = 0\\), nhưng chiều ngược lại không đúng: \\(\\rho = 0\\) chỉ nói không có quan hệ tuyến tính."
+},
+{
+"id": "xstk-27",
+"t": "C2",
+"q": "\\(E(X) = 10\\), \\(D(X) = 4\\). Theo bất đẳng thức Chebyshev, \\(P(|X - 10| < 5)\\) ít nhất bằng:",
+"o": [
+"0,8",
+"0,84",
+"0,16",
+"0,96"
+],
+"a": 1,
+"e": "\\(P(|X - E(X)| < \\varepsilon) \\ge 1 - D(X)/\\varepsilon^2 = 1 - 4/25 = 0{,}84\\)."
+},
+{
+"id": "xstk-28",
+"t": "C3",
+"q": "\\(X \\sim B(10;\\ 0{,}2)\\). Tính \\(D(X)\\).",
+"o": [
+"2",
+"0,16",
+"1,6",
+"8"
+],
+"a": 2,
+"e": "\\(D(X) = npq = 10 \\cdot 0{,}2 \\cdot 0{,}8 = 1{,}6\\). Còn \\(E(X) = np = 2\\)."
+},
+{
+"id": "xstk-29",
+"t": "C3",
+"q": "Số cuộc gọi đến tổng đài trong một phút \\(X \\sim P(2)\\). Xác suất trong một phút không có cuộc gọi nào:",
+"o": [
+"0,8647",
+"0,2707",
+"0,5",
+"0,1353"
+],
+"a": 3,
+"e": "\\(P(X = 0) = e^{-2} \\approx 0{,}1353\\)."
+},
+{
+"id": "xstk-30",
+"t": "C3",
+"q": "\\(X \\sim P(3)\\). Tính \\(P(X \\ge 1)\\).",
+"o": [
+"0,9502",
+"0,0498",
+"0,85",
+"0,1494"
+],
+"a": 0,
+"e": "\\(P(X \\ge 1) = 1 - e^{-3} \\approx 1 - 0{,}0498 = 0{,}9502\\)."
+},
+{
+"id": "xstk-31",
+"t": "C3",
+"q": "\\(X\\) tuân theo quy luật Poisson với \\(D(X) = 4\\). Khi đó \\(E(X)\\) bằng:",
+"o": [
+"0,25",
+"4",
+"2",
+"16"
+],
+"a": 1,
+"e": "Với Poisson, \\(E(X) = D(X) = \\lambda = 4\\)."
+},
+{
+"id": "xstk-32",
+"t": "C3",
+"q": "\\(X \\sim N(50;\\ 10^2)\\). Tính \\(P(X > 60)\\) (cho \\(\\Phi_0(1) = 0{,}3413\\)).",
+"o": [
+"0,1587",
+"0,0228",
+"0,3413",
+"0,8413"
+],
+"a": 0,
+"e": "\\(P(X > 60) = 0{,}5 - \\Phi_0\\!\\left(\\frac{60 - 50}{10}\\right) = 0{,}5 - 0{,}3413 = 0{,}1587\\)."
+},
+{
+"id": "xstk-33",
+"t": "C3",
+"q": "\\(X \\sim N(100;\\ 4^2)\\). Tính \\(P(92 < X < 108)\\) (cho \\(\\Phi_0(2) = 0{,}4772\\)).",
+"o": [
+"0,9973",
+"0,4772",
+"0,9544",
+"0,6826"
+],
+"a": 2,
+"e": "\\(P(|X - 100| < 8) = 2\\Phi_0(8/4) = 2 \\cdot 0{,}4772 = 0{,}9544\\)."
+},
+{
+"id": "xstk-34",
+"t": "C3",
+"q": "\\(X \\sim N(a, \\sigma^2)\\). Xác suất \\(P(|X - a| < 3\\sigma)\\) bằng:",
+"o": [
+"0,6826",
+"0,9544",
+"0,5",
+"0,9973"
+],
+"a": 3,
+"e": "Quy tắc \\(3\\sigma\\): \\(2\\Phi_0(3) = 0{,}9973\\)."
+},
+{
+"id": "xstk-35",
+"t": "C3",
+"q": "\\(X_1 \\sim N(10;\\ 9)\\), \\(X_2 \\sim N(5;\\ 16)\\), độc lập. Khi đó \\(X_1 + X_2\\) có phân phối:",
+"o": [
+"\\(N(15;\\ 49)\\)",
+"\\(N(15;\\ 7)\\)",
+"\\(N(5;\\ 25)\\)",
+"\\(N(15;\\ 25)\\)"
+],
+"a": 3,
+"e": "Tổng chuẩn độc lập là chuẩn: vọng toán cộng (15), phương sai cộng (9 + 16 = 25). Không cộng độ lệch chuẩn rồi bình phương."
+},
+{
+"id": "xstk-36",
+"t": "C3",
+"q": "\\(X \\sim \\chi^2(10)\\). Phương sai \\(D(X)\\) bằng:",
+"o": [
+"5",
+"10",
+"20",
+"100"
+],
+"a": 2,
+"e": "\\(\\chi^2(n)\\) có \\(E = n\\), \\(D = 2n = 20\\)."
+},
+{
+"id": "xstk-37",
+"t": "C3",
+"q": "\\(X \\sim B(1000;\\ 0{,}002)\\). Nên xấp xỉ \\(X\\) bằng phân phối nào?",
+"o": [
+"Nhị thức \\(B(2;\\ 0{,}5)\\)",
+"Poisson với \\(\\lambda = 2\\)",
+"Poisson với \\(\\lambda = 0{,}002\\)",
+"Chuẩn \\(N(1000;\\ 0{,}002)\\)"
+],
+"a": 1,
+"e": "\\(n\\) lớn, \\(p\\) rất nhỏ: \\(B(n, p) \\approx P(\\lambda)\\) với \\(\\lambda = np = 2\\)."
+},
+{
+"id": "xstk-38",
+"t": "C3",
+"q": "Khi số bậc tự do \\(n > 30\\), phân phối Student \\(T(n)\\) xấp xỉ phân phối:",
+"o": [
+"Poisson \\(P(n)\\)",
+"Chuẩn tắc \\(N(0;\\ 1)\\)",
+"Fisher \\(F(n, n)\\)",
+"\\(\\chi^2(n)\\)"
+],
+"a": 1,
+"e": "Student đối xứng quanh 0, đuôi dày hơn chuẩn; khi bậc tự do lớn thì gần như trùng \\(N(0, 1)\\). Vì vậy mẫu lớn dùng \\(u_\\alpha\\)."
+},
+{
+"id": "xstk-39",
+"t": "C4",
+"q": "Mẫu: giá trị 10; 12; 14 với tần số 2; 5; 3. Trung bình mẫu \\(\\bar x\\) bằng:",
+"o": [
+"13",
+"12,2",
+"12,4",
+"12"
+],
+"a": 1,
+"e": "\\(\\bar x = (20 + 60 + 42)/10 = 12{,}2\\)."
+},
+{
+"id": "xstk-40",
+"t": "C4",
+"q": "Với mẫu ở câu trên (10; 12; 14 với tần số 2; 5; 3), phương sai mẫu điều chỉnh \\(S'^2\\) bằng:",
+"o": [
+"1,476",
+"1,4",
+"1,96",
+"2,178"
+],
+"a": 3,
+"e": "\\(\\overline{x^2} = 1508/10 = 150{,}8\\); \\(S^2 = 150{,}8 - 12{,}2^2 = 1{,}96\\); \\(S'^2 = \\frac{10}{9} \\cdot 1{,}96 \\approx 2{,}178\\). (\\(S' \\approx 1{,}476\\), \\(S = 1{,}4\\).)"
+},
+{
+"id": "xstk-41",
+"t": "C4",
+"q": "Ước lượng không chệch của phương sai tổng thể \\(\\sigma^2\\) là:",
+"o": [
+"Phương sai mẫu điều chỉnh \\(S'^2\\)",
+"Độ lệch chuẩn mẫu \\(S\\)",
+"Trung bình mẫu \\(\\bar X\\)",
+"Phương sai mẫu \\(S^2\\)"
+],
+"a": 0,
+"e": "\\(E(S'^2) = \\sigma^2\\), còn \\(E(S^2) = \\frac{n-1}{n}\\sigma^2\\) (chệch)."
+},
+{
+"id": "xstk-42",
+"t": "C4",
+"q": "Tổng thể có \\(D(X) = 25\\). Với mẫu kích thước \\(n = 100\\), \\(D(\\bar X)\\) bằng:",
+"o": [
+"0,5",
+"2,5",
+"25",
+"0,25"
+],
+"a": 3,
+"e": "\\(D(\\bar X) = \\sigma^2 / n = 25/100 = 0{,}25\\) (độ lệch chuẩn của \\(\\bar X\\) là 0,5)."
+},
+{
+"id": "xstk-43",
+"t": "C4",
+"q": "Kiểm tra 200 sản phẩm thấy 16 phế phẩm. Tần suất mẫu phế phẩm là:",
+"o": [
+"0,16",
+"0,08",
+"0,92",
+"0,016"
+],
+"a": 1,
+"e": "\\(f = m/n = 16/200 = 0{,}08\\)."
+},
+{
+"id": "xstk-44",
+"t": "C4",
+"q": "\\(X\\) chuẩn, chưa biết \\(\\sigma\\), mẫu \\(n = 16\\). Thống kê \\(T = \\frac{(\\bar X - a)\\sqrt n}{S'}\\) có phân phối:",
+"o": [
+"Student \\(T(16)\\)",
+"Student \\(T(15)\\)",
+"Chuẩn tắc \\(N(0;\\ 1)\\)",
+"\\(\\chi^2(15)\\)"
+],
+"a": 1,
+"e": "Bậc tự do \\(n - 1 = 15\\)."
+},
+{
+"id": "xstk-45",
+"t": "C4",
+"q": "Số liệu mẫu cho theo khoảng (ví dụ \\([10;\\,14)\\)). Giá trị \\(x_i\\) dùng để tính \\(\\bar x\\) là:",
+"o": [
+"Đầu mút trái của khoảng",
+"Giá trị giữa của khoảng",
+"Độ dài của khoảng",
+"Đầu mút phải của khoảng"
+],
+"a": 1,
+"e": "Lấy trung điểm làm đại diện, ví dụ \\([10;\\,14)\\) lấy 12."
+},
+{
+"id": "xstk-46",
+"t": "C5",
+"q": "\\(X\\) chuẩn, \\(\\sigma = 4\\). Mẫu \\(n = 64\\), \\(\\bar x = 50\\). Khoảng tin cậy đối xứng 95% của vọng toán \\(a\\) là:",
+"o": [
+"(49,02; 50,98)",
+"(49,51; 50,49)",
+"(48,04; 51,96)",
+"(49,18; 50,82)"
+],
+"a": 0,
+"e": "\\(\\varepsilon = 1{,}96 \\cdot 4/\\sqrt{64} = 0{,}98\\). Khoảng \\((49{,}02;\\ 50{,}98)\\). Dùng \\(u = 1{,}645\\) là nhầm sang độ tin cậy 90%."
+},
+{
+"id": "xstk-47",
+"t": "C5",
+"q": "\\(X\\) chuẩn, chưa biết \\(\\sigma\\). Mẫu \\(n = 25\\), \\(\\bar x = 20\\), \\(S' = 5\\). Khoảng tin cậy đối xứng 95% của \\(a\\) (cho \\(t_{0,025}^{(24)} = 2{,}064\\)) là:",
+"o": [
+"(18,04; 21,96)",
+"(19,59; 20,41)",
+"(18,29; 21,71)",
+"(17,94; 22,06)"
+],
+"a": 3,
+"e": "Mẫu nhỏ, chưa biết \\(\\sigma\\): \\(\\varepsilon = 2{,}064 \\cdot 5/5 = 2{,}064\\). Khoảng \\((17{,}94;\\ 22{,}06)\\). Dùng 1,96 là sai vì \\(n < 30\\)."
+},
+{
+"id": "xstk-48",
+"t": "C5",
+"q": "Điều tra 900 người, có 180 người dùng sản phẩm A. Khoảng tin cậy đối xứng 95% cho tỷ lệ người dùng A là:",
+"o": [
+"(0,1781; 0,2219)",
+"(0,1608; 0,2392)",
+"(0,1739; 0,2261)",
+"(0,1974; 0,2026)"
+],
+"a": 2,
+"e": "\\(f = 0{,}2\\); \\(\\varepsilon = 1{,}96\\sqrt{0{,}2 \\cdot 0{,}8/900} = 1{,}96 \\cdot 0{,}01333 \\approx 0{,}0261\\)."
+},
+{
+"id": "xstk-49",
+"t": "C5",
+"q": "Giữ nguyên kích thước mẫu, tăng độ tin cậy từ 95% lên 99% thì khoảng tin cậy:",
+"o": [
+"Hẹp hơn",
+"Dịch sang phải",
+"Rộng hơn",
+"Không đổi"
+],
+"a": 2,
+"e": "Độ tin cậy cao hơn cần giá trị tới hạn lớn hơn (2,575 thay vì 1,96), nên \\(\\varepsilon\\) tăng."
+},
+{
+"id": "xstk-50",
+"t": "C5",
+"q": "Biết \\(\\sigma = 10\\). Muốn ước lượng vọng toán với độ tin cậy 95% và độ chính xác \\(\\varepsilon = 2\\) thì cần mẫu tối thiểu:",
+"o": [
+"10",
+"68",
+"97",
+"96"
+],
+"a": 2,
+"e": "\\(n \\ge (1{,}96 \\cdot 10/2)^2 = 96{,}04\\), làm tròn lên 97."
+},
+{
+"id": "xstk-51",
+"t": "C5",
+"q": "Muốn độ chính xác \\(\\varepsilon\\) giảm còn một nửa (giữ nguyên độ tin cậy) thì kích thước mẫu phải:",
+"o": [
+"Giảm một nửa",
+"Tăng thêm 50%",
+"Tăng gấp 4 lần",
+"Tăng gấp 2 lần"
+],
+"a": 2,
+"e": "\\(\\varepsilon\\) tỷ lệ với \\(1/\\sqrt n\\), nên giảm \\(\\varepsilon\\) đi 2 lần cần \\(n\\) tăng \\(2^2 = 4\\) lần."
+},
+{
+"id": "xstk-52",
+"t": "C5",
+"q": "Ước lượng vọng toán, chưa biết \\(\\sigma\\), mẫu \\(n = 100\\), độ tin cậy 99%. Giá trị tới hạn dùng là:",
+"o": [
+"\\(u_{0,005} = 2{,}575\\)",
+"\\(u_{0,025} = 1{,}96\\)",
+"\\(\\chi^2_{0,005}(99)\\)",
+"\\(u_{0,01} = 2{,}33\\)"
+],
+"a": 0,
+"e": "Mẫu lớn (\\(n \\ge 30\\)) dùng phân phối chuẩn; khoảng đối xứng dùng \\(u_{\\alpha/2}\\) với \\(\\alpha = 0{,}01\\)."
+},
+{
+"id": "xstk-53",
+"t": "C5",
+"q": "Khoảng tin cậy cho phương sai của tổng thể chuẩn (chưa biết vọng toán) dùng phân phối:",
+"o": [
+"\\(\\chi^2(n)\\)",
+"\\(\\chi^2(n-1)\\)",
+"Fisher \\(F(n-1,\\, n-1)\\)",
+"Student \\(T(n-1)\\)"
+],
+"a": 1,
+"e": "\\((n-1)S'^2/\\sigma^2 \\sim \\chi^2(n-1)\\)."
+},
+{
+"id": "xstk-54",
+"t": "C5",
+"q": "Mẫu \\(n = 100\\) cửa hàng có doanh thu trung bình 200 triệu, \\(S' = 30\\). Ước lượng doanh thu trung bình tối đa với độ tin cậy 95%: \\(a <\\)",
+"o": [
+"204,94",
+"205,88",
+"200,49",
+"249,35"
+],
+"a": 0,
+"e": "Khoảng một phía dùng \\(u_\\alpha = 1{,}645\\): \\(200 + 1{,}645 \\cdot 30/10 = 204{,}94\\)."
+},
+{
+"id": "xstk-55",
+"t": "C6",
+"q": "Sai lầm loại I trong kiểm định giả thuyết là:",
+"o": [
+"Bác bỏ \\(H_0\\) khi \\(H_0\\) đúng",
+"Bác bỏ \\(H_0\\) khi \\(H_0\\) sai",
+"Chấp nhận \\(H_0\\) khi \\(H_0\\) sai",
+"Chấp nhận \\(H_1\\) khi \\(H_1\\) đúng"
+],
+"a": 0,
+"e": "Loại I: bác bỏ giả thuyết đúng, xác suất bằng \\(\\alpha\\). Loại II: chấp nhận giả thuyết sai."
+},
+{
+"id": "xstk-56",
+"t": "C6",
+"q": "Mức ý nghĩa \\(\\alpha\\) là:",
+"o": [
+"Độ tin cậy của kết luận",
+"Xác suất mắc sai lầm loại I",
+"Xác suất \\(H_0\\) đúng",
+"Xác suất mắc sai lầm loại II"
+],
+"a": 1,
+"e": "\\(\\alpha = P(G \\in W_\\alpha \\mid H_0 \\text{ đúng})\\)."
+},
+{
+"id": "xstk-57",
+"t": "C6",
+"q": "Kiểm định \\(H_0: a = a_0\\), \\(H_1: a \\ne a_0\\), mẫu lớn. Miền bác bỏ là:",
+"o": [
+"\\(U > u_\\alpha\\)",
+"\\(|U| < u_{\\alpha/2}\\)",
+"\\(|U| > u_{\\alpha/2}\\)",
+"\\(U < -u_\\alpha\\)"
+],
+"a": 2,
+"e": "Đối thuyết “khác” là hai phía, mỗi đuôi diện tích \\(\\alpha/2\\)."
+},
+{
+"id": "xstk-58",
+"t": "C6",
+"q": "\\(H_0: a = 500\\), \\(H_1: a < 500\\), \\(\\alpha = 5\\%\\). Mẫu \\(n = 100\\), \\(\\bar x = 490\\), \\(S' = 40\\). Kết quả:",
+"o": [
+"\\(U_{qs} = -2{,}5\\); bác bỏ \\(H_0\\)",
+"\\(U_{qs} = -2{,}5\\); chưa có cơ sở bác bỏ \\(H_0\\)",
+"\\(U_{qs} = -25\\); bác bỏ \\(H_0\\)",
+"\\(U_{qs} = -0{,}25\\); chưa có cơ sở bác bỏ \\(H_0\\)"
+],
+"a": 0,
+"e": "\\(U = (490 - 500)\\sqrt{100}/40 = -2{,}5 < -1{,}645\\), thuộc miền bác bỏ phía trái."
+},
+{
+"id": "xstk-59",
+"t": "C6",
+"q": "\\(H_0: p = 0{,}1\\), \\(H_1: p \\ne 0{,}1\\), \\(\\alpha = 5\\%\\). Kiểm tra 400 sản phẩm thấy 52 phế phẩm. Kết quả:",
+"o": [
+"\\(U_{qs} = 2\\); chưa có cơ sở bác bỏ \\(H_0\\)",
+"\\(U_{qs} = 0{,}1\\); chưa có cơ sở bác bỏ \\(H_0\\)",
+"\\(U_{qs} = 2\\); bác bỏ \\(H_0\\)",
+"\\(U_{qs} \\approx 1{,}78\\); chưa có cơ sở bác bỏ \\(H_0\\)"
+],
+"a": 2,
+"e": "\\(f = 0{,}13\\); \\(U = (0{,}13 - 0{,}1)\\sqrt{400}/\\sqrt{0{,}1 \\cdot 0{,}9} = 0{,}6/0{,}3 = 2 > 1{,}96\\). Mẫu số dùng \\(p_0\\), không dùng \\(f\\)."
+},
+{
+"id": "xstk-60",
+"t": "C6",
+"q": "Kiểm định \\(H_0: a = a_0\\) hai phía, \\(\\alpha = 5\\%\\), \\(X\\) chuẩn, chưa biết \\(\\sigma\\), \\(n = 16\\). Giá trị tới hạn là:",
+"o": [
+"\\(u_{0,025} = 1{,}96\\)",
+"\\(t_{0,025}^{(16)} = 2{,}120\\)",
+"\\(t_{0,025}^{(15)} = 2{,}131\\)",
+"\\(t_{0,05}^{(15)} = 1{,}753\\)"
+],
+"a": 2,
+"e": "Mẫu nhỏ: Student với \\(n - 1 = 15\\) bậc tự do, hai phía nên tra \\(\\alpha/2 = 0{,}025\\)."
+},
+{
+"id": "xstk-61",
+"t": "C6",
+"q": "So sánh phương sai năng suất ở hai vùng (tổng thể chuẩn), mẫu \\(n_1 = 25\\), \\(n_2 = 24\\). Tiêu chuẩn kiểm định có phân phối:",
+"o": [
+"\\(T(47)\\)",
+"\\(\\chi^2(47)\\)",
+"\\(F(25;\\ 24)\\)",
+"\\(F(24;\\ 23)\\)"
+],
+"a": 3,
+"e": "\\(F = S_1'^2/S_2'^2 \\sim F(n_1 - 1;\\ n_2 - 1) = F(24;\\ 23)\\)."
+},
+{
+"id": "xstk-62",
+"t": "C6",
+"q": "Hai mẫu lớn: \\(n_1 = n_2 = 100\\), \\(\\bar x_1 = 52\\), \\(\\bar x_2 = 50\\), \\(S_1'^2 = 36\\), \\(S_2'^2 = 64\\). Giá trị \\(U_{qs}\\) khi kiểm định \\(a_1 = a_2\\):",
+"o": [
+"1",
+"0,2",
+"2",
+"20"
+],
+"a": 2,
+"e": "\\(U = (52 - 50)/\\sqrt{36/100 + 64/100} = 2/1 = 2\\). Với \\(\\alpha = 5\\%\\) hai phía: \\(2 > 1{,}96\\), hai vọng toán khác nhau."
+},
+{
+"id": "xstk-63",
+"t": "C6",
+"q": "Giá trị quan sát \\(G_{qs}\\) không thuộc miền bác bỏ \\(W_\\alpha\\). Kết luận đúng là:",
+"o": [
+"Chưa có cơ sở bác bỏ \\(H_0\\)",
+"Chấp nhận \\(H_1\\)",
+"\\(H_0\\) chắc chắn đúng",
+"Bác bỏ \\(H_0\\)"
+],
+"a": 0,
+"e": "Kiểm định không chứng minh \\(H_0\\) đúng; chỉ nói dữ liệu chưa đủ bằng chứng để bác bỏ nó."
+},
+{
+"id": "xstk-64",
+"t": "C6",
+"q": "Đề hỏi: “Với mức ý nghĩa 5%, có thể cho rằng chương trình khuyến mại làm tăng doanh số trung bình không?”. Cặp giả thuyết đúng là:",
+"o": [
+"\\(H_0: a > a_0\\); \\(H_1: a = a_0\\)",
+"\\(H_0: a = a_0\\); \\(H_1: a < a_0\\)",
+"\\(H_0: a = a_0\\); \\(H_1: a \\ne a_0\\)",
+"\\(H_0: a = a_0\\); \\(H_1: a > a_0\\)"
+],
+"a": 3,
+"e": "“Tăng” là kiểm định một phía bên phải. Dấu bằng luôn nằm ở \\(H_0\\)."
+}
+]

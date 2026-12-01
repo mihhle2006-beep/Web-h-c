@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>html{-webkit-text-size-adjust:100%}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Quản lý tài chính công, Sổ tay ôn thi</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+:root {
+  --bg: #ffffff; --ink: #1c2620; --muted: #56645b; --line: #d9e6de;
+  --green: #1f7a4d; --green-dark: #155a38; --green-soft: #ecf6f0; --green-pale: #f6fbf8;
+  --font: "Noto Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--bg); color: var(--ink); font: 17px/1.75 var(--font); }
+a { color: var(--green); }
+a:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+
+.band { background: var(--green); color: #fff; }
+.band .in, .wrap {
+  max-width: 1100px; margin: 0 auto;
+  padding-left: max(18px, env(safe-area-inset-left, 0px));
+  padding-right: max(18px, env(safe-area-inset-right, 0px));
+}
+.band .in { padding-block: 30px 28px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 24px; }
+h1 { font-size: clamp(28px, 4vw, 36px); line-height: 1.2; font-weight: 700; margin: 0 0 6px; }
+.band p { margin: 0; color: #dcefe4; max-width: 60ch; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { display: inline-block; text-decoration: none; font-weight: 600; font-size: 15px; padding: 9px 16px; border-radius: 6px; background: #fff; color: var(--green-dark); border: 1px solid #fff; }
+.btn.alt { background: transparent; color: #fff; }
+
+.wrap { padding-block: 32px 64px; display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 40px; align-items: start; }
+.toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 20px); max-height: calc(100vh - 40px); overflow-y: auto; font-size: 15px; line-height: 1.45; }
+.toc p { font-weight: 700; margin: 14px 0 6px; color: var(--green-dark); }
+.toc p:first-child { margin-top: 0; }
+.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; max-width: none; }
+.toc a { display: block; padding: 4px 8px; border-radius: 4px; color: var(--ink); text-decoration: none; }
+.toc a:hover { background: var(--green-soft); color: var(--green-dark); }
+@media (max-width: 860px) {
+  .wrap { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .toc { position: static; max-height: none; border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; }
+  .toc ol { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+}
+
+article { min-width: 0; }
+section { grid-template-columns: minmax(0, 1fr); padding: 30px 0 34px; border-top: 1px solid var(--line); scroll-margin-top: 12px; display: grid; gap: 14px; min-width: 0; }
+section:first-child { border-top: none; padding-top: 0; }
+.part { font-size: 15px; font-weight: 700; color: var(--muted); margin: 0 0 -8px; }
+h2 { font-size: clamp(22px, 2.6vw, 27px); line-height: 1.3; font-weight: 700; color: var(--green-dark); margin: 0 0 2px; text-wrap: balance; }
+h3 { font-size: 19px; line-height: 1.4; font-weight: 700; color: var(--green-dark); margin: 12px 0 0; }
+p { margin: 0; max-width: 74ch; }
+ul, ol { margin: 0; padding-left: 24px; display: grid; gap: 5px; max-width: 74ch; }
+
+.math { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+.flabel { font-weight: 600; margin-bottom: -10px; }
+.box { border-radius: 6px; padding: 14px 18px; display: grid; gap: 8px; min-width: 0; background: var(--green-soft); }
+.box > b:first-child { color: var(--green-dark); }
+.box > * { min-width: 0; }
+.box p, .box li, section > p, section > ul li, section > ol li { overflow-x: auto; overflow-y: hidden; }
+/* li có overflow (để công thức dài cuộn ngang) làm mất dấu đầu dòng mặc định, nên tự vẽ dấu bên trong li */
+.box li, section > ul > li, section > ol > li { list-style: none; position: relative; padding-left: 22px; }
+.box ul, .box ol, section > ul, section > ol { padding-left: 2px; }
+.box ul > li::before, section > ul > li::before { content: ""; position: absolute; left: 6px; top: .72em; width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+.box ol, section > ol { counter-reset: n; }
+.box ol > li, section > ol > li { counter-increment: n; }
+.box ol > li::before, section > ol > li::before { content: counter(n) "."; position: absolute; left: 0; font-weight: 600; color: var(--green-dark); }
+.example { background: var(--bg); border: 1px solid var(--line); }
+.example .ans { border-top: 1px solid var(--line); padding-top: 8px; }
+.trap { background: var(--green-pale); border: 1px solid #c3e0cd; }
+
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; }
+table { border-collapse: collapse; width: 100%; font-size: 15.5px; line-height: 1.55; }
+th, td { text-align: left; padding: 10px 13px; border-top: 1px solid var(--line); vertical-align: top; }
+thead th { border-top: none; background: var(--green-soft); color: var(--green-dark); font-weight: 700; }
+tbody th { font-weight: 600; }
+.foot { font-size: 14px; color: var(--muted); padding-top: 18px; border-top: 1px solid var(--line); }
+mjx-container { max-width: 100%; }
+mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
+
+@page { size: A4; margin: 15mm 15mm 16mm; }
+@media print {
+  body { font-size: 11pt; line-height: 1.6; }
+  .band { background: none; color: var(--ink); }
+  .band .in { padding: 0 0 4mm; display: block; border-bottom: 2px solid var(--green); }
+  .band h1 { color: var(--green-dark); }
+  .band p { color: var(--muted); }
+  .links, .toc { display: none !important; }
+  .wrap { display: block; padding: 6mm 0 0; max-width: none; }
+  section { border: none; padding: 0; margin: 0 0 6mm; }
+  section + section { break-before: page; }
+  h1 { font-size: 22pt; }
+  h2 { font-size: 16pt; break-after: avoid; }
+  h3 { font-size: 12.5pt; break-after: avoid; }
+  .box, .tbl, .math, tr, li { break-inside: avoid; }
+  .tbl, .math { overflow: visible; }
+  a { color: inherit; text-decoration: none; }
+  html { scroll-behavior: auto; }
+}
+.vt { margin: -10px 0 0; font-size: 16px; font-weight: 600; color: var(--muted); }
+.cover { display: grid; gap: 2px; color: var(--muted); font-size: 15px; padding-bottom: 20px; }
+.cover p { max-width: none; }
+h4 { font-size: 17px; line-height: 1.4; font-weight: 700; color: var(--green-dark); margin: 6px 0 0; }
+.key ol { padding-left: 22px; }
+code { font: 14px/1.4 ui-monospace, Consolas, monospace; background: var(--green-soft); padding: 1px 5px; border-radius: 4px; }
+td ul { padding-left: 18px; gap: 2px; }
+@media (max-width: 600px) { th, td { min-width: 7.5em; padding: 8px 10px; } }
+td img { display: block; max-width: 320px; }
+.vn { font-style: italic; color: #3f5247; border-left: 3px solid #c3e0cd; padding: 2px 0 2px 12px; }
+.drill{margin:-4px 0 2px;display:flex;flex-wrap:wrap;gap:6px}.drill a{display:inline-block;font-weight:600;font-size:14px;padding:6px 12px;border-radius:999px;background:var(--green-soft);color:var(--green-dark);text-decoration:none}.drill a:hover{background:#d5ecdd}@media print{.drill{display:none}}
+.fig { margin: 4px 0; display: grid; gap: 6px; min-width: 0; }
+.fig .svg { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 6px; }
+.fig svg { display: block; width: 100%; min-width: 420px; height: auto; }
+.fig figcaption { font-size: 14px; color: var(--muted); }
+.fig img { display: block; width: 100%; max-width: 760px; height: auto; margin: 0 auto; }
+.fig svg text { font: 12px "Noto Sans", system-ui, sans-serif; fill: #3f5247; }
+.fig svg .lab { font-weight: 600; }
+.fig svg .note { font-size: 11.5px; fill: #3f5247; }
+.fig svg .bt { font-weight: 700; fill: #155a38; }
+.fig .gr { stroke: #e6efe9; } .fig .ax { stroke: #8aa595; stroke-width: 1.2; }
+.fig .ref { stroke: #9fb3a6; stroke-dasharray: 5 4; }
+.fig .s1, .fig .s2, .fig .s3 { fill: none; stroke-width: 2.6; stroke-linejoin: round; }
+.fig .s1 { stroke: #1f7a4d; } .fig .s2 { stroke: #c27c12; } .fig .s3 { stroke: #2f68ad; }
+.fig .dash { stroke-dasharray: 7 5; }
+.fig .pt { fill: #1f7a4d; } .fig .lgbg { fill: #fff; opacity: .9; }
+.fig .bx { fill: #ecf6f0; stroke: #8cc4a3; } .fig .bx2 { fill: #f4f8f5; stroke: #b9d4c3; } .fig .bx3 { fill: #fdf3e6; stroke: #e3b46b; }
+.fig .arw { stroke: #5a7a66; stroke-width: 1.6; } .fig .ahd { fill: #5a7a66; }
+.fig path.arw { fill: none; } .fig .dl { stroke-dasharray: 5 4; }
+@media print { .fig .svg { border: none; padding: 0; } .fig svg { min-width: 0; } .fig { break-inside: avoid; } }
+/* Sổ tay các môn chia theo chương: câu hỏi ôn tự luận bấm để mở gợi ý trả lời; bản in mở sẵn mọi câu. */
+details.qa { border: 1px solid var(--line); border-radius: 8px; background: var(--green-pale); min-width: 0; }
+details.qa > summary { cursor: pointer; list-style: none; position: relative; padding: 11px 16px 11px 42px; font-weight: 600; line-height: 1.55; }
+details.qa > summary::-webkit-details-marker { display: none; }
+details.qa > summary::before { content: "+"; position: absolute; left: 14px; top: 10px; width: 20px; height: 20px; border-radius: 50%; background: var(--green); color: #fff; font: 700 15px/20px var(--font); text-align: center; }
+details.qa[open] > summary::before { content: "−"; }
+details.qa > summary:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; border-radius: 8px; }
+details.qa > div { padding: 2px 16px 12px; border-top: 1px solid var(--line); display: grid; gap: 8px; min-width: 0; overflow-x: auto; }
+details.qa > div > p, details.qa > div > ul, details.qa > div > ol { margin: 8px 0 0; }
+details.qa ul, details.qa ol { padding-left: 22px; }
+.qa-list { display: grid; gap: 10px; }
+@media print {
+  details.qa { break-inside: avoid; background: none; }
+  details.qa > summary::before { display: none; }
+  details.qa > summary { padding-left: 16px; }
+  details.qa::details-content { content-visibility: visible; display: block; }
+}
+
+</style>
+
+
+<style>/* Thanh điều hướng chung: đổi môn (giữ nguyên chức năng đang dùng) và đổi giữa Sổ tay, Luyện đề, PDF của môn đang xem */
+.tn { background: #0f3b29; color: #fff; font: 600 14px/1.2 "Noto Sans", "Segoe UI", system-ui, sans-serif; position: relative; z-index: 30; }
+.tn-in { max-width: 1160px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.tn a { text-decoration: none; }
+.tn a:focus-visible { outline: 2px solid #9fdcb8; outline-offset: 2px; }
+.tn-home { color: #fff; font-weight: 800; font-size: 16px; padding: 6px 2px; }
+.tn-pick { position: relative; }
+.tn-pick summary { list-style: none; cursor: pointer; color: #fff; background: rgba(255, 255, 255, .1); padding: 7px 14px; border-radius: 999px; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; }
+.tn-pick summary::-webkit-details-marker { display: none; }
+.tn-pick summary::after { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); }
+.tn-pick[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+.tn-pick summary:hover { background: rgba(255, 255, 255, .16); }
+.tn-pick summary:focus-visible { outline: 2px solid #9fdcb8; outline-offset: 2px; }
+.tn-k { color: #9fdcb8; font-weight: 600; }
+.tn-menu { position: absolute; top: calc(100% + 8px); left: 0; z-index: 40; width: min(320px, calc(100vw - 32px)); max-height: min(70vh, 480px); overflow-y: auto; background: #fff; color: #13201a; border-radius: 12px; box-shadow: 0 12px 32px rgba(0, 0, 0, .22); padding: 10px; display: grid; gap: 6px; }
+.tn-menu input { font: 400 15px "Noto Sans", system-ui, sans-serif; padding: 8px 10px; border: 1px solid #d5e4db; border-radius: 8px; width: 100%; color: #13201a; background: #f6faf7; }
+.tn-g p { margin: 6px 8px 2px; font-size: 12px; font-weight: 700; color: #5a6a61; text-transform: uppercase; letter-spacing: .05em; }
+.tn-g a { display: block; padding: 8px 10px; border-radius: 8px; color: #13201a; font-weight: 600; }
+.tn-g a:hover { background: #eef5f1; }
+.tn-g a[aria-current] { background: #d4f0df; color: #0f3b29; }
+.tn-g a:focus-visible { outline-color: #1e7b4c; }
+.tn-func { display: flex; gap: 2px; background: rgba(255, 255, 255, .08); border-radius: 999px; padding: 3px; }
+.tn-f { color: #cfe9da; padding: 6px 13px; border-radius: 999px; white-space: nowrap; }
+.tn-f:hover { color: #fff; }
+.tn-f[aria-current] { background: #9fdcb8; color: #0f3b29; }
+.tn-func { margin-left: auto; }
+@media (max-width: 520px) { .tn-func { margin-left: 0; } }
+@media (min-width: 860px) {
+  .tn { position: sticky; top: env(safe-area-inset-top, 0px); }
+  .rail { top: calc(env(safe-area-inset-top, 0px) + 72px); }
+  .toc { top: calc(env(safe-area-inset-top, 0px) + 76px); max-height: calc(100vh - 100px); }
+  article section, main section { scroll-margin-top: 72px; }
+}
+@media print { .tn { display: none; } }
+</style>
+<nav class="tn" aria-label="Chuyển môn và chức năng"><div class="tn-in"><a class="tn-home" href="index.html">Góc ôn thi</a><details class="tn-pick"><summary><span class="tn-k">Tài chính – kế toán</span>Quản lý tài chính công</summary><div class="tn-menu"><input type="search" placeholder="Tìm môn…" aria-label="Tìm môn"><div class="tn-g"><p>Toán – thống kê</p><a href="so-tay.html" data-ten="kinh tế lượng kinh tế lượng toán – thống kê">Kinh tế lượng</a><a href="so-tay-xstk.html" data-ten="lý thuyết xác suất và thống kê toán xác suất thống kê toán – thống kê">Xác suất thống kê</a></div><div class="tn-g"><p>CFA Level I</p><a href="so-tay-equity.html" data-ten="equity equity cfa level i">Equity</a><a href="so-tay-fixed-income.html" data-ten="fixed income fixed income cfa level i">Fixed Income</a><a href="so-tay-derivatives.html" data-ten="derivatives derivatives cfa level i">Derivatives</a><a href="so-tay-alternatives.html" data-ten="alternative investments alternatives cfa level i">Alternatives</a></div><div class="tn-g"><p>Tài chính – kế toán</p><a href="so-tay-pttc.html" data-ten="lý thuyết phân tích tài chính phân tích tài chính tài chính – kế toán">Phân tích tài chính</a><a href="so-tay-accounting-1.html" data-ten="accounting 1 (cfab) accounting 1 tài chính – kế toán">Accounting 1</a><a href="so-tay-qltcc.html" aria-current="page" data-ten="quản lý tài chính công quản lý tài chính công tài chính – kế toán">Quản lý tài chính công</a></div><div class="tn-g"><p>Luật &amp; đạo đức nghề nghiệp</p><a href="so-tay-law-1.html" data-ten="law 1 (cfab) luật 1 luật &amp; đạo đức nghề nghiệp">Luật 1</a><a href="so-tay-ethics.html" data-ten="ethics and professional standards ethics luật &amp; đạo đức nghề nghiệp">Ethics</a></div></div></details><div class="tn-func"><a class="tn-f" href="so-tay-qltcc.html" aria-current="page">Sổ tay</a><a class="tn-f" href="so-tay-qltcc.pdf" download>PDF</a></div></div></nav>
+<script>(()=>{const d=document.querySelector(".tn-pick");if(!d)return;const f=d.querySelector("input");
+f.addEventListener("input",()=>{const q=f.value.trim().toLowerCase();d.querySelectorAll(".tn-g").forEach(g=>{let any=false;g.querySelectorAll("a").forEach(a=>{const ok=!q||a.dataset.ten.includes(q);a.hidden=!ok;any=any||ok;});g.hidden=!any;});});
+d.addEventListener("toggle",()=>{if(d.open&&matchMedia("(hover: hover)").matches)setTimeout(()=>f.focus(),0);});
+document.addEventListener("click",e=>{if(d.open&&!d.contains(e.target))d.open=false;});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&d.open){d.open=false;d.querySelector("summary").focus();}});})();</script>
+<script>try{localStorage.setItem("on-thi-gan-day",JSON.stringify({href:location.pathname.split("/").pop()||"index.html",title:document.title}))}catch(_){}</script>
+<header class="band">
+  <div class="in">
+    <div>
+      <h1>Quản lý tài chính công</h1>
+      <p>Theo Luật NSNN 2025: nguyên tắc và phân cấp quản lý NSNN, quy trình ngân sách, cách tính bội chi, đánh giá quản lý tài chính công. Có câu hỏi ôn tự luận và bài tập giải sẵn.</p>
+    </div>
+    <div class="links"><a class="btn" href="so-tay-qltcc.pdf" download>Tải bản PDF</a></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="toc" aria-label="Mục lục">
+    <p>Mục lục</p>
+    <ol>
+      <li><a href="#de-thi">Cấu trúc đề và cách dùng sổ tay</a></li>
+      <li><a href="#c1">Chương 1. Tổng quan về tài chính công và quản lý tài chính công</a></li>
+      <li><a href="#c2">Chương 2. Quản lý ngân sách nhà nước</a></li>
+      <li><a href="#c3">Chương 3. Tổ chức cân đối ngân sách nhà nước</a></li>
+      <li><a href="#c5">Chương 5. Đánh giá quản lý tài chính công</a></li>
+    </ol>
+  </nav>
+
+  <article>
+<section id="de-thi">
+  <h2>Cấu trúc đề và cách dùng sổ tay</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Phần thi</th><th>Điểm</th><th>Cách làm</th></tr></thead>
+    <tbody>
+      <tr><td>2 câu lý thuyết</td><td>2,5 điểm/câu</td><td>Khái niệm, phân tích, liên hệ Luật NSNN 2025 (ghi được điều, khoản là điểm cộng)</td></tr>
+      <tr><td>1 câu bài tập hoặc tình huống</td><td>3 điểm</td><td>Hay ra tính bội chi NSTƯ, bội chi NS cấp tỉnh, đủ vay hay không, có đúng nghị quyết Quốc hội không</td></tr>
+      <tr><td>1 câu suy luận</td><td>2 điểm</td><td>Nhận định đúng/sai hoặc "tại sao": trả lời rõ đúng hay sai trước, rồi giải thích bằng lý thuyết và luật</td></tr>
+    </tbody>
+  </table></div>
+  <p>Thi tự luận 90 phút. Điểm quá trình: 20% chuyên cần, 40% bài kiểm tra, 40% thảo luận nhóm. Sổ tay bám theo slide và Luật NSNN số 89/2025/QH15; cuối mỗi chương có câu hỏi ôn, bấm vào câu để xem dàn ý trả lời. Chương 4 (quỹ tài chính nhà nước ngoài ngân sách) không có trong slide nên không đưa vào đây.</p>
+</section>
+
+<section id="c1">
+  <h2>Chương 1. Tổng quan về tài chính công và quản lý tài chính công</h2>
+  <div class="box key"><b>Ý chính</b><ol>
+    <li>Tài chính công là các hoạt động thu, chi gắn với các quỹ tiền tệ của các cấp chính quyền để thực hiện chức năng của Nhà nước.</li>
+    <li>Quản lý tài chính công có ba mục tiêu: kỷ luật tài khóa tổng thể, hiệu quả phân bổ, hiệu quả hoạt động.</li>
+    <li>Ba mục tiêu được bảo đảm bởi "tứ trụ" của quản lý nhà nước tốt: trách nhiệm giải trình, minh bạch, khả năng tiên liệu, sự tham gia.</li>
+  </ol></div>
+
+  <h3>1.1. Khu vực công và tài chính công</h3>
+  <ul>
+    <li><b>Khu vực công</b> gồm chính phủ chung (chính quyền trung ương, địa phương và các đơn vị do chính quyền kiểm soát, cấp kinh phí) và các doanh nghiệp công.</li>
+    <li><b>Góc nhìn kinh tế học</b> (kinh tế công cộng): tài chính công là công cụ để Nhà nước sửa thất bại thị trường và cải thiện công bằng; người nghiên cứu xem chính sách thu, chi tác động thế nào tới lợi ích chung của xã hội.</li>
+    <li><b>Góc nhìn thể chế</b>: nghĩa rộng là tài chính của cả khu vực công (chính phủ chung và doanh nghiệp công); nghĩa hẹp là tài chính của chính phủ chung.</li>
+    <li>Định nghĩa dùng trong môn: <i>tài chính công là những hoạt động thu, chi gắn với các quỹ tiền tệ của các cấp chính quyền nhằm thực hiện các chức năng kinh tế – xã hội của Nhà nước.</i></li>
+  </ul>
+
+  <h3>1.2. Phân loại tài chính công ở Việt Nam</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Tiêu thức</th><th>Các bộ phận</th></tr></thead>
+    <tbody>
+      <tr><td>Theo tổ chức hệ thống chính quyền</td><td>Tài chính công trung ương; tài chính công địa phương</td></tr>
+      <tr><td>Theo mục đích tổ chức quỹ</td><td>Ngân sách nhà nước; các quỹ tài chính nhà nước ngoài ngân sách</td></tr>
+      <tr><td>Theo chủ thể quản lý trực tiếp</td><td>Tài chính của các cấp chính quyền; tài chính của các đơn vị dự toán ngân sách (cơ quan nhà nước, đơn vị sự nghiệp công lập…)</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>1.3. Khái niệm và mục tiêu quản lý tài chính công</h3>
+  <p>Theo góc độ cơ quan hành pháp: quản lý tài chính công là quá trình các tổ chức công thuộc các cấp chính quyền xây dựng kế hoạch, tổ chức, chỉ đạo, theo dõi và đánh giá việc thực hiện kế hoạch thu, chi, vay nợ để thực hiện hiệu quả chính sách tài chính công trong từng thời kỳ.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Mục tiêu</th><th>Nghĩa là</th><th>Ví dụ vi phạm</th></tr></thead>
+    <tbody>
+      <tr><td><b>Kỷ luật tài khóa tổng thể</b></td><td>Tổng thu, tổng chi, bội chi và nợ nằm trong giới hạn bền vững; dự báo thu đáng tin cậy; chi không vượt mức được phân bổ</td><td>Dự toán thu "đẹp" rồi hụt thu, phải vay thêm ngoài kế hoạch</td></tr>
+      <tr><td><b>Hiệu quả phân bổ</b></td><td>Nguồn lực được phân bổ theo thứ tự ưu tiên chiến lược của quốc gia</td><td>Chia đều kinh phí cho mọi ngành bất kể ưu tiên</td></tr>
+      <tr><td><b>Hiệu quả hoạt động</b></td><td>Đơn vị dùng ngân sách tạo ra đầu ra tốt nhất với chi phí thấp nhất</td><td>Bệnh viện mua thiết bị đắt nhưng để không</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>1.4. Ba mục tiêu và "tứ trụ" của quản lý nhà nước tốt</h3>
+  <p>Mỗi trụ cột góp phần thực hiện cả ba mục tiêu. Bảng dưới tóm tắt nội dung trên slide.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Trụ cột</th><th>Kỷ luật tài khóa</th><th>Hiệu quả phân bổ</th><th>Hiệu quả hoạt động</th></tr></thead>
+    <tbody>
+      <tr><td><b>Trách nhiệm giải trình</b></td><td>Dự báo thu đáng tin cậy, chi trong giới hạn được phân bổ</td><td>Đạt kết quả theo mục tiêu chương trình, kể cả thu thuế công bằng và hiệu quả</td><td>Cân bằng hợp lý giữa giao quyền và kiểm soát, cả quản lý thu và chi</td></tr>
+      <tr><td><b>Minh bạch</b></td><td>Công bố dự báo kinh tế trung hạn và mục tiêu tài khóa</td><td>Công khai ngân sách, mục tiêu và kết quả các chương trình</td><td>Kiểm toán, đánh giá của cơ quan lập pháp về hiệu quả và tuân thủ</td></tr>
+      <tr><td><b>Khả năng tiên liệu</b></td><td>Mục tiêu tài khóa rõ ràng; kế hoạch và ngân sách cụ thể trong giới hạn đó</td><td>Nhận biết, quản lý rủi ro tài khóa khi phân bổ</td><td>Bảo đảm chi phí và ngân sách theo cam kết chi</td></tr>
+      <tr><td><b>Sự tham gia</b></td><td>Tham vấn các bên về mục tiêu tài khóa</td><td>Tham vấn chiến lược quốc gia, cho địa phương tự quyết chương trình của mình</td><td>Người dân được phản hồi và được giải quyết</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>1.5. Nội dung quản lý tài chính công và bộ máy</h3>
+  <ul>
+    <li>Ba nội dung: <b>quản lý thu, quản lý chi, quản lý vay nợ</b>.</li>
+    <li>Ba giai đoạn: xây dựng và quyết định kế hoạch tài chính công; tổ chức thực hiện; kiểm toán bên ngoài và đánh giá.</li>
+    <li><b>Bộ Tài chính</b> (từ 2025 đã hợp nhất với Bộ Kế hoạch và Đầu tư): hoạch định chính sách thuế, chi, vay nợ; lập kế hoạch phát triển kinh tế – xã hội 5 năm và hằng năm; lập dự toán NSNN trung hạn và hằng năm; ban hành định mức phân bổ, chế độ chi, mục lục ngân sách; tổ chức thực hiện ngân sách; quản lý ODA, nợ.</li>
+    <li>Cơ quan trực thuộc Bộ Tài chính: <b>cơ quan thuế và hải quan</b> (quản lý thu), <b>Kho bạc Nhà nước</b> (quản lý ngân quỹ, kiểm soát chi).</li>
+  </ul>
+  <p class="vn">Mẹo nhớ: 3 mục tiêu (kỷ luật, phân bổ, hoạt động) × 4 trụ cột (giải trình, minh bạch, tiên liệu, tham gia) = bảng 12 ô ở trên. Đề hay hỏi một hàng hoặc một cột của bảng.</p>
+
+  <h3>Câu hỏi ôn tập chương 1</h3>
+  <div class="qa-list">
+    <details class="qa"><summary>Phân biệt tài chính công theo nghĩa rộng và nghĩa hẹp. Vì sao Việt Nam dùng định nghĩa gắn với "quỹ tiền tệ của các cấp chính quyền"?</summary><div>
+      <ul><li>Nghĩa rộng: tài chính của toàn khu vực công, gồm chính phủ chung và doanh nghiệp công. Nghĩa hẹp: chỉ chính phủ chung.</li>
+      <li>Định nghĩa gắn với quỹ tiền tệ nhấn mạnh hai điều: hoạt động thu, chi thông qua các quỹ (NSNN và quỹ ngoài ngân sách), và chủ thể là các cấp chính quyền. Doanh nghiệp nhà nước hoạt động theo Luật Doanh nghiệp, có tư cách pháp nhân riêng, nên không nằm trong tài chính công theo nghĩa này.</li></ul>
+    </div></details>
+    <details class="qa"><summary>Phân tích ba mục tiêu quản lý tài chính công và mối quan hệ giữa chúng.</summary><div>
+      <ul><li>Nêu khái niệm từng mục tiêu như bảng 1.3, mỗi mục tiêu kèm một ví dụ.</li>
+      <li>Quan hệ: kỷ luật tài khóa là điều kiện tiên quyết (không giữ được tổng chi thì không thể phân bổ hay dùng hiệu quả); hiệu quả phân bổ quyết định tiền đi vào đâu; hiệu quả hoạt động quyết định mỗi đồng chi tạo ra bao nhiêu kết quả. Ba mục tiêu theo thứ tự từ vĩ mô (tổng thể) đến vi mô (đơn vị).</li></ul>
+    </div></details>
+    <details class="qa"><summary>Mối quan hệ giữa trách nhiệm giải trình và kỷ luật tài khóa tổng thể? Bộ Tài chính làm gì để bảo đảm điều này?</summary><div>
+      <ul><li>Trách nhiệm giải trình đòi hỏi dự báo thu đáng tin cậy và chi trong giới hạn được phân bổ; cơ quan lập dự toán phải giải trình khi hụt thu hoặc vượt chi.</li>
+      <li>Bộ Tài chính: xây dựng kế hoạch tài chính 5 năm, kế hoạch tài chính – ngân sách 3 năm và dự toán hằng năm; thông báo mức trần chi cho bộ, ngành, địa phương; kiểm soát chấp hành qua Kho bạc; báo cáo tình hình thực hiện và quyết toán.</li></ul>
+    </div></details>
+    <details class="qa"><summary>Nhận định: "Minh bạch chỉ phục vụ mục tiêu hiệu quả hoạt động." Đúng hay sai?</summary><div>
+      <p><b>Sai.</b> Minh bạch phục vụ cả ba mục tiêu: công bố dự báo và mục tiêu tài khóa (kỷ luật tài khóa), công khai ngân sách và kết quả chương trình (hiệu quả phân bổ), kiểm toán và đánh giá của cơ quan lập pháp (hiệu quả hoạt động).</p>
+    </div></details>
+  </div>
+</section>
+
+<section id="c2">
+  <h2>Chương 2. Quản lý ngân sách nhà nước</h2>
+  <div class="box key"><b>Ý chính</b><ol>
+    <li>Bảy nguyên tắc quản lý NSNN: một tài liệu duy nhất, tổng thể, niên độ, chuyên dùng, cân đối, hiệu năng, minh bạch.</li>
+    <li>Phân cấp quản lý NSNN gồm năm nội dung: phân cấp chi, phân cấp thu, điều hòa và bổ sung, phân cấp vay nợ, phân cấp thẩm quyền quyết định ngân sách.</li>
+    <li>Quy trình ngân sách có ba khâu: chuẩn bị và quyết định dự toán, chấp hành, kiểm toán và quyết toán.</li>
+  </ol></div>
+
+  <h3>2.1. Khái niệm và phân loại NSNN</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Góc độ</th><th>NSNN là</th></tr></thead>
+    <tbody>
+      <tr><td>Kinh tế</td><td>Công cụ chính sách để đạt kỷ luật tài khóa, phân bổ theo ưu tiên và dùng nguồn lực hiệu quả</td></tr>
+      <tr><td>Chính trị</td><td>Được trình cơ quan quyền lực nhà nước để giám sát, phê duyệt quyết định thu, chi</td></tr>
+      <tr><td>Pháp luật</td><td>Văn bản pháp luật do Quốc hội phê duyệt, giới hạn quyền của cơ quan hành pháp</td></tr>
+      <tr><td>Quản lý</td><td>Căn cứ quản lý tài chính ở đơn vị: được chi bao nhiêu, cho nhiệm vụ gì</td></tr>
+    </tbody>
+  </table></div>
+  <p>Luật NSNN 2025 (khoản 17 Điều 4): <i>NSNN là toàn bộ các khoản thu, chi của Nhà nước được dự toán và thực hiện trong một khoảng thời gian nhất định do cơ quan nhà nước có thẩm quyền quyết định để bảo đảm thực hiện các chức năng, nhiệm vụ của Nhà nước.</i></p>
+  <p>Năm cách phân loại NSNN: theo chức năng của chính phủ (COFOG: y tế, giáo dục, quốc phòng…), theo nội dung kinh tế (GFS: lương, mua hàng hóa, trợ cấp…), theo đối tượng (hạng mục chi tiêu), theo tổ chức hành chính (bộ, ngành, địa phương), theo chương trình.</p>
+  <figure class="fig"><div class="svg"><svg viewBox="0 0 560 222" role="img" aria-label="Các cấp ngân sách"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahd"/></marker></defs><rect class="bx" x="200" y="8" width="160" height="40" rx="8"/><text x="280.0" y="32.0" text-anchor="middle" class="bt">NSNN</text><line class="arw" x1="250" y1="48" x2="120" y2="82" marker-end="url(#ah)"/><line class="arw" x1="310" y1="48" x2="440" y2="82" marker-end="url(#ah)"/><rect class="bx" x="40" y="84" width="170" height="46" rx="8"/><text x="125.0" y="102.0" text-anchor="middle" class="bt">NSTƯ</text><text x="125.0" y="120.0" text-anchor="middle" class="note">Bộ, cơ quan trung ương</text><rect class="bx" x="350" y="84" width="170" height="46" rx="8"/><text x="435.0" y="102.0" text-anchor="middle" class="bt">NSĐP</text><text x="435.0" y="120.0" text-anchor="middle" class="note">cấp tỉnh + cấp xã</text><line class="arw" x1="400" y1="130" x2="350" y2="162" marker-end="url(#ah)"/><line class="arw" x1="470" y1="130" x2="520" y2="162" marker-end="url(#ah)"/><rect class="bx2" x="270" y="164" width="150" height="46" rx="8"/><text x="345.0" y="182.0" text-anchor="middle" class="bt">NS cấp tỉnh</text><text x="345.0" y="200.0" text-anchor="middle" class="note">được vay, có bội chi</text><rect class="bx2" x="430" y="164" width="120" height="46" rx="8"/><text x="490.0" y="182.0" text-anchor="middle" class="bt">NS cấp xã</text><text x="490.0" y="200.0" text-anchor="middle" class="note">không được vay</text><text x="125" y="160" text-anchor="middle" class="note">Bội chi NSNN =</text><text x="125" y="175" text-anchor="middle" class="note">bội chi NSTƯ</text><text x="125" y="190" text-anchor="middle" class="note">+ bội chi NS cấp tỉnh</text></svg></div><figcaption>Cấp ngân sách theo Luật NSNN 2025 và chính quyền địa phương hai cấp.</figcaption></figure>
+
+  <h3>2.2. Hệ thống mục lục NSNN</h3>
+  <p>Là bảng phân loại các khoản thu, chi NSNN theo những tiêu thức nhất định để phục vụ hạch toán, kế toán, quyết toán, kiểm soát và phân tích hoạt động tài chính nhà nước. Mỗi khoản thu, chi được gắn mã theo nhiều chiều cùng lúc: chương (cơ quan, đơn vị chủ quản), loại – khoản (lĩnh vực, ngành), mục – tiểu mục (nội dung kinh tế), chương trình – mục tiêu – dự án, nguồn ngân sách, cấp ngân sách. Nhờ vậy cùng một khoản chi có thể tổng hợp theo cơ quan, theo lĩnh vực hay theo nội dung kinh tế.</p>
+
+  <h3>2.3. Bảy nguyên tắc quản lý NSNN</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Nguyên tắc</th><th>Nội dung</th><th>Yêu cầu chính</th><th>Luật NSNN 2025</th></tr></thead>
+    <tbody>
+      <tr><td><b>Một tài liệu ngân sách duy nhất</b></td><td>Mọi khoản thu, chi phản ánh đầy đủ trong một văn bản tổng hợp, trong cùng thời gian, do cơ quan lập pháp quyết định</td><td>Không có nhiều tài liệu ngân sách; không có thu, chi ngoài ngân sách</td><td>Thu, chi phải được dự toán, tổng hợp đầy đủ vào NSNN (khoản 2 Điều 8); Điều 5 quy định phạm vi thu, chi</td></tr>
+      <tr><td><b>Ngân sách tổng thể</b></td><td>Mọi khoản thu vào một quỹ chung để tài trợ chung cho các khoản chi</td><td>Ghi thu và chi riêng biệt theo số đầy đủ; không bù trừ thu với chi; không dành riêng khoản thu cho khoản chi</td><td>Khoản 1 Điều 7: thu tổng hợp vào cân đối, không gắn với nhiệm vụ chi cụ thể (trừ trường hợp luật quy định)</td></tr>
+      <tr><td><b>Niên độ</b></td><td>Dự toán chỉ có hiệu lực trong một năm</td><td>Quyết định, chấp hành, hạch toán, quyết toán theo năm ngân sách</td><td>Năm ngân sách từ 1/1 đến 31/12 (Điều 14); thu, chi thuộc dự toán năm nào thực hiện theo năm đó (khoản 1 Điều 66)</td></tr>
+      <tr><td><b>Chuyên dùng</b></td><td>Khoản chi dùng đúng đối tượng, mục đích đã được quyết định</td><td>Phân bổ chi tiết; cam kết chi, chuẩn chi đúng mục đích, trong phạm vi kinh phí</td><td>Chỉ chi khi có dự toán được giao (khoản 4 Điều 8); phân bổ trước 31/12 năm trước (Điều 52)</td></tr>
+      <tr><td><b>Cân đối</b></td><td>Ngân sách được quyết định phải cân bằng; cam kết chi được bù bằng thu và các khoản vay</td><td>Cân bằng tổng thu, tổng chi; cơ cấu thu, chi hài hòa</td><td>Khoản 2, 3 Điều 7 (xem chương 3); dự phòng 2–5% (Điều 10); quỹ dự trữ tài chính (Điều 11)</td></tr>
+      <tr><td><b>Hiệu năng</b></td><td>Gắn với tính kinh tế, hiệu quả và hiệu lực của khoản chi</td><td>Dự toán trình bày kết quả đã đạt và dự kiến; kiểm toán chú trọng kiểm toán hoạt động; công bố kết quả</td><td>Hướng tới quản lý theo kết quả thực hiện nhiệm vụ</td></tr>
+      <tr><td><b>Minh bạch</b></td><td>Thông tin ngân sách đầy đủ, kịp thời, công khai cho cơ quan dân cử và người dân</td><td>Công khai dự toán, tình hình thực hiện, quyết toán và kết quả kiểm toán</td><td>Các quy định về công khai ngân sách và giám sát của cộng đồng</td></tr>
+    </tbody>
+  </table></div>
+  <div class="box example"><b>Ví dụ: nguyên tắc tổng thể, không bù trừ</b>
+    <p>Doanh nghiệp phải nộp 100 triệu thuế nhưng được miễn 30 triệu. Ghi thu ngân sách 70 triệu có đúng không?</p>
+    <p class="ans">Không. Phải ghi riêng số thuế phải thu 100 triệu và số miễn giảm 30 triệu. Ghi gộp 70 triệu làm mất thông tin về chi phí của chính sách miễn thuế, cơ quan quyết định ngân sách không thấy được.</p>
+  </div>
+  <div class="box trap"><b>Dễ nhầm</b><p>Chuyên dùng là về <i>chi</i> (tiền chi đúng mục đích), còn tổng thể là về <i>thu</i> (không dành riêng khoản thu cho khoản chi). Hai nguyên tắc không mâu thuẫn: thu gộp vào một quỹ, rồi chi theo đúng dự toán đã duyệt.</p></div>
+  <div class="box key"><b>Dự phòng và quỹ dự trữ tài chính (Luật NSNN 2025)</b><ul>
+    <li><b>Dự phòng ngân sách</b>: 2% đến 5% tổng chi ngân sách mỗi cấp. Dùng cho thiên tai, dịch bệnh, cứu đói, quốc phòng – an ninh, dự trữ quốc gia, nhiệm vụ cần thiết chưa được dự toán. Thủ tướng quyết định dùng dự phòng NSTƯ; UBND các cấp quyết định dùng dự phòng cấp mình.</li>
+    <li><b>Quỹ dự trữ tài chính</b>: do Chính phủ và UBND cấp tỉnh lập; số dư không quá 25% dự toán chi ngân sách hằng năm của cấp đó. Được tạm ứng khi nguồn thu chưa tập trung kịp (hoàn trả trong 12 tháng); dùng khi hụt thu hoặc có nhiệm vụ cấp bách sau khi đã dùng hết dự phòng (tối đa 70% số dư đầu năm); tạm ứng cho dự án hạ tầng quan trọng (hoàn trả trong 36 tháng, tối đa 50% số dư đầu năm).</li>
+  </ul></div>
+
+  <h3>2.4. Phân cấp quản lý NSNN</h3>
+  <p><b>Ba nguyên tắc phân cấp</b>: (1) phân định cụ thể nguồn thu và nhiệm vụ chi cho từng cấp; (2) bảo đảm vai trò chủ đạo của NSTƯ và tính chủ động của NSĐP; (3) phù hợp với phân cấp quản lý kinh tế – xã hội và trình độ quản lý của từng cấp.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Nội dung</th><th>Yêu cầu, cách làm</th></tr></thead>
+    <tbody>
+      <tr><td><b>Phân cấp chi</b></td><td>Phù hợp trách nhiệm cung cấp hàng hóa công của từng cấp; rõ ràng, không chồng chéo. NSTƯ chi các nhiệm vụ lớn, có tác động vĩ mô; NSĐP chi các nhiệm vụ trong phạm vi địa phương. Chi trả lãi và bổ sung quỹ dự trữ tài chính chỉ có ở NSTƯ và NS cấp tỉnh; chi dự trữ quốc gia chỉ có ở NSTƯ. Thẩm quyền: Ủy ban Thường vụ Quốc hội ban hành nguyên tắc, định mức phân bổ; HĐND cấp tỉnh ban hành định mức của địa phương; Chính phủ, Bộ Tài chính, HĐND quyết định chế độ chi theo phân cấp.</td></tr>
+      <tr><td><b>Phân cấp thu</b></td><td>Nguồn thu tương ứng nhiệm vụ chi. Ba nhóm: thu NSTƯ hưởng 100%, thu NSĐP hưởng 100%, thu phân chia theo tỷ lệ %. Quốc hội ban hành luật thuế, phí và quyết định tỷ lệ phân chia giữa NSTƯ và NSĐP; HĐND cấp tỉnh quyết định mức thu một số phí, lệ phí trong danh mục và phân cấp nguồn thu giữa các cấp ở địa phương.</td></tr>
+      <tr><td><b>Điều hòa và bổ sung</b></td><td>Giải quyết mất cân đối thu – chi giữa các cấp: để lại hoặc điều tiết nguồn thu qua tỷ lệ phân chia; bổ sung ngân sách. <b>Bổ sung cân đối</b>: cấp dưới được tự chủ sử dụng. <b>Bổ sung có mục tiêu</b>: phải dùng đúng mục tiêu cấp trên giao (chính sách mới, chương trình quốc gia, khắc phục thiên tai).</td></tr>
+      <tr><td><b>Phân cấp vay nợ</b></td><td>HĐND cấp tỉnh quyết định mức vay để thực hiện dự án trong kế hoạch đầu tư công trung hạn. Nguồn vay: phát hành trái phiếu chính quyền địa phương, vay lại từ nguồn Chính phủ vay về cho vay lại, vay trong nước khác. Dư nợ không vượt tỷ lệ luật định so với số thu NSĐP được hưởng theo phân cấp (tài liệu ôn tập ghi 120% với địa phương không nhận bổ sung cân đối, 80% với địa phương có nhận; nên đối chiếu khoản 6 Điều 7). <b>Ngân sách cấp xã không được vay.</b></td></tr>
+      <tr><td><b>Thẩm quyền quyết định ngân sách</b></td><td>Quốc hội quyết định dự toán và phê chuẩn quyết toán NSNN (gồm cả NSTƯ và NSĐP); HĐND quyết định dự toán và phê chuẩn quyết toán ngân sách địa phương cấp mình.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="vn">Vì sao cấp xã không được vay: thu của xã hẹp, chi chủ yếu dựa vào bổ sung cân đối từ cấp trên nên rủi ro không trả được nợ; năng lực huy động và quản lý vốn vay của xã chưa đáp ứng; vay phải căn cứ khả năng trả nợ và giới hạn an toàn nợ.</p>
+
+  <h3>2.5. Kế hoạch tài chính – ngân sách ba năm</h3>
+  <p>Là kế hoạch lập hằng năm theo hình thức cuốn chiếu cho 3 năm (năm dự toán và 2 năm tiếp theo), xác định khung thu, chi, bội chi và mức trần chi cho từng lĩnh vực, đơn vị. Kế hoạch dựa trên kế hoạch tài chính 5 năm và kế hoạch đầu tư công trung hạn.</p>
+  <div class="tbl"><table>
+    <thead><tr><th></th><th>Chi tiêu cơ sở</th><th>Chi tiêu đề xuất mới</th></tr></thead>
+    <tbody>
+      <tr><td>Khái niệm</td><td>Chi để thực hiện chính sách, chế độ, chương trình đã được quyết định và còn hiệu lực trong năm kế hoạch</td><td>Chi cho chính sách, chế độ, chương trình chưa được cấp có thẩm quyền quyết định</td></tr>
+      <tr><td>Cách xác định</td><td>Chi năm hiện hành ± thay đổi do các nhân tố</td><td>Theo nhu cầu phát sinh, có thuyết minh</td></tr>
+      <tr><td>Nhân tố</td><td>Thay đổi chức năng, nhiệm vụ, quy mô; thay đổi chế độ, định mức; biến động kinh tế vĩ mô (giá, tỷ giá)</td><td>Biện minh về mục đích, nội dung, kinh phí; mức trần chi của đơn vị</td></tr>
+    </tbody>
+  </table></div>
+  <p>Lợi ích cho cân đối trung hạn: biết trước số thu, chi và cơ cấu trong 3 năm; chi hằng năm nằm trong giới hạn kế hoạch; ưu tiên chi tiêu cơ sở trước rồi mới tới đề xuất mới; tránh quyết định chi mới khi chưa có nguồn.</p>
+
+  <h3>2.6. Quy trình quản lý NSNN</h3>
+  <figure class="fig"><div class="svg"><svg viewBox="0 0 560 182" role="img" aria-label="Chu trình ngân sách"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahd"/></marker></defs><rect class="bx" x="10" y="20" width="160" height="44" rx="8"/><text x="90.0" y="46.0" text-anchor="middle" class="bt">1. Lập và quyết định</text><text x="90" y="86" text-anchor="middle" class="note">Chính phủ, Bộ Tài chính lập;</text><text x="90" y="101" text-anchor="middle" class="note">Quốc hội, HĐND quyết định</text><line class="arw" x1="170" y1="42" x2="198" y2="42" marker-end="url(#ah)"/><rect class="bx" x="200" y="20" width="160" height="44" rx="8"/><text x="280.0" y="46.0" text-anchor="middle" class="bt">2. Chấp hành</text><text x="280" y="86" text-anchor="middle" class="note">Thu nộp vào KBNN;</text><text x="280" y="101" text-anchor="middle" class="note">KBNN kiểm soát chi</text><line class="arw" x1="360" y1="42" x2="388" y2="42" marker-end="url(#ah)"/><rect class="bx" x="390" y="20" width="160" height="44" rx="8"/><text x="470.0" y="46.0" text-anchor="middle" class="bt">3. Kiểm toán, quyết toán</text><text x="470" y="86" text-anchor="middle" class="note">Kiểm toán nhà nước;</text><text x="470" y="101" text-anchor="middle" class="note">Quốc hội phê chuẩn</text><path class="arw" d="M470,120 C470,160 90,160 90,120" marker-end="url(#ah)"/><text x="280" y="172" text-anchor="middle" class="note">Kết quả năm trước là căn cứ lập dự toán năm sau</text></svg></div><figcaption>Ba khâu của quy trình quản lý NSNN trong một năm ngân sách.</figcaption></figure>
+  <p><b>Chuẩn bị và quyết định dự toán.</b> Chuẩn bị là dự báo, tính toán thu và chi cho mọi hoạt động của bộ máy nhà nước; quyết định là việc cơ quan quyền lực xem xét, phê chuẩn dự toán do cơ quan hành pháp chuẩn bị.</p>
+  <ul>
+    <li>Bốn căn cứ: (1) nhiệm vụ phát triển kinh tế – xã hội, quốc phòng – an ninh; (2) kế hoạch tài chính 5 năm, kế hoạch đầu tư công trung hạn (khuôn khổ tài chính, chi tiêu trung hạn); (3) văn bản pháp luật hướng dẫn xây dựng dự toán; (4) tình hình thực hiện dự toán năm trước.</li>
+    <li>Chuẩn bị: hướng dẫn xây dựng dự toán và thông báo mức trần → đơn vị dự thảo, cơ quan tài chính tổng hợp và <b>thảo luận dự toán</b>. Quyết định: thẩm tra dự thảo → thảo luận và quyết định tại Quốc hội, HĐND.</li>
+    <li>Thảo luận dự toán giúp khớp mức trần (từ trên xuống) với nhu cầu (từ dưới lên), bảo đảm dự toán khả thi, tránh áp đặt từ trên và đề xuất không thực tế từ dưới.</li>
+  </ul>
+  <p><b>Chấp hành.</b> Tổ chức thu (cơ quan thuế, hải quan thu và nộp vào Kho bạc Nhà nước); phân bổ và giao dự toán cho đơn vị sử dụng ngân sách trước 31/12 năm trước; chi theo dự toán, đúng chế độ, định mức, qua kiểm soát của Kho bạc; quản lý ngân quỹ; điều chỉnh dự toán khi cần; dùng dự phòng và quỹ dự trữ tài chính theo thẩm quyền.</p>
+  <p><b>Kiểm toán và quyết toán.</b> Kiểm toán nhà nước thực hiện ba loại kiểm toán: tài chính (báo cáo có trung thực không), tuân thủ (có đúng luật, quy chế không), hoạt động (tính kinh tế, hiệu lực, hiệu quả). Báo cáo kiểm toán sau khi công khai có giá trị bắt buộc với đơn vị được kiểm toán. Quyết toán: đơn vị lập báo cáo quyết toán → cấp trên, cơ quan tài chính xét duyệt, thẩm định → Chính phủ, UBND trình → Quốc hội, HĐND phê chuẩn.</p>
+
+  <h3>Câu hỏi ôn tập chương 2</h3>
+  <div class="qa-list">
+    <details class="qa"><summary>Trình bày nguyên tắc niên độ ngân sách và liên hệ Luật NSNN 2025.</summary><div>
+      <ul><li>Khái niệm: dự toán được quyết định chỉ có hiệu lực trong một năm.</li>
+      <li>Lý do: một năm đủ để đánh giá và điều chỉnh chính sách cho năm sau; tăng độ tin cậy của dự báo và tính khả thi khi phân tích, đánh giá.</li>
+      <li>Yêu cầu: quyết định thu, chi cho từng năm; chấp hành, hạch toán, quyết toán theo năm ngân sách.</li>
+      <li>Liên hệ: năm ngân sách 1/1–31/12 (Điều 14); dự toán quyết định theo năm (Điều 46); thu, chi thuộc dự toán năm nào thực hiện và quyết toán theo năm đó (khoản 1 Điều 66).</li></ul>
+    </div></details>
+    <details class="qa"><summary>Phân biệt bổ sung cân đối và bổ sung có mục tiêu. Mỗi loại phục vụ mục tiêu gì?</summary><div>
+      <ul><li>Bổ sung cân đối: cấp trên bù phần thiếu để cấp dưới cân đối ngân sách, cấp dưới tự chủ sử dụng. Số bổ sung cân đối từ NSTƯ cho từng tỉnh do Quốc hội quyết định; từ tỉnh cho xã do HĐND cấp tỉnh quyết định. Mục tiêu: giải quyết mất cân đối dọc giữa các cấp.</li>
+      <li>Bổ sung có mục tiêu: hỗ trợ chương trình, dự án, nhiệm vụ cụ thể (chính sách mới chưa có trong dự toán, chương trình quốc gia, khắc phục thiên tai). Mục tiêu: định hướng địa phương chi theo ưu tiên quốc gia; phải dùng đúng mục tiêu.</li></ul>
+    </div></details>
+    <details class="qa"><summary>Nhận định: "Theo Luật NSNN 2025, Quốc hội quyết định cả NSTƯ và NSĐP." Đúng hay sai?</summary><div>
+      <p><b>Đúng.</b> NSNN gồm NSTƯ và NSĐP (hệ thống ngân sách lồng ghép). Quốc hội quyết định dự toán và phê chuẩn quyết toán NSNN, tức là quyết định tổng thể cả hai bộ phận, trong đó quyết định cụ thể số bổ sung từ NSTƯ cho từng tỉnh. HĐND quyết định chi tiết ngân sách địa phương của cấp mình.</p>
+    </div></details>
+    <details class="qa"><summary>Vì sao trong bốn căn cứ lập dự toán, khuôn khổ tài chính và chi tiêu trung hạn là căn cứ quan trọng nhất khi quyết định dự toán?</summary><div>
+      <ul><li>Kế hoạch tài chính – ngân sách 3 năm cho bức tranh tổng thể về nguồn lực và nhu cầu chi, từ đó đặt mức trần cho từng lĩnh vực.</li>
+      <li>Nó dựa trên kế hoạch tài chính 5 năm (mục tiêu, bội chi, giới hạn nợ) và kế hoạch đầu tư công trung hạn (danh mục, thứ tự ưu tiên), nên dự toán năm gắn được với ưu tiên trung hạn và giữ được kỷ luật tài khóa.</li></ul>
+    </div></details>
+    <details class="qa"><summary>Nhận định: "Đơn vị được tự điều chuyển kinh phí từ nhiệm vụ này sang nhiệm vụ khác miễn là không vượt tổng dự toán." Đúng hay sai?</summary><div>
+      <p><b>Sai</b>, vi phạm nguyên tắc chuyên dùng: khoản chi phải dùng đúng đối tượng, mục đích đã được quyết định; muốn thay đổi phải điều chỉnh dự toán theo thẩm quyền. Luật NSNN 2025 chỉ cho chi khi có dự toán được giao và đúng chế độ, tiêu chuẩn, định mức (khoản 4 Điều 8).</p>
+    </div></details>
+  </div>
+</section>
+
+<section id="c3">
+  <h2>Chương 3. Tổ chức cân đối ngân sách nhà nước</h2>
+  <div class="box key"><b>Ý chính</b><ol>
+    <li>Bội chi NSNN = bội chi NSTƯ + bội chi NS cấp tỉnh. Khi tính: chi không gồm trả nợ gốc, thu không gồm vay.</li>
+    <li>Vay để bù đắp bội chi = tổng vay − vay trả nợ gốc − vay về cho vay lại (với NSTƯ). Vay bù đắp bội chi chỉ dùng cho chi đầu tư phát triển.</li>
+    <li>Bội chi có hai loại: chu kỳ (do chu kỳ kinh tế) và cơ cấu (do chính sách thu chi, quản lý yếu kém).</li>
+  </ol></div>
+
+  <h3>3.1. Cân đối NSNN</h3>
+  <p>Cân đối NSNN là sự cân bằng giữa tổng thu và tổng chi, đồng thời là sự hài hòa trong cơ cấu thu, chi để thực hiện mục tiêu quản lý tài chính công từng thời kỳ. So sánh tổng thu và tổng chi có ba trạng thái: cân bằng; bội thu (thặng dư) khi thu lớn hơn chi; bội chi (thâm hụt) khi thu nhỏ hơn chi.</p>
+  <ul>
+    <li><b>Cơ cấu thu hài hòa</b>: thu từ sản xuất, kinh doanh, tiêu dùng trong nước là nền tảng; cân bằng giữa thuế tiêu dùng, thuế thu nhập, thuế tài sản; hạn chế phụ thuộc vào khoản thu chịu tác động bên ngoài (dầu thô, xuất nhập khẩu) và khoản thu không thường xuyên (bán tài sản).</li>
+    <li><b>Cơ cấu chi hài hòa</b>: tỷ lệ hợp lý giữa chi đầu tư và chi thường xuyên (cân bằng tích lũy – tiêu dùng); cơ cấu chi theo lĩnh vực phù hợp chiến lược quốc gia.</li>
+  </ul>
+  <div class="box key"><b>Nguyên tắc cân đối theo Luật NSNN 2025 (Điều 7)</b><ul>
+    <li>Tổng thu từ thuế, phí, lệ phí và thu khác phải lớn hơn tổng chi thường xuyên và góp phần tích lũy cho chi đầu tư phát triển.</li>
+    <li>Nếu còn bội chi thì bội chi phải nhỏ hơn chi đầu tư phát triển, tiến tới cân bằng; trường hợp đặc biệt Chính phủ trình Quốc hội quyết định.</li>
+    <li>Vay để bù đắp bội chi chỉ dùng cho chi đầu tư phát triển, không dùng cho chi thường xuyên.</li>
+  </ul></div>
+
+  <h3>3.2. Bội chi NSNN và cách tính</h3>
+  <div class="box key"><b>Công thức</b>
+    <p><b>Bội chi NSTƯ</b> = Tổng chi NSTƯ (không gồm chi trả nợ gốc) − Tổng thu NSTƯ (không gồm thu từ vay).</p>
+    <p><b>Bội chi NS cấp tỉnh của một địa phương</b> = Tổng chi NS cấp tỉnh (không gồm trả nợ gốc và chi từ nguồn bổ sung có mục tiêu của NSTƯ) − Tổng thu NS cấp tỉnh (không gồm vay và thu bổ sung có mục tiêu từ NSTƯ).</p>
+    <p><b>Bội chi NSNN</b> = Bội chi NSTƯ + tổng bội chi NS cấp tỉnh của các địa phương.</p>
+    <p><b>Vay bù đắp bội chi NSTƯ</b> = Tổng vay − vay để trả nợ gốc − vay về cho vay lại.</p>
+  </div>
+  <ul>
+    <li>Vì sao thu không gồm vay: tiền vay phải hoàn trả, Nhà nước chỉ có quyền sử dụng, không có quyền sở hữu; tính vay vào thu thì ngân sách lúc nào cũng "cân bằng".</li>
+    <li>Vì sao chi không gồm trả nợ gốc: trả gốc là hoàn trả khoản vay đã dùng chi ở năm trước; tính thêm sẽ ghi trùng. Chi trả lãi thì vẫn tính vì là chi phí phát sinh trong năm.</li>
+    <li>Tổng mức vay của NSNN gồm vay bù đắp bội chi và vay để trả nợ gốc (khoản 4 Điều 5). Khoản Chính phủ vay về cho vay lại không dùng để bù đắp bội chi NSTƯ; với địa phương thì khoản vay lại từ nguồn này là một nguồn bù đắp bội chi NS cấp tỉnh.</li>
+  </ul>
+
+  <h3>3.3. Nguyên nhân và phân loại bội chi</h3>
+  <ul>
+    <li>Chính sách cơ cấu thu, chi: đẩy mạnh đầu tư, kích cầu làm tăng bội chi; thu hẹp chi làm giảm bội chi.</li>
+    <li>Bất hợp lý trong điều hành: sai lầm chính sách, quản lý yếu kém, phân cấp bất cập, chi hỗ trợ của trung ương cho địa phương ngày càng nhiều.</li>
+    <li>Chu kỳ kinh tế: suy thoái làm giảm thu, tăng nhu cầu chi; thịnh vượng thì thu tăng nhanh hơn chi.</li>
+    <li>Nguyên nhân khác: thiên tai, dịch bệnh, chiến tranh.</li>
+  </ul>
+  <p><b>Bội chi chu kỳ</b> do chu kỳ kinh tế gây ra, tự giảm khi kinh tế phục hồi. <b>Bội chi cơ cấu</b> do chính sách cơ cấu thu, chi và quản lý yếu kém, không tự mất đi, phải sửa bằng cải cách.</p>
+
+  <h3>3.4. Nguồn bù đắp bội chi và sử dụng thặng dư</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Nguồn</th><th>Ưu điểm</th><th>Nhược điểm</th></tr></thead>
+    <tbody>
+      <tr><td>Vay trong nước (trái phiếu chính phủ)</td><td>Dễ triển khai, không phụ thuộc bên ngoài, không làm giảm dự trữ ngoại hối, tạo hàng hóa ít rủi ro cho thị trường tài chính</td><td>Quy mô hạn chế; đẩy lãi suất lên, chèn lấn đầu tư tư nhân; nợ/GDP tăng liên tục có thể gây lạm phát</td></tr>
+      <tr><td>Vay nước ngoài (chính phủ nước khác, WB, ADB, IMF)</td><td>Quy mô lớn, không trực tiếp gây lạm phát</td><td>Phụ thuộc điều kiện của bên cho vay; rủi ro tỷ giá</td></tr>
+      <tr><td>Quỹ dự trữ ngoại hối</td><td>Nhanh, không gây lạm phát, không tạo nợ</td><td>Cạn dự trữ dễ gây khủng hoảng tỷ giá, giảm khả năng thanh toán quốc tế</td></tr>
+      <tr><td>Phát hành tiền</td><td>Nhanh, không tốn lãi, không tạo nợ</td><td>Dễ gây lạm phát; các nền kinh tế thị trường đã bỏ cách này</td></tr>
+    </tbody>
+  </table></div>
+  <p>Thặng dư được dùng để: lập quỹ dự trữ; mua lại trái phiếu chính phủ đã phát hành; trả nợ nước ngoài; tăng chi chuyển giao thu nhập; chi cơ sở hạ tầng, mua sắm tài sản; tài trợ cho việc giảm thuế. Ở Việt Nam chủ yếu dùng để trả nợ gốc và lãi.</p>
+
+  <h3>3.5. Giải pháp tổ chức cân đối NSNN theo từng khâu</h3>
+  <ul>
+    <li><b>Chuẩn bị và quyết định dự toán</b>: dự toán đầy đủ mọi khoản thu, chi; dự toán thu dựa trên dự báo kinh tế vĩ mô và luật thuế; chi đầu tư dựa trên kế hoạch tài chính 5 năm và đầu tư công trung hạn; chi thường xuyên dựa trên chế độ, định mức; bố trí dự phòng 2–5% và bổ sung quỹ dự trữ tài chính (NSTƯ, NS cấp tỉnh).</li>
+    <li><b>Chấp hành</b>: thu đúng, đủ, kịp thời; chi đúng dự toán qua kiểm soát của Kho bạc; điều hành linh hoạt khi hụt thu (dùng dự phòng, quỹ dự trữ, cắt giảm chi chưa cấp bách).</li>
+    <li><b>Kiểm toán và quyết toán</b>: đánh giá đúng số bội chi thực tế, nguyên nhân hụt thu, vượt chi để rút kinh nghiệm cho dự toán năm sau.</li>
+  </ul>
+
+  <h3>3.6. Bài tập giải sẵn</h3>
+  <div class="box example"><b>Bài 1. Bội chi NSTƯ và giới hạn của Quốc hội</b>
+    <p>Dự toán NSTƯ năm N+1 (tỷ đồng). Thu: NSTƯ hưởng 100% 520.000; NSTƯ hưởng theo tỷ lệ % 310.000; viện trợ không hoàn lại 5.000; vay trong và ngoài nước 210.000, trong đó vay để trả nợ gốc 60.000 và vay về cho vay lại 30.000. Chi: đầu tư phát triển 230.000; dự trữ quốc gia 8.000; thường xuyên 520.000; trả lãi 45.000; viện trợ 2.000; bổ sung quỹ dự trữ tài chính 1.000; bổ sung cho NSĐP 140.000; dự phòng 19.000; trả nợ gốc 60.000. GDP dự kiến 5.000.000; Quốc hội cho bội chi NSNN không quá 3,6% GDP; tổng bội chi NS cấp tỉnh 25.000.</p>
+    <p class="ans">Thu NSTƯ (không gồm vay) = 520.000 + 310.000 + 5.000 = 835.000.<br>
+    Chi NSTƯ (không gồm trả nợ gốc) = 230.000 + 8.000 + 520.000 + 45.000 + 2.000 + 1.000 + 140.000 + 19.000 = 965.000.<br>
+    Bội chi NSTƯ = 965.000 − 835.000 = <b>130.000</b>.<br>
+    Vay bù đắp bội chi = 210.000 − 60.000 − 30.000 = 120.000 &lt; 130.000: <b>không đủ</b>, thiếu 10.000.<br>
+    Bội chi NSNN = 130.000 + 25.000 = 155.000, bằng 3,1% GDP; giới hạn 3,6% × 5.000.000 = 180.000, nên <b>đúng nghị quyết</b>.<br>
+    Kiểm tra thêm Điều 7: bội chi NSTƯ 130.000 nhỏ hơn chi đầu tư phát triển 230.000; thu 835.000 lớn hơn chi thường xuyên 520.000.</p>
+  </div>
+  <div class="box example"><b>Bài 2. Bội chi ngân sách cấp tỉnh và dư nợ</b>
+    <p>Ngân sách cấp tỉnh của tỉnh X năm N+1 (tỷ đồng). Thu: thuế, phí, lệ phí hưởng theo phân cấp 150; viện trợ không hoàn lại 10; bổ sung cân đối từ NSTƯ 40; bổ sung có mục tiêu từ NSTƯ 60; phát hành trái phiếu chính quyền địa phương 30; vay lại từ nguồn Chính phủ vay về cho vay lại 15. Chi: đầu tư phát triển 85; thường xuyên 110; trả lãi 6; bổ sung cân đối cho ngân sách cấp xã 20; bổ sung có mục tiêu cho cấp xã 8; dự phòng 5; bổ sung quỹ dự trữ tài chính 2; chi từ nguồn bổ sung có mục tiêu của NSTƯ 60; trả nợ gốc 12 (toàn bộ từ nguồn vay). Dư nợ cuối năm N là 70.</p>
+    <p class="ans">Thu tính bội chi (không gồm vay, không gồm bổ sung có mục tiêu từ NSTƯ) = 150 + 10 + 40 = 200.<br>
+    Chi tính bội chi (không gồm trả nợ gốc, không gồm chi từ bổ sung có mục tiêu NSTƯ) = 85 + 110 + 6 + 20 + 8 + 5 + 2 = 236.<br>
+    Bội chi NS cấp tỉnh = 236 − 200 = <b>36</b>.<br>
+    Tổng vay = 30 + 15 = 45; dành 12 trả nợ gốc, còn 33 bù đắp bội chi &lt; 36: <b>không đủ</b>.<br>
+    Dư nợ cuối năm N+1 = 70 + 45 − 12 = <b>103</b>.</p>
+  </div>
+  <div class="box example"><b>Bài 3. Tìm ẩn số</b>
+    <p>NSTƯ năm N (nghìn tỷ đồng): thu hưởng theo phân cấp 900; vay trong và ngoài nước 400, trong đó vay về cho vay lại là X; chi thuộc nhiệm vụ NSTƯ (chưa gồm bổ sung cho NSĐP) 780; bổ sung cho NSĐP 360; trả nợ gốc 150, toàn bộ từ nguồn vay. (a) Bội chi NSTƯ? (b) X tối đa bao nhiêu để vay đủ bù đắp bội chi?</p>
+    <p class="ans">(a) Bội chi = (780 + 360) − 900 = <b>240</b>. (b) Vay bù đắp = 400 − 150 − X ≥ 240, suy ra X ≤ <b>10</b>.</p>
+  </div>
+  <div class="box trap"><b>Lỗi hay gặp</b><p>Cộng tiền vay vào thu; cộng trả nợ gốc vào chi; quên trừ vay về cho vay lại khi xét nguồn bù đắp bội chi NSTƯ; với tỉnh thì quên loại cả hai phía khoản bổ sung có mục tiêu từ NSTƯ. Luôn ghi rõ "theo Luật NSNN 2025" và kết luận câu hỏi (đủ hay không đủ, đúng hay sai nghị quyết).</p></div>
+
+  <h3>Câu hỏi ôn tập chương 3</h3>
+  <div class="qa-list">
+    <details class="qa"><summary>Phân tích các nguyên nhân gây bội chi NSNN. Phân biệt bội chi chu kỳ và bội chi cơ cấu.</summary><div>
+      <ul><li>Bốn nhóm nguyên nhân như mục 3.3, mỗi nhóm một ví dụ (kích cầu 2020–2021, hụt thu khi suy thoái…).</li>
+      <li>Kết luận: tác động của thiên tai, chu kỳ lên bội chi lớn hay nhỏ phụ thuộc chủ yếu vào chính sách thu, chi; bội chi cơ cấu mới là phần cần cải cách.</li></ul>
+    </div></details>
+    <details class="qa"><summary>Nhận định: "Vay bù đắp bội chi có thể dùng để trả lương cán bộ khi hụt thu." Đúng hay sai?</summary><div>
+      <p><b>Sai.</b> Khoản 3 Điều 7 Luật NSNN 2025: vay bù đắp bội chi chỉ dùng cho chi đầu tư phát triển, không dùng cho chi thường xuyên. Khi hụt thu phải dùng dự phòng, quỹ dự trữ tài chính hoặc sắp xếp lại chi.</p>
+    </div></details>
+    <details class="qa"><summary>Nhận định: "Phát hành tiền là cách bù đắp bội chi tốt nhất vì không phải trả lãi." Đúng hay sai?</summary><div>
+      <p><b>Sai.</b> Phát hành tiền nhanh và không tạo nợ nhưng dễ gây lạm phát, làm suy yếu đồng tiền; các nền kinh tế thị trường đã bỏ cách này. Nguồn bù đắp hợp lý là vay, kết hợp giữ bội chi nhỏ hơn chi đầu tư phát triển.</p>
+    </div></details>
+    <details class="qa"><summary>Nợ công có để lại gánh nặng cho thế hệ sau không?</summary><div>
+      <p>Có thể. Nợ phải trả bằng thuế tương lai, nên nếu khoản vay dùng cho tiêu dùng hiện tại thì thế hệ sau gánh chi phí mà không hưởng lợi. Nếu vay cho đầu tư tạo tài sản, tăng trưởng (đường, trường học) thì thế hệ sau vừa trả nợ vừa hưởng lợi, gánh nặng được bù đắp. Đây là lý do luật chỉ cho dùng vay vào chi đầu tư phát triển.</p>
+    </div></details>
+  </div>
+</section>
+
+<section id="c5">
+  <h2>Chương 5. Đánh giá quản lý tài chính công</h2>
+  <div class="box key"><b>Ý chính</b><ol>
+    <li>Theo dõi là thu thập thông tin liên tục, chủ yếu nội bộ; đánh giá là phân tích và đưa ra kết luận, định kỳ hoặc đột xuất.</li>
+    <li>Chỉ số tốt đạt tiêu chí CREAM; chỉ tiêu là giá trị cụ thể của chỉ số.</li>
+    <li>Đánh giá theo kết quả dùng khung logic: đầu vào → hoạt động → đầu ra → kết quả ngắn hạn → kết quả dài hạn.</li>
+  </ol></div>
+
+  <h3>5.1. Theo dõi và đánh giá</h3>
+  <div class="tbl"><table>
+    <thead><tr><th></th><th>Theo dõi</th><th>Đánh giá</th></tr></thead>
+    <tbody>
+      <tr><td>Bản chất</td><td>Ghi nhận, thu thập thông tin liên tục, có hệ thống</td><td>Thu thập, xử lý, phân tích thông tin rồi đưa ra nhận xét, kết luận</td></tr>
+      <tr><td>Thời điểm</td><td>Thường xuyên</td><td>Định kỳ hoặc đột xuất</td></tr>
+      <tr><td>Chủ thể</td><td>Chủ yếu nội bộ hệ thống quản lý</td><td>Nội bộ hoặc bên ngoài</td></tr>
+      <tr><td>Mục tiêu</td><td>Cung cấp dữ liệu cho đánh giá</td><td>Hỗ trợ ra quyết định, tăng minh bạch và trách nhiệm giải trình; kết luận phải trung thực, khách quan, có bằng chứng</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>5.2. Chỉ số, mục tiêu, chỉ tiêu</h3>
+  <p>Chỉ số là công cụ đo lường đối tượng đánh giá, phải đạt <b>CREAM</b>: Clear (rõ ràng), Relevant (phù hợp, liên quan trực tiếp), Economic (chi phí thu thập thấp), Adequate (đủ cơ sở), Monitorable (đo lường, kiểm chứng được theo thời gian).</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Khái niệm</th><th>Là gì</th><th>Ví dụ: chương trình giảm nghèo bền vững</th></tr></thead>
+    <tbody>
+      <tr><td>Mục tiêu</td><td>Kết quả mong đợi; có cấp tổng quát, trung gian, cụ thể. Mục tiêu cụ thể là cơ sở chọn chỉ số</td><td>Tổng quát: giảm nghèo bền vững; trung gian: nâng đời sống người nghèo; cụ thể: giảm tỷ lệ hộ nghèo</td></tr>
+      <tr><td>Chỉ số</td><td>Thước đo, chưa gắn với con số</td><td>Tỷ lệ hộ nghèo</td></tr>
+      <tr><td>Chỉ tiêu</td><td>Giá trị cụ thể của chỉ số tại một thời điểm</td><td>Năm N+5 tỷ lệ hộ nghèo cả nước là 6%</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>5.3. Phương pháp thu thập thông tin và đánh giá</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Phương pháp thu thập</th><th>Ưu điểm</th><th>Nhược điểm</th></tr></thead>
+    <tbody>
+      <tr><td>Nghiên cứu tài liệu</td><td>Rẻ, nhanh, dùng số liệu có sẵn</td><td>Phụ thuộc chất lượng tài liệu, có thể cũ</td></tr>
+      <tr><td>Phiếu điều tra, bảng hỏi</td><td>Mẫu lớn, dễ lượng hóa</td><td>Tốn chi phí; câu hỏi đóng khó khai thác sâu; tỷ lệ phản hồi thấp</td></tr>
+      <tr><td>Phỏng vấn trực tiếp</td><td>Thông tin sâu, hỏi lại được</td><td>Tốn thời gian; phụ thuộc kỹ năng người phỏng vấn</td></tr>
+      <tr><td>Thảo luận nhóm</td><td>Nhiều góc nhìn cùng lúc</td><td>Dễ bị một vài người chi phối</td></tr>
+      <tr><td>Nghiên cứu điển hình</td><td>Hiểu sâu một trường hợp</td><td>Khó khái quát cho tổng thể</td></tr>
+    </tbody>
+  </table></div>
+  <p>Phương pháp đánh giá: <b>định lượng</b> (lượng hóa các mối quan hệ) và <b>định tính</b> (mô tả, nhận xét khi không lượng hóa được). Phân loại đánh giá: theo chủ thể (nội bộ, độc lập, có sự tham gia), theo mục tiêu (đánh giá quá trình, đánh giá theo kết quả), theo đối tượng (cả hệ thống quản lý tài chính công, hoặc một chính sách, chương trình).</p>
+
+  <h3>5.4. Bộ chỉ số PEFA</h3>
+  <p>PEFA (Public Expenditure and Financial Accountability) đánh giá kết quả hoạt động của hệ thống quản lý tài chính công. Slide dùng sáu nhóm:</p>
+  <ol>
+    <li>Độ tin cậy của ngân sách (thực hiện có sát dự toán không).</li>
+    <li>Tính toàn diện và minh bạch.</li>
+    <li>Lập ngân sách dựa trên chính sách.</li>
+    <li>Khả năng tiên liệu và kiểm soát trong thực hiện ngân sách.</li>
+    <li>Kế toán, ghi sổ và báo cáo.</li>
+    <li>Kiểm toán và giám sát bên ngoài.</li>
+  </ol>
+  <p class="vn">Khung PEFA 2016 tách thành 7 trụ cột, thêm "quản lý tài sản và nợ". Đi thi theo 6 nhóm trong slide.</p>
+
+  <h3>5.5. Đánh giá quản lý chi tiêu công theo kết quả</h3>
+  <p>Là đánh giá quá trình chi tiêu và quản lý chi tiêu dựa vào khung logic kết quả phát triển, gắn với mục tiêu chính sách.</p>
+  <figure class="fig"><div class="svg"><svg viewBox="0 0 560 184" role="img" aria-label="Logic dọc của khung đánh giá theo kết quả"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahd"/></marker></defs><rect class="bx" x="6" y="40" width="98" height="52" rx="8"/><text x="55.0" y="70.0" text-anchor="middle" class="bt">Đầu vào</text><text x="55" y="112" text-anchor="middle" class="note">người, tiền, tài</text><text x="55" y="127" text-anchor="middle" class="note">sản</text><line class="arw" x1="104" y1="66" x2="116" y2="66" marker-end="url(#ah)"/><rect class="bx" x="117" y="40" width="98" height="52" rx="8"/><text x="166.0" y="70.0" text-anchor="middle" class="bt">Hoạt động</text><text x="166" y="112" text-anchor="middle" class="note">biến đầu vào</text><text x="166" y="127" text-anchor="middle" class="note">thành đầu ra</text><line class="arw" x1="215" y1="66" x2="227" y2="66" marker-end="url(#ah)"/><rect class="bx" x="228" y="40" width="98" height="52" rx="8"/><text x="277.0" y="70.0" text-anchor="middle" class="bt">Đầu ra</text><text x="277" y="112" text-anchor="middle" class="note">hàng hóa, dịch</text><text x="277" y="127" text-anchor="middle" class="note">vụ công</text><line class="arw" x1="326" y1="66" x2="338" y2="66" marker-end="url(#ah)"/><rect class="bx3" x="339" y="40" width="98" height="52" rx="8"/><text x="388.0" y="61.0" text-anchor="middle" class="bt">Kết quả</text><text x="388.0" y="79.0" text-anchor="middle" class="note">ngắn hạn</text><text x="388" y="112" text-anchor="middle" class="note">tác động trực</text><text x="388" y="127" text-anchor="middle" class="note">tiếp</text><line class="arw" x1="437" y1="66" x2="449" y2="66" marker-end="url(#ah)"/><rect class="bx3" x="450" y="40" width="98" height="52" rx="8"/><text x="499.0" y="61.0" text-anchor="middle" class="bt">Kết quả</text><text x="499.0" y="79.0" text-anchor="middle" class="note">dài hạn</text><text x="499" y="112" text-anchor="middle" class="note">tác động gián</text><text x="499" y="127" text-anchor="middle" class="note">tiếp</text><line class="ax" x1="6" x2="326" y1="152" y2="152"/><line class="ax" x1="339" x2="548" y1="152" y2="152"/><text x="166" y="170" text-anchor="middle" class="bt">Thực hiện (đơn vị kiểm soát được)</text><text x="443" y="170" text-anchor="middle" class="bt">Kết quả phát triển</text><line class="arw dl" x1="540" y1="26" x2="20" y2="26" marker-end="url(#ah)"/><text x="280.0" y="20.0" text-anchor="middle" class="note">Lập kế hoạch: đi ngược từ kết quả mong muốn</text></svg></div><figcaption>Logic dọc: đọc xuôi là quan hệ nhân quả, đọc ngược là cách lập kế hoạch theo kết quả.</figcaption></figure>
+  <ul>
+    <li><b>Logic dọc</b>: đầu vào (nhân lực, vật lực, tài lực) → hoạt động (quy trình biến đầu vào thành đầu ra) → đầu ra (hàng hóa, dịch vụ cơ quan nhà nước cung ứng) → kết quả phát triển (tác động kinh tế – xã hội của đầu ra, ngắn hạn và dài hạn). Kết quả phát triển là yếu tố quan trọng nhất, chi phối các yếu tố còn lại.</li>
+    <li>Mũi tên hai chiều: đọc xuôi là quan hệ nhân quả khi thực hiện; đọc ngược là cách lập kế hoạch: bắt đầu từ kết quả mong muốn → chọn đầu ra phù hợp → chọn hoạt động → xác định đầu vào.</li>
+    <li><b>Logic ngang</b>: ở mỗi cấp của logic dọc, khung ghi mô tả, chỉ số đo lường, chỉ tiêu cần đạt, nguồn thông tin và cách kiểm chứng, các giả định hoặc rủi ro.</li>
+  </ul>
+  <p>Vì sao Việt Nam chuyển từ quản lý theo đầu vào sang theo kết quả: tăng trách nhiệm giải trình về kết quả dùng ngân sách; dựa vào phản hồi của người dân để nâng chất lượng dịch vụ công; đại biểu dân cử và người dân dễ giám sát; tăng tự chủ cho người quản lý, từ đó chi hiệu quả hơn. Quản lý theo đầu vào không khuyến khích đơn vị hướng tới kết quả.</p>
+
+  <h3>Câu hỏi ôn tập chương 5</h3>
+  <div class="qa-list">
+    <details class="qa"><summary>Thế nào là chỉ số đạt tiêu chí CREAM? Cho ví dụ một chỉ số không đạt.</summary><div>
+      <p>Nêu năm tiêu chí như mục 5.2. Ví dụ không đạt: "mức độ hài lòng chung của xã hội" không rõ ràng (đo bằng gì?) và khó đo lường định kỳ với chi phí thấp; nên thay bằng "tỷ lệ người dân hài lòng với dịch vụ khám chữa bệnh tuyến xã qua khảo sát hằng năm".</p>
+    </div></details>
+    <details class="qa"><summary>Cho chương trình "kiên cố hóa trường học": xác định đầu vào, hoạt động, đầu ra, kết quả ngắn hạn và dài hạn.</summary><div>
+      <ul><li>Đầu vào: vốn NSNN, cán bộ quản lý dự án, vật liệu.</li><li>Hoạt động: khảo sát, đấu thầu, xây dựng, nghiệm thu.</li>
+      <li>Đầu ra: số phòng học kiên cố được đưa vào sử dụng.</li><li>Kết quả ngắn hạn: tỷ lệ học sinh học trong phòng kiên cố tăng, giảm nghỉ học khi mưa bão.</li>
+      <li>Kết quả dài hạn: nâng chất lượng giáo dục, giảm bỏ học ở vùng khó khăn.</li></ul>
+    </div></details>
+    <details class="qa"><summary>Nhận định: "Đầu ra và kết quả là một." Đúng hay sai?</summary><div>
+      <p><b>Sai.</b> Đầu ra là hàng hóa, dịch vụ đơn vị tạo ra và kiểm soát được (số km đường làm xong). Kết quả là tác động của đầu ra lên kinh tế – xã hội, chịu ảnh hưởng cả yếu tố bên ngoài (thời gian đi lại giảm, giao thương tăng). Quản lý theo kết quả đòi hỏi đo cả hai.</p>
+    </div></details>
+  </div>
+</section>
+
+      <p class="foot">Tổng hợp từ slide, giáo trình và tài liệu ôn tập của môn. Ví dụ, số liệu và câu hỏi là tự đặt.</p>
+  </article>
+</div>
+
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] },
+  svg: { fontCache: "global" },
+  options: { enableMenu: false }
+};
+</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+<script>addEventListener("beforeprint", () => document.querySelectorAll("details").forEach(d => d.open = true));</script>
+
+</html>

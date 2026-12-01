@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>html{-webkit-text-size-adjust:100%}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Accounting 1 (CFAB), Sổ tay ôn thi</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+:root {
+  --bg: #ffffff; --ink: #1c2620; --muted: #56645b; --line: #d9e6de;
+  --green: #1f7a4d; --green-dark: #155a38; --green-soft: #ecf6f0; --green-pale: #f6fbf8;
+  --font: "Noto Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--bg); color: var(--ink); font: 17px/1.75 var(--font); }
+a { color: var(--green); }
+a:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+
+.band { background: var(--green); color: #fff; }
+.band .in, .wrap {
+  max-width: 1100px; margin: 0 auto;
+  padding-left: max(18px, env(safe-area-inset-left, 0px));
+  padding-right: max(18px, env(safe-area-inset-right, 0px));
+}
+.band .in { padding-block: 30px 28px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 24px; }
+h1 { font-size: clamp(28px, 4vw, 36px); line-height: 1.2; font-weight: 700; margin: 0 0 6px; }
+.band p { margin: 0; color: #dcefe4; max-width: 60ch; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { display: inline-block; text-decoration: none; font-weight: 600; font-size: 15px; padding: 9px 16px; border-radius: 6px; background: #fff; color: var(--green-dark); border: 1px solid #fff; }
+.btn.alt { background: transparent; color: #fff; }
+
+.wrap { padding-block: 32px 64px; display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 40px; align-items: start; }
+.toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 20px); max-height: calc(100vh - 40px); overflow-y: auto; font-size: 15px; line-height: 1.45; }
+.toc p { font-weight: 700; margin: 14px 0 6px; color: var(--green-dark); }
+.toc p:first-child { margin-top: 0; }
+.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; max-width: none; }
+.toc a { display: block; padding: 4px 8px; border-radius: 4px; color: var(--ink); text-decoration: none; }
+.toc a:hover { background: var(--green-soft); color: var(--green-dark); }
+@media (max-width: 860px) {
+  .wrap { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .toc { position: static; max-height: none; border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; }
+  .toc ol { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+}
+
+article { min-width: 0; }
+section { grid-template-columns: minmax(0, 1fr); padding: 30px 0 34px; border-top: 1px solid var(--line); scroll-margin-top: 12px; display: grid; gap: 14px; min-width: 0; }
+section:first-child { border-top: none; padding-top: 0; }
+.part { font-size: 15px; font-weight: 700; color: var(--muted); margin: 0 0 -8px; }
+h2 { font-size: clamp(22px, 2.6vw, 27px); line-height: 1.3; font-weight: 700; color: var(--green-dark); margin: 0 0 2px; text-wrap: balance; }
+h3 { font-size: 19px; line-height: 1.4; font-weight: 700; color: var(--green-dark); margin: 12px 0 0; }
+p { margin: 0; max-width: 74ch; }
+ul, ol { margin: 0; padding-left: 24px; display: grid; gap: 5px; max-width: 74ch; }
+
+.math { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+.flabel { font-weight: 600; margin-bottom: -10px; }
+.box { border-radius: 6px; padding: 14px 18px; display: grid; gap: 8px; min-width: 0; background: var(--green-soft); }
+.box > b:first-child { color: var(--green-dark); }
+.box > * { min-width: 0; }
+.box p, .box li, section > p, section > ul li, section > ol li { overflow-x: auto; overflow-y: hidden; }
+/* li có overflow (để công thức dài cuộn ngang) làm mất dấu đầu dòng mặc định, nên tự vẽ dấu bên trong li */
+.box li, section > ul > li, section > ol > li { list-style: none; position: relative; padding-left: 22px; }
+.box ul, .box ol, section > ul, section > ol { padding-left: 2px; }
+.box ul > li::before, section > ul > li::before { content: ""; position: absolute; left: 6px; top: .72em; width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+.box ol, section > ol { counter-reset: n; }
+.box ol > li, section > ol > li { counter-increment: n; }
+.box ol > li::before, section > ol > li::before { content: counter(n) "."; position: absolute; left: 0; font-weight: 600; color: var(--green-dark); }
+.example { background: var(--bg); border: 1px solid var(--line); }
+.example .ans { border-top: 1px solid var(--line); padding-top: 8px; }
+.trap { background: var(--green-pale); border: 1px solid #c3e0cd; }
+
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; }
+table { border-collapse: collapse; width: 100%; font-size: 15.5px; line-height: 1.55; }
+th, td { text-align: left; padding: 10px 13px; border-top: 1px solid var(--line); vertical-align: top; }
+thead th { border-top: none; background: var(--green-soft); color: var(--green-dark); font-weight: 700; }
+tbody th { font-weight: 600; }
+.foot { font-size: 14px; color: var(--muted); padding-top: 18px; border-top: 1px solid var(--line); }
+mjx-container { max-width: 100%; }
+mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
+
+@page { size: A4; margin: 15mm 15mm 16mm; }
+@media print {
+  body { font-size: 11pt; line-height: 1.6; }
+  .band { background: none; color: var(--ink); }
+  .band .in { padding: 0 0 4mm; display: block; border-bottom: 2px solid var(--green); }
+  .band h1 { color: var(--green-dark); }
+  .band p { color: var(--muted); }
+  .links, .toc { display: none !important; }
+  .wrap { display: block; padding: 6mm 0 0; max-width: none; }
+  section { border: none; padding: 0; margin: 0 0 6mm; }
+  section + section { break-before: page; }
+  h1 { font-size: 22pt; }
+  h2 { font-size: 16pt; break-after: avoid; }
+  h3 { font-size: 12.5pt; break-after: avoid; }
+  .box, .tbl, .math, tr, li { break-inside: avoid; }
+  .tbl, .math { overflow: visible; }
+  a { color: inherit; text-decoration: none; }
+  html { scroll-behavior: auto; }
+}
+.vt { margin: -10px 0 0; font-size: 16px; font-weight: 600; color: var(--muted); }
+.cover { display: grid; gap: 2px; color: var(--muted); font-size: 15px; padding-bottom: 20px; }
+.cover p { max-width: none; }
+h4 { font-size: 17px; line-height: 1.4; font-weight: 700; color: var(--green-dark); margin: 6px 0 0; }
+.key ol { padding-left: 22px; }
+code { font: 14px/1.4 ui-monospace, Consolas, monospace; background: var(--green-soft); padding: 1px 5px; border-radius: 4px; }
+td ul { padding-left: 18px; gap: 2px; }
+@media (max-width: 600px) { th, td { min-width: 7.5em; padding: 8px 10px; } }
+td img { display: block; max-width: 320px; }
+.vn { font-style: italic; color: #3f5247; border-left: 3px solid #c3e0cd; padding: 2px 0 2px 12px; }
+.drill{margin:-4px 0 2px;display:flex;flex-wrap:wrap;gap:6px}.drill a{display:inline-block;font-weight:600;font-size:14px;padding:6px 12px;border-radius:999px;background:var(--green-soft);color:var(--green-dark);text-decoration:none}.drill a:hover{background:#d5ecdd}@media print{.drill{display:none}}
+.fig { margin: 4px 0; display: grid; gap: 6px; min-width: 0; }
+.fig .svg { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 6px; }
+.fig svg { display: block; width: 100%; min-width: 420px; height: auto; }
+.fig figcaption { font-size: 14px; color: var(--muted); }
+.fig img { display: block; width: 100%; max-width: 760px; height: auto; margin: 0 auto; }
+.fig svg text { font: 12px "Noto Sans", system-ui, sans-serif; fill: #3f5247; }
+.fig svg .lab { font-weight: 600; }
+.fig svg .note { font-size: 11.5px; fill: #3f5247; }
+.fig svg .bt { font-weight: 700; fill: #155a38; }
+.fig .gr { stroke: #e6efe9; } .fig .ax { stroke: #8aa595; stroke-width: 1.2; }
+.fig .ref { stroke: #9fb3a6; stroke-dasharray: 5 4; }
+.fig .s1, .fig .s2, .fig .s3 { fill: none; stroke-width: 2.6; stroke-linejoin: round; }
+.fig .s1 { stroke: #1f7a4d; } .fig .s2 { stroke: #c27c12; } .fig .s3 { stroke: #2f68ad; }
+.fig .dash { stroke-dasharray: 7 5; }
+.fig .pt { fill: #1f7a4d; } .fig .lgbg { fill: #fff; opacity: .9; }
+.fig .bx { fill: #ecf6f0; stroke: #8cc4a3; } .fig .bx2 { fill: #f4f8f5; stroke: #b9d4c3; } .fig .bx3 { fill: #fdf3e6; stroke: #e3b46b; }
+.fig .arw { stroke: #5a7a66; stroke-width: 1.6; } .fig .ahd { fill: #5a7a66; }
+.fig path.arw { fill: none; } .fig .dl { stroke-dasharray: 5 4; }
+@media print { .fig .svg { border: none; padding: 0; } .fig svg { min-width: 0; } .fig { break-inside: avoid; } }
+/* Sổ tay các môn chia theo chương: câu hỏi ôn tự luận bấm để mở gợi ý trả lời; bản in mở sẵn mọi câu. */
+details.qa { border: 1px solid var(--line); border-radius: 8px; background: var(--green-pale); min-width: 0; }
+details.qa > summary { cursor: pointer; list-style: none; position: relative; padding: 11px 16px 11px 42px; font-weight: 600; line-height: 1.55; }
+details.qa > summary::-webkit-details-marker { display: none; }
+details.qa > summary::before { content: "+"; position: absolute; left: 14px; top: 10px; width: 20px; height: 20px; border-radius: 50%; background: var(--green); color: #fff; font: 700 15px/20px var(--font); text-align: center; }
+details.qa[open] > summary::before { content: "−"; }
+details.qa > summary:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; border-radius: 8px; }
+details.qa > div { padding: 2px 16px 12px; border-top: 1px solid var(--line); display: grid; gap: 8px; min-width: 0; overflow-x: auto; }
+details.qa > div > p, details.qa > div > ul, details.qa > div > ol { margin: 8px 0 0; }
+details.qa ul, details.qa ol { padding-left: 22px; }
+.qa-list { display: grid; gap: 10px; }
+@media print {
+  details.qa { break-inside: avoid; background: none; }
+  details.qa > summary::before { display: none; }
+  details.qa > summary { padding-left: 16px; }
+  details.qa::details-content { content-visibility: visible; display: block; }
+}
+
+</style>
+
+
+<style>/* Thanh điều hướng chung: đổi môn (giữ nguyên chức năng đang dùng) và đổi giữa Sổ tay, Luyện đề, PDF của môn đang xem */
+.tn { background: #0f3b29; color: #fff; font: 600 14px/1.2 "Noto Sans", "Segoe UI", system-ui, sans-serif; position: relative; z-index: 30; }
+.tn-in { max-width: 1160px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.tn a { text-decoration: none; }
+.tn a:focus-visible { outline: 2px solid #9fdcb8; outline-offset: 2px; }
+.tn-home { color: #fff; font-weight: 800; font-size: 16px; padding: 6px 2px; }
+.tn-pick { position: relative; }
+.tn-pick summary { list-style: none; cursor: pointer; color: #fff; background: rgba(255, 255, 255, .1); padding: 7px 14px; border-radius: 999px; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; }
+.tn-pick summary::-webkit-details-marker { display: none; }
+.tn-pick summary::after { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); }
+.tn-pick[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+.tn-pick summary:hover { background: rgba(255, 255, 255, .16); }
+.tn-pick summary:focus-visible { outline: 2px solid #9fdcb8; outline-offset: 2px; }
+.tn-k { color: #9fdcb8; font-weight: 600; }
+.tn-menu { position: absolute; top: calc(100% + 8px); left: 0; z-index: 40; width: min(320px, calc(100vw - 32px)); max-height: min(70vh, 480px); overflow-y: auto; background: #fff; color: #13201a; border-radius: 12px; box-shadow: 0 12px 32px rgba(0, 0, 0, .22); padding: 10px; display: grid; gap: 6px; }
+.tn-menu input { font: 400 15px "Noto Sans", system-ui, sans-serif; padding: 8px 10px; border: 1px solid #d5e4db; border-radius: 8px; width: 100%; color: #13201a; background: #f6faf7; }
+.tn-g p { margin: 6px 8px 2px; font-size: 12px; font-weight: 700; color: #5a6a61; text-transform: uppercase; letter-spacing: .05em; }
+.tn-g a { display: block; padding: 8px 10px; border-radius: 8px; color: #13201a; font-weight: 600; }
+.tn-g a:hover { background: #eef5f1; }
+.tn-g a[aria-current] { background: #d4f0df; color: #0f3b29; }
+.tn-g a:focus-visible { outline-color: #1e7b4c; }
+.tn-func { display: flex; gap: 2px; background: rgba(255, 255, 255, .08); border-radius: 999px; padding: 3px; }
+.tn-f { color: #cfe9da; padding: 6px 13px; border-radius: 999px; white-space: nowrap; }
+.tn-f:hover { color: #fff; }
+.tn-f[aria-current] { background: #9fdcb8; color: #0f3b29; }
+.tn-func { margin-left: auto; }
+@media (max-width: 520px) { .tn-func { margin-left: 0; } }
+@media (min-width: 860px) {
+  .tn { position: sticky; top: env(safe-area-inset-top, 0px); }
+  .rail { top: calc(env(safe-area-inset-top, 0px) + 72px); }
+  .toc { top: calc(env(safe-area-inset-top, 0px) + 76px); max-height: calc(100vh - 100px); }
+  article section, main section { scroll-margin-top: 72px; }
+}
+@media print { .tn { display: none; } }
+</style>
+<nav class="tn" aria-label="Chuyển môn và chức năng"><div class="tn-in"><a class="tn-home" href="index.html">Góc ôn thi</a><details class="tn-pick"><summary><span class="tn-k">Tài chính – kế toán</span>Accounting 1</summary><div class="tn-menu"><input type="search" placeholder="Tìm môn…" aria-label="Tìm môn"><div class="tn-g"><p>Toán – thống kê</p><a href="so-tay.html" data-ten="kinh tế lượng kinh tế lượng toán – thống kê">Kinh tế lượng</a><a href="so-tay-xstk.html" data-ten="lý thuyết xác suất và thống kê toán xác suất thống kê toán – thống kê">Xác suất thống kê</a></div><div class="tn-g"><p>CFA Level I</p><a href="so-tay-equity.html" data-ten="equity equity cfa level i">Equity</a><a href="so-tay-fixed-income.html" data-ten="fixed income fixed income cfa level i">Fixed Income</a><a href="so-tay-derivatives.html" data-ten="derivatives derivatives cfa level i">Derivatives</a><a href="so-tay-alternatives.html" data-ten="alternative investments alternatives cfa level i">Alternatives</a></div><div class="tn-g"><p>Tài chính – kế toán</p><a href="so-tay-pttc.html" data-ten="lý thuyết phân tích tài chính phân tích tài chính tài chính – kế toán">Phân tích tài chính</a><a href="so-tay-accounting-1.html" aria-current="page" data-ten="accounting 1 (cfab) accounting 1 tài chính – kế toán">Accounting 1</a><a href="so-tay-qltcc.html" data-ten="quản lý tài chính công quản lý tài chính công tài chính – kế toán">Quản lý tài chính công</a></div><div class="tn-g"><p>Luật &amp; đạo đức nghề nghiệp</p><a href="so-tay-law-1.html" data-ten="law 1 (cfab) luật 1 luật &amp; đạo đức nghề nghiệp">Luật 1</a><a href="so-tay-ethics.html" data-ten="ethics and professional standards ethics luật &amp; đạo đức nghề nghiệp">Ethics</a></div></div></details><div class="tn-func"><a class="tn-f" href="so-tay-accounting-1.html" aria-current="page">Sổ tay</a><a class="tn-f" href="luyen-de-accounting-1.html">Luyện đề</a><a class="tn-f" href="so-tay-accounting-1.pdf" download>PDF</a></div></div></nav>
+<script>(()=>{const d=document.querySelector(".tn-pick");if(!d)return;const f=d.querySelector("input");
+f.addEventListener("input",()=>{const q=f.value.trim().toLowerCase();d.querySelectorAll(".tn-g").forEach(g=>{let any=false;g.querySelectorAll("a").forEach(a=>{const ok=!q||a.dataset.ten.includes(q);a.hidden=!ok;any=any||ok;});g.hidden=!any;});});
+d.addEventListener("toggle",()=>{if(d.open&&matchMedia("(hover: hover)").matches)setTimeout(()=>f.focus(),0);});
+document.addEventListener("click",e=>{if(d.open&&!d.contains(e.target))d.open=false;});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&d.open){d.open=false;d.querySelector("summary").focus();}});})();</script>
+<script>try{localStorage.setItem("on-thi-gan-day",JSON.stringify({href:location.pathname.split("/").pop()||"index.html",title:document.title}))}catch(_){}</script>
+<header class="band">
+  <div class="in">
+    <div>
+      <h1>Accounting 1 (CFAB)</h1>
+      <p>Phương trình kế toán, bút toán kép, sổ cái, bảng cân đối thử, đối chiếu ngân hàng, sửa sai, hàng tồn kho, nợ khó đòi.</p>
+    </div>
+    <div class="links"><a class="btn" href="luyen-de-accounting-1.html">Luyện trắc nghiệm (59 câu)</a><a class="btn alt" href="so-tay-accounting-1.pdf" download>Tải bản PDF</a></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="toc" aria-label="Mục lục">
+    <p>Mục lục</p>
+    <ol>
+      <li><a href="#c1">Chapter 1. Introduction to Accounting</a></li>
+      <li><a href="#c2">Chapter 2. The Accounting Equation</a></li>
+      <li><a href="#c3">Chapter 3. Recording Financial Transactions</a></li>
+      <li><a href="#c4">Chapter 4. Ledger Accounting and Double Entry</a></li>
+      <li><a href="#c5">Chapter 5. Preparing Basic Financial Statements</a></li>
+      <li><a href="#c6">Chapter 6. Errors and Corrections</a></li>
+      <li><a href="#c7">Chapter 7. Cost of Sales and Inventories</a></li>
+      <li><a href="#c8">Chapter 8. Irrecoverable Debts and Allowance for Receivables</a></li>
+    </ol>
+  </nav>
+
+  <article>
+<section id="c1">
+  <h2>Chapter 1. Introduction to Accounting</h2>
+  <p class="drill"><a href="luyen-de-accounting-1.html#C1">Luyện 9 câu của Chapter 1</a></p>
+  <div class="box key"><b>Key ideas</b><ol>
+    <li>Financial statements: statement of financial position, statement of profit or loss, statement of cash flows, statement of changes in equity, notes.</li>
+    <li>Capital expenditure buys or improves non-current assets; revenue expenditure maintains them or runs the business.</li>
+    <li>Fundamental qualitative characteristics: relevance (including materiality) and faithful representation. Enhancing: comparability, verifiability, timeliness, understandability.</li>
+  </ol></div>
+  <h3>1. Purpose and regulation</h3>
+  <ul>
+    <li>Accounting records, summarises and reports transactions so that users (investors, lenders, suppliers, employees, customers, government, the public) can make economic decisions.</li>
+    <li>UK companies follow the Companies Act 2006 and either IFRS (issued by the IASB) or UK GAAP (FRS 102). Listed groups in the UK use IFRS.</li>
+  </ul>
+  <h3>2. Capital and revenue items</h3>
+  <div class="tbl"><table>
+    <thead><tr><th></th><th>Capital</th><th>Revenue</th></tr></thead>
+    <tbody>
+      <tr><td>Expenditure</td><td>Acquiring non-current assets or improving their earning capacity; includes legal fees and delivery to bring the asset into use. Shown in the SFP</td><td>Running costs, repairs and maintenance, assets bought for resale. Shown in profit or loss</td></tr>
+      <tr><td>Income</td><td>Proceeds from selling non-current assets</td><td>Sales of goods and services, interest, rent received</td></tr>
+    </tbody>
+  </table></div>
+  <div class="box trap"><b>Exam point</b><p>A van bought by a garage <i>for resale</i> is inventory (revenue), not capital. Repainting a factory floor is a repair (revenue); legal fees on buying a building are capital. Goods or cash taken by the owner are drawings, not expenses.</p></div>
+  <h3>3. Qualitative characteristics (Conceptual Framework)</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Type</th><th>Characteristic</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td rowspan="2">Fundamental</td><td>Relevance</td><td>Capable of making a difference to decisions (predictive or confirmatory value). <b>Materiality</b> is an entity-specific aspect of relevance</td></tr>
+      <tr><td>Faithful representation</td><td>Complete, neutral and free from error. Prudence (caution under uncertainty) supports neutrality</td></tr>
+      <tr><td rowspan="4">Enhancing</td><td>Comparability</td><td>Across entities and over time; consistency helps achieve it</td></tr>
+      <tr><td>Verifiability</td><td>Independent observers could agree the figures are faithful</td></tr>
+      <tr><td>Timeliness</td><td>Available in time to influence decisions</td></tr>
+      <tr><td>Understandability</td><td>Clear and concise for users with reasonable knowledge</td></tr>
+    </tbody>
+  </table></div>
+  <h3>4. Accounting concepts and ethics</h3>
+  <ul>
+    <li><b>Going concern</b> (the underlying assumption): the business will continue for the foreseeable future. <b>Accruals</b>: record income and expenses when earned or incurred, not when cash moves.</li>
+    <li><b>Business entity</b>: the business is separate from its owner. <b>Consistency</b>: same policies from period to period. <b>Materiality</b>: an item is material if omitting or misstating it could influence users' decisions.</li>
+    <li>Ethics: ICAEW fundamental principles: integrity, objectivity, professional competence and due care, confidentiality, professional behaviour.</li>
+  </ul>
+</section>
+
+<section id="c2">
+  <h2>Chapter 2. The Accounting Equation</h2>
+  <p class="drill"><a href="luyen-de-accounting-1.html#C2">Luyện 6 câu của Chapter 2</a></p>
+  <div class="box key"><b>Key ideas</b><ol>
+    <li>Assets = Liabilities + Capital. Every transaction keeps the equation in balance.</li>
+    <li>Capital at the end = opening capital + capital introduced + profit − drawings.</li>
+    <li>Credit sales create receivables; credit purchases create payables.</li>
+  </ol></div>
+  <ul>
+    <li><b>Asset</b>: a present economic resource controlled by the entity as a result of past events. <b>Liability</b>: a present obligation to transfer an economic resource as a result of past events.</li>
+    <li>Business entity concept: when the owner pays in cash, the business has an asset (cash) and owes the owner the same amount (capital).</li>
+  </ul>
+  <figure class="fig"><div class="svg"><svg viewBox="0 0 560 186" role="img" aria-label="The accounting equation"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahd"/></marker></defs><rect class="bx" x="20" y="20" width="150" height="50" rx="8"/><text x="95.0" y="40.0" text-anchor="middle" class="bt">Assets</text><text x="95.0" y="58.0" text-anchor="middle" class="note">what the business has</text><text x="195" y="52" text-anchor="middle" class="bt">=</text><rect class="bx" x="220" y="20" width="150" height="50" rx="8"/><text x="295.0" y="40.0" text-anchor="middle" class="bt">Liabilities</text><text x="295.0" y="58.0" text-anchor="middle" class="note">what it owes others</text><text x="395" y="52" text-anchor="middle" class="bt">+</text><rect class="bx3" x="420" y="20" width="130" height="50" rx="8"/><text x="485.0" y="40.0" text-anchor="middle" class="bt">Capital</text><text x="485.0" y="58.0" text-anchor="middle" class="note">owed to the owner</text><line class="arw" x1="485" y1="70" x2="485" y2="100" marker-end="url(#ah)"/><rect class="bx2" x="330" y="102" width="220" height="46" rx="8"/><text x="440.0" y="120.0" text-anchor="middle" class="bt">Capital = opening capital</text><text x="440.0" y="138.0" text-anchor="middle" class="note">+ capital introduced + profit − drawings</text><text x="150" y="112" text-anchor="middle" class="note">Debit side: assets, expenses, drawings</text><text x="150" y="127" text-anchor="middle" class="note">Credit side: liabilities, income, capital</text><text x="280" y="176" text-anchor="middle" class="note">Every transaction changes at least two items and keeps both sides equal</text></svg></div><figcaption>The accounting equation and the debit and credit sides.</figcaption></figure>
+  <div class="box example"><b>Worked example</b>
+    <p>Mai starts a business with £10,000 cash, buys inventory for £4,000 on credit, sells half of it for £3,500 cash, and takes £500 for personal use. Show the equation.</p>
+    <p class="ans">Start: Cash 10,000 = Capital 10,000. Credit purchase: Inventory 4,000 + Cash 10,000 = Payables 4,000 + Capital 10,000. Sale: inventory falls 2,000, cash rises 3,500, profit 1,500 added to capital. Drawings reduce cash and capital by 500. End: Inventory 2,000 + Cash 13,000 = 15,000; Payables 4,000 + Capital (10,000 + 1,500 − 500) 11,000 = 15,000.</p>
+  </div>
+  <div class="math">\[\text{Profit} = \text{Closing net assets} - \text{Opening net assets} - \text{Capital introduced} + \text{Drawings}\]</div>
+</section>
+
+<section id="c3">
+  <h2>Chapter 3. Recording Financial Transactions</h2>
+  <p class="drill"><a href="luyen-de-accounting-1.html#C3">Luyện 6 câu của Chapter 3</a></p>
+  <div class="box key"><b>Key ideas</b><ol>
+    <li>Source documents → books of prime entry → ledgers.</li>
+    <li>Petty cash usually runs on the imprest system: top up by the amount spent.</li>
+    <li>Employer's NIC is an extra expense; employee tax and NIC are deducted from gross pay and owed to HMRC.</li>
+  </ol></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Source document</th><th>Book of prime entry</th></tr></thead>
+    <tbody>
+      <tr><td>Sales invoice, credit note issued</td><td>Sales day book, sales returns day book</td></tr>
+      <tr><td>Purchase invoice, credit note received</td><td>Purchases day book, purchases returns day book</td></tr>
+      <tr><td>Cheque stubs, paying-in slips, bank statements, remittance advices</td><td>Cash book</td></tr>
+      <tr><td>Petty cash vouchers</td><td>Petty cash book</td></tr>
+      <tr><td>Anything else (corrections, non-current assets, year-end adjustments)</td><td>The journal</td></tr>
+    </tbody>
+  </table></div>
+  <p>Order of documents in a sale: quotation → purchase order → goods dispatched note (goods received note for the buyer) → invoice → statement → remittance advice with payment.</p>
+  <div class="box example"><b>Worked example: imprest</b>
+    <p>The petty cash float is £200. During the week £35 is spent on postage and £48 on stationery; £12 of personal phone calls is repaid by a staff member.</p>
+    <p class="ans">Cash in the tin = 200 − 35 − 48 + 12 = £129. To restore the imprest, draw a cheque for 200 − 129 = £71 (= expenses 83 − receipt 12).</p>
+  </div>
+  <div class="box example"><b>Worked example: payroll</b>
+    <p>Gross pay £30,000; PAYE income tax £3,500; employees' NIC £2,400; employer's NIC £3,100.</p>
+    <p class="ans">Net pay to employees = 30,000 − 3,500 − 2,400 = £24,100. Owed to HMRC = 3,500 + 2,400 + 3,100 = £9,000. Total employment expense in profit or loss = 30,000 + 3,100 = £33,100.</p>
+  </div>
+</section>
+
+<section id="c4">
+  <h2>Chapter 4. Ledger Accounting and Double Entry</h2>
+  <p class="drill"><a href="luyen-de-accounting-1.html#C4">Luyện 11 câu của Chapter 4</a></p>
+  <div class="box key"><b>Key ideas</b><ol>
+    <li>Every transaction has an equal debit and credit. Debit: assets, expenses, drawings. Credit: liabilities, income, capital.</li>
+    <li>The receivables and payables ledgers are memorandum records; the control accounts in the nominal ledger hold the totals.</li>
+    <li>Trade discounts are never recorded; settlement discounts follow expectations (IFRS 15). VAT is owed to or recoverable from HMRC, not income or expense.</li>
+  </ol></div>
+  <figure class="fig"><div class="svg"><svg viewBox="0 0 560 224" role="img" aria-label="T accounts for a credit sale with VAT"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahd"/></marker></defs><text x="130" y="18" text-anchor="middle" class="bt">Receivables</text><line class="ax" x1="20" x2="240" y1="26" y2="26"/><line class="ax" x1="130" x2="130" y1="26" y2="92"/><text x="24" y="42" class="note">Dr</text><text x="236" y="42" text-anchor="end" class="note">Cr</text><text x="28" y="60">Revenue 1,000</text><text x="28" y="76">VAT 200</text><text x="138" y="60">Cash 1,200</text><text x="420" y="18" text-anchor="middle" class="bt">Revenue</text><line class="ax" x1="310" x2="530" y1="26" y2="26"/><line class="ax" x1="420" x2="420" y1="26" y2="92"/><text x="314" y="42" class="note">Dr</text><text x="526" y="42" text-anchor="end" class="note">Cr</text><text x="428" y="60">Receivables 1,000</text><text x="130" y="120" text-anchor="middle" class="bt">Cash at bank</text><line class="ax" x1="20" x2="240" y1="128" y2="128"/><line class="ax" x1="130" x2="130" y1="128" y2="194"/><text x="24" y="144" class="note">Dr</text><text x="236" y="144" text-anchor="end" class="note">Cr</text><text x="28" y="162">Receivables 1,200</text><text x="420" y="120" text-anchor="middle" class="bt">VAT control</text><line class="ax" x1="310" x2="530" y1="128" y2="128"/><line class="ax" x1="420" x2="420" y1="128" y2="194"/><text x="314" y="144" class="note">Dr</text><text x="526" y="144" text-anchor="end" class="note">Cr</text><text x="428" y="162">Receivables 200</text><text x="280" y="214" text-anchor="middle" class="note">Credit sale £1,200 incl. VAT, then the customer pays: each debit has an equal credit</text></svg></div><figcaption>Double entry in T accounts: credit sale of £1,000 + VAT £200, then payment of £1,200.</figcaption></figure>
+  <div class="tbl"><table>
+    <thead><tr><th>Transaction</th><th>Debit</th><th>Credit</th></tr></thead>
+    <tbody>
+      <tr><td>Cash sale</td><td>Cash</td><td>Revenue</td></tr>
+      <tr><td>Credit sale</td><td>Receivables</td><td>Revenue</td></tr>
+      <tr><td>Credit purchase of goods</td><td>Purchases</td><td>Payables</td></tr>
+      <tr><td>Pay a supplier</td><td>Payables</td><td>Cash</td></tr>
+      <tr><td>Owner takes cash</td><td>Drawings</td><td>Cash</td></tr>
+      <tr><td>Goods returned by a customer</td><td>Sales returns</td><td>Receivables</td></tr>
+      <tr><td>Buy a van on credit</td><td>Non-current asset (van)</td><td>Other payables</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Discounts</h3>
+  <ul>
+    <li><b>Trade discount</b>: a reduction in list price for trade or bulk customers. Record the net amount only.</li>
+    <li><b>Early settlement discount offered to customers</b>: at the time of sale, if the customer is expected to take it, record revenue net of the discount; if not, record the full amount. If the customer later behaves differently, adjust revenue.</li>
+    <li>Early settlement discounts received from suppliers follow the same logic: record the purchase net if you expect to take the discount, otherwise gross, and adjust if you behave differently.</li>
+  </ul>
+  <div class="box example"><b>Worked example: settlement discount</b>
+    <p>Goods list price £2,000; trade discount 10%; 5% discount if paid within 10 days. The customer is expected to pay early (ignore VAT).</p>
+    <p class="ans">After trade discount: 1,800. Expected to take the discount: Dr Receivables 1,710, Cr Revenue 1,710 (1,800 × 95%). If the customer then pays after 10 days, they owe 1,800: Dr Receivables 90, Cr Revenue 90, then receive 1,800 cash.</p>
+  </div>
+  <h3>VAT</h3>
+  <ul>
+    <li>Output VAT on sales minus input VAT on purchases is paid to HMRC. Sales and purchases are recorded <i>net</i> of VAT; the VAT goes to the VAT control account.</li>
+    <li>At the standard rate of 20%: VAT = 20% of the net amount = 20/120 (1/6) of the gross amount.</li>
+    <li>Irrecoverable input VAT (for example on cars and business entertainment) is added to the cost of the item.</li>
+  </ul>
+  <div class="box example"><b>Worked example</b>
+    <p>A credit sale of £1,200 including VAT at 20%.</p>
+    <p class="ans">VAT = 1,200 × 20/120 = 200. Dr Receivables 1,200; Cr Revenue 1,000; Cr VAT control 200.</p>
+  </div>
+</section>
+
+<section id="c5">
+  <h2>Chapter 5. Preparing Basic Financial Statements</h2>
+  <p class="drill"><a href="luyen-de-accounting-1.html#C5">Luyện 5 câu của Chapter 5</a></p>
+  <div class="box key"><b>Key ideas</b><ol>
+    <li>Balance off each ledger account; list the balances in a trial balance (total debits = total credits).</li>
+    <li>Income and expense accounts go to the statement of profit or loss; asset, liability and capital accounts to the SFP.</li>
+    <li>A balanced trial balance does not prove the records are free from error.</li>
+  </ol></div>
+  <ul>
+    <li>Balancing off: total both sides, put the difference on the smaller side as "balance c/d", bring it down on the other side as "balance b/d". A debit balance b/d is an asset or expense; a credit balance is a liability, income or capital.</li>
+  </ul>
+  <div class="tbl"><table>
+    <thead><tr><th>Statement of profit or loss (sole trader)</th><th>£</th></tr></thead>
+    <tbody>
+      <tr><td>Revenue (net of returns)</td><td>X</td></tr>
+      <tr><td>Cost of sales (opening inventory + purchases + carriage inwards − closing inventory)</td><td>(X)</td></tr>
+      <tr><td><b>Gross profit</b></td><td>X</td></tr>
+      <tr><td>Other income (rent, interest received)</td><td>X</td></tr>
+      <tr><td>Expenses (wages, rent, carriage outwards, depreciation, irrecoverable debts…)</td><td>(X)</td></tr>
+      <tr><td><b>Profit for the year</b> (added to capital in the SFP)</td><td>X</td></tr>
+    </tbody>
+  </table></div>
+  <p>SFP: non-current assets + current assets (inventory, receivables, prepayments, cash) = capital (opening + profit − drawings) + non-current liabilities + current liabilities (payables, accruals, overdraft).</p>
+</section>
+
+<section id="c6">
+  <h2>Chapter 6. Errors and Corrections</h2>
+  <p class="drill"><a href="luyen-de-accounting-1.html#C6">Luyện 8 câu của Chapter 6</a></p>
+  <div class="box key"><b>Key ideas</b><ol>
+    <li>Bank reconciliation: correct the cash book first, then reconcile the remaining timing differences to the bank statement.</li>
+    <li>Six errors are not revealed by the trial balance: omission, commission, principle, original entry, complete reversal, compensating.</li>
+    <li>When a TB does not balance, the difference goes to a suspense account, which is cleared by correcting journals.</li>
+  </ol></div>
+  <h3>1. Bank reconciliation</h3>
+  <ul>
+    <li><b>Update the cash book</b> for items on the bank statement not yet recorded: bank charges, interest, direct debits, standing orders, dishonoured cheques, direct credits; and for errors in the cash book.</li>
+    <li><b>Timing differences</b> (in the reconciliation, not the cash book): unpresented cheques (deduct from the bank statement balance) and outstanding lodgements (add).</li>
+    <li>The adjusted cash book balance is the figure in the SFP.</li>
+  </ul>
+  <div class="box example"><b>Worked example</b>
+    <p>Cash book balance £5,200 debit. The bank statement shows bank charges £60 and a direct debit £340 not in the cash book. Unpresented cheques £1,250; outstanding lodgement £900. What does the bank statement show?</p>
+    <p class="ans">Corrected cash book = 5,200 − 60 − 340 = £4,800 (SFP figure). Bank statement = 4,800 + 1,250 − 900 = £5,150 in credit (in funds).</p>
+  </div>
+  <h3>2. Types of error</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Not revealed by the TB</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td>Omission</td><td>An invoice is never recorded</td></tr>
+      <tr><td>Commission</td><td>Correct type of account, wrong account (posted to J Smith instead of J Smyth)</td></tr>
+      <tr><td>Principle</td><td>Wrong type of account (repairs debited to non-current assets)</td></tr>
+      <tr><td>Original entry</td><td>Wrong amount entered on both sides (£450 recorded as £540 in both)</td></tr>
+      <tr><td>Complete reversal</td><td>Debit and credit swapped</td></tr>
+      <tr><td>Compensating</td><td>Two errors cancel each other</td></tr>
+    </tbody>
+  </table></div>
+  <p>Errors revealed by the TB: single-sided entries, entries with different amounts on each side (transposition on one side only), casting errors in one account, two debits and no credit. A transposition error gives a difference divisible by 9.</p>
+  <div class="box example"><b>Worked example: suspense account</b>
+    <p>Rent paid £780 was correctly credited to cash but debited to the rent account as £870.</p>
+    <p class="ans">Debits exceed credits by 90, so the TB shows Suspense Cr 90. Correction: Dr Suspense 90, Cr Rent 90.</p>
+  </div>
+</section>
+
+<section id="c7">
+  <h2>Chapter 7. Cost of Sales and Inventories</h2>
+  <p class="drill"><a href="luyen-de-accounting-1.html#C7">Luyện 9 câu của Chapter 7</a></p>
+  <div class="box key"><b>Key ideas</b><ol>
+    <li>Cost of sales = opening inventory + purchases + carriage inwards − closing inventory.</li>
+    <li>IAS 2: value inventory at the lower of cost and net realisable value, item by item. FIFO or weighted average; LIFO is not allowed.</li>
+    <li>Mark-up is profit as a % of cost; margin is profit as a % of selling price.</li>
+  </ol></div>
+  <h3>1. Cost and NRV</h3>
+  <ul>
+    <li><b>Cost</b> = purchase price (less trade discounts) + import duties + carriage inwards + conversion costs + other costs to bring goods to their present location and condition. Excludes abnormal waste, storage (unless needed in production), admin overheads and selling costs.</li>
+    <li><b>NRV</b> = estimated selling price − costs to complete − costs to sell.</li>
+  </ul>
+  <div class="box example"><b>Worked example: lower of cost and NRV</b>
+    <p>Item A: cost 800, selling price 1,000, selling costs 50. Item B: cost 600, damaged, can be sold for 550 after repairs of 80.</p>
+    <p class="ans">A: NRV 950 &gt; cost, so 800. B: NRV 550 − 80 = 470 &lt; cost, so 470. Inventory = 1,270 (not 1,400, and not a single comparison of totals).</p>
+  </div>
+  <div class="box example"><b>Worked example: FIFO vs AVCO</b>
+    <p>Opening 100 units at £10; buy 200 at £13; sell 180.</p>
+    <p class="ans">FIFO: closing 120 units are the latest purchases, 120 × 13 = £1,560; cost of sales = 1,000 + 2,600 − 1,560 = £2,040. AVCO: average (1,000 + 2,600)/300 = £12; closing 120 × 12 = £1,440; cost of sales £2,160. In a period of rising prices FIFO gives higher closing inventory and higher profit.</p>
+  </div>
+  <h3>2. Mark-up and margin</h3>
+  <div class="math">\[\text{Mark-up } m \text{ on cost} \iff \text{margin} = \frac{m}{1+m} \qquad \text{e.g. mark-up } 25\% = \text{margin } 20\%\]</div>
+  <ul>
+    <li>Year-end adjustment: Dr Inventory (SFP), Cr Cost of sales (closing inventory); opening inventory is transferred to cost of sales.</li>
+    <li>Inventory taken by the owner: Dr Drawings, Cr Purchases at cost. Inventory written off: charge to cost of sales.</li>
+    <li>Carriage inwards is part of cost of sales; carriage outwards is a distribution expense.</li>
+  </ul>
+</section>
+
+<section id="c8">
+  <h2>Chapter 8. Irrecoverable Debts and Allowance for Receivables</h2>
+  <p class="drill"><a href="luyen-de-accounting-1.html#C8">Luyện 5 câu của Chapter 8</a></p>
+  <div class="box key"><b>Key ideas</b><ol>
+    <li>Irrecoverable (bad) debt written off: Dr Irrecoverable debts expense, Cr Receivables.</li>
+    <li>Allowance for receivables: only the <i>change</i> in the allowance goes to profit or loss.</li>
+    <li>Receivables are shown in the SFP net of the allowance.</li>
+  </ol></div>
+  <ul>
+    <li>A debt written off and later recovered: Dr Cash, Cr Irrecoverable debts expense (a credit to the expense account).</li>
+    <li>Calculate the allowance on receivables <i>after</i> writing off irrecoverable debts.</li>
+  </ul>
+  <div class="box example"><b>Worked example</b>
+    <p>Receivables at year end £52,000 before adjustments. A customer owing £2,000 has gone bankrupt. The allowance is to be 5% of remaining receivables; last year's allowance was £1,800. Also, a debt of £300 written off two years ago was unexpectedly received.</p>
+    <p class="ans">Remaining receivables 50,000; new allowance 2,500; increase 700. Irrecoverable debts expense = 2,000 + 700 − 300 = £2,400. SFP: receivables 50,000 − 2,500 = £47,500.</p>
+  </div>
+  <div class="box trap"><b>Exam point</b><p>If the allowance falls, the decrease is a credit to the irrecoverable debts expense (it reduces the expense or becomes income). Do not charge the whole new allowance to profit, only the movement.</p></div>
+</section>
+
+      <p class="foot">Tổng hợp từ slide, giáo trình và tài liệu ôn tập của môn. Ví dụ, số liệu và câu hỏi là tự đặt.</p>
+  </article>
+</div>
+
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] },
+  svg: { fontCache: "global" },
+  options: { enableMenu: false }
+};
+</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+<script>addEventListener("beforeprint", () => document.querySelectorAll("details").forEach(d => d.open = true));</script>
+
+</html>

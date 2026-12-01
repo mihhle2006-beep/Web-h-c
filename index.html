@@ -112,7 +112,7 @@ main.in { margin-top: -64px; padding-block: 0 56px; display: grid; gap: 30px; }
 }
 @media print { .tn { display: none; } }
 </style>
-<nav class="tn" aria-label="Chuyển môn và chức năng"><div class="tn-in"><a class="tn-home" href="index.html">Góc ôn thi</a><details class="tn-pick"><summary>Chọn môn</summary><div class="tn-menu"><input type="search" placeholder="Tìm môn…" aria-label="Tìm môn"><div class="tn-g"><p>Kinh tế lượng</p><a href="luyen-de.html" data-ten="kinh tế lượng kinh tế lượng kinh tế lượng">Kinh tế lượng</a></div><div class="tn-g"><p>CFA Level I</p><a href="luyen-de-equity.html" data-ten="equity equity cfa level i">Equity</a><a href="luyen-de-fixed-income.html" data-ten="fixed income fixed income cfa level i">Fixed Income</a><a href="luyen-de-derivatives.html" data-ten="derivatives derivatives cfa level i">Derivatives</a><a href="luyen-de-alternatives.html" data-ten="alternative investments alternatives cfa level i">Alternatives</a></div></div></details></div></nav>
+<nav class="tn" aria-label="Chuyển môn và chức năng"><div class="tn-in"><a class="tn-home" href="index.html">Góc ôn thi</a><details class="tn-pick"><summary>Chọn môn</summary><div class="tn-menu"><input type="search" placeholder="Tìm môn…" aria-label="Tìm môn"><div class="tn-g"><p>Toán – thống kê</p><a href="luyen-de.html" data-ten="kinh tế lượng kinh tế lượng toán – thống kê">Kinh tế lượng</a><a href="luyen-de-xstk.html" data-ten="lý thuyết xác suất và thống kê toán xác suất thống kê toán – thống kê">Xác suất thống kê</a></div><div class="tn-g"><p>CFA Level I</p><a href="luyen-de-equity.html" data-ten="equity equity cfa level i">Equity</a><a href="luyen-de-fixed-income.html" data-ten="fixed income fixed income cfa level i">Fixed Income</a><a href="luyen-de-derivatives.html" data-ten="derivatives derivatives cfa level i">Derivatives</a><a href="luyen-de-alternatives.html" data-ten="alternative investments alternatives cfa level i">Alternatives</a></div><div class="tn-g"><p>Tài chính – kế toán</p><a href="luyen-de-pttc.html" data-ten="lý thuyết phân tích tài chính phân tích tài chính tài chính – kế toán">Phân tích tài chính</a><a href="luyen-de-accounting-1.html" data-ten="accounting 1 (cfab) accounting 1 tài chính – kế toán">Accounting 1</a><a href="so-tay-qltcc.html" data-ten="quản lý tài chính công quản lý tài chính công tài chính – kế toán">Quản lý tài chính công</a></div><div class="tn-g"><p>Luật &amp; đạo đức nghề nghiệp</p><a href="luyen-de-law-1.html" data-ten="law 1 (cfab) luật 1 luật &amp; đạo đức nghề nghiệp">Luật 1</a><a href="so-tay-ethics.html" data-ten="ethics and professional standards ethics luật &amp; đạo đức nghề nghiệp">Ethics</a></div></div></details></div></nav>
 <script>(()=>{const d=document.querySelector(".tn-pick");if(!d)return;const f=d.querySelector("input");
 f.addEventListener("input",()=>{const q=f.value.trim().toLowerCase();d.querySelectorAll(".tn-g").forEach(g=>{let any=false;g.querySelectorAll("a").forEach(a=>{const ok=!q||a.dataset.ten.includes(q);a.hidden=!ok;any=any||ok;});g.hidden=!any;});});
 d.addEventListener("toggle",()=>{if(d.open&&matchMedia("(hover: hover)").matches)setTimeout(()=>f.focus(),0);});
@@ -122,7 +122,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&d.open){d.open=fals
 <header class="top"><div class="in">
   <div>
     <h1>Góc ôn thi</h1>
-    <p>5 môn, 783 câu trắc nghiệm có lời giải. Mỗi môn có sổ tay lý thuyết, luyện từng câu, thẻ ghi nhớ, thi thử có tính giờ và bản PDF để in.</p>
+    <p>11 môn, 1023 câu trắc nghiệm có lời giải. Môn nào cũng có sổ tay lý thuyết và bản PDF để in; môn thi trắc nghiệm có thêm luyện từng câu, thẻ ghi nhớ và thi thử có tính giờ.</p>
   </div>
   <a class="resume" id="resume" href="luyen-de.html"><small>Bắt đầu</small><b>Luyện đề Kinh tế lượng</b><span>Lần sau, ô này mở lại trang bạn xem gần nhất</span></a>
 </div></header>
@@ -130,14 +130,21 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&d.open){d.open=fals
 <main class="in">
   <div class="find"><input type="search" id="findMon" placeholder="Tìm môn…" aria-label="Tìm môn"><p class="none" id="noneMon" hidden>Không có môn nào khớp.</p></div>
   <section class="grp">
-    <h2 class="grp-h">Kinh tế lượng</h2>
-    <div class="cards c1">
-    <div class="card" data-key="ktl-luyende-v1" data-total="430" data-ten="kinh tế lượng kinh tế lượng kinh tế lượng">
+    <h2 class="grp-h">Toán – thống kê</h2>
+    <div class="cards c2">
+    <div class="card" data-key="ktl-luyende-v1" data-total="430" data-ten="kinh tế lượng kinh tế lượng toán – thống kê">
       <div class="head"><div><h3>Kinh tế lượng</h3><span class="scope">Mô hình hồi quy, 9 chuyên đề</span></div><svg class="ring" viewBox="0 0 92 92" aria-hidden="true"><circle class="track" cx="46" cy="46" r="38"/><circle class="val" cx="46" cy="46" r="38"/><text x="46" y="53" text-anchor="middle">0%</text></svg></div>
       <p>Đọc bảng Eviews, kiểm định t và F, khoảng tin cậy, phương sai sai số, biến giả và các khuyết tật mô hình. Sổ tay có công thức, cách nhận dạng đề và ví dụ giải sẵn.</p>
       <div class="meta"><span><b>430</b> câu</span><span><b class="done">0</b> đã làm</span><a class="wrong" href="luyen-de.html#sai">Ôn câu làm sai</a></div>
       <label class="pick" for="pick-ktl">Luyện theo chủ đề<select id="pick-ktl" data-base="luyen-de.html"><option value="">Chọn chủ đề…</option><option value="mh">Mô hình &amp; hệ số (49 câu)</option><option value="ev">Đọc bảng Eviews (40 câu)</option><option value="t">Kiểm định t &amp; khoảng tin cậy (80 câu)</option><option value="th">Tổ hợp hai hệ số (30 câu)</option><option value="f">Kiểm định F &amp; R² (41 câu)</option><option value="s2">Phương sai sai số σ² (37 câu)</option><option value="d">Biến giả (32 câu)</option><option value="kt">Khuyết tật mô hình (121 câu)</option></select></label>
       <div class="acts"><a class="btn main" href="luyen-de.html">Luyện đề</a><a class="btn" href="so-tay.html">Sổ tay</a><a class="btn" href="so-tay-kinh-te-luong.pdf" download>PDF</a></div>
+    </div>
+    <div class="card" data-key="mon-xstk-v1" data-total="64" data-ten="lý thuyết xác suất và thống kê toán xác suất thống kê toán – thống kê">
+      <div class="head"><div><h3>Xác suất thống kê</h3><span class="scope">6 chương</span></div><svg class="ring" viewBox="0 0 92 92" aria-hidden="true"><circle class="track" cx="46" cy="46" r="38"/><circle class="val" cx="46" cy="46" r="38"/><text x="46" y="53" text-anchor="middle">0%</text></svg></div>
+      <p>Biến cố và xác suất, Bayes, biến ngẫu nhiên, các phân phối nhị thức, Poisson, chuẩn, ước lượng và kiểm định giả thuyết.</p>
+      <div class="meta"><span><b>64</b> câu</span><span><b class="done">0</b> đã làm</span><a class="wrong" href="luyen-de-xstk.html#sai">Ôn câu làm sai</a></div>
+      <label class="pick" for="pick-xstk">Luyện theo chương<select id="pick-xstk" data-base="luyen-de-xstk.html"><option value="">Chọn chương…</option><option value="C1">Chương 1. Biến cố ngẫu nhiên và xác suất (15 câu)</option><option value="C2">Chương 2. Đại lượng ngẫu nhiên (12 câu)</option><option value="C3">Chương 3. Một số quy luật phân phối xác suất (11 câu)</option><option value="C4">Chương 4. Mẫu ngẫu nhiên và các thống kê mẫu (7 câu)</option><option value="C5">Chương 5. Ước lượng tham số (9 câu)</option><option value="C6">Chương 6. Kiểm định giả thuyết thống kê (10 câu)</option></select></label>
+      <div class="acts"><a class="btn main" href="luyen-de-xstk.html">Luyện đề</a><a class="btn" href="so-tay-xstk.html">Sổ tay</a><a class="btn" href="so-tay-xstk.pdf" download>PDF</a></div>
     </div>
     </div>
   </section>
@@ -171,6 +178,49 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&d.open){d.open=fals
       <div class="meta"><span><b>47</b> câu</span><span><b class="done">0</b> đã làm</span><a class="wrong" href="luyen-de-alternatives.html#sai">Ôn câu làm sai</a></div>
       <label class="pick" for="pick-alternatives">Luyện theo LM<select id="pick-alternatives" data-base="luyen-de-alternatives.html"><option value="">Chọn LM…</option><option value="LM1">LM1. Alternative Investment Features, Methods, and Structures (11 câu)</option><option value="LM2">LM2. Alternative Investment Performance and Returns (11 câu)</option><option value="LM3">LM3. Investments in Private Capital: Equity and Debt (5 câu)</option><option value="LM4">LM4. Real Estate and Infrastructure (5 câu)</option><option value="LM5">LM5. Natural Resources (5 câu)</option><option value="LM6">LM6. Hedge Funds (5 câu)</option><option value="LM7">LM7. Introduction to Digital Assets (5 câu)</option></select></label>
       <div class="acts"><a class="btn main" href="luyen-de-alternatives.html">Luyện đề</a><a class="btn" href="so-tay-alternatives.html">Sổ tay</a><a class="btn" href="so-tay-alternatives.pdf" download>PDF</a></div>
+    </div>
+    </div>
+  </section>
+  <section class="grp">
+    <h2 class="grp-h">Tài chính – kế toán</h2>
+    <div class="cards c3">
+    <div class="card" data-key="mon-pttc-v1" data-total="57" data-ten="lý thuyết phân tích tài chính phân tích tài chính tài chính – kế toán">
+      <div class="head"><div><h3>Phân tích tài chính</h3><span class="scope">5 chương</span></div><svg class="ring" viewBox="0 0 92 92" aria-hidden="true"><circle class="track" cx="46" cy="46" r="38"/><circle class="val" cx="46" cy="46" r="38"/><text x="46" y="53" text-anchor="middle">0%</text></svg></div>
+      <p>Financial Analysis Theory: nguyên tắc, phương pháp so sánh, tỷ số, Dupont, thay thế liên hoàn, dự báo; tài liệu, tổ chức và báo cáo phân tích.</p>
+      <div class="meta"><span><b>57</b> câu</span><span><b class="done">0</b> đã làm</span><a class="wrong" href="luyen-de-pttc.html#sai">Ôn câu làm sai</a></div>
+      <label class="pick" for="pick-pttc">Luyện theo chương<select id="pick-pttc" data-base="luyen-de-pttc.html"><option value="">Chọn chương…</option><option value="C1">Chapter 1. Overview of Financial Analysis (10 câu)</option><option value="C2">Chapter 2. Financial Analysis Methods (26 câu)</option><option value="C3">Chapter 3. Documents for Financial Analysis (7 câu)</option><option value="C4">Chapter 4. Organising Financial Analysis (8 câu)</option><option value="C5">Chapter 5. Financial Analysis Reports (6 câu)</option></select></label>
+      <div class="acts"><a class="btn main" href="luyen-de-pttc.html">Luyện đề</a><a class="btn" href="so-tay-pttc.html">Sổ tay</a><a class="btn" href="so-tay-pttc.pdf" download>PDF</a></div>
+    </div>
+    <div class="card" data-key="mon-accounting-1-v1" data-total="59" data-ten="accounting 1 (cfab) accounting 1 tài chính – kế toán">
+      <div class="head"><div><h3>Accounting 1</h3><span class="scope">8 chương</span></div><svg class="ring" viewBox="0 0 92 92" aria-hidden="true"><circle class="track" cx="46" cy="46" r="38"/><circle class="val" cx="46" cy="46" r="38"/><text x="46" y="53" text-anchor="middle">0%</text></svg></div>
+      <p>Phương trình kế toán, bút toán kép, sổ cái, bảng cân đối thử, đối chiếu ngân hàng, sửa sai, hàng tồn kho, nợ khó đòi.</p>
+      <div class="meta"><span><b>59</b> câu</span><span><b class="done">0</b> đã làm</span><a class="wrong" href="luyen-de-accounting-1.html#sai">Ôn câu làm sai</a></div>
+      <label class="pick" for="pick-accounting-1">Luyện theo chương<select id="pick-accounting-1" data-base="luyen-de-accounting-1.html"><option value="">Chọn chương…</option><option value="C1">Chapter 1. Introduction to Accounting (9 câu)</option><option value="C2">Chapter 2. The Accounting Equation (6 câu)</option><option value="C3">Chapter 3. Recording Financial Transactions (6 câu)</option><option value="C4">Chapter 4. Ledger Accounting and Double Entry (11 câu)</option><option value="C5">Chapter 5. Preparing Basic Financial Statements (5 câu)</option><option value="C6">Chapter 6. Errors and Corrections (8 câu)</option><option value="C7">Chapter 7. Cost of Sales and Inventories (9 câu)</option><option value="C8">Chapter 8. Irrecoverable Debts and Allowance for Receivables (5 câu)</option></select></label>
+      <div class="acts"><a class="btn main" href="luyen-de-accounting-1.html">Luyện đề</a><a class="btn" href="so-tay-accounting-1.html">Sổ tay</a><a class="btn" href="so-tay-accounting-1.pdf" download>PDF</a></div>
+    </div>
+    <div class="card" data-ten="quản lý tài chính công quản lý tài chính công tài chính – kế toán">
+      <div class="head"><div><h3>Quản lý tài chính công</h3><span class="scope">4 chương, thi tự luận</span></div></div>
+      <p>Theo Luật NSNN 2025: nguyên tắc và phân cấp quản lý NSNN, quy trình ngân sách, cách tính bội chi, đánh giá quản lý tài chính công. Có câu hỏi ôn tự luận và bài tập giải sẵn.</p>
+      <label class="pick" for="pick-qltcc">Mở chương<select id="pick-qltcc" data-base="so-tay-qltcc.html"><option value="">Chọn chương…</option><option value="c1">Chương 1. Tổng quan về tài chính công và quản lý tài chính công</option><option value="c2">Chương 2. Quản lý ngân sách nhà nước</option><option value="c3">Chương 3. Tổ chức cân đối ngân sách nhà nước</option><option value="c5">Chương 5. Đánh giá quản lý tài chính công</option></select></label>
+      <div class="acts"><a class="btn main" href="so-tay-qltcc.html">Sổ tay</a><a class="btn" href="so-tay-qltcc.pdf" download>PDF</a></div>
+    </div>
+    </div>
+  </section>
+  <section class="grp">
+    <h2 class="grp-h">Luật &amp; đạo đức nghề nghiệp</h2>
+    <div class="cards c2">
+    <div class="card" data-key="mon-law-1-v1" data-total="60" data-ten="law 1 (cfab) luật 1 luật &amp; đạo đức nghề nghiệp">
+      <div class="head"><div><h3>Luật 1</h3><span class="scope">4 chương</span></div><svg class="ring" viewBox="0 0 92 92" aria-hidden="true"><circle class="track" cx="46" cy="46" r="38"/><circle class="val" cx="46" cy="46" r="38"/><text x="46" y="53" text-anchor="middle">0%</text></svg></div>
+      <p>Hệ thống pháp luật Anh, hình thành hợp đồng, chấm dứt hợp đồng và biện pháp khắc phục, luật hình sự: gian lận, hối lộ, rửa tiền.</p>
+      <div class="meta"><span><b>60</b> câu</span><span><b class="done">0</b> đã làm</span><a class="wrong" href="luyen-de-law-1.html#sai">Ôn câu làm sai</a></div>
+      <label class="pick" for="pick-law-1">Luyện theo chương<select id="pick-law-1" data-base="luyen-de-law-1.html"><option value="">Chọn chương…</option><option value="C1">Chapter 1. Introduction to Law and the Legal System (12 câu)</option><option value="C2">Chapter 2. Contract Formation (17 câu)</option><option value="C3">Chapter 3. Termination of Contract and Remedies (15 câu)</option><option value="C4">Chapter 4. Criminal Law: Fraud, Bribery and Money Laundering (16 câu)</option></select></label>
+      <div class="acts"><a class="btn main" href="luyen-de-law-1.html">Luyện đề</a><a class="btn" href="so-tay-law-1.html">Sổ tay</a><a class="btn" href="so-tay-law-1.pdf" download>PDF</a></div>
+    </div>
+    <div class="card" data-ten="ethics and professional standards ethics luật &amp; đạo đức nghề nghiệp">
+      <div class="head"><div><h3>Ethics</h3><span class="scope">4 chương, thi tự luận</span></div></div>
+      <p>Đạo đức nghề phân tích tài chính, các nguyên tắc cơ bản, nguy cơ và biện pháp bảo vệ, Standard I và II. Có tình huống ôn tập kèm gợi ý trả lời.</p>
+      <label class="pick" for="pick-ethics">Mở chương<select id="pick-ethics" data-base="so-tay-ethics.html"><option value="">Chọn chương…</option><option value="c1">Chapter 1. Ethics and the Financial Analyst Profession</option><option value="c2">Chapter 2. Code of Ethics</option><option value="c3">Chapter 3. Standard I: Professionalism</option><option value="c4">Chapter 4. Standard II: Integrity of Capital Markets</option></select></label>
+      <div class="acts"><a class="btn main" href="so-tay-ethics.html">Sổ tay</a><a class="btn" href="so-tay-ethics.pdf" download>PDF</a></div>
     </div>
     </div>
   </section>

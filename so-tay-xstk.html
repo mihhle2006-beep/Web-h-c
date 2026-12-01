@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>html{-webkit-text-size-adjust:100%}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Lý thuyết xác suất và thống kê toán, Sổ tay ôn thi</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+:root {
+  --bg: #ffffff; --ink: #1c2620; --muted: #56645b; --line: #d9e6de;
+  --green: #1f7a4d; --green-dark: #155a38; --green-soft: #ecf6f0; --green-pale: #f6fbf8;
+  --font: "Noto Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--bg); color: var(--ink); font: 17px/1.75 var(--font); }
+a { color: var(--green); }
+a:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+
+.band { background: var(--green); color: #fff; }
+.band .in, .wrap {
+  max-width: 1100px; margin: 0 auto;
+  padding-left: max(18px, env(safe-area-inset-left, 0px));
+  padding-right: max(18px, env(safe-area-inset-right, 0px));
+}
+.band .in { padding-block: 30px 28px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 24px; }
+h1 { font-size: clamp(28px, 4vw, 36px); line-height: 1.2; font-weight: 700; margin: 0 0 6px; }
+.band p { margin: 0; color: #dcefe4; max-width: 60ch; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { display: inline-block; text-decoration: none; font-weight: 600; font-size: 15px; padding: 9px 16px; border-radius: 6px; background: #fff; color: var(--green-dark); border: 1px solid #fff; }
+.btn.alt { background: transparent; color: #fff; }
+
+.wrap { padding-block: 32px 64px; display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 40px; align-items: start; }
+.toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 20px); max-height: calc(100vh - 40px); overflow-y: auto; font-size: 15px; line-height: 1.45; }
+.toc p { font-weight: 700; margin: 14px 0 6px; color: var(--green-dark); }
+.toc p:first-child { margin-top: 0; }
+.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; max-width: none; }
+.toc a { display: block; padding: 4px 8px; border-radius: 4px; color: var(--ink); text-decoration: none; }
+.toc a:hover { background: var(--green-soft); color: var(--green-dark); }
+@media (max-width: 860px) {
+  .wrap { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .toc { position: static; max-height: none; border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; }
+  .toc ol { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+}
+
+article { min-width: 0; }
+section { grid-template-columns: minmax(0, 1fr); padding: 30px 0 34px; border-top: 1px solid var(--line); scroll-margin-top: 12px; display: grid; gap: 14px; min-width: 0; }
+section:first-child { border-top: none; padding-top: 0; }
+.part { font-size: 15px; font-weight: 700; color: var(--muted); margin: 0 0 -8px; }
+h2 { font-size: clamp(22px, 2.6vw, 27px); line-height: 1.3; font-weight: 700; color: var(--green-dark); margin: 0 0 2px; text-wrap: balance; }
+h3 { font-size: 19px; line-height: 1.4; font-weight: 700; color: var(--green-dark); margin: 12px 0 0; }
+p { margin: 0; max-width: 74ch; }
+ul, ol { margin: 0; padding-left: 24px; display: grid; gap: 5px; max-width: 74ch; }
+
+.math { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+.flabel { font-weight: 600; margin-bottom: -10px; }
+.box { border-radius: 6px; padding: 14px 18px; display: grid; gap: 8px; min-width: 0; background: var(--green-soft); }
+.box > b:first-child { color: var(--green-dark); }
+.box > * { min-width: 0; }
+.box p, .box li, section > p, section > ul li, section > ol li { overflow-x: auto; overflow-y: hidden; }
+/* li có overflow (để công thức dài cuộn ngang) làm mất dấu đầu dòng mặc định, nên tự vẽ dấu bên trong li */
+.box li, section > ul > li, section > ol > li { list-style: none; position: relative; padding-left: 22px; }
+.box ul, .box ol, section > ul, section > ol { padding-left: 2px; }
+.box ul > li::before, section > ul > li::before { content: ""; position: absolute; left: 6px; top: .72em; width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+.box ol, section > ol { counter-reset: n; }
+.box ol > li, section > ol > li { counter-increment: n; }
+.box ol > li::before, section > ol > li::before { content: counter(n) "."; position: absolute; left: 0; font-weight: 600; color: var(--green-dark); }
+.example { background: var(--bg); border: 1px solid var(--line); }
+.example .ans { border-top: 1px solid var(--line); padding-top: 8px; }
+.trap { background: var(--green-pale); border: 1px solid #c3e0cd; }
+
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; }
+table { border-collapse: collapse; width: 100%; font-size: 15.5px; line-height: 1.55; }
+th, td { text-align: left; padding: 10px 13px; border-top: 1px solid var(--line); vertical-align: top; }
+thead th { border-top: none; background: var(--green-soft); color: var(--green-dark); font-weight: 700; }
+tbody th { font-weight: 600; }
+.foot { font-size: 14px; color: var(--muted); padding-top: 18px; border-top: 1px solid var(--line); }
+mjx-container { max-width: 100%; }
+mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
+
+@page { size: A4; margin: 15mm 15mm 16mm; }
+@media print {
+  body { font-size: 11pt; line-height: 1.6; }
+  .band { background: none; color: var(--ink); }
+  .band .in { padding: 0 0 4mm; display: block; border-bottom: 2px solid var(--green); }
+  .band h1 { color: var(--green-dark); }
+  .band p { color: var(--muted); }
+  .links, .toc { display: none !important; }
+  .wrap { display: block; padding: 6mm 0 0; max-width: none; }
+  section { border: none; padding: 0; margin: 0 0 6mm; }
+  section + section { break-before: page; }
+  h1 { font-size: 22pt; }
+  h2 { font-size: 16pt; break-after: avoid; }
+  h3 { font-size: 12.5pt; break-after: avoid; }
+  .box, .tbl, .math, tr, li { break-inside: avoid; }
+  .tbl, .math { overflow: visible; }
+  a { color: inherit; text-decoration: none; }
+  html { scroll-behavior: auto; }
+}
+.vt { margin: -10px 0 0; font-size: 16px; font-weight: 600; color: var(--muted); }
+.cover { display: grid; gap: 2px; color: var(--muted); font-size: 15px; padding-bottom: 20px; }
+.cover p { max-width: none; }
+h4 { font-size: 17px; line-height: 1.4; font-weight: 700; color: var(--green-dark); margin: 6px 0 0; }
+.key ol { padding-left: 22px; }
+code { font: 14px/1.4 ui-monospace, Consolas, monospace; background: var(--green-soft); padding: 1px 5px; border-radius: 4px; }
+td ul { padding-left: 18px; gap: 2px; }
+@media (max-width: 600px) { th, td { min-width: 7.5em; padding: 8px 10px; } }
+td img { display: block; max-width: 320px; }
+.vn { font-style: italic; color: #3f5247; border-left: 3px solid #c3e0cd; padding: 2px 0 2px 12px; }
+.drill{margin:-4px 0 2px;display:flex;flex-wrap:wrap;gap:6px}.drill a{display:inline-block;font-weight:600;font-size:14px;padding:6px 12px;border-radius:999px;background:var(--green-soft);color:var(--green-dark);text-decoration:none}.drill a:hover{background:#d5ecdd}@media print{.drill{display:none}}
+.fig { margin: 4px 0; display: grid; gap: 6px; min-width: 0; }
+.fig .svg { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 6px; }
+.fig svg { display: block; width: 100%; min-width: 420px; height: auto; }
+.fig figcaption { font-size: 14px; color: var(--muted); }
+.fig img { display: block; width: 100%; max-width: 760px; height: auto; margin: 0 auto; }
+.fig svg text { font: 12px "Noto Sans", system-ui, sans-serif; fill: #3f5247; }
+.fig svg .lab { font-weight: 600; }
+.fig svg .note { font-size: 11.5px; fill: #3f5247; }
+.fig svg .bt { font-weight: 700; fill: #155a38; }
+.fig .gr { stroke: #e6efe9; } .fig .ax { stroke: #8aa595; stroke-width: 1.2; }
+.fig .ref { stroke: #9fb3a6; stroke-dasharray: 5 4; }
+.fig .s1, .fig .s2, .fig .s3 { fill: none; stroke-width: 2.6; stroke-linejoin: round; }
+.fig .s1 { stroke: #1f7a4d; } .fig .s2 { stroke: #c27c12; } .fig .s3 { stroke: #2f68ad; }
+.fig .dash { stroke-dasharray: 7 5; }
+.fig .pt { fill: #1f7a4d; } .fig .lgbg { fill: #fff; opacity: .9; }
+.fig .bx { fill: #ecf6f0; stroke: #8cc4a3; } .fig .bx2 { fill: #f4f8f5; stroke: #b9d4c3; } .fig .bx3 { fill: #fdf3e6; stroke: #e3b46b; }
+.fig .arw { stroke: #5a7a66; stroke-width: 1.6; } .fig .ahd { fill: #5a7a66; }
+.fig path.arw { fill: none; } .fig .dl { stroke-dasharray: 5 4; }
+@media print { .fig .svg { border: none; padding: 0; } .fig svg { min-width: 0; } .fig { break-inside: avoid; } }
+/* Sổ tay các môn chia theo chương: câu hỏi ôn tự luận bấm để mở gợi ý trả lời; bản in mở sẵn mọi câu. */
+details.qa { border: 1px solid var(--line); border-radius: 8px; background: var(--green-pale); min-width: 0; }
+details.qa > summary { cursor: pointer; list-style: none; position: relative; padding: 11px 16px 11px 42px; font-weight: 600; line-height: 1.55; }
+details.qa > summary::-webkit-details-marker { display: none; }
+details.qa > summary::before { content: "+"; position: absolute; left: 14px; top: 10px; width: 20px; height: 20px; border-radius: 50%; background: var(--green); color: #fff; font: 700 15px/20px var(--font); text-align: center; }
+details.qa[open] > summary::before { content: "−"; }
+details.qa > summary:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; border-radius: 8px; }
+details.qa > div { padding: 2px 16px 12px; border-top: 1px solid var(--line); display: grid; gap: 8px; min-width: 0; overflow-x: auto; }
+details.qa > div > p, details.qa > div > ul, details.qa > div > ol { margin: 8px 0 0; }
+details.qa ul, details.qa ol { padding-left: 22px; }
+.qa-list { display: grid; gap: 10px; }
+@media print {
+  details.qa { break-inside: avoid; background: none; }
+  details.qa > summary::before { display: none; }
+  details.qa > summary { padding-left: 16px; }
+  details.qa::details-content { content-visibility: visible; display: block; }
+}
+
+</style>
+
+
+<style>/* Thanh điều hướng chung: đổi môn (giữ nguyên chức năng đang dùng) và đổi giữa Sổ tay, Luyện đề, PDF của môn đang xem */
+.tn { background: #0f3b29; color: #fff; font: 600 14px/1.2 "Noto Sans", "Segoe UI", system-ui, sans-serif; position: relative; z-index: 30; }
+.tn-in { max-width: 1160px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.tn a { text-decoration: none; }
+.tn a:focus-visible { outline: 2px solid #9fdcb8; outline-offset: 2px; }
+.tn-home { color: #fff; font-weight: 800; font-size: 16px; padding: 6px 2px; }
+.tn-pick { position: relative; }
+.tn-pick summary { list-style: none; cursor: pointer; color: #fff; background: rgba(255, 255, 255, .1); padding: 7px 14px; border-radius: 999px; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; }
+.tn-pick summary::-webkit-details-marker { display: none; }
+.tn-pick summary::after { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); }
+.tn-pick[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+.tn-pick summary:hover { background: rgba(255, 255, 255, .16); }
+.tn-pick summary:focus-visible { outline: 2px solid #9fdcb8; outline-offset: 2px; }
+.tn-k { color: #9fdcb8; font-weight: 600; }
+.tn-menu { position: absolute; top: calc(100% + 8px); left: 0; z-index: 40; width: min(320px, calc(100vw - 32px)); max-height: min(70vh, 480px); overflow-y: auto; background: #fff; color: #13201a; border-radius: 12px; box-shadow: 0 12px 32px rgba(0, 0, 0, .22); padding: 10px; display: grid; gap: 6px; }
+.tn-menu input { font: 400 15px "Noto Sans", system-ui, sans-serif; padding: 8px 10px; border: 1px solid #d5e4db; border-radius: 8px; width: 100%; color: #13201a; background: #f6faf7; }
+.tn-g p { margin: 6px 8px 2px; font-size: 12px; font-weight: 700; color: #5a6a61; text-transform: uppercase; letter-spacing: .05em; }
+.tn-g a { display: block; padding: 8px 10px; border-radius: 8px; color: #13201a; font-weight: 600; }
+.tn-g a:hover { background: #eef5f1; }
+.tn-g a[aria-current] { background: #d4f0df; color: #0f3b29; }
+.tn-g a:focus-visible { outline-color: #1e7b4c; }
+.tn-func { display: flex; gap: 2px; background: rgba(255, 255, 255, .08); border-radius: 999px; padding: 3px; }
+.tn-f { color: #cfe9da; padding: 6px 13px; border-radius: 999px; white-space: nowrap; }
+.tn-f:hover { color: #fff; }
+.tn-f[aria-current] { background: #9fdcb8; color: #0f3b29; }
+.tn-func { margin-left: auto; }
+@media (max-width: 520px) { .tn-func { margin-left: 0; } }
+@media (min-width: 860px) {
+  .tn { position: sticky; top: env(safe-area-inset-top, 0px); }
+  .rail { top: calc(env(safe-area-inset-top, 0px) + 72px); }
+  .toc { top: calc(env(safe-area-inset-top, 0px) + 76px); max-height: calc(100vh - 100px); }
+  article section, main section { scroll-margin-top: 72px; }
+}
+@media print { .tn { display: none; } }
+</style>
+<nav class="tn" aria-label="Chuyển môn và chức năng"><div class="tn-in"><a class="tn-home" href="index.html">Góc ôn thi</a><details class="tn-pick"><summary><span class="tn-k">Toán – thống kê</span>Xác suất thống kê</summary><div class="tn-menu"><input type="search" placeholder="Tìm môn…" aria-label="Tìm môn"><div class="tn-g"><p>Toán – thống kê</p><a href="so-tay.html" data-ten="kinh tế lượng kinh tế lượng toán – thống kê">Kinh tế lượng</a><a href="so-tay-xstk.html" aria-current="page" data-ten="lý thuyết xác suất và thống kê toán xác suất thống kê toán – thống kê">Xác suất thống kê</a></div><div class="tn-g"><p>CFA Level I</p><a href="so-tay-equity.html" data-ten="equity equity cfa level i">Equity</a><a href="so-tay-fixed-income.html" data-ten="fixed income fixed income cfa level i">Fixed Income</a><a href="so-tay-derivatives.html" data-ten="derivatives derivatives cfa level i">Derivatives</a><a href="so-tay-alternatives.html" data-ten="alternative investments alternatives cfa level i">Alternatives</a></div><div class="tn-g"><p>Tài chính – kế toán</p><a href="so-tay-pttc.html" data-ten="lý thuyết phân tích tài chính phân tích tài chính tài chính – kế toán">Phân tích tài chính</a><a href="so-tay-accounting-1.html" data-ten="accounting 1 (cfab) accounting 1 tài chính – kế toán">Accounting 1</a><a href="so-tay-qltcc.html" data-ten="quản lý tài chính công quản lý tài chính công tài chính – kế toán">Quản lý tài chính công</a></div><div class="tn-g"><p>Luật &amp; đạo đức nghề nghiệp</p><a href="so-tay-law-1.html" data-ten="law 1 (cfab) luật 1 luật &amp; đạo đức nghề nghiệp">Luật 1</a><a href="so-tay-ethics.html" data-ten="ethics and professional standards ethics luật &amp; đạo đức nghề nghiệp">Ethics</a></div></div></details><div class="tn-func"><a class="tn-f" href="so-tay-xstk.html" aria-current="page">Sổ tay</a><a class="tn-f" href="luyen-de-xstk.html">Luyện đề</a><a class="tn-f" href="so-tay-xstk.pdf" download>PDF</a></div></div></nav>
+<script>(()=>{const d=document.querySelector(".tn-pick");if(!d)return;const f=d.querySelector("input");
+f.addEventListener("input",()=>{const q=f.value.trim().toLowerCase();d.querySelectorAll(".tn-g").forEach(g=>{let any=false;g.querySelectorAll("a").forEach(a=>{const ok=!q||a.dataset.ten.includes(q);a.hidden=!ok;any=any||ok;});g.hidden=!any;});});
+d.addEventListener("toggle",()=>{if(d.open&&matchMedia("(hover: hover)").matches)setTimeout(()=>f.focus(),0);});
+document.addEventListener("click",e=>{if(d.open&&!d.contains(e.target))d.open=false;});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&d.open){d.open=false;d.querySelector("summary").focus();}});})();</script>
+<script>try{localStorage.setItem("on-thi-gan-day",JSON.stringify({href:location.pathname.split("/").pop()||"index.html",title:document.title}))}catch(_){}</script>
+<header class="band">
+  <div class="in">
+    <div>
+      <h1>Lý thuyết xác suất và thống kê toán</h1>
+      <p>Biến cố và xác suất, Bayes, biến ngẫu nhiên, các phân phối nhị thức, Poisson, chuẩn, ước lượng và kiểm định giả thuyết.</p>
+    </div>
+    <div class="links"><a class="btn" href="luyen-de-xstk.html">Luyện trắc nghiệm (64 câu)</a><a class="btn alt" href="so-tay-xstk.pdf" download>Tải bản PDF</a></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="toc" aria-label="Mục lục">
+    <p>Mục lục</p>
+    <ol>
+      <li><a href="#c1">Chương 1. Biến cố ngẫu nhiên và xác suất</a></li>
+      <li><a href="#c2">Chương 2. Đại lượng ngẫu nhiên</a></li>
+      <li><a href="#c3">Chương 3. Một số quy luật phân phối xác suất</a></li>
+      <li><a href="#c4">Chương 4. Mẫu ngẫu nhiên và các thống kê mẫu</a></li>
+      <li><a href="#c5">Chương 5. Ước lượng tham số</a></li>
+      <li><a href="#c6">Chương 6. Kiểm định giả thuyết thống kê</a></li>
+    </ol>
+  </nav>
+
+  <article>
+<section id="c1">
+  <h2>Chương 1. Biến cố ngẫu nhiên và xác suất</h2>
+  <p class="drill"><a href="luyen-de-xstk.html#C1">Luyện 15 câu của Chương 1</a></p>
+  <div class="box key"><b>Ý chính</b><ol>
+    <li>Viết biến cố cần tìm qua các biến cố đơn giản \(A_i\) bằng phép tổng, tích, đối lập, rồi mới tính xác suất.</li>
+    <li>Công thức cộng cho tổng, công thức nhân cho tích; "ít nhất một" thì tính qua biến cố đối.</li>
+    <li>Biết kết quả, hỏi nguyên nhân → Bayes; chưa biết nguyên nhân → xác suất đầy đủ.</li>
+  </ol></div>
+
+  <h3>1. Biến cố và các phép toán</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Ký hiệu</th><th>Nghĩa</th><th>Ví dụ (ba người bắn, \(A_i\): người \(i\) bắn trúng)</th></tr></thead>
+    <tbody>
+      <tr><td>\(A + B\)</td><td>Ít nhất một trong hai xảy ra</td><td>\(A_1 + A_2 + A_3\): có ít nhất một người trúng</td></tr>
+      <tr><td>\(AB\)</td><td>Cả hai cùng xảy ra</td><td>\(A_1A_2A_3\): cả ba cùng trúng</td></tr>
+      <tr><td>\(\bar A\)</td><td>\(A\) không xảy ra</td><td>\(\bar A_1\bar A_2\bar A_3\): không ai trúng</td></tr>
+      <tr><td>Đúng một</td><td>Tổng các tích có đúng một biến cố "trúng"</td><td>\(A_1\bar A_2\bar A_3 + \bar A_1A_2\bar A_3 + \bar A_1\bar A_2A_3\)</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><b>Xung khắc</b>: không thể cùng xảy ra (\(AB = \varnothing\)). <b>Độc lập</b>: việc xảy ra của biến cố này không làm đổi xác suất của biến cố kia. Hai khái niệm khác nhau.</li>
+    <li><b>Hệ đầy đủ</b> \(A_1, \dots, A_n\): xung khắc từng đôi và tổng của chúng là biến cố chắc chắn. Ví dụ: sản phẩm lấy ra thuộc nhà máy 1, 2 hoặc 3.</li>
+    <li>Luật De Morgan: \(\overline{A + B} = \bar A\,\bar B\), \(\overline{AB} = \bar A + \bar B\).</li>
+  </ul>
+
+  <h3>2. Xác suất cổ điển và các công thức</h3>
+  <div class="math">\[P(A) = \frac{m}{n}, \qquad C_n^k = \frac{n!}{k!\,(n-k)!}, \qquad A_n^k = \frac{n!}{(n-k)!}\]</div>
+  <div class="math">\[P(A + B) = P(A) + P(B) - P(AB), \qquad P(AB) = P(A)\,P(B \mid A), \qquad P(B \mid A) = \frac{P(AB)}{P(A)}\]</div>
+  <ul>
+    <li>Nếu \(A, B\) độc lập: \(P(AB) = P(A)P(B)\). Nếu xung khắc: \(P(A + B) = P(A) + P(B)\).</li>
+    <li>Ít nhất một trong \(n\) biến cố độc lập: \(P = 1 - P(\bar A_1)\cdots P(\bar A_n)\).</li>
+  </ul>
+  <div class="box example"><b>Ví dụ: hệ thống ba bộ phận</b>
+    <p>Máy có ba bộ phận hoạt động độc lập, xác suất hỏng lần lượt 0,1; 0,2; 0,3. Tính xác suất máy có ít nhất một bộ phận hỏng và có đúng một bộ phận hỏng.</p>
+    <p class="ans">Không bộ phận nào hỏng: \(0{,}9 \times 0{,}8 \times 0{,}7 = 0{,}504\), nên ít nhất một hỏng là \(0{,}496\). Đúng một hỏng: \(0{,}1 \cdot 0{,}8 \cdot 0{,}7 + 0{,}9 \cdot 0{,}2 \cdot 0{,}7 + 0{,}9 \cdot 0{,}8 \cdot 0{,}3 = 0{,}056 + 0{,}126 + 0{,}216 = 0{,}398\).</p>
+  </div>
+
+  <h3>3. Xác suất đầy đủ và Bayes</h3>
+  <div class="math">\[P(H) = \sum_{i=1}^{n} P(A_i)\,P(H \mid A_i), \qquad P(A_k \mid H) = \frac{P(A_k)\,P(H \mid A_k)}{P(H)}\]</div>
+  <figure class="fig"><div class="svg"><svg viewBox="0 0 560 248" role="img" aria-label="Cây xác suất cho công thức đầy đủ và Bayes"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahd"/></marker></defs><rect class="bx" x="10" y="92" width="90" height="40" rx="8"/><text x="55.0" y="116.0" text-anchor="middle" class="bt">Người dân</text><line class="arw" x1="100" y1="104" x2="180" y2="52" marker-end="url(#ah)"/><text x="140.0" y="72.0" text-anchor="middle" class="note">0,45</text><line class="arw" x1="100" y1="120" x2="180" y2="172" marker-end="url(#ah)"/><text x="140.0" y="140.0" text-anchor="middle" class="note">0,55</text><rect class="bx2" x="182" y="30" width="130" height="42" rx="8"/><text x="247.0" y="55.0" text-anchor="middle" class="bt">Thu nhập tốt</text><rect class="bx2" x="182" y="152" width="130" height="42" rx="8"/><text x="247.0" y="177.0" text-anchor="middle" class="bt">Không tốt</text><line class="arw" x1="312" y1="42" x2="392" y2="22" marker-end="url(#ah)"/><text x="352.0" y="26.0" text-anchor="middle" class="note">0,6</text><line class="arw" x1="312" y1="60" x2="392" y2="80" marker-end="url(#ah)"/><text x="352.0" y="64.0" text-anchor="middle" class="note">0,4</text><line class="arw" x1="312" y1="164" x2="392" y2="144" marker-end="url(#ah)"/><text x="352.0" y="148.0" text-anchor="middle" class="note">0,25</text><line class="arw" x1="312" y1="182" x2="392" y2="202" marker-end="url(#ah)"/><text x="352.0" y="186.0" text-anchor="middle" class="note">0,75</text><rect class="bx3" x="394" y="6" width="156" height="32" rx="8"/><text x="472.0" y="26.0" text-anchor="middle" class="bt">Tiết kiệm: 0,27</text><rect class="bx" x="394" y="64" width="156" height="32" rx="8"/><text x="472.0" y="84.0" text-anchor="middle" class="bt">Không: 0,18</text><rect class="bx3" x="394" y="128" width="156" height="32" rx="8"/><text x="472.0" y="148.0" text-anchor="middle" class="bt">Tiết kiệm: 0,1375</text><rect class="bx" x="394" y="186" width="156" height="32" rx="8"/><text x="472.0" y="206.0" text-anchor="middle" class="bt">Không: 0,4125</text><text x="280" y="238" text-anchor="middle" class="note">P(tiết kiệm) = 0,27 + 0,1375 = 0,4075;  P(tốt | tiết kiệm) = 0,27 / 0,4075 ≈ 0,663</text></svg></div><figcaption>Cây xác suất của ví dụ thu nhập và tiết kiệm: nhân dọc nhánh, cộng các nhánh cùng kết quả.</figcaption></figure>
+  <div class="box example"><b>Ví dụ: thu nhập và tiết kiệm</b>
+    <p>Vùng X có 45% người thu nhập tốt; trong nhóm này 60% có tiết kiệm, nhóm còn lại 25% có tiết kiệm. (a) Tỷ lệ người có tiết kiệm? (b) Một người có tiết kiệm, xác suất người đó thu nhập tốt?</p>
+    <p class="ans">(a) \(P(H) = 0{,}45 \cdot 0{,}6 + 0{,}55 \cdot 0{,}25 = 0{,}27 + 0{,}1375 = 0{,}4075\). (b) \(P(A_1 \mid H) = 0{,}27 / 0{,}4075 \approx 0{,}6626\).</p>
+  </div>
+
+  <h3>4. Lược đồ Bernoulli</h3>
+  <p>Thực hiện \(n\) phép thử độc lập, mỗi lần biến cố \(A\) xảy ra với xác suất \(p\) không đổi. Xác suất \(A\) xảy ra đúng \(k\) lần:</p>
+  <div class="math">\[P_n(k) = C_n^k\, p^k (1-p)^{n-k}, \qquad k = 0, 1, \dots, n\]</div>
+  <p>Số lần xảy ra có khả năng nhất \(k_0\) thỏa \(np - q \le k_0 \le np + p\) (với \(q = 1 - p\)).</p>
+  <div class="box trap"><b>Dễ nhầm</b><p>Lấy không hoàn lại từ một lô nhỏ thì các lần lấy không độc lập, không dùng Bernoulli mà dùng xác suất cổ điển (tổ hợp). Bắn nhiều phát, kiểm tra nhiều sản phẩm của dây chuyền lớn thì dùng Bernoulli.</p></div>
+</section>
+
+<section id="c2">
+  <h2>Chương 2. Đại lượng ngẫu nhiên</h2>
+  <p class="drill"><a href="luyen-de-xstk.html#C2">Luyện 12 câu của Chương 2</a></p>
+  <div class="box key"><b>Ý chính</b><ol>
+    <li>Rời rạc: bảng phân phối, tổng xác suất bằng 1. Liên tục: hàm mật độ \(f(x)\), diện tích dưới \(f\) bằng 1.</li>
+    <li>\(E(X)\) là giá trị trung bình; \(D(X) = E(X^2) - [E(X)]^2\) đo độ phân tán.</li>
+    <li>Hai chiều: \(\mathrm{cov}(X, Y) = E(XY) - E(X)E(Y)\), hệ số tương quan \(\rho = \mathrm{cov}/(\sigma_X\sigma_Y)\).</li>
+  </ol></div>
+
+  <h3>1. Quy luật phân phối</h3>
+  <ul>
+    <li><b>Rời rạc</b>: bảng \(x_i\) – \(p_i\) với \(\sum p_i = 1\).</li>
+    <li><b>Liên tục</b>: hàm mật độ \(f(x) \ge 0\), \(\int_{-\infty}^{+\infty} f(x)\,dx = 1\), \(P(a &lt; X &lt; b) = \int_a^b f(x)\,dx\). Với ĐLNN liên tục \(P(X = a) = 0\).</li>
+    <li><b>Hàm phân phối</b> \(F(x) = P(X &lt; x)\): không giảm, \(F(-\infty) = 0\), \(F(+\infty) = 1\), \(P(a \le X &lt; b) = F(b) - F(a)\), \(f(x) = F'(x)\).</li>
+  </ul>
+
+  <h3>2. Các tham số đặc trưng</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Tham số</th><th>Rời rạc</th><th>Liên tục</th></tr></thead>
+    <tbody>
+      <tr><td>Vọng toán \(E(X)\)</td><td>\(\sum x_i p_i\)</td><td>\(\int x f(x)\,dx\)</td></tr>
+      <tr><td>Phương sai \(D(X)\)</td><td colspan="2">\(E(X^2) - [E(X)]^2\); độ lệch chuẩn \(\sigma(X) = \sqrt{D(X)}\)</td></tr>
+      <tr><td>Mốt \(\text{Mod}(X)\)</td><td>Giá trị có xác suất lớn nhất</td><td>Điểm \(f(x)\) đạt cực đại</td></tr>
+      <tr><td>Trung vị \(\text{Med}(X)\)</td><td colspan="2">Giá trị \(m\) chia đôi xác suất: \(F(m) = 0{,}5\) (liên tục)</td></tr>
+    </tbody>
+  </table></div>
+  <div class="math">\[E(aX + b) = aE(X) + b, \qquad D(aX + b) = a^2 D(X), \qquad D(X \pm Y) = D(X) + D(Y) \text{ nếu } X, Y \text{ độc lập}\]</div>
+  <div class="box example"><b>Ví dụ: tính vọng toán và phương sai</b>
+    <p>\(X\) nhận các giá trị 0, 1, 2, 3 với xác suất 0,1; 0,3; 0,4; 0,2.</p>
+    <p class="ans">\(E(X) = 0{,}3 + 0{,}8 + 0{,}6 = 1{,}7\); \(E(X^2) = 0{,}3 + 1{,}6 + 1{,}8 = 3{,}7\); \(D(X) = 3{,}7 - 1{,}7^2 = 0{,}81\); \(\sigma(X) = 0{,}9\); \(\text{Mod}(X) = 2\).</p>
+  </div>
+  <div class="box trap"><b>Dễ nhầm</b><p>\(D(X - Y) = D(X) + D(Y)\) (cộng, không trừ) khi độc lập. \(D(2X) = 4D(X)\), không phải \(2D(X)\). Còn \(D(X + X) = D(2X) = 4D(X)\) vì \(X\) không độc lập với chính nó.</p></div>
+
+  <h3>3. Đại lượng ngẫu nhiên hai chiều</h3>
+  <ul>
+    <li>Bảng phân phối đồng thời \(P(X = x_i, Y = y_j) = p_{ij}\); phân phối biên của \(X\) là tổng theo cột (hoặc hàng) tương ứng.</li>
+    <li>\(X, Y\) độc lập khi \(p_{ij} = P(X = x_i)\,P(Y = y_j)\) với mọi ô.</li>
+  </ul>
+  <div class="math">\[\mathrm{cov}(X, Y) = E(XY) - E(X)E(Y), \qquad \rho_{XY} = \frac{\mathrm{cov}(X, Y)}{\sigma_X \sigma_Y} \in [-1;\, 1]\]</div>
+  <p>\(\rho > 0\): cùng chiều; \(\rho &lt; 0\): ngược chiều; \(|\rho|\) càng gần 1 quan hệ tuyến tính càng chặt. Độc lập thì \(\rho = 0\), nhưng \(\rho = 0\) chưa chắc độc lập. \(D(X + Y) = D(X) + D(Y) + 2\,\mathrm{cov}(X, Y)\).</p>
+
+  <h3>4. Bất đẳng thức Chebyshev và luật số lớn</h3>
+  <div class="math">\[P\big(|X - E(X)| &lt; \varepsilon\big) \ge 1 - \frac{D(X)}{\varepsilon^2}\]</div>
+  <p>Luật số lớn: khi \(n\) lớn, trung bình cộng của các ĐLNN độc lập (cùng vọng toán \(a\), phương sai bị chặn) hội tụ theo xác suất về \(a\); tần suất \(f\) hội tụ về xác suất \(p\) (Bernoulli). Đây là cơ sở để dùng \(\bar X\) ước lượng \(a\), dùng \(f\) ước lượng \(p\).</p>
+</section>
+
+<section id="c3">
+  <h2>Chương 3. Một số quy luật phân phối xác suất</h2>
+  <p class="drill"><a href="luyen-de-xstk.html#C3">Luyện 11 câu của Chương 3</a></p>
+  <div class="box key"><b>Ý chính</b><ol>
+    <li>Nhị thức \(B(n, p)\): \(E = np\), \(D = npq\). Poisson \(P(\lambda)\): \(E = D = \lambda\).</li>
+    <li>Chuẩn \(N(a, \sigma^2)\): chuẩn hóa \(U = (X - a)/\sigma \sim N(0, 1)\) rồi tra bảng.</li>
+    <li>\(\chi^2\), Student \(T\), Fisher \(F\) dùng cho ước lượng và kiểm định.</li>
+  </ol></div>
+
+  <h3>1. Các quy luật rời rạc</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Quy luật</th><th>Xác suất</th><th>\(E(X)\)</th><th>\(D(X)\)</th><th>Dùng khi</th></tr></thead>
+    <tbody>
+      <tr><td>Không – một \(A(p)\)</td><td>\(P(X=1) = p\), \(P(X=0) = q\)</td><td>\(p\)</td><td>\(pq\)</td><td>Một phép thử, có hoặc không</td></tr>
+      <tr><td>Nhị thức \(B(n, p)\)</td><td>\(C_n^k p^k q^{n-k}\)</td><td>\(np\)</td><td>\(npq\)</td><td>Số lần thành công trong \(n\) phép thử Bernoulli</td></tr>
+      <tr><td>Poisson \(P(\lambda)\)</td><td>\(e^{-\lambda}\lambda^k / k!\)</td><td>\(\lambda\)</td><td>\(\lambda\)</td><td>Số sự kiện hiếm trong một khoảng thời gian (khách đến, cuộc gọi)</td></tr>
+    </tbody>
+  </table></div>
+  <p>Xấp xỉ: \(n\) lớn, \(p\) nhỏ thì \(B(n, p) \approx P(np)\); \(n\) lớn, \(p\) không quá gần 0 hay 1 thì \(B(n, p) \approx N(np, npq)\).</p>
+
+  <h3>2. Phân phối chuẩn</h3>
+  <div class="math">\[X \sim N(a, \sigma^2): \quad P(x_1 &lt; X &lt; x_2) = \Phi_0\!\left(\frac{x_2 - a}{\sigma}\right) - \Phi_0\!\left(\frac{x_1 - a}{\sigma}\right), \qquad P(|X - a| &lt; \varepsilon) = 2\Phi_0\!\left(\frac{\varepsilon}{\sigma}\right)\]</div>
+  <p>\(\Phi_0(u)\) là hàm Laplace (tích phân từ 0 đến \(u\) của mật độ chuẩn tắc), là hàm lẻ: \(\Phi_0(-u) = -\Phi_0(u)\), \(\Phi_0(u) \approx 0{,}5\) khi \(u \ge 5\). Một số giá trị: \(\Phi_0(1) = 0{,}3413\), \(\Phi_0(1{,}96) = 0{,}475\), \(\Phi_0(2) = 0{,}4772\), \(\Phi_0(3) = 0{,}49865\).</p>
+  <figure class="fig"><div class="svg"><svg viewBox="0 0 560 248" role="img" aria-label="Xác suất của phân phối chuẩn là diện tích dưới đường cong"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahd"/></marker></defs><path class="bx" d="M210.6,200 L210.6,103.0 L214.9,96.9 L219.2,90.9 L223.6,85.0 L227.9,79.2 L232.3,73.7 L236.6,68.4 L240.9,63.4 L245.3,58.8 L249.6,54.6 L254.0,50.9 L258.3,47.6 L262.6,44.9 L267.0,42.8 L271.3,41.2 L275.7,40.3 L280.0,40.0 L284.3,40.3 L288.7,41.2 L293.0,42.8 L297.4,44.9 L301.7,47.6 L306.0,50.9 L310.4,54.6 L314.7,58.8 L319.1,63.4 L323.4,68.4 L327.7,73.7 L332.1,79.2 L336.4,85.0 L340.8,90.9 L345.1,96.9 L349.4,103.0 L353.8,109.0 L358.1,115.0 L362.5,120.9 L366.8,126.7 L371.1,132.4 L375.5,137.8 L379.8,143.1 L384.2,148.1 L384.2,200 Z"/><path class="s1" d="M30.0,199.8 L34.2,199.7 L38.3,199.6 L42.5,199.5 L46.7,199.4 L50.8,199.3 L55.0,199.2 L59.2,199.0 L63.3,198.8 L67.5,198.5 L71.7,198.2 L75.8,197.9 L80.0,197.5 L84.2,197.0 L88.3,196.5 L92.5,195.8 L96.7,195.1 L100.8,194.3 L105.0,193.3 L109.2,192.2 L113.3,191.0 L117.5,189.6 L121.7,188.1 L125.8,186.4 L130.0,184.5 L134.2,182.4 L138.3,180.0 L142.5,177.5 L146.7,174.7 L150.8,171.6 L155.0,168.3 L159.2,164.8 L163.3,161.0 L167.5,156.9 L171.7,152.6 L175.8,148.1 L180.0,143.3 L184.2,138.3 L188.3,133.0 L192.5,127.7 L196.7,122.1 L200.8,116.5 L205.0,110.7 L209.2,104.9 L213.3,99.1 L217.5,93.3 L221.7,87.6 L225.8,82.0 L230.0,76.5 L234.2,71.3 L238.3,66.4 L242.5,61.7 L246.7,57.4 L250.8,53.5 L255.0,50.0 L259.2,47.0 L263.3,44.5 L267.5,42.6 L271.7,41.1 L275.8,40.3 L280.0,40.0 L284.2,40.3 L288.3,41.1 L292.5,42.6 L296.7,44.5 L300.8,47.0 L305.0,50.0 L309.2,53.5 L313.3,57.4 L317.5,61.7 L321.7,66.4 L325.8,71.3 L330.0,76.5 L334.2,82.0 L338.3,87.6 L342.5,93.3 L346.7,99.1 L350.8,104.9 L355.0,110.7 L359.2,116.5 L363.3,122.1 L367.5,127.7 L371.7,133.0 L375.8,138.3 L380.0,143.3 L384.2,148.1 L388.3,152.6 L392.5,156.9 L396.7,161.0 L400.8,164.8 L405.0,168.3 L409.2,171.6 L413.3,174.7 L417.5,177.5 L421.7,180.0 L425.8,182.4 L430.0,184.5 L434.2,186.4 L438.3,188.1 L442.5,189.6 L446.7,191.0 L450.8,192.2 L455.0,193.3 L459.2,194.3 L463.3,195.1 L467.5,195.8 L471.7,196.5 L475.8,197.0 L480.0,197.5 L484.2,197.9 L488.3,198.2 L492.5,198.5 L496.7,198.8 L500.8,199.0 L505.0,199.2 L509.2,199.3 L513.3,199.4 L517.5,199.5 L521.7,199.6 L525.8,199.7 L530.0,199.8"/><line class="ax" x1="30" x2="530" y1="200" y2="200"/><line class="ref" x1="210.6" x2="210.6" y1="40" y2="200"/><text x="210.6" y="218" text-anchor="middle">18</text><line class="ref" x1="280.0" x2="280.0" y1="40" y2="200"/><text x="280.0" y="218" text-anchor="middle">a = 20</text><line class="ref" x1="384.2" x2="384.2" y1="40" y2="200"/><text x="384.2" y="218" text-anchor="middle">23</text><text x="293.8888888888889" y="150" text-anchor="middle" class="bt">P = Φ₀(1,5) − Φ₀(−1)</text><text x="293.8888888888889" y="165" text-anchor="middle" class="bt">= 0,4332 + 0,3413</text><text x="293.8888888888889" y="180" text-anchor="middle" class="bt">= 0,7745</text><text x="210.55555555555554" y="236" text-anchor="middle" class="note">u = −1</text><text x="384.16666666666663" y="236" text-anchor="middle" class="note">u = 1,5</text></svg></div><figcaption>X ~ N(20; 2²): xác suất 18 &lt; X &lt; 23 là phần tô xanh.</figcaption></figure>
+  <ul>
+    <li>Quy tắc \(3\sigma\): \(P(|X - a| &lt; 3\sigma) = 0{,}9973\), gần như chắc chắn \(X\) nằm trong \((a - 3\sigma;\, a + 3\sigma)\).</li>
+    <li>Tổng các ĐLNN chuẩn độc lập là chuẩn: \(X_1 + X_2 \sim N(a_1 + a_2,\, \sigma_1^2 + \sigma_2^2)\).</li>
+    <li>Giá trị tới hạn \(u_\alpha\): \(P(U > u_\alpha) = \alpha\). Hay dùng: \(u_{0{,}05} = 1{,}645\), \(u_{0{,}025} = 1{,}96\), \(u_{0{,}005} = 2{,}575\).</li>
+  </ul>
+  <div class="box example"><b>Ví dụ</b>
+    <p>Thời gian chế tạo một sản phẩm \(X \sim N(20;\, 2^2)\) phút. Tính xác suất chế tạo mất từ 18 đến 23 phút.</p>
+    <p class="ans">\(P(18 &lt; X &lt; 23) = \Phi_0(1{,}5) - \Phi_0(-1) = 0{,}4332 + 0{,}3413 = 0{,}7745\).</p>
+  </div>
+
+  <h3>3. Các phân phối dùng trong thống kê</h3>
+  <ul>
+    <li>\(\chi^2(n)\): tổng bình phương \(n\) ĐLNN chuẩn tắc độc lập; \(E = n\), \(D = 2n\). Dùng cho phương sai.</li>
+    <li>Student \(T(n)\): đối xứng quanh 0, đuôi dày hơn chuẩn; \(n > 30\) gần như \(N(0, 1)\). Dùng khi chưa biết \(\sigma\), mẫu nhỏ.</li>
+    <li>Fisher \(F(n_1, n_2)\): tỷ số hai \(\chi^2\) chia bậc tự do. Dùng so sánh hai phương sai.</li>
+  </ul>
+</section>
+
+<section id="c4">
+  <h2>Chương 4. Mẫu ngẫu nhiên và các thống kê mẫu</h2>
+  <p class="drill"><a href="luyen-de-xstk.html#C4">Luyện 7 câu của Chương 4</a></p>
+  <div class="box key"><b>Ý chính</b><ol>
+    <li>Trung bình mẫu \(\bar X\) ước lượng vọng toán \(a\); tần suất mẫu \(f\) ước lượng tỷ lệ \(p\); \(S'^2\) ước lượng \(\sigma^2\).</li>
+    <li>\(S'^2 = \frac{n}{n-1}S^2\) (phương sai mẫu điều chỉnh, không chệch).</li>
+    <li>\(E(\bar X) = a\), \(D(\bar X) = \sigma^2 / n\).</li>
+  </ol></div>
+  <ul>
+    <li><b>Tổng thể</b> (đám đông): toàn bộ phần tử cần nghiên cứu; <b>mẫu</b>: \(n\) phần tử lấy ra. Mẫu ngẫu nhiên \(W = (X_1, \dots, X_n)\) gồm các ĐLNN độc lập, cùng phân phối với \(X\).</li>
+    <li>Dãy thống kê: các giá trị \(x_i\) với tần số \(n_i\); với số liệu chia khoảng thì lấy giá trị giữa khoảng làm \(x_i\).</li>
+  </ul>
+  <div class="math">\[\bar x = \frac{1}{n}\sum n_i x_i, \qquad S^2 = \overline{x^2} - \bar x^2, \qquad S'^2 = \frac{n}{n-1} S^2, \qquad f = \frac{m}{n}\]</div>
+  <div class="box example"><b>Ví dụ</b>
+    <p>Mẫu: \(x_i\) = 2, 4, 6, 8 với tần số 3, 5, 8, 4 (\(n = 20\)).</p>
+    <p class="ans">\(\bar x = (6 + 20 + 48 + 32)/20 = 5{,}3\); \(\overline{x^2} = (12 + 80 + 288 + 256)/20 = 31{,}8\); \(S^2 = 31{,}8 - 28{,}09 = 3{,}71\); \(S'^2 = \frac{20}{19} \cdot 3{,}71 \approx 3{,}905\); \(S' \approx 1{,}976\).</p>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Thống kê</th><th>Phân phối</th></tr></thead>
+    <tbody>
+      <tr><td>\(U = \dfrac{(\bar X - a)\sqrt n}{\sigma}\)</td><td>\(N(0, 1)\) khi \(X\) chuẩn và biết \(\sigma\) (hoặc \(n\) lớn)</td></tr>
+      <tr><td>\(T = \dfrac{(\bar X - a)\sqrt n}{S'}\)</td><td>Student \(T(n-1)\) khi \(X\) chuẩn, chưa biết \(\sigma\)</td></tr>
+      <tr><td>\(\chi^2 = \dfrac{(n-1)S'^2}{\sigma^2}\)</td><td>\(\chi^2(n-1)\) khi \(X\) chuẩn</td></tr>
+      <tr><td>\(U = \dfrac{(f - p)\sqrt n}{\sqrt{p(1-p)}}\)</td><td>Xấp xỉ \(N(0, 1)\) khi \(n\) lớn</td></tr>
+    </tbody>
+  </table></div>
+  <p class="vn">Máy tính Casio: chế độ STAT (1-VAR, bật cột tần số) cho ngay \(\bar x\), \(\sigma x\) (= \(S\)) và \(sx\) (= \(S'\)). Đề hay hỏi \(S'\) nên lấy \(sx\).</p>
+</section>
+
+<section id="c5">
+  <h2>Chương 5. Ước lượng tham số</h2>
+  <p class="drill"><a href="luyen-de-xstk.html#C5">Luyện 9 câu của Chương 5</a></p>
+  <div class="box key"><b>Ý chính</b><ol>
+    <li>Khoảng tin cậy đối xứng = ước lượng điểm ± độ chính xác \(\varepsilon\).</li>
+    <li>Biết \(\sigma\) hoặc \(n \ge 30\): dùng \(u_{\alpha/2}\); chưa biết \(\sigma\), \(n &lt; 30\), \(X\) chuẩn: dùng \(t_{\alpha/2}^{(n-1)}\).</li>
+    <li>Tăng độ tin cậy thì khoảng rộng ra; tăng \(n\) thì khoảng hẹp lại.</li>
+  </ol></div>
+  <h3>1. Ước lượng điểm</h3>
+  <p>Ước lượng tốt cần <b>không chệch</b> (\(E(\hat\theta) = \theta\)), <b>hiệu quả</b> (phương sai nhỏ nhất trong các ước lượng không chệch) và <b>vững</b> (hội tụ về \(\theta\) khi \(n\) tăng). \(\bar X\), \(f\), \(S'^2\) là ước lượng không chệch; \(S^2\) là ước lượng chệch của \(\sigma^2\).</p>
+
+  <h3>2. Khoảng tin cậy đối xứng, độ tin cậy \(\gamma = 1 - \alpha\)</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Tham số</th><th>Điều kiện</th><th>Khoảng tin cậy</th></tr></thead>
+    <tbody>
+      <tr><td>Vọng toán \(a\)</td><td>Biết \(\sigma\)</td><td>\(\bar x \pm u_{\alpha/2}\,\dfrac{\sigma}{\sqrt n}\)</td></tr>
+      <tr><td>Vọng toán \(a\)</td><td>Chưa biết \(\sigma\), \(n \ge 30\)</td><td>\(\bar x \pm u_{\alpha/2}\,\dfrac{S'}{\sqrt n}\)</td></tr>
+      <tr><td>Vọng toán \(a\)</td><td>Chưa biết \(\sigma\), \(n &lt; 30\), \(X\) chuẩn</td><td>\(\bar x \pm t_{\alpha/2}^{(n-1)}\,\dfrac{S'}{\sqrt n}\)</td></tr>
+      <tr><td>Tỷ lệ \(p\)</td><td>\(n\) lớn</td><td>\(f \pm u_{\alpha/2}\sqrt{\dfrac{f(1-f)}{n}}\)</td></tr>
+      <tr><td>Phương sai \(\sigma^2\)</td><td>\(X\) chuẩn, chưa biết \(a\)</td><td>\(\left(\dfrac{(n-1)S'^2}{\chi^2_{\alpha/2}(n-1)};\ \dfrac{(n-1)S'^2}{\chi^2_{1-\alpha/2}(n-1)}\right)\)</td></tr>
+    </tbody>
+  </table></div>
+  <p>Khoảng tin cậy một phía (tối đa, tối thiểu) dùng \(u_\alpha\) hoặc \(t_\alpha\) thay cho \(u_{\alpha/2}\), ví dụ \(a &lt; \bar x + u_\alpha \sigma / \sqrt n\).</p>
+  <div class="box example"><b>Ví dụ: ước lượng tỷ lệ</b>
+    <p>Điều tra 400 hộ, 120 hộ dùng dịch vụ A. Ước lượng tỷ lệ hộ dùng dịch vụ A với độ tin cậy 95%.</p>
+    <p class="ans">\(f = 0{,}3\); \(\varepsilon = 1{,}96\sqrt{0{,}3 \cdot 0{,}7 / 400} = 1{,}96 \times 0{,}0229 \approx 0{,}0449\). Khoảng tin cậy \((0{,}2551;\ 0{,}3449)\).</p>
+  </div>
+  <h3>3. Kích thước mẫu cần thiết</h3>
+  <div class="math">\[n \ge \left(\frac{u_{\alpha/2}\,\sigma}{\varepsilon}\right)^2 \text{ (vọng toán)}, \qquad n \ge \frac{u_{\alpha/2}^2\, f(1-f)}{\varepsilon^2} \text{ (tỷ lệ)}\]</div>
+  <p>Làm tròn lên số nguyên. Muốn giảm \(\varepsilon\) đi một nửa thì phải tăng \(n\) lên 4 lần.</p>
+</section>
+
+<section id="c6">
+  <h2>Chương 6. Kiểm định giả thuyết thống kê</h2>
+  <p class="drill"><a href="luyen-de-xstk.html#C6">Luyện 10 câu của Chương 6</a></p>
+  <div class="box key"><b>Ý chính</b><ol>
+    <li>Ba bước: đặt \(H_0\), \(H_1\); chọn tiêu chuẩn kiểm định \(G\) và miền bác bỏ \(W_\alpha\); tính \(G_{qs}\) rồi kết luận.</li>
+    <li>\(H_1\) có dấu \(\ne\) thì miền bác bỏ hai phía (\(u_{\alpha/2}\)); dấu \(>\) hoặc \(&lt;\) thì một phía (\(u_\alpha\)).</li>
+    <li>Sai lầm loại I: bác bỏ \(H_0\) đúng, xác suất \(\alpha\). Loại II: chấp nhận \(H_0\) sai.</li>
+  </ol></div>
+  <h3>1. Khái niệm</h3>
+  <ul>
+    <li>\(\alpha\) là mức ý nghĩa: xác suất mắc sai lầm loại I mà ta chấp nhận. Giảm \(\alpha\) (với \(n\) cố định) thì xác suất sai lầm loại II tăng.</li>
+    <li>Nếu \(G_{qs} \in W_\alpha\): bác bỏ \(H_0\), chấp nhận \(H_1\). Nếu không: chưa có cơ sở bác bỏ \(H_0\).</li>
+  </ul>
+  <figure class="fig"><div class="svg"><svg viewBox="0 0 560 200" role="img" aria-label="Miền bác bỏ hai phía và một phía"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahd"/></marker></defs><path fill="#efb862" fill-opacity=".75" d="M-6.2,150 L-6.2,149.8 L-4.6,149.8 L-2.9,149.8 L-1.3,149.8 L0.4,149.7 L2.1,149.7 L3.7,149.6 L5.4,149.6 L7.1,149.5 L8.7,149.4 L10.4,149.4 L12.1,149.3 L13.7,149.2 L15.4,149.0 L17.1,148.9 L18.7,148.8 L20.4,148.6 L22.1,148.4 L23.7,148.3 L25.4,148.0 L27.1,147.8 L28.7,147.5 L30.4,147.2 L32.1,146.9 L33.7,146.6 L35.4,146.2 L37.1,145.8 L38.7,145.3 L40.4,144.8 L42.1,144.3 L43.7,143.7 L45.4,143.0 L47.0,142.3 L48.7,141.6 L50.4,140.8 L52.0,139.9 L53.7,139.0 L55.4,138.0 L57.0,136.9 L58.7,135.8 L60.4,134.6 L60.4,150 Z"/><path fill="#efb862" fill-opacity=".75" d="M219.6,150 L219.6,134.6 L221.3,135.8 L223.0,136.9 L224.6,138.0 L226.3,139.0 L228.0,139.9 L229.6,140.8 L231.3,141.6 L232.9,142.3 L234.6,143.0 L236.3,143.7 L237.9,144.3 L239.6,144.8 L241.3,145.3 L242.9,145.8 L244.6,146.2 L246.3,146.6 L247.9,146.9 L249.6,147.2 L251.3,147.5 L252.9,147.8 L254.6,148.0 L256.3,148.3 L257.9,148.4 L259.6,148.6 L261.3,148.8 L262.9,148.9 L264.6,149.0 L266.3,149.2 L267.9,149.3 L269.6,149.4 L271.3,149.4 L272.9,149.5 L274.6,149.6 L276.3,149.6 L277.9,149.7 L279.6,149.7 L281.3,149.8 L282.9,149.8 L284.6,149.8 L286.2,149.8 L286.2,150 Z"/><path class="s1" d="M10.0,149.4 L12.2,149.3 L14.3,149.1 L16.5,149.0 L18.7,148.8 L20.8,148.6 L23.0,148.3 L25.2,148.1 L27.3,147.8 L29.5,147.4 L31.7,147.0 L33.8,146.5 L36.0,146.0 L38.2,145.5 L40.3,144.8 L42.5,144.1 L44.7,143.3 L46.8,142.4 L49.0,141.5 L51.2,140.4 L53.3,139.2 L55.5,137.9 L57.7,136.5 L59.8,135.0 L62.0,133.4 L64.2,131.6 L66.3,129.7 L68.5,127.7 L70.7,125.5 L72.8,123.2 L75.0,120.8 L77.2,118.3 L79.3,115.6 L81.5,112.8 L83.7,109.9 L85.8,106.8 L88.0,103.7 L90.2,100.5 L92.3,97.2 L94.5,93.9 L96.7,90.6 L98.8,87.2 L101.0,83.8 L103.2,80.4 L105.3,77.0 L107.5,73.8 L109.7,70.5 L111.8,67.4 L114.0,64.4 L116.2,61.6 L118.3,58.9 L120.5,56.4 L122.7,54.1 L124.8,52.1 L127.0,50.2 L129.2,48.7 L131.3,47.4 L133.5,46.3 L135.7,45.6 L137.8,45.1 L140.0,45.0 L142.2,45.1 L144.3,45.6 L146.5,46.3 L148.7,47.4 L150.8,48.7 L153.0,50.2 L155.2,52.1 L157.3,54.1 L159.5,56.4 L161.7,58.9 L163.8,61.6 L166.0,64.4 L168.2,67.4 L170.3,70.5 L172.5,73.8 L174.7,77.0 L176.8,80.4 L179.0,83.8 L181.2,87.2 L183.3,90.6 L185.5,93.9 L187.7,97.2 L189.8,100.5 L192.0,103.7 L194.2,106.8 L196.3,109.9 L198.5,112.8 L200.7,115.6 L202.8,118.3 L205.0,120.8 L207.2,123.2 L209.3,125.5 L211.5,127.7 L213.7,129.7 L215.8,131.6 L218.0,133.4 L220.2,135.0 L222.3,136.5 L224.5,137.9 L226.7,139.2 L228.8,140.4 L231.0,141.5 L233.2,142.4 L235.3,143.3 L237.5,144.1 L239.7,144.8 L241.8,145.5 L244.0,146.0 L246.2,146.5 L248.3,147.0 L250.5,147.4 L252.7,147.8 L254.8,148.1 L257.0,148.3 L259.2,148.6 L261.3,148.8 L263.5,149.0 L265.7,149.1 L267.8,149.3 L270.0,149.4"/><line class="ax" x1="10" x2="270" y1="150" y2="150"/><text x="140" y="22" text-anchor="middle" class="bt">H₁: a ≠ a₀ (hai phía)</text><text x="60.4" y="168" text-anchor="middle" class="note">−u(α/2)</text><text x="219.6" y="168" text-anchor="middle" class="note">u(α/2)</text><text x="140" y="190" text-anchor="middle" class="note">Miền bác bỏ tô cam, tổng diện tích α</text><path fill="#efb862" fill-opacity=".75" d="M486.8,150 L486.8,122.9 L488.8,125.0 L490.8,127.0 L492.8,128.9 L494.8,130.7 L496.8,132.4 L498.7,134.0 L500.7,135.4 L502.7,136.8 L504.7,138.1 L506.7,139.2 L508.7,140.3 L510.7,141.3 L512.6,142.2 L514.6,143.0 L516.6,143.8 L518.6,144.5 L520.6,145.1 L522.6,145.7 L524.6,146.2 L526.5,146.6 L528.5,147.0 L530.5,147.4 L532.5,147.7 L534.5,148.0 L536.5,148.3 L538.5,148.5 L540.4,148.7 L542.4,148.9 L544.4,149.0 L546.4,149.2 L548.4,149.3 L550.4,149.4 L552.4,149.5 L554.3,149.6 L556.3,149.6 L558.3,149.7 L560.3,149.7 L562.3,149.8 L564.3,149.8 L566.2,149.8 L566.2,150 Z"/><path class="s1" d="M290.0,149.4 L292.2,149.3 L294.3,149.1 L296.5,149.0 L298.7,148.8 L300.8,148.6 L303.0,148.3 L305.2,148.1 L307.3,147.8 L309.5,147.4 L311.7,147.0 L313.8,146.5 L316.0,146.0 L318.2,145.5 L320.3,144.8 L322.5,144.1 L324.7,143.3 L326.8,142.4 L329.0,141.5 L331.2,140.4 L333.3,139.2 L335.5,137.9 L337.7,136.5 L339.8,135.0 L342.0,133.4 L344.2,131.6 L346.3,129.7 L348.5,127.7 L350.7,125.5 L352.8,123.2 L355.0,120.8 L357.2,118.3 L359.3,115.6 L361.5,112.8 L363.7,109.9 L365.8,106.8 L368.0,103.7 L370.2,100.5 L372.3,97.2 L374.5,93.9 L376.7,90.6 L378.8,87.2 L381.0,83.8 L383.2,80.4 L385.3,77.0 L387.5,73.8 L389.7,70.5 L391.8,67.4 L394.0,64.4 L396.2,61.6 L398.3,58.9 L400.5,56.4 L402.7,54.1 L404.8,52.1 L407.0,50.2 L409.2,48.7 L411.3,47.4 L413.5,46.3 L415.7,45.6 L417.8,45.1 L420.0,45.0 L422.2,45.1 L424.3,45.6 L426.5,46.3 L428.7,47.4 L430.8,48.7 L433.0,50.2 L435.2,52.1 L437.3,54.1 L439.5,56.4 L441.7,58.9 L443.8,61.6 L446.0,64.4 L448.2,67.4 L450.3,70.5 L452.5,73.8 L454.7,77.0 L456.8,80.4 L459.0,83.8 L461.2,87.2 L463.3,90.6 L465.5,93.9 L467.7,97.2 L469.8,100.5 L472.0,103.7 L474.2,106.8 L476.3,109.9 L478.5,112.8 L480.7,115.6 L482.8,118.3 L485.0,120.8 L487.2,123.2 L489.3,125.5 L491.5,127.7 L493.7,129.7 L495.8,131.6 L498.0,133.4 L500.2,135.0 L502.3,136.5 L504.5,137.9 L506.7,139.2 L508.8,140.4 L511.0,141.5 L513.2,142.4 L515.3,143.3 L517.5,144.1 L519.7,144.8 L521.8,145.5 L524.0,146.0 L526.2,146.5 L528.3,147.0 L530.5,147.4 L532.7,147.8 L534.8,148.1 L537.0,148.3 L539.2,148.6 L541.3,148.8 L543.5,149.0 L545.7,149.1 L547.8,149.3 L550.0,149.4"/><line class="ax" x1="290" x2="550" y1="150" y2="150"/><text x="420" y="22" text-anchor="middle" class="bt">H₁: a &gt; a₀ (phía phải)</text><text x="486.8" y="168" text-anchor="middle" class="note">u(α)</text><text x="420" y="190" text-anchor="middle" class="note">Miền bác bỏ tô cam, tổng diện tích α</text></svg></div><figcaption>Miền bác bỏ với α = 5%: hai phía dùng u(α/2) = 1,96; một phía dùng u(α) = 1,645.</figcaption></figure>
+
+  <h3>2. Kiểm định một tham số</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Giả thuyết \(H_0\)</th><th>Tiêu chuẩn \(G\)</th><th>Miền bác bỏ (với \(H_1: \ne\); \(>\); \(&lt;\))</th></tr></thead>
+    <tbody>
+      <tr><td>\(a = a_0\), biết \(\sigma\) hoặc \(n \ge 30\)</td><td>\(U = \dfrac{(\bar X - a_0)\sqrt n}{\sigma \text{ (hoặc } S')}\)</td><td>\(|U| > u_{\alpha/2}\); \(U > u_\alpha\); \(U &lt; -u_\alpha\)</td></tr>
+      <tr><td>\(a = a_0\), \(n &lt; 30\), \(X\) chuẩn, chưa biết \(\sigma\)</td><td>\(T = \dfrac{(\bar X - a_0)\sqrt n}{S'}\)</td><td>\(|T| > t_{\alpha/2}^{(n-1)}\); \(T > t_\alpha^{(n-1)}\); \(T &lt; -t_\alpha^{(n-1)}\)</td></tr>
+      <tr><td>\(p = p_0\)</td><td>\(U = \dfrac{(f - p_0)\sqrt n}{\sqrt{p_0(1 - p_0)}}\)</td><td>Như dòng đầu</td></tr>
+      <tr><td>\(\sigma^2 = \sigma_0^2\)</td><td>\(\chi^2 = \dfrac{(n-1)S'^2}{\sigma_0^2}\)</td><td>\(\chi^2 > \chi^2_{\alpha/2}\) hoặc \(\chi^2 &lt; \chi^2_{1-\alpha/2}\); \(\chi^2 > \chi^2_\alpha\); \(\chi^2 &lt; \chi^2_{1-\alpha}\)</td></tr>
+    </tbody>
+  </table></div>
+  <div class="box example"><b>Ví dụ: kiểm định vọng toán</b>
+    <p>Doanh số trung bình trước đây 780 nghìn đồng/ngày. Sau khuyến mại, mẫu 36 ngày có \(\bar x = 800\), \(S' = 45\). Với \(\alpha = 5\%\), khuyến mại có làm tăng doanh số trung bình không?</p>
+    <p class="ans">\(H_0: a = 780\), \(H_1: a > 780\). \(U_{qs} = (800 - 780)\sqrt{36}/45 = 2{,}667 > u_{0{,}05} = 1{,}645\). Bác bỏ \(H_0\): có thể cho rằng doanh số trung bình đã tăng.</p>
+  </div>
+
+  <h3>3. So sánh hai tham số</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Giả thuyết</th><th>Tiêu chuẩn</th></tr></thead>
+    <tbody>
+      <tr><td>\(a_1 = a_2\), mẫu lớn (hoặc biết \(\sigma_1, \sigma_2\))</td><td>\(U = \dfrac{\bar X_1 - \bar X_2}{\sqrt{S_1'^2/n_1 + S_2'^2/n_2}}\)</td></tr>
+      <tr><td>\(p_1 = p_2\)</td><td>\(U = \dfrac{f_1 - f_2}{\sqrt{\bar f(1 - \bar f)\left(\frac{1}{n_1} + \frac{1}{n_2}\right)}}\), \(\bar f = \dfrac{m_1 + m_2}{n_1 + n_2}\)</td></tr>
+      <tr><td>\(\sigma_1^2 = \sigma_2^2\), hai tổng thể chuẩn</td><td>\(F = \dfrac{S_1'^2}{S_2'^2} \sim F(n_1 - 1,\, n_2 - 1)\); hai phía bác bỏ khi \(F > f_{\alpha/2}\) hoặc \(F &lt; f_{1-\alpha/2}\)</td></tr>
+    </tbody>
+  </table></div>
+  <div class="box trap"><b>Dễ nhầm</b><p>Đề hỏi "có thể cho rằng … khác …" là hai phía; "tăng", "cao hơn", "giảm", "thấp hơn" là một phía. Kết luận "chưa có cơ sở bác bỏ \(H_0\)" không có nghĩa là đã chứng minh \(H_0\) đúng.</p></div>
+</section>
+
+      <p class="foot">Tổng hợp từ slide, giáo trình và tài liệu ôn tập của môn. Ví dụ, số liệu và câu hỏi là tự đặt.</p>
+  </article>
+</div>
+
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] },
+  svg: { fontCache: "global" },
+  options: { enableMenu: false }
+};
+</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+<script>addEventListener("beforeprint", () => document.querySelectorAll("details").forEach(d => d.open = true));</script>
+
+</html>

@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>html{-webkit-text-size-adjust:100%}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Law 1 (CFAB), Sổ tay ôn thi</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+:root {
+  --bg: #ffffff; --ink: #1c2620; --muted: #56645b; --line: #d9e6de;
+  --green: #1f7a4d; --green-dark: #155a38; --green-soft: #ecf6f0; --green-pale: #f6fbf8;
+  --font: "Noto Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--bg); color: var(--ink); font: 17px/1.75 var(--font); }
+a { color: var(--green); }
+a:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+
+.band { background: var(--green); color: #fff; }
+.band .in, .wrap {
+  max-width: 1100px; margin: 0 auto;
+  padding-left: max(18px, env(safe-area-inset-left, 0px));
+  padding-right: max(18px, env(safe-area-inset-right, 0px));
+}
+.band .in { padding-block: 30px 28px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 24px; }
+h1 { font-size: clamp(28px, 4vw, 36px); line-height: 1.2; font-weight: 700; margin: 0 0 6px; }
+.band p { margin: 0; color: #dcefe4; max-width: 60ch; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { display: inline-block; text-decoration: none; font-weight: 600; font-size: 15px; padding: 9px 16px; border-radius: 6px; background: #fff; color: var(--green-dark); border: 1px solid #fff; }
+.btn.alt { background: transparent; color: #fff; }
+
+.wrap { padding-block: 32px 64px; display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 40px; align-items: start; }
+.toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 20px); max-height: calc(100vh - 40px); overflow-y: auto; font-size: 15px; line-height: 1.45; }
+.toc p { font-weight: 700; margin: 14px 0 6px; color: var(--green-dark); }
+.toc p:first-child { margin-top: 0; }
+.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; max-width: none; }
+.toc a { display: block; padding: 4px 8px; border-radius: 4px; color: var(--ink); text-decoration: none; }
+.toc a:hover { background: var(--green-soft); color: var(--green-dark); }
+@media (max-width: 860px) {
+  .wrap { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .toc { position: static; max-height: none; border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; }
+  .toc ol { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+}
+
+article { min-width: 0; }
+section { grid-template-columns: minmax(0, 1fr); padding: 30px 0 34px; border-top: 1px solid var(--line); scroll-margin-top: 12px; display: grid; gap: 14px; min-width: 0; }
+section:first-child { border-top: none; padding-top: 0; }
+.part { font-size: 15px; font-weight: 700; color: var(--muted); margin: 0 0 -8px; }
+h2 { font-size: clamp(22px, 2.6vw, 27px); line-height: 1.3; font-weight: 700; color: var(--green-dark); margin: 0 0 2px; text-wrap: balance; }
+h3 { font-size: 19px; line-height: 1.4; font-weight: 700; color: var(--green-dark); margin: 12px 0 0; }
+p { margin: 0; max-width: 74ch; }
+ul, ol { margin: 0; padding-left: 24px; display: grid; gap: 5px; max-width: 74ch; }
+
+.math { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+.flabel { font-weight: 600; margin-bottom: -10px; }
+.box { border-radius: 6px; padding: 14px 18px; display: grid; gap: 8px; min-width: 0; background: var(--green-soft); }
+.box > b:first-child { color: var(--green-dark); }
+.box > * { min-width: 0; }
+.box p, .box li, section > p, section > ul li, section > ol li { overflow-x: auto; overflow-y: hidden; }
+/* li có overflow (để công thức dài cuộn ngang) làm mất dấu đầu dòng mặc định, nên tự vẽ dấu bên trong li */
+.box li, section > ul > li, section > ol > li { list-style: none; position: relative; padding-left: 22px; }
+.box ul, .box ol, section > ul, section > ol { padding-left: 2px; }
+.box ul > li::before, section > ul > li::before { content: ""; position: absolute; left: 6px; top: .72em; width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+.box ol, section > ol { counter-reset: n; }
+.box ol > li, section > ol > li { counter-increment: n; }
+.box ol > li::before, section > ol > li::before { content: counter(n) "."; position: absolute; left: 0; font-weight: 600; color: var(--green-dark); }
+.example { background: var(--bg); border: 1px solid var(--line); }
+.example .ans { border-top: 1px solid var(--line); padding-top: 8px; }
+.trap { background: var(--green-pale); border: 1px solid #c3e0cd; }
+
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; }
+table { border-collapse: collapse; width: 100%; font-size: 15.5px; line-height: 1.55; }
+th, td { text-align: left; padding: 10px 13px; border-top: 1px solid var(--line); vertical-align: top; }
+thead th { border-top: none; background: var(--green-soft); color: var(--green-dark); font-weight: 700; }
+tbody th { font-weight: 600; }
+.foot { font-size: 14px; color: var(--muted); padding-top: 18px; border-top: 1px solid var(--line); }
+mjx-container { max-width: 100%; }
+mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
+
+@page { size: A4; margin: 15mm 15mm 16mm; }
+@media print {
+  body { font-size: 11pt; line-height: 1.6; }
+  .band { background: none; color: var(--ink); }
+  .band .in { padding: 0 0 4mm; display: block; border-bottom: 2px solid var(--green); }
+  .band h1 { color: var(--green-dark); }
+  .band p { color: var(--muted); }
+  .links, .toc { display: none !important; }
+  .wrap { display: block; padding: 6mm 0 0; max-width: none; }
+  section { border: none; padding: 0; margin: 0 0 6mm; }
+  section + section { break-before: page; }
+  h1 { font-size: 22pt; }
+  h2 { font-size: 16pt; break-after: avoid; }
+  h3 { font-size: 12.5pt; break-after: avoid; }
+  .box, .tbl, .math, tr, li { break-inside: avoid; }
+  .tbl, .math { overflow: visible; }
+  a { color: inherit; text-decoration: none; }
+  html { scroll-behavior: auto; }
+}
+.vt { margin: -10px 0 0; font-size: 16px; font-weight: 600; color: var(--muted); }
+.cover { display: grid; gap: 2px; color: var(--muted); font-size: 15px; padding-bottom: 20px; }
+.cover p { max-width: none; }
+h4 { font-size: 17px; line-height: 1.4; font-weight: 700; color: var(--green-dark); margin: 6px 0 0; }
+.key ol { padding-left: 22px; }
+code { font: 14px/1.4 ui-monospace, Consolas, monospace; background: var(--green-soft); padding: 1px 5px; border-radius: 4px; }
+td ul { padding-left: 18px; gap: 2px; }
+@media (max-width: 600px) { th, td { min-width: 7.5em; padding: 8px 10px; } }
+td img { display: block; max-width: 320px; }
+.vn { font-style: italic; color: #3f5247; border-left: 3px solid #c3e0cd; padding: 2px 0 2px 12px; }
+.drill{margin:-4px 0 2px;display:flex;flex-wrap:wrap;gap:6px}.drill a{display:inline-block;font-weight:600;font-size:14px;padding:6px 12px;border-radius:999px;background:var(--green-soft);color:var(--green-dark);text-decoration:none}.drill a:hover{background:#d5ecdd}@media print{.drill{display:none}}
+.fig { margin: 4px 0; display: grid; gap: 6px; min-width: 0; }
+.fig .svg { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 6px; }
+.fig svg { display: block; width: 100%; min-width: 420px; height: auto; }
+.fig figcaption { font-size: 14px; color: var(--muted); }
+.fig img { display: block; width: 100%; max-width: 760px; height: auto; margin: 0 auto; }
+.fig svg text { font: 12px "Noto Sans", system-ui, sans-serif; fill: #3f5247; }
+.fig svg .lab { font-weight: 600; }
+.fig svg .note { font-size: 11.5px; fill: #3f5247; }
+.fig svg .bt { font-weight: 700; fill: #155a38; }
+.fig .gr { stroke: #e6efe9; } .fig .ax { stroke: #8aa595; stroke-width: 1.2; }
+.fig .ref { stroke: #9fb3a6; stroke-dasharray: 5 4; }
+.fig .s1, .fig .s2, .fig .s3 { fill: none; stroke-width: 2.6; stroke-linejoin: round; }
+.fig .s1 { stroke: #1f7a4d; } .fig .s2 { stroke: #c27c12; } .fig .s3 { stroke: #2f68ad; }
+.fig .dash { stroke-dasharray: 7 5; }
+.fig .pt { fill: #1f7a4d; } .fig .lgbg { fill: #fff; opacity: .9; }
+.fig .bx { fill: #ecf6f0; stroke: #8cc4a3; } .fig .bx2 { fill: #f4f8f5; stroke: #b9d4c3; } .fig .bx3 { fill: #fdf3e6; stroke: #e3b46b; }
+.fig .arw { stroke: #5a7a66; stroke-width: 1.6; } .fig .ahd { fill: #5a7a66; }
+.fig path.arw { fill: none; } .fig .dl { stroke-dasharray: 5 4; }
+@media print { .fig .svg { border: none; padding: 0; } .fig svg { min-width: 0; } .fig { break-inside: avoid; } }
+/* Sổ tay các môn chia theo chương: câu hỏi ôn tự luận bấm để mở gợi ý trả lời; bản in mở sẵn mọi câu. */
+details.qa { border: 1px solid var(--line); border-radius: 8px; background: var(--green-pale); min-width: 0; }
+details.qa > summary { cursor: pointer; list-style: none; position: relative; padding: 11px 16px 11px 42px; font-weight: 600; line-height: 1.55; }
+details.qa > summary::-webkit-details-marker { display: none; }
+details.qa > summary::before { content: "+"; position: absolute; left: 14px; top: 10px; width: 20px; height: 20px; border-radius: 50%; background: var(--green); color: #fff; font: 700 15px/20px var(--font); text-align: center; }
+details.qa[open] > summary::before { content: "−"; }
+details.qa > summary:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; border-radius: 8px; }
+details.qa > div { padding: 2px 16px 12px; border-top: 1px solid var(--line); display: grid; gap: 8px; min-width: 0; overflow-x: auto; }
+details.qa > div > p, details.qa > div > ul, details.qa > div > ol { margin: 8px 0 0; }
+details.qa ul, details.qa ol { padding-left: 22px; }
+.qa-list { display: grid; gap: 10px; }
+@media print {
+  details.qa { break-inside: avoid; background: none; }
+  details.qa > summary::before { display: none; }
+  details.qa > summary { padding-left: 16px; }
+  details.qa::details-content { content-visibility: visible; display: block; }
+}
+
+</style>
+
+
+<style>/* Thanh điều hướng chung: đổi môn (giữ nguyên chức năng đang dùng) và đổi giữa Sổ tay, Luyện đề, PDF của môn đang xem */
+.tn { background: #0f3b29; color: #fff; font: 600 14px/1.2 "Noto Sans", "Segoe UI", system-ui, sans-serif; position: relative; z-index: 30; }
+.tn-in { max-width: 1160px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.tn a { text-decoration: none; }
+.tn a:focus-visible { outline: 2px solid #9fdcb8; outline-offset: 2px; }
+.tn-home { color: #fff; font-weight: 800; font-size: 16px; padding: 6px 2px; }
+.tn-pick { position: relative; }
+.tn-pick summary { list-style: none; cursor: pointer; color: #fff; background: rgba(255, 255, 255, .1); padding: 7px 14px; border-radius: 999px; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; }
+.tn-pick summary::-webkit-details-marker { display: none; }
+.tn-pick summary::after { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); }
+.tn-pick[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+.tn-pick summary:hover { background: rgba(255, 255, 255, .16); }
+.tn-pick summary:focus-visible { outline: 2px solid #9fdcb8; outline-offset: 2px; }
+.tn-k { color: #9fdcb8; font-weight: 600; }
+.tn-menu { position: absolute; top: calc(100% + 8px); left: 0; z-index: 40; width: min(320px, calc(100vw - 32px)); max-height: min(70vh, 480px); overflow-y: auto; background: #fff; color: #13201a; border-radius: 12px; box-shadow: 0 12px 32px rgba(0, 0, 0, .22); padding: 10px; display: grid; gap: 6px; }
+.tn-menu input { font: 400 15px "Noto Sans", system-ui, sans-serif; padding: 8px 10px; border: 1px solid #d5e4db; border-radius: 8px; width: 100%; color: #13201a; background: #f6faf7; }
+.tn-g p { margin: 6px 8px 2px; font-size: 12px; font-weight: 700; color: #5a6a61; text-transform: uppercase; letter-spacing: .05em; }
+.tn-g a { display: block; padding: 8px 10px; border-radius: 8px; color: #13201a; font-weight: 600; }
+.tn-g a:hover { background: #eef5f1; }
+.tn-g a[aria-current] { background: #d4f0df; color: #0f3b29; }
+.tn-g a:focus-visible { outline-color: #1e7b4c; }
+.tn-func { display: flex; gap: 2px; background: rgba(255, 255, 255, .08); border-radius: 999px; padding: 3px; }
+.tn-f { color: #cfe9da; padding: 6px 13px; border-radius: 999px; white-space: nowrap; }
+.tn-f:hover { color: #fff; }
+.tn-f[aria-current] { background: #9fdcb8; color: #0f3b29; }
+.tn-func { margin-left: auto; }
+@media (max-width: 520px) { .tn-func { margin-left: 0; } }
+@media (min-width: 860px) {
+  .tn { position: sticky; top: env(safe-area-inset-top, 0px); }
+  .rail { top: calc(env(safe-area-inset-top, 0px) + 72px); }
+  .toc { top: calc(env(safe-area-inset-top, 0px) + 76px); max-height: calc(100vh - 100px); }
+  article section, main section { scroll-margin-top: 72px; }
+}
+@media print { .tn { display: none; } }
+</style>
+<nav class="tn" aria-label="Chuyển môn và chức năng"><div class="tn-in"><a class="tn-home" href="index.html">Góc ôn thi</a><details class="tn-pick"><summary><span class="tn-k">Luật &amp; đạo đức nghề nghiệp</span>Luật 1</summary><div class="tn-menu"><input type="search" placeholder="Tìm môn…" aria-label="Tìm môn"><div class="tn-g"><p>Toán – thống kê</p><a href="so-tay.html" data-ten="kinh tế lượng kinh tế lượng toán – thống kê">Kinh tế lượng</a><a href="so-tay-xstk.html" data-ten="lý thuyết xác suất và thống kê toán xác suất thống kê toán – thống kê">Xác suất thống kê</a></div><div class="tn-g"><p>CFA Level I</p><a href="so-tay-equity.html" data-ten="equity equity cfa level i">Equity</a><a href="so-tay-fixed-income.html" data-ten="fixed income fixed income cfa level i">Fixed Income</a><a href="so-tay-derivatives.html" data-ten="derivatives derivatives cfa level i">Derivatives</a><a href="so-tay-alternatives.html" data-ten="alternative investments alternatives cfa level i">Alternatives</a></div><div class="tn-g"><p>Tài chính – kế toán</p><a href="so-tay-pttc.html" data-ten="lý thuyết phân tích tài chính phân tích tài chính tài chính – kế toán">Phân tích tài chính</a><a href="so-tay-accounting-1.html" data-ten="accounting 1 (cfab) accounting 1 tài chính – kế toán">Accounting 1</a><a href="so-tay-qltcc.html" data-ten="quản lý tài chính công quản lý tài chính công tài chính – kế toán">Quản lý tài chính công</a></div><div class="tn-g"><p>Luật &amp; đạo đức nghề nghiệp</p><a href="so-tay-law-1.html" aria-current="page" data-ten="law 1 (cfab) luật 1 luật &amp; đạo đức nghề nghiệp">Luật 1</a><a href="so-tay-ethics.html" data-ten="ethics and professional standards ethics luật &amp; đạo đức nghề nghiệp">Ethics</a></div></div></details><div class="tn-func"><a class="tn-f" href="so-tay-law-1.html" aria-current="page">Sổ tay</a><a class="tn-f" href="luyen-de-law-1.html">Luyện đề</a><a class="tn-f" href="so-tay-law-1.pdf" download>PDF</a></div></div></nav>
+<script>(()=>{const d=document.querySelector(".tn-pick");if(!d)return;const f=d.querySelector("input");
+f.addEventListener("input",()=>{const q=f.value.trim().toLowerCase();d.querySelectorAll(".tn-g").forEach(g=>{let any=false;g.querySelectorAll("a").forEach(a=>{const ok=!q||a.dataset.ten.includes(q);a.hidden=!ok;any=any||ok;});g.hidden=!any;});});
+d.addEventListener("toggle",()=>{if(d.open&&matchMedia("(hover: hover)").matches)setTimeout(()=>f.focus(),0);});
+document.addEventListener("click",e=>{if(d.open&&!d.contains(e.target))d.open=false;});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&d.open){d.open=false;d.querySelector("summary").focus();}});})();</script>
+<script>try{localStorage.setItem("on-thi-gan-day",JSON.stringify({href:location.pathname.split("/").pop()||"index.html",title:document.title}))}catch(_){}</script>
+<header class="band">
+  <div class="in">
+    <div>
+      <h1>Law 1 (CFAB)</h1>
+      <p>Hệ thống pháp luật Anh, hình thành hợp đồng, chấm dứt hợp đồng và biện pháp khắc phục, luật hình sự: gian lận, hối lộ, rửa tiền.</p>
+    </div>
+    <div class="links"><a class="btn" href="luyen-de-law-1.html">Luyện trắc nghiệm (60 câu)</a><a class="btn alt" href="so-tay-law-1.pdf" download>Tải bản PDF</a></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="toc" aria-label="Mục lục">
+    <p>Mục lục</p>
+    <ol>
+      <li><a href="#c1">Chapter 1. Introduction to Law and the Legal System</a></li>
+      <li><a href="#c2">Chapter 2. Contract Formation</a></li>
+      <li><a href="#c3">Chapter 3. Termination of Contract and Remedies</a></li>
+      <li><a href="#c4">Chapter 4. Criminal Law: Fraud, Bribery and Money Laundering</a></li>
+    </ol>
+  </nav>
+
+  <article>
+<section id="c1">
+  <h2>Chapter 1. Introduction to Law and the Legal System</h2>
+  <p class="drill"><a href="luyen-de-law-1.html#C1">Luyện 12 câu của Chapter 1</a></p>
+  <div class="box key"><b>Key ideas</b><ol>
+    <li>England and Wales is a common law system: many core rules come from judges' decisions, bound by precedent.</li>
+    <li>Main sources: Acts of Parliament (and delegated legislation), case law, retained EU law, the European Convention on Human Rights via the Human Rights Act 1998.</li>
+    <li>Civil law settles disputes between private parties (balance of probabilities); criminal law punishes offences against the State (beyond reasonable doubt).</li>
+  </ol></div>
+  <h3>1. What law is and what it is for</h3>
+  <ul>
+    <li>Law is a set of rules enforced by the State; breaking them has consequences. Social rules (etiquette, morality) are not enforced by the State, though the two overlap.</li>
+    <li>Purposes: keep public order and safety; protect individual rights and liberties (nobody is above the law); organise and control the State; settle disputes.</li>
+  </ul>
+  <h3>2. Sources of law</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Source</th><th>Key points</th></tr></thead>
+    <tbody>
+      <tr><td><b>Acts of Parliament</b> (statute)</td><td>The most important source. A valid Act takes precedence over case law</td></tr>
+      <tr><td><b>Delegated legislation</b></td><td>Parliament authorises ministers or bodies to make detailed rules: statutory instruments, bylaws, Orders in Council</td></tr>
+      <tr><td><b>Case law</b> (common law, judge-made law)</td><td>Decisions of the courts; precedent (stare decisis) makes the <i>ratio decidendi</i> binding on lower courts; <i>obiter dicta</i> are only persuasive. Equity developed alongside it (injunctions, specific performance)</td></tr>
+      <tr><td><b>EU law</b></td><td>Since Brexit, EU-derived rules kept in UK law remain until amended</td></tr>
+      <tr><td><b>ECHR</b></td><td>Human Rights Act 1998: courts interpret law compatibly where possible; if not, they issue a declaration of incompatibility but cannot strike down an Act</td></tr>
+      <tr><td>Academic texts</td><td>Persuasive only</td></tr>
+    </tbody>
+  </table></div>
+  <h3>3. Legal families and classification</h3>
+  <ul>
+    <li><b>Common law</b> systems (England, US, Australia): case law central; <b>adversarial</b> trials where the judge acts as umpire between two sides.</li>
+    <li><b>Civil law</b> (Roman–Germanic) systems (France, Germany, Vietnam): codified law central; <b>inquisitorial</b> procedure where the judge investigates.</li>
+    <li><b>Public law</b> (State and individuals: constitutional, administrative, criminal) vs <b>private law</b> (between individuals, also called civil law: contract, tort, property).</li>
+    <li><b>Substantive law</b> sets rights and duties; <b>procedural law</b> sets how they are enforced in court.</li>
+  </ul>
+  <div class="tbl"><table>
+    <thead><tr><th></th><th>Civil case</th><th>Criminal case</th></tr></thead>
+    <tbody>
+      <tr><td>Parties</td><td>Claimant v defendant</td><td>Prosecution (the Crown) v defendant (accused)</td></tr>
+      <tr><td>Standard of proof</td><td>Balance of probabilities</td><td>Beyond reasonable doubt</td></tr>
+      <tr><td>Outcome</td><td>Remedy: damages, injunction, specific performance</td><td>Punishment: imprisonment, fine, community sentence</td></tr>
+    </tbody>
+  </table></div>
+  <h3>4. Constitutional principles</h3>
+  <ul>
+    <li><b>Separation of powers</b>: the legislature (Parliament) makes law, the executive (Government) enforces it, the judiciary (courts) interprets and applies it.</li>
+    <li><b>Sovereignty of Parliament</b>: Parliament can make or repeal any law; no Parliament can bind its successors; courts cannot override a valid Act.</li>
+  </ul>
+</section>
+
+<section id="c2">
+  <h2>Chapter 2. Contract Formation</h2>
+  <p class="drill"><a href="luyen-de-law-1.html#C2">Luyện 17 câu của Chapter 2</a></p>
+  <div class="box key"><b>Key ideas</b><ol>
+    <li>A valid contract needs agreement (offer and acceptance), consideration, intention to create legal relations, capacity and, where required, form.</li>
+    <li>An offer can be accepted; an invitation to treat cannot. A counter-offer kills the original offer.</li>
+    <li>Consideration must be sufficient but need not be adequate, and must not be past.</li>
+  </ol></div>
+  <h3>1. Classification and validity</h3>
+  <ul>
+    <li>Contracts may be simple (oral or written) or by deed; bilateral (promise for promise) or unilateral (promise for an act, e.g. a reward); executed or executory.</li>
+    <li><b>Void</b>: no contract at all. <b>Voidable</b>: valid until the innocent party chooses to rescind (misrepresentation, duress, undue influence). <b>Unenforceable</b>: valid but cannot be enforced in court (for example lacking required written evidence).</li>
+    <li>Vitiating factors: misrepresentation, mistake, duress, undue influence, illegality, lack of capacity.</li>
+  </ul>
+  <h3>2. Offer and invitation to treat</h3>
+  <ul>
+    <li>An <b>offer</b> is a definite promise to be bound on specific terms, which may be made to one person or the whole world (Carlill v Carbolic Smoke Ball Co, 1893).</li>
+    <li><b>Invitations to treat</b> invite offers: goods on display (Fisher v Bell; Pharmaceutical Society v Boots), adverts (Partridge v Crittenden), auctions, invitations to tender. The customer makes the offer at the till.</li>
+    <li>A mere <b>statement of price</b> is not an offer (Harvey v Facey). A <b>request for information</b> does not reject the offer (Stevenson v McLean).</li>
+  </ul>
+  <h3>3. Acceptance</h3>
+  <ul>
+    <li>Must be unconditional and match the offer exactly ("mirror image"). A <b>counter-offer</b> rejects and destroys the original offer (Hyde v Wrench).</li>
+    <li>Must be communicated; silence is not acceptance (Felthouse v Bindley). <b>Postal rule</b>: a posted acceptance is effective when posted, if post is a reasonable method (Adams v Lindsell). Revocation of an offer is effective only when received.</li>
+  </ul>
+  <div class="tbl"><table>
+    <thead><tr><th>Ways an offer ends</th><th>Note</th></tr></thead>
+    <tbody>
+      <tr><td>Rejection or counter-offer</td><td>The offeree cannot then accept the original</td></tr>
+      <tr><td>Revocation</td><td>Any time before acceptance, even if promised to stay open, unless consideration was given for the promise (an option); may be communicated by a reliable third party (Dickinson v Dodds)</td></tr>
+      <tr><td>Lapse of time</td><td>At the stated time or after a reasonable time</td></tr>
+      <tr><td>Death</td><td>Of the offeror, if the offeree knows; of the offeree</td></tr>
+      <tr><td>Failure of a condition</td><td>An offer subject to a condition ends if the condition fails (e.g. "if I get the job")</td></tr>
+    </tbody>
+  </table></div>
+  <figure class="fig"><div class="svg"><svg viewBox="0 0 560 186" role="img" aria-label="From invitation to treat to contract"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahd"/></marker></defs><rect class="bx" x="10" y="70" width="120" height="44" rx="8"/><text x="70.0" y="87.0" text-anchor="middle" class="bt">Invitation to treat</text><text x="70.0" y="105.0" text-anchor="middle" class="note">display, advert</text><line class="arw" x1="130" y1="92" x2="166" y2="92" marker-end="url(#ah)"/><text x="148.0" y="86.0" text-anchor="middle" class="note">customer</text><rect class="bx3" x="168" y="70" width="100" height="44" rx="8"/><text x="218.0" y="87.0" text-anchor="middle" class="bt">Offer</text><text x="218.0" y="105.0" text-anchor="middle" class="note">definite terms</text><line class="arw" x1="268" y1="84" x2="330" y2="30" marker-end="url(#ah)"/><line class="arw" x1="268" y1="92" x2="330" y2="92" marker-end="url(#ah)"/><line class="arw" x1="268" y1="100" x2="330" y2="154" marker-end="url(#ah)"/><rect class="bx" x="332" y="10" width="218" height="40" rx="8"/><text x="441.0" y="25.0" text-anchor="middle" class="bt">Acceptance = contract</text><text x="441.0" y="43.0" text-anchor="middle" class="note">unconditional, communicated</text><rect class="bx2" x="332" y="72" width="218" height="40" rx="8"/><text x="441.0" y="87.0" text-anchor="middle" class="bt">Counter-offer</text><text x="441.0" y="105.0" text-anchor="middle" class="note">rejects and ends the offer</text><rect class="bx2" x="332" y="134" width="218" height="40" rx="8"/><text x="441.0" y="149.0" text-anchor="middle" class="bt">Request for information</text><text x="441.0" y="167.0" text-anchor="middle" class="note">offer still open</text><text x="150" y="160" text-anchor="middle" class="note">Offer also ends by revocation,</text><text x="150" y="175" text-anchor="middle" class="note">lapse of time, death,</text><text x="150" y="190" text-anchor="middle" class="note">failure of a condition</text></svg></div><figcaption>How an offer becomes a contract, or ends.</figcaption></figure>
+  <h3>4. Consideration</h3>
+  <ul>
+    <li>Each party must give something of value. Executed consideration is an act; executory is a promise to act.</li>
+    <li>Need not benefit the promisor; <b>must not be past</b> (Re McArdle, 1951), except where the act was requested and payment was implied.</li>
+    <li>Must be <b>sufficient but need not be adequate</b>: chocolate wrappers (Chappell v Nestlé), £1 a year rent (Thomas v Thomas). It must have economic value: a son's promise to stop complaining is not (White v Bluett).</li>
+    <li>A promise not to sue is good consideration (Alliance Bank v Broom).</li>
+    <li>Performing an existing contractual duty is not consideration (Stilk v Myrick) unless the promisor gets a practical benefit (Williams v Roffey) or the promisee does more than required (Hartley v Ponsonby). Paying less than owed does not discharge the debt (Pinnel's Case, Foakes v Beer), but promissory estoppel may stop the creditor going back on a promise (High Trees).</li>
+    <li>A deed needs no consideration.</li>
+  </ul>
+  <h3>5. Intention to create legal relations</h3>
+  <p>Domestic and social agreements are presumed not to be binding (Balfour v Balfour); commercial agreements are presumed to be binding (Edwards v Skyways). Either presumption can be rebutted by evidence, e.g. a written "honour clause".</p>
+  <h3>6. Terms</h3>
+  <ul>
+    <li><b>Express terms</b> are agreed; <b>implied terms</b> come from facts to give business efficacy (The Moorcock), from law (Liverpool CC v Irwin; Sale of Goods Act, Consumer Rights Act), from custom (Smith v Wilson) or trade usage (British Crane Hire v Ipswich Plant Hire). An express term overrides an implied one unless the implied term is imposed by statute.</li>
+    <li><b>Condition</b>: goes to the root of the contract; breach allows termination and damages. <b>Warranty</b>: minor; damages only. <b>Innominate term</b>: the remedy depends on how serious the effects of the breach are (Hong Kong Fir). Calling a term a "condition" is not conclusive (Schuler v Wickman).</li>
+  </ul>
+  <h3>7. Privity of contract</h3>
+  <p>Only parties to a contract can sue or be sued on it. Exceptions include agency, assignment, novation, collateral contracts, trusts and the Contracts (Rights of Third Parties) Act 1999 (a third party may enforce a term that expressly benefits them).</p>
+</section>
+
+<section id="c3">
+  <h2>Chapter 3. Termination of Contract and Remedies</h2>
+  <p class="drill"><a href="luyen-de-law-1.html#C3">Luyện 15 câu của Chapter 3</a></p>
+  <div class="box key"><b>Key ideas</b><ol>
+    <li>A contract is discharged by performance, frustration, breach or agreement.</li>
+    <li>Damages are limited by causation, remoteness (Hadley v Baxendale) and mitigation.</li>
+    <li>Equitable remedies (specific performance, injunction) are discretionary and only where damages are inadequate.</li>
+  </ol></div>
+  <h3>1. Discharge by performance</h3>
+  <ul>
+    <li>Entire performance rule: payment is due only when the whole contract is performed (Cutter v Powell).</li>
+    <li>Mitigations: <b>substantial performance</b>, price less cost of fixing defects (Hoenig v Isaacs); <b>severable contracts</b> paid in instalments (e.g. rent quarterly); <b>partial performance voluntarily accepted</b>, paid on a quantum meruit, but only if the other party had a real choice (Sumpter v Hedges); <b>prevention of performance</b> by the other party (Planché v Colburn).</li>
+    <li>Time is not normally of the essence unless stated or implied. Vicarious performance by a sub-contractor is allowed unless personal skill is involved (Stewart v Reavell's Garage).</li>
+  </ul>
+  <h3>2. Discharge by frustration</h3>
+  <p>An event after formation, outside the parties' control, makes performance impossible or radically different. Categories: destruction of the subject matter (Taylor v Caldwell), non-occurrence of an event that is the sole purpose (Krell v Henry), personal incapacity in a contract for personal service (Condor v Baron Knights), government intervention or supervening illegality. Not frustration: the contract merely becomes more expensive or difficult, or the event was self-induced or foreseen. The Law Reform (Frustrated Contracts) Act 1943 lets money paid be recovered and sums payable cease, with allowance for expenses.</p>
+  <h3>3. Discharge by breach</h3>
+  <ul>
+    <li><b>Actual breach</b>: failure to perform on time or properly. <b>Anticipatory breach</b>: a party says in advance it will not perform; the innocent party may sue at once (Hochster v De la Tour) or wait for the performance date.</li>
+    <li>Repudiatory breach (of a condition, or a serious innominate breach) lets the innocent party terminate and claim damages; other breaches give damages only.</li>
+  </ul>
+  <h3>4. Discharge by agreement</h3>
+  <p>Mutual release, accord and satisfaction, novation (a new contract replaces the old, often with a new party), a condition precedent or subsequent written into the contract.</p>
+  <h3>5. Remedies</h3>
+  <figure class="fig"><div class="svg"><svg viewBox="0 0 560 210" role="img" aria-label="Remedies for breach of contract"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahd"/></marker></defs><rect class="bx3" x="200" y="6" width="160" height="38" rx="8"/><text x="280.0" y="29.0" text-anchor="middle" class="bt">Breach of contract</text><line class="arw" x1="240" y1="44" x2="100" y2="74" marker-end="url(#ah)"/><line class="arw" x1="280" y1="44" x2="280" y2="74" marker-end="url(#ah)"/><line class="arw" x1="320" y1="44" x2="460" y2="74" marker-end="url(#ah)"/><rect class="bx" x="10" y="76" width="180" height="44" rx="8"/><text x="100.0" y="93.0" text-anchor="middle" class="bt">Common law</text><text x="100.0" y="111.0" text-anchor="middle" class="note">as of right</text><rect class="bx" x="200" y="76" width="160" height="44" rx="8"/><text x="280.0" y="93.0" text-anchor="middle" class="bt">Equitable</text><text x="280.0" y="111.0" text-anchor="middle" class="note">court&#x27;s discretion</text><rect class="bx" x="370" y="76" width="180" height="44" rx="8"/><text x="460.0" y="102.0" text-anchor="middle" class="bt">Agreed by the parties</text><text x="100" y="142" text-anchor="middle" class="note">Damages (causation,</text><text x="100" y="157" text-anchor="middle" class="note">remoteness, mitigation);</text><text x="100" y="172" text-anchor="middle" class="note">action for agreed sum;</text><text x="100" y="187" text-anchor="middle" class="note">restitution, quantum meruit</text><text x="280" y="142" text-anchor="middle" class="note">Specific performance</text><text x="280" y="157" text-anchor="middle" class="note">(land, unique goods);</text><text x="280" y="172" text-anchor="middle" class="note">injunction; rescission</text><text x="460" y="142" text-anchor="middle" class="note">Liquidated damages:</text><text x="460" y="157" text-anchor="middle" class="note">enforceable;</text><text x="460" y="172" text-anchor="middle" class="note">penalty clause: not</text></svg></div><figcaption>Remedies for breach of contract.</figcaption></figure>
+  <ul>
+    <li><b>Damages</b> put the claimant where they would have been if the contract had been performed. They cover pecuniary loss and, in limited cases, mental distress (holiday cases).</li>
+    <li><b>Causation</b>: the breach must cause the loss; an intervening act can break the chain (Quinn v Burch Bros).</li>
+    <li><b>Remoteness</b> (Hadley v Baxendale): recoverable losses are those arising naturally from the breach, or those in both parties' contemplation when contracting (Victoria Laundry: normal lost profits yes, an unusually lucrative government contract no).</li>
+    <li><b>Mitigation</b>: the claimant must take reasonable steps to reduce the loss.</li>
+    <li><b>Action for an agreed sum</b>: sue for the price itself. <b>Restitution</b>: return of money where there was a total failure of consideration (Rowland v Divall), quantum meruit for work done.</li>
+    <li><b>Specific performance</b>: an order to perform; for land and unique goods; not for personal services or where it would cause severe hardship (Patel v Ali) or the claimant acted unfairly. <b>Injunction</b>: an order not to do something (Warner Bros v Nelson).</li>
+    <li><b>Liquidated damages</b>: a genuine pre-estimate of loss or a sum protecting a legitimate interest; enforceable. <b>Penalty</b>: out of all proportion to any legitimate interest; unenforceable (Cavendish v Makdessi).</li>
+    <li>Extinction of remedies: Limitation Act 1980, 6 years for a simple contract and 12 years for a deed, from the breach.</li>
+  </ul>
+  <div class="box trap"><b>Exam point</b><p>Specific performance is <i>more</i> likely for a sale of land and <i>unlikely</i> for an employment or service contract. A mandatory injunction can have a similar effect to specific performance.</p></div>
+</section>
+
+<section id="c4">
+  <h2>Chapter 4. Criminal Law: Fraud, Bribery and Money Laundering</h2>
+  <p class="drill"><a href="luyen-de-law-1.html#C4">Luyện 16 câu của Chapter 4</a></p>
+  <div class="box key"><b>Key ideas</b><ol>
+    <li>A crime needs a guilty act (actus reus) and usually a guilty mind (mens rea); proof is beyond reasonable doubt.</li>
+    <li>Fraud Act 2006: false representation, failing to disclose, abuse of position.</li>
+    <li>Bribery Act 2010 covers private and public bribery; companies commit an offence if they fail to prevent bribery, unless they had adequate procedures.</li>
+    <li>Money laundering (POCA 2002): placement, layering, integration; report suspicions; never tip off.</li>
+  </ol></div>
+  <h3>1. Principles</h3>
+  <ul>
+    <li>Criminal liability requires <b>actus reus</b> (the act or omission) and <b>mens rea</b> (intention, recklessness or knowledge), except strict liability offences.</li>
+    <li>Business and economic crime includes fraud, fraudulent trading, insider dealing, bribery, money laundering and computer misuse. Auditors can face both civil liability (negligence) and criminal liability (for example knowingly giving a false audit report).</li>
+  </ul>
+  <h3>2. Fraud and related offences</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Offence</th><th>Elements</th></tr></thead>
+    <tbody>
+      <tr><td>Fraud by false representation (Fraud Act 2006 s2)</td><td>Dishonestly making a false representation of fact or law, intending to make a gain or cause a loss (or risk of loss)</td></tr>
+      <tr><td>Fraud by failing to disclose information (s3)</td><td>Dishonestly failing to disclose information you are legally obliged to disclose</td></tr>
+      <tr><td>Fraud by abuse of position (s4)</td><td>Abusing a position in which you are expected to safeguard another's financial interests (e.g. a director, trustee)</td></tr>
+      <tr><td>Possession of articles for fraud (s6)</td><td>Having anything for use in a fraud</td></tr>
+      <tr><td>Fraudulent trading (Companies Act 2006 s993)</td><td>Carrying on a business with intent to defraud creditors; a director convicted <i>may</i> be disqualified by the court, it is not automatic</td></tr>
+      <tr><td>Insider dealing (Criminal Justice Act 1993)</td><td>Dealing, encouraging another to deal, or disclosing inside information other than in the proper course of employment</td></tr>
+      <tr><td>Computer Misuse Act 1990</td><td>Unauthorised access; access with intent to commit further offences; unauthorised acts impairing a computer; making or supplying tools for these</td></tr>
+    </tbody>
+  </table></div>
+  <p>The fraud offence is complete when the false representation is made; nobody actually has to be deceived or lose money.</p>
+  <h3>3. Bribery Act 2010</h3>
+  <ul>
+    <li>s1 bribing another person; s2 being bribed; s6 bribing a foreign public official; s7 failure of a commercial organisation to prevent bribery by an "associated person" (employee, agent, subsidiary) to obtain business. Defence to s7: <b>adequate procedures</b>.</li>
+    <li>Bribery is not limited to public officials. The Act applies to acts in the UK and to acts abroad by people with a close connection to the UK (British citizens, residents, UK companies).</li>
+    <li>Individuals: up to 10 years and an unlimited fine; organisations: unlimited fine.</li>
+  </ul>
+  <h3>4. Money laundering (Proceeds of Crime Act 2002)</h3>
+  <figure class="fig"><div class="svg"><svg viewBox="0 0 560 134" role="img" aria-label="Three stages of money laundering"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahd"/></marker></defs><rect class="bx" x="10" y="14" width="160" height="40" rx="8"/><text x="90.0" y="38.0" text-anchor="middle" class="bt">Placement</text><text x="90" y="76" text-anchor="middle" class="note">dirty cash enters</text><text x="90" y="91" text-anchor="middle" class="note">the financial system</text><line class="arw" x1="170" y1="34" x2="198" y2="34" marker-end="url(#ah)"/><rect class="bx3" x="200" y="14" width="160" height="40" rx="8"/><text x="280.0" y="38.0" text-anchor="middle" class="bt">Layering</text><text x="280" y="76" text-anchor="middle" class="note">many transactions hide</text><text x="280" y="91" text-anchor="middle" class="note">where it came from</text><line class="arw" x1="360" y1="34" x2="388" y2="34" marker-end="url(#ah)"/><rect class="bx" x="390" y="14" width="160" height="40" rx="8"/><text x="470.0" y="38.0" text-anchor="middle" class="bt">Integration</text><text x="470" y="76" text-anchor="middle" class="note">money returns as</text><text x="470" y="91" text-anchor="middle" class="note">apparently clean funds</text><text x="280" y="122" text-anchor="middle" class="bt">Suspect it? Report to the MLRO, who reports to the NCA. Do not tip off the client.</text></svg></div><figcaption>Money laundering: placement, layering, integration.</figcaption></figure>
+  <ul>
+    <li>Principal offences: concealing criminal property, arranging, and acquiring, using or possessing it (up to 14 years).</li>
+    <li>In the regulated sector (accountants, banks): <b>failure to disclose</b> knowledge or suspicion (up to 5 years) and <b>tipping off</b> the suspect (up to 2 years). Report to the firm's money laundering reporting officer (MLRO), who reports to the National Crime Agency.</li>
+    <li>Signs of suspicion: transactions with no commercial sense, unusual cash, reluctance to give identity, complex structures with no clear purpose.</li>
+  </ul>
+  <h3>5. Whistleblowing</h3>
+  <p>The Public Interest Disclosure Act 1998 protects workers who make a <b>qualifying disclosure</b>: information they reasonably believe is in the public interest and shows wrongdoing (a crime, breach of legal obligation, danger to health and safety, environmental damage, miscarriage of justice, or a cover-up). It must be made to the employer, a prescribed person (regulator), a legal adviser or a Minister; wider disclosure is protected only in stricter conditions. Documentary evidence is not required.</p>
+  <p class="vn">VN: Fraud Act có 3 tội chính (s2, s3, s4); chỉ cần có hành vi gian dối với ý định, không cần ai bị thiệt hại thật. Hối lộ không chỉ với quan chức nhà nước. Rửa tiền: không được "tipping off" (báo cho người bị nghi).</p>
+</section>
+
+      <p class="foot">Tổng hợp từ slide, giáo trình và tài liệu ôn tập của môn. Ví dụ, số liệu và câu hỏi là tự đặt.</p>
+  </article>
+</div>
+
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] },
+  svg: { fontCache: "global" },
+  options: { enableMenu: false }
+};
+</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+<script>addEventListener("beforeprint", () => document.querySelectorAll("details").forEach(d => d.open = true));</script>
+
+</html>

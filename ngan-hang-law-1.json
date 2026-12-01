@@ -1,0 +1,782 @@
+[
+{
+"id": "law-1-1",
+"t": "C1",
+"q": "What type of legal system operates in England and Wales?",
+"o": [
+"A purely customary law system",
+"A civil (codified) law system",
+"A religious law system",
+"A common law system"
+],
+"a": 3,
+"e": "England and Wales is the origin of the common law family: case law and precedent are central, alongside statute."
+},
+{
+"id": "law-1-2",
+"t": "C1",
+"q": "Law developed by judges through decided cases is known as:",
+"o": [
+"Common law (case law)",
+"Delegated legislation",
+"Statute law",
+"Retained EU law"
+],
+"a": 0,
+"e": "Statute is made by Parliament; delegated legislation by ministers or bodies under an Act."
+},
+{
+"id": "law-1-3",
+"t": "C1",
+"q": "If a valid Act of Parliament conflicts with an earlier rule of case law:",
+"o": [
+"The case law prevails",
+"The court chooses the fairer rule",
+"Both are void",
+"The Act prevails"
+],
+"a": 3,
+"e": "Parliament is sovereign; a valid Act overrides common law."
+},
+{
+"id": "law-1-4",
+"t": "C1",
+"q": "Detailed rules made by a government minister under powers given by an Act of Parliament are called:",
+"o": [
+"Equity",
+"Obiter dicta",
+"Common law",
+"Delegated legislation"
+],
+"a": 3,
+"e": "Statutory instruments, bylaws and Orders in Council are forms of delegated legislation."
+},
+{
+"id": "law-1-5",
+"t": "C1",
+"q": "Under the Human Rights Act 1998, if an Act of Parliament cannot be read compatibly with the Convention, a court may:",
+"o": [
+"Issue a declaration of incompatibility",
+"Strike down the Act",
+"Refer the Act to the European Court of Justice for annulment",
+"Ignore the Act and apply the Convention directly"
+],
+"a": 0,
+"e": "Courts cannot override a valid Act; Parliament decides whether to change the law."
+},
+{
+"id": "law-1-6",
+"t": "C1",
+"q": "The part of a judgment that binds lower courts under the doctrine of precedent is the:",
+"o": [
+"Headnote",
+"Obiter dicta",
+"Dissenting judgment",
+"Ratio decidendi"
+],
+"a": 3,
+"e": "Ratio = the legal reason for the decision. Obiter dicta (things said by the way) are only persuasive."
+},
+{
+"id": "law-1-7",
+"t": "C1",
+"q": "In a criminal trial the prosecution must prove its case:",
+"o": [
+"By a two-thirds majority of evidence",
+"On a prima facie basis only",
+"On the balance of probabilities",
+"Beyond reasonable doubt"
+],
+"a": 3,
+"e": "Civil cases use the balance of probabilities; criminal cases the higher standard."
+},
+{
+"id": "law-1-8",
+"t": "C1",
+"q": "In a civil case the parties are usually called:",
+"o": [
+"Prosecution and accused",
+"Claimant and defendant",
+"Crown and defendant",
+"Appellant and the State"
+],
+"a": 1,
+"e": "Criminal cases are brought by the prosecution (the Crown) against the defendant."
+},
+{
+"id": "law-1-9",
+"t": "C1",
+"q": "Which branch of government has the main role of enforcing the law?",
+"o": [
+"The legislature",
+"The electorate",
+"The executive",
+"The judiciary"
+],
+"a": 2,
+"e": "Legislature makes law, executive enforces it, judiciary interprets and applies it."
+},
+{
+"id": "law-1-10",
+"t": "C1",
+"q": "The sovereignty of Parliament means that:",
+"o": [
+"Case law always overrides statute",
+"The Government can change Acts without Parliament",
+"Courts can strike down Acts they consider unfair",
+"Parliament can make or repeal any law, and cannot bind its successors"
+],
+"a": 3,
+"e": "No court can override a valid Act, and a later Parliament can repeal any earlier Act."
+},
+{
+"id": "law-1-11",
+"t": "C1",
+"q": "A feature of an inquisitorial (civil law) trial is that:",
+"o": [
+"The judge actively investigates the facts",
+"Precedent binds all courts",
+"There is never a written code",
+"The judge acts only as an umpire between the parties"
+],
+"a": 0,
+"e": "The adversarial system (England) leaves the parties to present evidence; the inquisitorial system gives the judge an investigating role."
+},
+{
+"id": "law-1-12",
+"t": "C1",
+"q": "Private law is the branch of law that governs:",
+"o": [
+"Only criminal offences",
+"Only the organisation of Parliament",
+"Relationships between the State and individuals",
+"Relationships between individuals, such as contract and tort"
+],
+"a": 3,
+"e": "Public law covers constitutional, administrative and criminal law."
+},
+{
+"id": "law-1-13",
+"t": "C2",
+"q": "A shop displays a jacket in its window with a price tag of £120. In law this display is:",
+"o": [
+"An offer to the world",
+"A binding contract with any passer-by",
+"An acceptance",
+"An invitation to treat"
+],
+"a": 3,
+"e": "Goods on display invite customers to make offers (Fisher v Bell; Pharmaceutical Society v Boots)."
+},
+{
+"id": "law-1-14",
+"t": "C2",
+"q": "Tom posts notices promising £100 to anyone who finds and returns his lost dog. This is:",
+"o": [
+"A bilateral contract formed on posting",
+"A gift with no legal effect",
+"A unilateral offer, accepted by performing the act",
+"An invitation to treat"
+],
+"a": 2,
+"e": "Like Carlill, a reward offer to the world is accepted by doing what it asks."
+},
+{
+"id": "law-1-15",
+"t": "C2",
+"q": "Lan offers to sell her laptop to Minh for £800. Minh replies 'I'll pay £700'. Lan refuses. Minh then says 'OK, I accept £800'. Which is correct?",
+"o": [
+"Minh's first reply was a request for information",
+"There is no contract unless Lan accepts Minh's new offer",
+"There is a contract at £800",
+"There is a contract at £700"
+],
+"a": 1,
+"e": "A counter-offer rejects and ends the original offer (Hyde v Wrench). Minh's later message is a new offer that Lan may accept or reject."
+},
+{
+"id": "law-1-16",
+"t": "C2",
+"q": "Huy offers to sell his bike for £300. Mai asks 'Would you accept payment by two instalments?' and Huy does not reply. Mai later accepts £300 in full. Which is correct?",
+"o": [
+"Huy's offer lapsed as soon as Mai asked a question",
+"Mai's question was a request for information, so the offer remained open and a contract was formed",
+"Silence by Huy accepted the instalment terms",
+"Mai's question was a counter-offer, so there is no contract"
+],
+"a": 1,
+"e": "A request for information does not reject the offer (Stevenson v McLean)."
+},
+{
+"id": "law-1-17",
+"t": "C2",
+"q": "An acceptance sent by post, where post is a reasonable method, normally takes effect when:",
+"o": [
+"It is posted",
+"The offeror replies",
+"It is delivered",
+"It is read by the offeror"
+],
+"a": 0,
+"e": "The postal rule (Adams v Lindsell)."
+},
+{
+"id": "law-1-18",
+"t": "C2",
+"q": "Revocation of an offer is effective:",
+"o": [
+"When the offeror decides to revoke, even if not communicated",
+"Only after the offer's stated deadline",
+"Only if sent in writing",
+"When the offeree learns of it, which may be through a reliable third party"
+],
+"a": 3,
+"e": "Revocation must be communicated, but not necessarily by the offeror (Dickinson v Dodds)."
+},
+{
+"id": "law-1-19",
+"t": "C2",
+"q": "Anna offers to sell her car to Ben 'if I get the job in Hanoi'. Ben agrees. Anna does not get the job. The offer is:",
+"o": [
+"Terminated by failure of the condition",
+"Voidable at Ben's choice",
+"Converted into an unconditional contract",
+"Still open for a reasonable time"
+],
+"a": 0,
+"e": "An offer subject to a condition ends if the condition is not met."
+},
+{
+"id": "law-1-20",
+"t": "C2",
+"q": "After Linh redecorated her brother's house, he promised to pay her £1,000. He never asked her to do the work. His promise is:",
+"o": [
+"Not enforceable, because her consideration is past",
+"Enforceable, because the work had value",
+"Enforceable under the postal rule",
+"Enforceable as a deed"
+],
+"a": 0,
+"e": "Past consideration is not good consideration (Re McArdle), unless the act was requested and payment implied."
+},
+{
+"id": "law-1-21",
+"t": "C2",
+"q": "Which statement about consideration is correct?",
+"o": [
+"It must be paid in money",
+"It must benefit the promisor",
+"It must be sufficient but need not be adequate",
+"It must be equal in value to what is received"
+],
+"a": 2,
+"e": "The court does not weigh the bargain (Chappell v Nestlé; Thomas v Thomas), but consideration must have some economic value."
+},
+{
+"id": "law-1-22",
+"t": "C2",
+"q": "A creditor promises not to sue a debtor in return for the debtor's guarantee. The promise not to sue:",
+"o": [
+"Is good consideration",
+"Has no economic value",
+"Is past consideration",
+"Is only enforceable in equity"
+],
+"a": 0,
+"e": "Alliance Bank v Broom: forbearance to sue is valid consideration."
+},
+{
+"id": "law-1-23",
+"t": "C2",
+"q": "Sailors were promised extra pay to do no more than their existing contractual duties. Under Stilk v Myrick, the promise is:",
+"o": [
+"Enforceable because of the extra effort",
+"Enforceable because the captain is bound by honour",
+"Not enforceable, because performing an existing duty is not consideration",
+"Void for illegality"
+],
+"a": 2,
+"e": "Exceptions: doing more than the existing duty (Hartley v Ponsonby) or giving a practical benefit (Williams v Roffey)."
+},
+{
+"id": "law-1-24",
+"t": "C2",
+"q": "An agreement between a husband and wife about weekly housekeeping money is presumed to be:",
+"o": [
+"Without intention to create legal relations",
+"A unilateral contract",
+"A binding commercial contract",
+"A deed"
+],
+"a": 0,
+"e": "Balfour v Balfour: domestic agreements are presumed not binding; the presumption can be rebutted."
+},
+{
+"id": "law-1-25",
+"t": "C2",
+"q": "A term implied by the courts to give a contract business efficacy, as in The Moorcock, is a term implied:",
+"o": [
+"By trade usage",
+"In fact",
+"By statute",
+"By custom"
+],
+"a": 1,
+"e": "Terms implied in fact fill obvious gaps the parties must have intended."
+},
+{
+"id": "law-1-26",
+"t": "C2",
+"q": "Breach of a warranty entitles the innocent party to:",
+"o": [
+"Specific performance only",
+"Terminate the contract and claim damages",
+"Damages only",
+"Rescission for misrepresentation"
+],
+"a": 2,
+"e": "Breach of a condition allows termination plus damages; a warranty gives damages only."
+},
+{
+"id": "law-1-27",
+"t": "C2",
+"q": "For an innominate term, the remedy for breach depends on:",
+"o": [
+"The label the parties gave the term",
+"How serious the consequences of the breach are",
+"The value of the contract",
+"Whether the term was written"
+],
+"a": 1,
+"e": "Hong Kong Fir: serious consequences allow termination; otherwise damages only."
+},
+{
+"id": "law-1-28",
+"t": "C2",
+"q": "Which of the following is NOT an exception to the doctrine of privity of contract?",
+"o": [
+"The Contracts (Rights of Third Parties) Act 1999",
+"Agency",
+"A contingent contract",
+"Assignment"
+],
+"a": 2,
+"e": "A contingent (conditional) contract is about when obligations arise, not who can enforce them."
+},
+{
+"id": "law-1-29",
+"t": "C2",
+"q": "A contract induced by misrepresentation is:",
+"o": [
+"Void from the start",
+"Voidable: valid until the innocent party rescinds",
+"Unenforceable but valid",
+"Illegal"
+],
+"a": 1,
+"e": "Misrepresentation, duress and undue influence make a contract voidable."
+},
+{
+"id": "law-1-30",
+"t": "C3",
+"q": "Under the entire performance rule (Cutter v Powell), payment is due:",
+"o": [
+"At the start of the contract",
+"Whenever the other party demands",
+"In proportion to the work done",
+"Only when the whole contract has been performed"
+],
+"a": 3,
+"e": "Exceptions soften the rule: substantial performance, severable contracts, accepted partial performance, prevention."
+},
+{
+"id": "law-1-31",
+"t": "C3",
+"q": "A builder completes a kitchen for £20,000 but there are defects costing £1,200 to fix. The builder can claim:",
+"o": [
+"20,000 in full",
+"Nothing, under the entire performance rule",
+"18,800 under substantial performance",
+"Only the cost of materials"
+],
+"a": 2,
+"e": "Hoenig v Isaacs: substantial performance allows the price less the cost of remedying defects."
+},
+{
+"id": "law-1-32",
+"t": "C3",
+"q": "You rent a flat from a colleague and pay the rent quarterly. This is best described as:",
+"o": [
+"A severable contract",
+"A void contract",
+"An entire contract",
+"A unilateral contract"
+],
+"a": 0,
+"e": "Each instalment can be enforced separately."
+},
+{
+"id": "law-1-33",
+"t": "C3",
+"q": "A singer contracted to perform every night falls ill and can only perform four nights a week. The contract is most likely discharged by:",
+"o": [
+"Frustration through personal incapacity",
+"Agreement",
+"Anticipatory breach",
+"Substantial performance"
+],
+"a": 0,
+"e": "In contracts for personal service, illness making performance radically different frustrates the contract (Condor v Baron Knights)."
+},
+{
+"id": "law-1-34",
+"t": "C3",
+"q": "A room was hired solely to watch a procession, which was then cancelled. The contract is:",
+"o": [
+"Discharged by performance",
+"Still binding, so the hirer must pay",
+"Frustrated by non-occurrence of the event that was its sole purpose",
+"Voidable for misrepresentation"
+],
+"a": 2,
+"e": "Krell v Henry."
+},
+{
+"id": "law-1-35",
+"t": "C3",
+"q": "Which event will NOT frustrate a contract?",
+"o": [
+"The subject matter is destroyed without fault",
+"A party to a personal service contract dies",
+"A new law makes performance illegal",
+"The contract becomes much more expensive to perform"
+],
+"a": 3,
+"e": "Extra cost or difficulty is a normal commercial risk, not frustration."
+},
+{
+"id": "law-1-36",
+"t": "C3",
+"q": "Before the performance date, a supplier tells the buyer it will not deliver. The buyer may:",
+"o": [
+"Not sue, as no breach has occurred yet",
+"Sue for anticipatory breach immediately, or wait until the performance date",
+"Only claim specific performance",
+"Only sue after the performance date"
+],
+"a": 1,
+"e": "Hochster v De la Tour."
+},
+{
+"id": "law-1-37",
+"t": "C3",
+"q": "The test for remoteness of damage in contract comes from:",
+"o": [
+"Balfour v Balfour",
+"Carlill v Carbolic Smoke Ball Co",
+"Hadley v Baxendale",
+"Hyde v Wrench"
+],
+"a": 2,
+"e": "Losses arising naturally, or in both parties' contemplation at the time of contracting, are recoverable."
+},
+{
+"id": "law-1-38",
+"t": "C3",
+"q": "After a breach, the innocent party must take reasonable steps to reduce its loss. This is the duty to:",
+"o": [
+"Novate",
+"Rescind",
+"Mitigate",
+"Affirm"
+],
+"a": 2,
+"e": "Losses that could reasonably have been avoided are not recoverable."
+},
+{
+"id": "law-1-39",
+"t": "C3",
+"q": "Specific performance is most likely to be ordered for a contract:",
+"o": [
+"Where damages are adequate",
+"For the sale of land",
+"For ordinary goods freely available in shops",
+"Of employment"
+],
+"a": 1,
+"e": "Land is unique, so damages are inadequate. Courts will not force personal services."
+},
+{
+"id": "law-1-40",
+"t": "C3",
+"q": "An actress agreed not to work for any other film studio during her contract, then signed with a rival. The court is most likely to grant:",
+"o": [
+"Rescission of the contract",
+"An injunction restraining her from working for the rival",
+"Nominal damages only",
+"Specific performance forcing her to act"
+],
+"a": 1,
+"e": "Warner Bros v Nelson: a negative stipulation can be enforced by injunction."
+},
+{
+"id": "law-1-41",
+"t": "C3",
+"q": "A clause requires £1 million to be paid for a one-day delay, when the realistic loss is at most £5,000 and no other legitimate interest is protected. The clause is:",
+"o": [
+"A penalty and unenforceable",
+"A condition precedent",
+"An exclusion clause",
+"Liquidated damages and enforceable"
+],
+"a": 0,
+"e": "Cavendish v Makdessi: a sum out of all proportion to any legitimate interest is a penalty."
+},
+{
+"id": "law-1-42",
+"t": "C3",
+"q": "Under the Limitation Act 1980, the time limit to sue for breach of a simple contract is:",
+"o": [
+"6 years from the breach",
+"3 years from the breach",
+"12 years from the breach",
+"1 year from the breach"
+],
+"a": 0,
+"e": "12 years applies to contracts made by deed."
+},
+{
+"id": "law-1-43",
+"t": "C3",
+"q": "A buyer paid for a car that turned out to be stolen and had to give it back to the true owner. The buyer recovers the price because:",
+"o": [
+"The seller gave a warranty only",
+"The buyer failed to mitigate",
+"The contract was frustrated",
+"There was a total failure of consideration (restitution)"
+],
+"a": 3,
+"e": "Rowland v Divall: the buyer received nothing of what was bargained for."
+},
+{
+"id": "law-1-44",
+"t": "C3",
+"q": "A new contract replaces an existing one, with the agreement of all parties, and introduces a new party. This is:",
+"o": [
+"Novation",
+"Repudiation",
+"Frustration",
+"Assignment"
+],
+"a": 0,
+"e": "Novation is discharge by agreement and creation of a new contract."
+},
+{
+"id": "law-1-45",
+"t": "C4",
+"q": "Under the Fraud Act 2006, fraud by false representation requires:",
+"o": [
+"Proof that the victim actually lost money",
+"Dishonesty and intent to make a gain or cause a loss; no actual loss is needed",
+"That the defendant held a position of trust",
+"That the representation was in writing"
+],
+"a": 1,
+"e": "The offence is complete when the false representation is made with the required intent."
+},
+{
+"id": "law-1-46",
+"t": "C4",
+"q": "A company director dishonestly diverts a contract to his own business, harming the company. The most relevant offence is:",
+"o": [
+"Insider dealing",
+"Fraud by abuse of position",
+"Tipping off",
+"Fraud by failing to disclose information"
+],
+"a": 1,
+"e": "Directors are expected to safeguard the company's financial interests."
+},
+{
+"id": "law-1-47",
+"t": "C4",
+"q": "Ha lies about her income on a loan application, but the bank spots the lie and refuses the loan. Has she committed fraud?",
+"o": [
+"No, because the bank lost nothing",
+"Yes, fraud by false representation",
+"Only if she tries again",
+"No, because the loan was refused"
+],
+"a": 1,
+"e": "No gain or loss needs to occur; the dishonest false representation with intent is enough."
+},
+{
+"id": "law-1-48",
+"t": "C4",
+"q": "Which statement about the Bribery Act 2010 is correct?",
+"o": [
+"It covers bribes to private individuals as well as public officials",
+"It applies only to public officials",
+"It applies only to bribes paid inside the UK",
+"Companies can never be guilty of bribery"
+],
+"a": 0,
+"e": "s1 and s2 cover any person; s6 covers foreign public officials; s7 creates a corporate offence."
+},
+{
+"id": "law-1-49",
+"t": "C4",
+"q": "A company charged with failing to prevent bribery (s7) can defend itself by showing that:",
+"o": [
+"The employee acted without the directors' knowledge",
+"The bribe was small",
+"The bribe was paid abroad",
+"It had adequate procedures to prevent bribery"
+],
+"a": 3,
+"e": "Adequate procedures is the only defence to the s7 offence."
+},
+{
+"id": "law-1-50",
+"t": "C4",
+"q": "A British citizen bribes a public official in another country. Under the Bribery Act 2010:",
+"o": [
+"He cannot be prosecuted because the act was abroad",
+"He can be prosecuted in the UK",
+"It is not an offence if local custom allows it",
+"Only the foreign country can prosecute"
+],
+"a": 1,
+"e": "The Act covers acts abroad by persons with a close connection to the UK."
+},
+{
+"id": "law-1-51",
+"t": "C4",
+"q": "The usual order of the stages of money laundering is:",
+"o": [
+"Layering, placement, integration",
+"Placement, integration, layering",
+"Integration, layering, placement",
+"Placement, layering, integration"
+],
+"a": 3,
+"e": "Put the cash in, hide its trail, bring it back as apparently clean money."
+},
+{
+"id": "law-1-52",
+"t": "C4",
+"q": "Moving criminal funds through many accounts and countries to hide their source is called:",
+"o": [
+"Tipping off",
+"Layering",
+"Integration",
+"Placement"
+],
+"a": 1,
+"e": "Layering disguises the audit trail."
+},
+{
+"id": "law-1-53",
+"t": "C4",
+"q": "An accountant suspects a client is laundering money. She should:",
+"o": [
+"Report her suspicion to the firm's MLRO and not tell the client",
+"Wait until she has proof",
+"Resign and say nothing",
+"Ask the client to explain, mentioning that she may report them"
+],
+"a": 0,
+"e": "Failure to disclose is an offence in the regulated sector; telling the client could be tipping off."
+},
+{
+"id": "law-1-54",
+"t": "C4",
+"q": "Telling a client that a suspicious activity report has been made about him is the offence of:",
+"o": [
+"Fraud by failing to disclose",
+"Insider dealing",
+"Bribery",
+"Tipping off"
+],
+"a": 3,
+"e": "Tipping off may prejudice an investigation."
+},
+{
+"id": "law-1-55",
+"t": "C4",
+"q": "If a director is convicted of fraudulent trading:",
+"o": [
+"The court may disqualify him, but disqualification is not automatic",
+"He cannot be disqualified because the company was liable",
+"He is automatically disqualified for life",
+"Only shareholders can remove him"
+],
+"a": 0,
+"e": "Disqualification under the Company Directors Disqualification Act 1986 is at the court's discretion."
+},
+{
+"id": "law-1-56",
+"t": "C4",
+"q": "Insider dealing is a criminal offence under the:",
+"o": [
+"Criminal Justice Act 1993",
+"Bribery Act 2010",
+"Limitation Act 1980",
+"Fraud Act 2006"
+],
+"a": 0,
+"e": "It covers dealing, encouraging another to deal, and improperly disclosing inside information."
+},
+{
+"id": "law-1-57",
+"t": "C4",
+"q": "Under the Computer Misuse Act 1990, gaining unauthorised access to computer material is:",
+"o": [
+"Legal if the password was guessed",
+"Only a civil wrong",
+"An offence even if no damage is caused",
+"Only an offence if data is deleted"
+],
+"a": 2,
+"e": "s1 unauthorised access is the basic offence; more serious offences add intent or damage."
+},
+{
+"id": "law-1-58",
+"t": "C4",
+"q": "Which of the following is NOT required for a worker to be protected when whistleblowing?",
+"o": [
+"Disclosure to an appropriate person such as the employer or a regulator",
+"Documentary evidence of the wrongdoing",
+"A reasonable belief that the disclosure is in the public interest",
+"Information tending to show wrongdoing such as a crime or danger to health"
+],
+"a": 1,
+"e": "PIDA 1998 requires a qualifying disclosure made to an appropriate person; proof in documents is not required."
+},
+{
+"id": "law-1-59",
+"t": "C4",
+"q": "Which statement about auditors is correct?",
+"o": [
+"They can face both civil and criminal liability",
+"They are immune from liability for audit reports",
+"They can only face civil liability",
+"They can only face criminal liability"
+],
+"a": 0,
+"e": "Negligence gives civil liability; knowingly or recklessly giving a misleading audit report is a criminal offence."
+},
+{
+"id": "law-1-60",
+"t": "C4",
+"q": "In criminal law, mens rea refers to:",
+"o": [
+"The sentence imposed",
+"The standard of proof",
+"The guilty act",
+"The guilty mind, such as intention or recklessness"
+],
+"a": 3,
+"e": "Actus reus is the guilty act; mens rea the mental element."
+}
+]

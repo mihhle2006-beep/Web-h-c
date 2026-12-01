@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>html{-webkit-text-size-adjust:100%}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Ethics and Professional Standards, Sổ tay ôn thi</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+:root {
+  --bg: #ffffff; --ink: #1c2620; --muted: #56645b; --line: #d9e6de;
+  --green: #1f7a4d; --green-dark: #155a38; --green-soft: #ecf6f0; --green-pale: #f6fbf8;
+  --font: "Noto Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--bg); color: var(--ink); font: 17px/1.75 var(--font); }
+a { color: var(--green); }
+a:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+
+.band { background: var(--green); color: #fff; }
+.band .in, .wrap {
+  max-width: 1100px; margin: 0 auto;
+  padding-left: max(18px, env(safe-area-inset-left, 0px));
+  padding-right: max(18px, env(safe-area-inset-right, 0px));
+}
+.band .in { padding-block: 30px 28px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 24px; }
+h1 { font-size: clamp(28px, 4vw, 36px); line-height: 1.2; font-weight: 700; margin: 0 0 6px; }
+.band p { margin: 0; color: #dcefe4; max-width: 60ch; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { display: inline-block; text-decoration: none; font-weight: 600; font-size: 15px; padding: 9px 16px; border-radius: 6px; background: #fff; color: var(--green-dark); border: 1px solid #fff; }
+.btn.alt { background: transparent; color: #fff; }
+
+.wrap { padding-block: 32px 64px; display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 40px; align-items: start; }
+.toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 20px); max-height: calc(100vh - 40px); overflow-y: auto; font-size: 15px; line-height: 1.45; }
+.toc p { font-weight: 700; margin: 14px 0 6px; color: var(--green-dark); }
+.toc p:first-child { margin-top: 0; }
+.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; max-width: none; }
+.toc a { display: block; padding: 4px 8px; border-radius: 4px; color: var(--ink); text-decoration: none; }
+.toc a:hover { background: var(--green-soft); color: var(--green-dark); }
+@media (max-width: 860px) {
+  .wrap { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .toc { position: static; max-height: none; border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; }
+  .toc ol { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+}
+
+article { min-width: 0; }
+section { grid-template-columns: minmax(0, 1fr); padding: 30px 0 34px; border-top: 1px solid var(--line); scroll-margin-top: 12px; display: grid; gap: 14px; min-width: 0; }
+section:first-child { border-top: none; padding-top: 0; }
+.part { font-size: 15px; font-weight: 700; color: var(--muted); margin: 0 0 -8px; }
+h2 { font-size: clamp(22px, 2.6vw, 27px); line-height: 1.3; font-weight: 700; color: var(--green-dark); margin: 0 0 2px; text-wrap: balance; }
+h3 { font-size: 19px; line-height: 1.4; font-weight: 700; color: var(--green-dark); margin: 12px 0 0; }
+p { margin: 0; max-width: 74ch; }
+ul, ol { margin: 0; padding-left: 24px; display: grid; gap: 5px; max-width: 74ch; }
+
+.math { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+.flabel { font-weight: 600; margin-bottom: -10px; }
+.box { border-radius: 6px; padding: 14px 18px; display: grid; gap: 8px; min-width: 0; background: var(--green-soft); }
+.box > b:first-child { color: var(--green-dark); }
+.box > * { min-width: 0; }
+.box p, .box li, section > p, section > ul li, section > ol li { overflow-x: auto; overflow-y: hidden; }
+/* li có overflow (để công thức dài cuộn ngang) làm mất dấu đầu dòng mặc định, nên tự vẽ dấu bên trong li */
+.box li, section > ul > li, section > ol > li { list-style: none; position: relative; padding-left: 22px; }
+.box ul, .box ol, section > ul, section > ol { padding-left: 2px; }
+.box ul > li::before, section > ul > li::before { content: ""; position: absolute; left: 6px; top: .72em; width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+.box ol, section > ol { counter-reset: n; }
+.box ol > li, section > ol > li { counter-increment: n; }
+.box ol > li::before, section > ol > li::before { content: counter(n) "."; position: absolute; left: 0; font-weight: 600; color: var(--green-dark); }
+.example { background: var(--bg); border: 1px solid var(--line); }
+.example .ans { border-top: 1px solid var(--line); padding-top: 8px; }
+.trap { background: var(--green-pale); border: 1px solid #c3e0cd; }
+
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; }
+table { border-collapse: collapse; width: 100%; font-size: 15.5px; line-height: 1.55; }
+th, td { text-align: left; padding: 10px 13px; border-top: 1px solid var(--line); vertical-align: top; }
+thead th { border-top: none; background: var(--green-soft); color: var(--green-dark); font-weight: 700; }
+tbody th { font-weight: 600; }
+.foot { font-size: 14px; color: var(--muted); padding-top: 18px; border-top: 1px solid var(--line); }
+mjx-container { max-width: 100%; }
+mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
+
+@page { size: A4; margin: 15mm 15mm 16mm; }
+@media print {
+  body { font-size: 11pt; line-height: 1.6; }
+  .band { background: none; color: var(--ink); }
+  .band .in { padding: 0 0 4mm; display: block; border-bottom: 2px solid var(--green); }
+  .band h1 { color: var(--green-dark); }
+  .band p { color: var(--muted); }
+  .links, .toc { display: none !important; }
+  .wrap { display: block; padding: 6mm 0 0; max-width: none; }
+  section { border: none; padding: 0; margin: 0 0 6mm; }
+  section + section { break-before: page; }
+  h1 { font-size: 22pt; }
+  h2 { font-size: 16pt; break-after: avoid; }
+  h3 { font-size: 12.5pt; break-after: avoid; }
+  .box, .tbl, .math, tr, li { break-inside: avoid; }
+  .tbl, .math { overflow: visible; }
+  a { color: inherit; text-decoration: none; }
+  html { scroll-behavior: auto; }
+}
+.vt { margin: -10px 0 0; font-size: 16px; font-weight: 600; color: var(--muted); }
+.cover { display: grid; gap: 2px; color: var(--muted); font-size: 15px; padding-bottom: 20px; }
+.cover p { max-width: none; }
+h4 { font-size: 17px; line-height: 1.4; font-weight: 700; color: var(--green-dark); margin: 6px 0 0; }
+.key ol { padding-left: 22px; }
+code { font: 14px/1.4 ui-monospace, Consolas, monospace; background: var(--green-soft); padding: 1px 5px; border-radius: 4px; }
+td ul { padding-left: 18px; gap: 2px; }
+@media (max-width: 600px) { th, td { min-width: 7.5em; padding: 8px 10px; } }
+td img { display: block; max-width: 320px; }
+.vn { font-style: italic; color: #3f5247; border-left: 3px solid #c3e0cd; padding: 2px 0 2px 12px; }
+.drill{margin:-4px 0 2px;display:flex;flex-wrap:wrap;gap:6px}.drill a{display:inline-block;font-weight:600;font-size:14px;padding:6px 12px;border-radius:999px;background:var(--green-soft);color:var(--green-dark);text-decoration:none}.drill a:hover{background:#d5ecdd}@media print{.drill{display:none}}
+.fig { margin: 4px 0; display: grid; gap: 6px; min-width: 0; }
+.fig .svg { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 6px; }
+.fig svg { display: block; width: 100%; min-width: 420px; height: auto; }
+.fig figcaption { font-size: 14px; color: var(--muted); }
+.fig img { display: block; width: 100%; max-width: 760px; height: auto; margin: 0 auto; }
+.fig svg text { font: 12px "Noto Sans", system-ui, sans-serif; fill: #3f5247; }
+.fig svg .lab { font-weight: 600; }
+.fig svg .note { font-size: 11.5px; fill: #3f5247; }
+.fig svg .bt { font-weight: 700; fill: #155a38; }
+.fig .gr { stroke: #e6efe9; } .fig .ax { stroke: #8aa595; stroke-width: 1.2; }
+.fig .ref { stroke: #9fb3a6; stroke-dasharray: 5 4; }
+.fig .s1, .fig .s2, .fig .s3 { fill: none; stroke-width: 2.6; stroke-linejoin: round; }
+.fig .s1 { stroke: #1f7a4d; } .fig .s2 { stroke: #c27c12; } .fig .s3 { stroke: #2f68ad; }
+.fig .dash { stroke-dasharray: 7 5; }
+.fig .pt { fill: #1f7a4d; } .fig .lgbg { fill: #fff; opacity: .9; }
+.fig .bx { fill: #ecf6f0; stroke: #8cc4a3; } .fig .bx2 { fill: #f4f8f5; stroke: #b9d4c3; } .fig .bx3 { fill: #fdf3e6; stroke: #e3b46b; }
+.fig .arw { stroke: #5a7a66; stroke-width: 1.6; } .fig .ahd { fill: #5a7a66; }
+.fig path.arw { fill: none; } .fig .dl { stroke-dasharray: 5 4; }
+@media print { .fig .svg { border: none; padding: 0; } .fig svg { min-width: 0; } .fig { break-inside: avoid; } }
+/* Sổ tay các môn chia theo chương: câu hỏi ôn tự luận bấm để mở gợi ý trả lời; bản in mở sẵn mọi câu. */
+details.qa { border: 1px solid var(--line); border-radius: 8px; background: var(--green-pale); min-width: 0; }
+details.qa > summary { cursor: pointer; list-style: none; position: relative; padding: 11px 16px 11px 42px; font-weight: 600; line-height: 1.55; }
+details.qa > summary::-webkit-details-marker { display: none; }
+details.qa > summary::before { content: "+"; position: absolute; left: 14px; top: 10px; width: 20px; height: 20px; border-radius: 50%; background: var(--green); color: #fff; font: 700 15px/20px var(--font); text-align: center; }
+details.qa[open] > summary::before { content: "−"; }
+details.qa > summary:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; border-radius: 8px; }
+details.qa > div { padding: 2px 16px 12px; border-top: 1px solid var(--line); display: grid; gap: 8px; min-width: 0; overflow-x: auto; }
+details.qa > div > p, details.qa > div > ul, details.qa > div > ol { margin: 8px 0 0; }
+details.qa ul, details.qa ol { padding-left: 22px; }
+.qa-list { display: grid; gap: 10px; }
+@media print {
+  details.qa { break-inside: avoid; background: none; }
+  details.qa > summary::before { display: none; }
+  details.qa > summary { padding-left: 16px; }
+  details.qa::details-content { content-visibility: visible; display: block; }
+}
+
+</style>
+
+
+<style>/* Thanh điều hướng chung: đổi môn (giữ nguyên chức năng đang dùng) và đổi giữa Sổ tay, Luyện đề, PDF của môn đang xem */
+.tn { background: #0f3b29; color: #fff; font: 600 14px/1.2 "Noto Sans", "Segoe UI", system-ui, sans-serif; position: relative; z-index: 30; }
+.tn-in { max-width: 1160px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.tn a { text-decoration: none; }
+.tn a:focus-visible { outline: 2px solid #9fdcb8; outline-offset: 2px; }
+.tn-home { color: #fff; font-weight: 800; font-size: 16px; padding: 6px 2px; }
+.tn-pick { position: relative; }
+.tn-pick summary { list-style: none; cursor: pointer; color: #fff; background: rgba(255, 255, 255, .1); padding: 7px 14px; border-radius: 999px; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; }
+.tn-pick summary::-webkit-details-marker { display: none; }
+.tn-pick summary::after { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); }
+.tn-pick[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+.tn-pick summary:hover { background: rgba(255, 255, 255, .16); }
+.tn-pick summary:focus-visible { outline: 2px solid #9fdcb8; outline-offset: 2px; }
+.tn-k { color: #9fdcb8; font-weight: 600; }
+.tn-menu { position: absolute; top: calc(100% + 8px); left: 0; z-index: 40; width: min(320px, calc(100vw - 32px)); max-height: min(70vh, 480px); overflow-y: auto; background: #fff; color: #13201a; border-radius: 12px; box-shadow: 0 12px 32px rgba(0, 0, 0, .22); padding: 10px; display: grid; gap: 6px; }
+.tn-menu input { font: 400 15px "Noto Sans", system-ui, sans-serif; padding: 8px 10px; border: 1px solid #d5e4db; border-radius: 8px; width: 100%; color: #13201a; background: #f6faf7; }
+.tn-g p { margin: 6px 8px 2px; font-size: 12px; font-weight: 700; color: #5a6a61; text-transform: uppercase; letter-spacing: .05em; }
+.tn-g a { display: block; padding: 8px 10px; border-radius: 8px; color: #13201a; font-weight: 600; }
+.tn-g a:hover { background: #eef5f1; }
+.tn-g a[aria-current] { background: #d4f0df; color: #0f3b29; }
+.tn-g a:focus-visible { outline-color: #1e7b4c; }
+.tn-func { display: flex; gap: 2px; background: rgba(255, 255, 255, .08); border-radius: 999px; padding: 3px; }
+.tn-f { color: #cfe9da; padding: 6px 13px; border-radius: 999px; white-space: nowrap; }
+.tn-f:hover { color: #fff; }
+.tn-f[aria-current] { background: #9fdcb8; color: #0f3b29; }
+.tn-func { margin-left: auto; }
+@media (max-width: 520px) { .tn-func { margin-left: 0; } }
+@media (min-width: 860px) {
+  .tn { position: sticky; top: env(safe-area-inset-top, 0px); }
+  .rail { top: calc(env(safe-area-inset-top, 0px) + 72px); }
+  .toc { top: calc(env(safe-area-inset-top, 0px) + 76px); max-height: calc(100vh - 100px); }
+  article section, main section { scroll-margin-top: 72px; }
+}
+@media print { .tn { display: none; } }
+</style>
+<nav class="tn" aria-label="Chuyển môn và chức năng"><div class="tn-in"><a class="tn-home" href="index.html">Góc ôn thi</a><details class="tn-pick"><summary><span class="tn-k">Luật &amp; đạo đức nghề nghiệp</span>Ethics</summary><div class="tn-menu"><input type="search" placeholder="Tìm môn…" aria-label="Tìm môn"><div class="tn-g"><p>Toán – thống kê</p><a href="so-tay.html" data-ten="kinh tế lượng kinh tế lượng toán – thống kê">Kinh tế lượng</a><a href="so-tay-xstk.html" data-ten="lý thuyết xác suất và thống kê toán xác suất thống kê toán – thống kê">Xác suất thống kê</a></div><div class="tn-g"><p>CFA Level I</p><a href="so-tay-equity.html" data-ten="equity equity cfa level i">Equity</a><a href="so-tay-fixed-income.html" data-ten="fixed income fixed income cfa level i">Fixed Income</a><a href="so-tay-derivatives.html" data-ten="derivatives derivatives cfa level i">Derivatives</a><a href="so-tay-alternatives.html" data-ten="alternative investments alternatives cfa level i">Alternatives</a></div><div class="tn-g"><p>Tài chính – kế toán</p><a href="so-tay-pttc.html" data-ten="lý thuyết phân tích tài chính phân tích tài chính tài chính – kế toán">Phân tích tài chính</a><a href="so-tay-accounting-1.html" data-ten="accounting 1 (cfab) accounting 1 tài chính – kế toán">Accounting 1</a><a href="so-tay-qltcc.html" data-ten="quản lý tài chính công quản lý tài chính công tài chính – kế toán">Quản lý tài chính công</a></div><div class="tn-g"><p>Luật &amp; đạo đức nghề nghiệp</p><a href="so-tay-law-1.html" data-ten="law 1 (cfab) luật 1 luật &amp; đạo đức nghề nghiệp">Luật 1</a><a href="so-tay-ethics.html" aria-current="page" data-ten="ethics and professional standards ethics luật &amp; đạo đức nghề nghiệp">Ethics</a></div></div></details><div class="tn-func"><a class="tn-f" href="so-tay-ethics.html" aria-current="page">Sổ tay</a><a class="tn-f" href="so-tay-ethics.pdf" download>PDF</a></div></div></nav>
+<script>(()=>{const d=document.querySelector(".tn-pick");if(!d)return;const f=d.querySelector("input");
+f.addEventListener("input",()=>{const q=f.value.trim().toLowerCase();d.querySelectorAll(".tn-g").forEach(g=>{let any=false;g.querySelectorAll("a").forEach(a=>{const ok=!q||a.dataset.ten.includes(q);a.hidden=!ok;any=any||ok;});g.hidden=!any;});});
+d.addEventListener("toggle",()=>{if(d.open&&matchMedia("(hover: hover)").matches)setTimeout(()=>f.focus(),0);});
+document.addEventListener("click",e=>{if(d.open&&!d.contains(e.target))d.open=false;});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&d.open){d.open=false;d.querySelector("summary").focus();}});})();</script>
+<script>try{localStorage.setItem("on-thi-gan-day",JSON.stringify({href:location.pathname.split("/").pop()||"index.html",title:document.title}))}catch(_){}</script>
+<header class="band">
+  <div class="in">
+    <div>
+      <h1>Ethics and Professional Standards</h1>
+      <p>Đạo đức nghề phân tích tài chính, các nguyên tắc cơ bản, nguy cơ và biện pháp bảo vệ, Standard I và II. Có tình huống ôn tập kèm gợi ý trả lời.</p>
+    </div>
+    <div class="links"><a class="btn" href="so-tay-ethics.pdf" download>Tải bản PDF</a></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="toc" aria-label="Mục lục">
+    <p>Mục lục</p>
+    <ol>
+      <li><a href="#c1">Chapter 1. Ethics and the Financial Analyst Profession</a></li>
+      <li><a href="#c2">Chapter 2. Code of Ethics</a></li>
+      <li><a href="#c3">Chapter 3. Standard I: Professionalism</a></li>
+      <li><a href="#c4">Chapter 4. Standard II: Integrity of Capital Markets</a></li>
+    </ol>
+  </nav>
+
+  <article>
+<section id="c1">
+  <h2>Chapter 1. Ethics and the Financial Analyst Profession</h2>
+  <div class="box key"><b>Key ideas</b><ol>
+    <li>Ethics is a set of shared moral principles about acceptable behaviour; a profession publicly commits to serve others under a code of ethics.</li>
+    <li>A code of ethics is a general guide; standards of conduct are specific benchmarks for the minimum acceptable behaviour.</li>
+    <li>Situational influences, not character alone, are the main driver of unethical behaviour. Legal and ethical are not the same thing.</li>
+    <li>Decision framework: Identify → Consider → Decide and act → Reflect.</li>
+  </ol></div>
+
+  <h3>1. Ethics, professions and codes</h3>
+  <ul>
+    <li><b>Ethics</b>: a set of shared beliefs about what is good or acceptable behaviour and what is bad or unacceptable. <b>Ethical conduct</b> follows moral principles, meets society's expectations and balances self-interest against the direct and indirect effects on others.</li>
+    <li>Factors that shape behaviour: conscience, public opinion, laws and regulations.</li>
+    <li>A <b>profession</b> is a group with specialised knowledge and skills who <i>serve others</i> and agree to behave according to a code of ethics.</li>
+    <li>A <b>code of ethics</b> publicly communicates the shared principles and expected behaviour of members. <b>Standards of conduct</b> are specific, minimum benchmarks that clarify the code.</li>
+  </ul>
+  <p class="vn">VN: Code of Ethics = định hướng chung; Standards of Conduct = chuẩn tối thiểu, cụ thể. Có code of ethics không bảo đảm mọi thành viên luôn hành xử đúng.</p>
+
+  <h3>2. Why ethics matters in finance</h3>
+  <ul>
+    <li>Markets run on <b>trust</b>: clients hand over their assets and rely on the analyst's judgement.</li>
+    <li>There is a gap in knowledge and access to information between professionals and clients.</li>
+    <li>Financial products are intangible, so clients cannot easily check quality before buying.</li>
+  </ul>
+  <h4>Challenges to ethical behaviour</h4>
+  <ul>
+    <li><b>Overconfidence bias</b>: people overrate their own ethics and overweight personal traits.</li>
+    <li><b>Situational influences</b> (money, prestige, pressure from a boss, loyalty to the team) are the strongest determinant of behaviour. They push people towards short-term self-interest and away from long-term consequences.</li>
+  </ul>
+  <figure class="fig"><div class="svg"><svg viewBox="0 0 560 244" role="img" aria-label="Fraud triangle"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahd"/></marker></defs><polygon class="bx" points="280,22 110,190 450,190"/><rect class="bx3" x="205" y="4" width="150" height="40" rx="8"/><text x="280.0" y="28.0" text-anchor="middle" class="bt">Pressure</text><rect class="bx3" x="30" y="172" width="160" height="40" rx="8"/><text x="110.0" y="196.0" text-anchor="middle" class="bt">Opportunity</text><rect class="bx3" x="370" y="172" width="160" height="40" rx="8"/><text x="450.0" y="196.0" text-anchor="middle" class="bt">Rationalisation</text><text x="280" y="112" text-anchor="middle" class="bt">Fraud</text><text x="470" y="80" text-anchor="start" class="note">money problems,</text><text x="470" y="95" text-anchor="start" class="note">targets, bonus</text><text x="90" y="80" text-anchor="end" class="note">weak controls,</text><text x="90" y="95" text-anchor="end" class="note">no oversight</text><text x="280" y="232" text-anchor="middle" class="note">&quot;Everyone does it&quot;, &quot;I&#x27;ll pay it back&quot;</text></svg></div><figcaption>Fraud triangle (Cressey): fraud needs pressure, opportunity and a way to rationalise it.</figcaption></figure>
+
+  <h3>3. Ethical vs legal standards</h3>
+  <ul>
+    <li>Legal and ethical conduct overlap but are not the same: some legal acts are unethical (exploiting a loophole to mislead clients) and some ethical acts may be illegal (civil disobedience, whistleblowing where the law gives no protection).</li>
+    <li>Laws are slow and reactive and often set a minimum; regulation alone cannot remove unethical behaviour. Ethical standards usually go beyond the law.</li>
+  </ul>
+
+  <h3>4. Ethical theories</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Theory</th><th>Judges an act by</th><th>Variants and weakness</th></tr></thead>
+    <tbody>
+      <tr><td><b>Consequentialism</b></td><td>Its outcomes</td><td>Utilitarianism: the greatest good for the greatest number (hedonism: maximise pleasure). Ethical egoism: what is best for me. Ethical altruism: what is best for others. Weakness: hard to predict and measure consequences; may justify harming a minority.</td></tr>
+      <tr><td><b>Deontology</b></td><td>Duties and rules, regardless of outcome</td><td>Some acts are always wrong (lying, stealing). Weakness: rigid when duties conflict.</td></tr>
+      <tr><td><b>Virtue ethics</b></td><td>The character of the person acting</td><td>Asks what an honest, fair person would do. Weakness: gives little concrete guidance.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="vn">VN: Bài toán xe điện (trolley problem): hy sinh 1 người để cứu 5 người. Theo hệ quả (utilitarian) thì nên làm; theo nghĩa vụ (deontology) thì không được chủ động gây hại.</p>
+
+  <h3>5. Ethical decision-making framework</h3>
+  <figure class="fig"><div class="svg"><svg viewBox="0 0 560 170" role="img" aria-label="Ethical decision-making framework"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahd"/></marker></defs><rect class="bx" x="8" y="20" width="122" height="42" rx="8"/><text x="69.0" y="45.0" text-anchor="middle" class="bt">Identify</text><text x="69" y="84" text-anchor="middle" class="note">facts, stakeholders,</text><text x="69" y="99" text-anchor="middle" class="note">duties, conflicts</text><line class="arw" x1="130" y1="41" x2="146" y2="41" marker-end="url(#ah)"/><rect class="bx" x="148" y="20" width="122" height="42" rx="8"/><text x="209.0" y="45.0" text-anchor="middle" class="bt">Consider</text><text x="209" y="84" text-anchor="middle" class="note">situational influences,</text><text x="209" y="99" text-anchor="middle" class="note">guidance, alternatives</text><line class="arw" x1="270" y1="41" x2="286" y2="41" marker-end="url(#ah)"/><rect class="bx3" x="288" y="20" width="122" height="42" rx="8"/><text x="349.0" y="45.0" text-anchor="middle" class="bt">Decide and act</text><text x="349" y="84" text-anchor="middle" class="note">choose and</text><text x="349" y="99" text-anchor="middle" class="note">carry out</text><line class="arw" x1="410" y1="41" x2="426" y2="41" marker-end="url(#ah)"/><rect class="bx" x="428" y="20" width="122" height="42" rx="8"/><text x="489.0" y="45.0" text-anchor="middle" class="bt">Reflect</text><text x="489" y="84" text-anchor="middle" class="note">was the outcome</text><text x="489" y="99" text-anchor="middle" class="note">as expected? why?</text><path class="arw" d="M489,112 C489,146 69,146 69,112" marker-end="url(#ah)"/><text x="280" y="160" text-anchor="middle" class="note">Lessons feed the next decision</text></svg></div><figcaption>Ethical decision-making framework.</figcaption></figure>
+  <ul>
+    <li><b>Identify</b>: relevant facts, stakeholders and duties owed, ethical principles, conflicts of interest.</li>
+    <li><b>Consider</b>: situational influences, additional guidance (firm policy, compliance, a mentor, the Code and Standards), alternative actions.</li>
+    <li><b>Decide and act.</b></li>
+    <li><b>Reflect</b>: was the outcome as expected, and why? The framework does not guarantee a good outcome but reduces poor decisions.</li>
+  </ul>
+
+  <h3>Case questions</h3>
+  <div class="qa-list">
+    <details class="qa"><summary>A junior analyst on a hot IPO wants to email her draft research to two outside industry experts for feedback. Apply the framework.</summary><div>
+      <ul><li><b>Identify</b>: facts (live deal, quiet period, firm policies exist); stakeholders (supervisor, employer, the issuer, investing clients, market); conflict (desire to impress and bonus vs duty of confidentiality to the issuer and employer).</li>
+      <li><b>Consider</b>: situational pressure from the bank's fee and her career; guidance from firm policy and compliance; alternatives: send, send with a confidentiality warning, or talk generally about the sector without deal details.</li>
+      <li><b>Decide</b>: policy bans distributing material during an offering and the experts have no need to know, so she does not send the draft; she discusses the sector only.</li>
+      <li><b>Reflect</b> on whether consulting compliance earlier would have saved time.</li></ul>
+    </div></details>
+    <details class="qa"><summary>"All legal behaviour is ethical, so following the law is enough for an analyst." Discuss.</summary><div>
+      <p>False. Law sets a minimum and lags behind market practice; the Code and Standards often require more (for example, disclosing a referral fee or not trading on material nonpublic information where local law is weak). Where law and the Standards differ, the analyst follows the stricter one.</p>
+    </div></details>
+    <details class="qa"><summary>Why do situational influences matter more than personal character in predicting misconduct? Give two examples.</summary><div>
+      <p>Because of overconfidence, people assume their good character will protect them and fail to notice how incentives and pressure change their choices. Examples: a large bonus tied to an IPO's success; a respected manager asking the team to "make the numbers work". Both focus attention on short-term gains and hide long-term costs to clients and the firm.</p>
+    </div></details>
+  </div>
+</section>
+
+<section id="c2">
+  <h2>Chapter 2. Code of Ethics</h2>
+  <div class="box key"><b>Key ideas</b><ol>
+    <li>Six fundamental principles: objectivity, integrity, independence, professional competence and due care, confidentiality, professional behaviour.</li>
+    <li>Five threats: self-interest, self-review, advocacy, familiarity (trust), intimidation.</li>
+    <li>Safeguards come from the profession, legislation and regulation, and the work environment.</li>
+  </ol></div>
+
+  <h3>1. The six fundamental principles</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Principle</th><th>Meaning</th><th>Typical breach</th></tr></thead>
+    <tbody>
+      <tr><td><b>Objectivity</b></td><td>No compromise of professional judgement because of bias, conflict of interest or undue influence</td><td>Accepting lavish hospitality from a company you rate</td></tr>
+      <tr><td><b>Integrity</b></td><td>Straightforward and honest in all professional and business relationships; fair dealing and truthfulness</td><td>Being associated with a report that is false, reckless or misleading by omission</td></tr>
+      <tr><td><b>Independence</b></td><td>Of mind (judgement free from influences) and in appearance (a reasonable, informed third party would not doubt it)</td><td>Holding a material stake in a client; a loan from a bank client</td></tr>
+      <tr><td><b>Professional competence and due care</b></td><td>Keep knowledge and skills up to date; act diligently under technical and professional standards</td><td>Taking work you are not competent to do without getting help</td></tr>
+      <tr><td><b>Confidentiality</b></td><td>Do not disclose information from professional relationships without authority, legal or professional duty; never use it for personal gain</td><td>Telling a friend about a client's takeover plan</td></tr>
+      <tr><td><b>Professional behaviour</b></td><td>Comply with laws and avoid any action that discredits the profession</td><td>Advertising that disparages competitors or overclaims</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><b>Inducements</b> (gifts, hospitality, discounts). If offered <i>with intent</i> to influence: inform senior management or those charged with governance, and amend or end the relationship. If <i>no intent</i>: be transparent with management, record it in the employer's log, have an independent reviewer, donate it to charity and disclose, reimburse the cost, or return it as soon as possible.</li>
+    <li><b>Professional scepticism</b>: recognise relationships such as familiarity with a client and consider how they affect judgement.</li>
+    <li>Integrity in practice: raise concerns honestly; pursue inconsistent information and seek more evidence before relying on it; communicate both favourable and unfavourable information.</li>
+    <li>Independence threats: fee dependence on one client, compensation for selling other services, gifts, financial interests, loans and guarantees, business relationships, family and personal ties. Safeguards: widen the client base, disclose interests, independent review, dispose of the interest, remove the person from the team.</li>
+    <li>Competence has two phases: <b>attaining</b> it (education, training) and <b>maintaining</b> it (continuing professional development). Limits on time, information, resources or skills must be disclosed.</li>
+  </ul>
+  <h4>When confidential information may be disclosed</h4>
+  <ul>
+    <li>Permitted by law and authorised by the client or employer.</li>
+    <li>Required by law: evidence in legal proceedings, reporting infringements to public authorities.</li>
+    <li>Professional duty or right: responding to the professional body's inquiry, protecting the member's interests in legal proceedings, complying with technical standards.</li>
+    <li>Before disclosing, consider whose interests may be harmed, whether the facts are known and substantiated, and who the proper recipient is.</li>
+  </ul>
+  <div class="box trap"><b>Exam point</b><p>A client admitting a past fraud to you does not by itself allow you to tell the victim. The normal answer is to raise it with the client, consider whether law requires reporting to the authorities, and take advice; confidentiality still applies to everyone else.</p></div>
+
+  <h3>2. Threats and safeguards</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Threat</th><th>Arises when</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td><b>Self-interest</b></td><td>A financial or other interest affects judgement</td><td>Analyst owns many shares in the client company</td></tr>
+      <tr><td><b>Self-review</b></td><td>You must re-evaluate your own (or your firm's) earlier work</td><td>The firm values a company and then audits or reviews that valuation</td></tr>
+      <tr><td><b>Advocacy</b></td><td>You promote a client's or employer's position</td><td>Writing an article that argues the client's case</td></tr>
+      <tr><td><b>Familiarity (trust)</b></td><td>A long or close relationship makes you too trusting</td><td>Senior consultant has become close friends with the client's directors</td></tr>
+      <tr><td><b>Intimidation</b></td><td>Actual or perceived pressure, a dominant personality</td><td>Directors threaten to switch firm unless the report says "buy"</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><b>Created by the profession, legislation or regulation</b>: entry requirements (education, training, experience), CPD, corporate governance rules, professional standards, monitoring and disciplinary procedures, external review of reports.</li>
+    <li><b>In the work environment</b>: corporate oversight, ethics programmes, recruiting competent staff, strong internal control, disciplinary processes, leadership that stresses ethics, monitoring of quality, timely communication and training, channels to raise ethical concerns, consulting another professional.</li>
+  </ul>
+  <p class="vn">VN: Mẹo nhận dạng nguy cơ: có lợi ích riêng → self-interest; tự kiểm tra việc mình làm → self-review; đứng ra bênh vực khách → advocacy; quen thân lâu năm → familiarity; bị dọa → intimidation.</p>
+
+  <h3>Case questions</h3>
+  <div class="qa-list">
+    <details class="qa"><summary>Your client, a car dealer, sold a "fault-free" car and later tells you the brakes are faulty. What do you do?</summary><div>
+      <p>Integrity means you must not be associated with the misleading statement, but confidentiality stops you from telling the buyer yourself. Tell the client you believe he acted unethically and urge him to contact the buyer and fix the car; consider whether law requires reporting (for example, a safety or fraud offence) and take legal or professional advice; if he refuses, consider ending the relationship.</p>
+    </div></details>
+    <details class="qa"><summary>You work for a company that plans to take over a rival. A family friend asks whether to sell shares in the rival. What principle applies and what should you do?</summary><div>
+      <p>Confidentiality (and, under Standard II(A), material nonpublic information). Decline to give any advice on that company; do not hint either way. Saying "it is a bad time to sell" would disclose the information indirectly.</p>
+    </div></details>
+    <details class="qa"><summary>Match the threat: (a) firm does both corporate finance work and the IPO for the same client; (b) analyst writes an opinion piece supporting the client's position in a dispute.</summary><div>
+      <p>(a) Self-review: the firm evaluates figures it helped prepare. (b) Advocacy. Safeguards: separate teams, independent review, disclosure, or declining one of the engagements.</p>
+    </div></details>
+    <details class="qa"><summary>A new client asks you to prepare inheritance tax computations, an area you have not touched for years. What does competence and due care require?</summary><div>
+      <p>Do not accept unless you can perform competently: update your knowledge first, get help from a colleague or specialist, or decline and refer. Agree a realistic timetable and tell the client about any limitations.</p>
+    </div></details>
+  </div>
+</section>
+
+<section id="c3">
+  <h2>Chapter 3. Standard I: Professionalism</h2>
+  <div class="box key"><b>Key ideas</b><ol>
+    <li>I(A) Knowledge of the law: follow the stricter of the law and the Standards; dissociate from violations.</li>
+    <li>I(B) Independence and objectivity: resist internal and external pressure; modest gifts only, disclose client gifts.</li>
+    <li>I(C) Misrepresentation: no false or misleading statements, no plagiarism, no guaranteed returns on risky investments.</li>
+    <li>I(D) Misconduct: no dishonesty, fraud or deceit, or any act that reflects badly on professional integrity.</li>
+  </ol></div>
+  <p>Each standard is studied in three parts: guidance, recommended procedures for compliance, and application (case studies).</p>
+
+  <h3>1. I(A) Knowledge of the law</h3>
+  <ul>
+    <li>Understand and comply with all applicable laws, rules and regulations. When they conflict with the Code and Standards, follow the <b>stricter</b> one.</li>
+    <li>Do not knowingly participate or assist in violations, and <b>dissociate</b> from them. You are not liable for violations you did not know about.</li>
+    <li>Steps to dissociate: discuss with the person involved; report to a supervisor or compliance; then step away (remove your name from reports, ask for another assignment, in extreme cases resign). Simply staying silent is not enough.</li>
+    <li>There is no requirement to report violations to regulators, though it may be appropriate or required by law.</li>
+    <li>Procedures: keep informed of changes in law, review procedures regularly, keep records, have compliance procedures and a whistleblowing channel.</li>
+  </ul>
+  <div class="tbl"><table>
+    <thead><tr><th>Situation</th><th>Follow</th></tr></thead>
+    <tbody>
+      <tr><td>Local law stricter than the Standards</td><td>Local law</td></tr>
+      <tr><td>Standards stricter than local law</td><td>The Standards</td></tr>
+      <tr><td>Analyst works in a country with no law on the matter</td><td>The Standards</td></tr>
+      <tr><td>Law of the country where the client lives applies and is stricter</td><td>That stricter law</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>2. I(B) Independence and objectivity</h3>
+  <ul>
+    <li>Use reasonable care and judgement to keep independence and objectivity; do not offer, solicit or accept gifts or benefits that could reasonably be expected to compromise your own or another's independence.</li>
+    <li>External pressure: issuers wanting favourable research, clients, credit rating fees. Internal pressure: investment banking colleagues, portfolio managers holding the stock.</li>
+    <li><b>Gifts</b>: modest gifts and entertainment are acceptable. Gifts from <i>clients</i> (for good past performance) are allowed but must be disclosed to the employer. Gifts from issuers or brokers that may influence future work are the bigger risk.</li>
+    <li><b>Issuer-paid research</b>: accept only a flat fee not linked to the conclusion, and disclose that the research is paid for.</li>
+    <li><b>Travel</b>: pay your own commercial travel; accept issuer-arranged travel only when no commercial option exists and keep it modest.</li>
+    <li>Procedures: protect the integrity of opinions, firewalls between research and investment banking, restricted lists (only factual information released), limit gifts, preclearance of personal investments in IPOs and private placements, appoint a compliance officer.</li>
+  </ul>
+
+  <h3>3. I(C) Misrepresentation</h3>
+  <ul>
+    <li>Do not knowingly make misrepresentations about investment analysis, recommendations, actions or professional activities. This covers untrue statements and omissions that create a false impression.</li>
+    <li>Do not <b>guarantee</b> returns on investments that are inherently risky (a guarantee that is genuinely contractual, like a bank deposit insured as described, is fine).</li>
+    <li>No <b>plagiarism</b>: cite sources; you may use factual information from recognised statistical sources without citation; using a colleague's or former firm's work as your own is plagiarism.</li>
+    <li>Performance reporting must be fair; correct unintentional errors promptly. On social media, give enough information for an accurate description.</li>
+    <li>Procedures: written list of services and qualifications, factual presentation, attribution of sources, keep copies of research used.</li>
+  </ul>
+
+  <h3>4. I(D) Misconduct</h3>
+  <ul>
+    <li>Do not engage in conduct involving dishonesty, fraud or deceit, or commit any act that reflects adversely on your professional reputation, integrity or competence.</li>
+    <li>The Standard covers professional conduct and personal conduct that affects professional integrity. Personal behaviour unrelated to work (for example, a single civil disobedience protest) is generally not a violation.</li>
+    <li>Procedures: a code of ethics, a list of violations and sanctions, reference checks on new employees.</li>
+  </ul>
+  <div class="box trap"><b>Exam point</b><p>Substance abuse that affects work, lying on an expense claim or about qualifications, and fraud are I(D) violations. A personal bankruptcy alone is not, unless it involved fraud or deceit.</p></div>
+
+  <h3>Case questions</h3>
+  <div class="qa-list">
+    <details class="qa"><summary>An analyst discovers that a colleague is front-running client orders. She mentions it to the colleague, who ignores her. What next under I(A)?</summary><div>
+      <p>She must not participate and must dissociate: report the matter to her supervisor or compliance; if the firm does nothing, remove herself from the activity and, in extreme cases, resign. Reporting to the regulator is not required by the Standard but may be advisable or required by local law.</p>
+    </div></details>
+    <details class="qa"><summary>A mining company offers to fly an analyst and peers to its sites on its private jet and host them at a luxury resort. Is accepting a violation?</summary><div>
+      <p>The site visit is legitimate research. Best practice under I(B): pay for commercial travel and modest accommodation himself or through his firm. Accept the company's flight only if no commercial option exists, and decline the luxury hospitality.</p>
+    </div></details>
+    <details class="qa"><summary>A client sends his portfolio manager two tickets to a final after a strong year. Allowed?</summary><div>
+      <p>Yes, a client gift for past performance is allowed, but the manager must disclose it to the employer (in writing where practical) so the employer can judge any conflict.</p>
+    </div></details>
+    <details class="qa"><summary>A manager's marketing deck shows returns that omit two closed losing funds. Which standard and why?</summary><div>
+      <p>I(C) Misrepresentation: leaving out the closed funds creates a false impression of the track record (survivorship bias). The deck must be corrected and performance presented fairly.</p>
+    </div></details>
+  </div>
+</section>
+
+<section id="c4">
+  <h2>Chapter 4. Standard II: Integrity of Capital Markets</h2>
+  <div class="box key"><b>Key ideas</b><ol>
+    <li>II(A): do not act, or cause others to act, on material nonpublic information (MNPI).</li>
+    <li>Material = would affect price or a reasonable investor's decision; nonpublic = not yet disseminated to the market in general.</li>
+    <li>Mosaic theory: conclusions from public information plus nonmaterial nonpublic information are allowed.</li>
+    <li>II(B): no practices that distort prices or artificially inflate volume with intent to mislead.</li>
+  </ol></div>
+
+  <h3>1. II(A) Material nonpublic information</h3>
+  <ul>
+    <li><b>Material</b>: disclosure would significantly change the total mix of information, so that the price would be affected. Look at specificity, nature, source and reliability. Examples: earnings, mergers and acquisitions, new products, management or auditor changes, bankruptcies, major lawsuits, large pending orders, rating changes.</li>
+    <li><b>Nonpublic</b>: until disseminated to the marketplace in general (press release, filing, widely distributed website post), not just to a select group. Information given to a small group of analysts on a conference call may still be nonpublic.</li>
+    <li><b>Mosaic theory</b>: combining public information with nonmaterial nonpublic information to reach a conclusion is not a violation, even if the conclusion would be material had the company disclosed it.</li>
+    <li>Using MNPI in due diligence for a transaction may be acceptable; trading on it is not.</li>
+    <li>Social media: check that information found there has really been made public, and communicate with clients through channels that reach all clients.</li>
+    <li>An influential analyst's pending recommendation can itself be material nonpublic information until it is released, so the firm must not trade ahead of it.</li>
+  </ul>
+  <h4>Recommended procedures</h4>
+  <ul>
+    <li>Ask the issuer to make the information public; if received in confidence, encourage public disclosure.</li>
+    <li><b>Firewalls</b>: control interdepartmental communications through compliance; physical separation; restricted and watch lists; review employee trading.</li>
+    <li>Preclear personal trades; record all reports and inquiries; limit proprietary trading when holding MNPI.</li>
+  </ul>
+
+  <h3>2. II(B) Market manipulation</h3>
+  <ul>
+    <li><b>Information-based</b> manipulation: spreading false rumours or misleading information to move prices (pump and dump).</li>
+    <li><b>Transaction-based</b> manipulation: trades that give a false impression of price or volume (wash trades between related accounts), or securing a dominant position to exploit the price (cornering).</li>
+    <li>The test is <b>intent to mislead</b>. Legitimate trading strategies, including tax-loss trades and arbitrage, are allowed.</li>
+  </ul>
+  <div class="box trap"><b>Exam point</b><p>An analyst who, after visiting a company's plant and reading public reports, works out that sales will disappoint, and downgrades the stock, has not violated II(A): this is the mosaic theory. An analyst who overhears the CFO on the train say the quarter will miss, and sells, has violated it, even though the information was obtained by chance.</p></div>
+  <p class="vn">VN: II(A) không cấm sở hữu thông tin nội bộ, chỉ cấm giao dịch hoặc khiến người khác giao dịch dựa trên nó. II(B) cần có ý định đánh lừa thị trường.</p>
+
+  <h3>Case questions</h3>
+  <div class="qa-list">
+    <details class="qa"><summary>At a dinner, a company director tells an analyst the firm will announce a large contract next week. The analyst's client asks for a view on the stock. What should he do?</summary><div>
+      <p>The information is material (a large contract) and nonpublic. He must not trade, recommend, or let it influence advice to the client. He should encourage the company to disclose it publicly and inform his compliance department, which may put the stock on a restricted list.</p>
+    </div></details>
+    <details class="qa"><summary>A fund manager buys a thinly traded stock heavily at the end of each quarter so that the portfolio's quarter-end value is higher. Violation?</summary><div>
+      <p>Yes, II(B) transaction-based manipulation: the trades are intended to distort the closing price and mislead clients about performance ("marking the close").</p>
+    </div></details>
+    <details class="qa"><summary>An analyst gathers data from suppliers, store visits and public filings and concludes a retailer is losing market share. She publishes a sell recommendation before earnings. Any problem?</summary><div>
+      <p>No. Each piece is public or nonmaterial; combining them is the mosaic theory. She should keep records of her research to show how the conclusion was reached.</p>
+    </div></details>
+  </div>
+</section>
+
+      <p class="foot">Tổng hợp từ slide, giáo trình và tài liệu ôn tập của môn. Ví dụ, số liệu và câu hỏi là tự đặt.</p>
+  </article>
+</div>
+
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] },
+  svg: { fontCache: "global" },
+  options: { enableMenu: false }
+};
+</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+<script>addEventListener("beforeprint", () => document.querySelectorAll("details").forEach(d => d.open = true));</script>
+
+</html>

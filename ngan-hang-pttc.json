@@ -1,0 +1,743 @@
+[
+{
+"id": "pttc-1",
+"t": "C1",
+"q": "Which of the following is NOT one of the three principles of financial analysis?",
+"o": [
+"Managing and evaluating the effectiveness of financial analysis must be professional",
+"Analysts must comply with the 6 codes of ethics and 5 professional standards",
+"Analysis results must be approved by the State Securities Commission before use",
+"Collecting, processing and providing information must be comprehensive, scientific and objective"
+],
+"a": 2,
+"e": "The three principles cover information quality, professional management of the analysis, and professional ethics. No approval by a regulator is required."
+},
+{
+"id": "pttc-2",
+"t": "C1",
+"q": "Which of the following is NOT one of the six elements of a financial analysis indicator?",
+"o": [
+"Probability of occurrence",
+"Unit of measurement",
+"Formula",
+"Economic content"
+],
+"a": 0,
+"e": "The six elements are name, formula, database, economic content, numerical value and unit of measurement."
+},
+{
+"id": "pttc-3",
+"t": "C1",
+"q": "A bank assessing a loan application from Company X is an external stakeholder. Its research objective is mainly to:",
+"o": [
+"Set the company's dividend policy",
+"Decide whether to provide funding and on what terms",
+"Choose the company's suppliers",
+"Plan the company's internal production schedule"
+],
+"a": 1,
+"e": "External stakeholders analyse to make funding, investment, partnership and supervision decisions. Dividend and production decisions belong to internal stakeholders."
+},
+{
+"id": "pttc-4",
+"t": "C1",
+"q": "Classifying indicators into absolute, relative and average indicators is based on:",
+"o": [
+"The database (planning vs actual)",
+"The relationship between quantity and quality",
+"The method of calculation and expression",
+"The scope of analysis"
+],
+"a": 2,
+"e": "Scope gives general vs specific indicators; database gives planning vs actual; quantity–quality gives quantitative vs qualitative."
+},
+{
+"id": "pttc-5",
+"t": "C1",
+"q": "Factors that an entity is able to control are classified as:",
+"o": [
+"Secondary factors",
+"Affected factors",
+"Subjective factors",
+"Objective factors"
+],
+"a": 2,
+"e": "By controllability: subjective (controllable by the entity) vs objective (outside its control). VN: nhân tố chủ quan / khách quan."
+},
+{
+"id": "pttc-6",
+"t": "C1",
+"q": "Which of the following is an objective factor affecting financial analysis?",
+"o": [
+"The quality of the analysts",
+"Government control and professional associations",
+"The efficiency of organising the analysis",
+"Managers' perspective on financial analysis"
+],
+"a": 1,
+"e": "Objective factors: science and technology, government control and professional associations, the database system. The other three are subjective."
+},
+{
+"id": "pttc-7",
+"t": "C1",
+"q": "Classifying analysis content into financing policy, efficiency, growth and financial risk analysis is based on:",
+"o": [
+"The financial cycle of the entity",
+"The method of analysis",
+"Financial management requirements",
+"The proposed assumption"
+],
+"a": 2,
+"e": "The financial cycle gives capital mobilisation, investment and use of capital, efficiency, distribution of results; the assumption gives sensitivity vs fixed analysis."
+},
+{
+"id": "pttc-8",
+"t": "C1",
+"q": "Sensitivity analysis and fixed (static) analysis are distinguished by:",
+"o": [
+"The proposed assumption",
+"The scope of analysis",
+"The users of the analysis",
+"The method of collecting documents"
+],
+"a": 0,
+"e": "Sensitivity analysis changes the assumptions (if … then …); fixed analysis keeps them constant."
+},
+{
+"id": "pttc-9",
+"t": "C1",
+"q": "Which statement best describes financial analysis?",
+"o": [
+"It evaluates an entity's past and current financial situation, forecasts it, and provides information for decisions",
+"It only records past transactions in the accounting books",
+"It only forecasts share prices using charts",
+"It is limited to calculating taxes payable"
+],
+"a": 0,
+"e": "Financial analysis covers evaluation of the past and present, forecasting, and providing relevant information to stakeholders. Recording transactions is accounting."
+},
+{
+"id": "pttc-10",
+"t": "C1",
+"q": "Which is one of the reasons for the formation of financial analysis?",
+"o": [
+"The end of financial markets",
+"The abolition of accounting standards",
+"The decline of economic management",
+"The social division of labour, which split management science into specialised fields"
+],
+"a": 3,
+"e": "Three reasons: requirements of economic management, the social division of labour, and the development of management methods."
+},
+{
+"id": "pttc-11",
+"t": "C2",
+"q": "Which method evaluates the distribution of an analytical object by components, time or place?",
+"o": [
+"Division method",
+"Correlation/ranking method",
+"Comparative method",
+"Method of balance"
+],
+"a": 0,
+"e": "Division splits an aggregate indicator into parts (by component, time, place). VN: phương pháp chi tiết (phân chia)."
+},
+{
+"id": "pttc-12",
+"t": "C2",
+"q": "A credit scoring model that scores firms and ranks them into risk classes is an example of the:",
+"o": [
+"Correlation/ranking method",
+"Value chain analysis",
+"Division method",
+"Graph/trend method"
+],
+"a": 0,
+"e": "Ranking evaluates an object through its economic and financial relationships with related parties and places it in a class."
+},
+{
+"id": "pttc-13",
+"t": "C2",
+"q": "To identify external factors in the macro environment (politics, economy, society, technology, environment, law), the analyst uses:",
+"o": [
+"Porter's five forces",
+"PESTEL analysis",
+"Dupont analysis",
+"Value chain analysis"
+],
+"a": 1,
+"e": "PESTEL covers the general (macro) environment; Porter's five forces covers the industry (task) environment."
+},
+{
+"id": "pttc-14",
+"t": "C2",
+"q": "To identify external factors in the industry environment, such as rivalry and the bargaining power of buyers, the analyst uses:",
+"o": [
+"PESTEL analysis",
+"Porter's five forces",
+"Method of balance",
+"SWOT analysis"
+],
+"a": 1,
+"e": "Five forces: rivalry, threat of new entrants, threat of substitutes, power of buyers, power of suppliers."
+},
+{
+"id": "pttc-15",
+"t": "C2",
+"q": "Which tool identifies the activities that add the most value and those that are less efficient?",
+"o": [
+"Comparative method",
+"Value chain analysis",
+"Probabilistic method",
+"PESTEL analysis"
+],
+"a": 1,
+"e": "The value chain breaks the business into primary and support activities to see where value is created."
+},
+{
+"id": "pttc-16",
+"t": "C2",
+"q": "Net profit = Revenue − Costs. To measure the effect of each item on the change in profit, the appropriate method is:",
+"o": [
+"Sequential replacement",
+"Regression",
+"Method of balance",
+"Method of differences"
+],
+"a": 2,
+"e": "Sums and differences use the balance method; products and quotients use sequential replacement (or differences)."
+},
+{
+"id": "pttc-17",
+"t": "C2",
+"q": "An indicator is expressed as a product or quotient of factors. To measure each factor's effect, the analyst uses:",
+"o": [
+"SWOT analysis",
+"Sequential replacement",
+"Division method",
+"Method of balance"
+],
+"a": 1,
+"e": "Sequential replacement (thay thế liên hoàn) replaces factors one at a time in a fixed order."
+},
+{
+"id": "pttc-18",
+"t": "C2",
+"q": "Which is NOT a condition for using the comparative method?",
+"o": [
+"The indicators being compared must have equal values",
+"The indicators must be consistent in scope and content",
+"The indicators must use the same calculation method",
+"The indicators must use the same unit of measurement"
+],
+"a": 0,
+"e": "You need at least two comparable indicators, consistent in scope, economic content, calculation, time and unit. Equal values would make comparison pointless."
+},
+{
+"id": "pttc-19",
+"t": "C2",
+"q": "In sequential replacement, which factor is normally replaced first?",
+"o": [
+"The factor with the largest change",
+"The secondary quality factor",
+"The primary quantity factor",
+"Any factor, the order does not matter"
+],
+"a": 2,
+"e": "Quantity factors stand before quality factors; among several of the same type, primary before secondary. The order is fixed throughout."
+},
+{
+"id": "pttc-20",
+"t": "C2",
+"q": "A bank scores Company Q: macro and industry 20/30, liquidity and solvency 25/30, financial statements 27/40. Using the scale ≥ 70 low risk, 50–70 medium, < 50 high, Q's credit risk is:",
+"o": [
+"High",
+"Medium",
+"Low",
+"Cannot be determined"
+],
+"a": 2,
+"e": "Total = 20 + 25 + 27 = 72 ≥ 70, so low credit risk."
+},
+{
+"id": "pttc-21",
+"t": "C2",
+"q": "A share forms a head and shoulders pattern with the head at VND 64,000 and the neckline at VND 55,000. The price target after the breakout is:",
+"o": [
+"73,000",
+"46,000",
+"37,000",
+"51,000"
+],
+"a": 1,
+"e": "Target = neckline − (head − neckline) = 55,000 − 9,000 = 46,000."
+},
+{
+"id": "pttc-22",
+"t": "C2",
+"q": "A symmetrical triangle has its highest point at 33,000 and lowest point at 26,000. Price breaks out upward at 30,000. The price target is:",
+"o": [
+"23,000",
+"34,000",
+"40,000",
+"37,000"
+],
+"a": 3,
+"e": "Upward breakout: breakout level + (highest − lowest) = 30,000 + 7,000 = 37,000."
+},
+{
+"id": "pttc-23",
+"t": "C2",
+"q": "Prices trade in a rectangle between 72 (lower) and 80 (upper), then break down. The price target is:",
+"o": [
+"72",
+"88",
+"56",
+"64"
+],
+"a": 3,
+"e": "Downward breakout: lower boundary − (upper − lower) = 72 − 8 = 64."
+},
+{
+"id": "pttc-24",
+"t": "C2",
+"q": "The 20-day moving average crosses above the 100-day moving average. This is usually read as:",
+"o": [
+"A sell signal (death cross)",
+"An overbought signal from Bollinger bands",
+"A buy signal (golden cross)",
+"A head and shoulders breakout"
+],
+"a": 2,
+"e": "Short MA crossing above long MA = golden cross, buy. Crossing below = death cross, sell."
+},
+{
+"id": "pttc-25",
+"t": "C2",
+"q": "On a candlestick chart, a white or green real body means:",
+"o": [
+"The closing price was below the opening price",
+"The closing price was above the opening price",
+"The trading volume was above average",
+"The session's high equalled its low"
+],
+"a": 1,
+"e": "White/green: close above open (bullish), the top of the body is the close. Black/red: close below open."
+},
+{
+"id": "pttc-26",
+"t": "C2",
+"q": "Revenue rises from 900,000 to 1,008,000 and average current assets from 300,000 to 315,000. Current asset turnover = Revenue / Average current assets. Replacing current assets first, their effect on turnover is:",
+"o": [
+"+0.2000",
+"−0.1429",
+"+0.3429",
+"−0.2000"
+],
+"a": 1,
+"e": "Turnover 3.0000 → 3.2000. Effect of current assets = 900,000/315,000 − 3.0000 = 2.8571 − 3.0000 = −0.1429."
+},
+{
+"id": "pttc-27",
+"t": "C2",
+"q": "Same data (revenue 900,000 → 1,008,000; average current assets 300,000 → 315,000; current assets replaced first). The effect of revenue on current asset turnover is:",
+"o": [
+"+0.3600",
+"−0.1429",
+"+0.3429",
+"+0.2000"
+],
+"a": 2,
+"e": "Effect of revenue = 1,008,000/315,000 − 900,000/315,000 = 3.2000 − 2.8571 = +0.3429. Check: −0.1429 + 0.3429 = +0.2000 = total change."
+},
+{
+"id": "pttc-28",
+"t": "C2",
+"q": "ROE = ROS × TATO × (1/SFR). ROS 0.04 → 0.05, TATO 1.5 → 1.6, SFR 0.5 → 0.6. In the order SFR, TATO, ROS, the effect of SFR on ROE is:",
+"o": [
+"+0.0200",
+"−0.0213",
+"+0.0133",
+"−0.0200"
+],
+"a": 3,
+"e": "Effect of SFR = 0.04 × 1.5 × (1/0.6 − 1/0.5) = 0.06 × (1.6667 − 2.0000) = −0.0200. A higher equity ratio means less leverage, so ROE falls."
+},
+{
+"id": "pttc-29",
+"t": "C2",
+"q": "Same data (ROS 0.04 → 0.05, TATO 1.5 → 1.6, SFR 0.5 → 0.6; order SFR, TATO, ROS). The effect of ROS on ROE is:",
+"o": [
+"+0.0300",
+"+0.0150",
+"+0.0133",
+"+0.0267"
+],
+"a": 3,
+"e": "ROS is replaced last: (0.05 − 0.04) × 1.6 / 0.6 = +0.0267. Effects: SFR −0.0200, TATO +0.0067, ROS +0.0267; sum +0.0133 = 0.1333 − 0.1200."
+},
+{
+"id": "pttc-30",
+"t": "C2",
+"q": "Operating profit = Net revenue − COGS − Selling expenses − Admin expenses. COGS rises from 500 to 560. The effect of COGS on operating profit is:",
+"o": [
+"−12",
+"−60",
+"0",
+"+60"
+],
+"a": 1,
+"e": "Balance method: for an item that is subtracted, effect = −(560 − 500) = −60."
+},
+{
+"id": "pttc-31",
+"t": "C2",
+"q": "After computing the effects of all factors with sequential replacement, the analyst should check that:",
+"o": [
+"The sum of the effects equals the total change in the indicator",
+"The largest effect belongs to the first factor",
+"Each effect is positive",
+"The effects are equal"
+],
+"a": 0,
+"e": "ΔQ = ΔQa + ΔQb + ΔQc. If the sum does not match, the order or a substitution is wrong."
+},
+{
+"id": "pttc-32",
+"t": "C2",
+"q": "EPS is forecast as 4,000 (probability 0.25), 3,000 (0.50) or 1,000 (0.25). The expected EPS is:",
+"o": [
+"2,667",
+"2,500",
+"2,750",
+"3,000"
+],
+"a": 2,
+"e": "E = 0.25 × 4,000 + 0.5 × 3,000 + 0.25 × 1,000 = 1,000 + 1,500 + 250 = 2,750."
+},
+{
+"id": "pttc-33",
+"t": "C2",
+"q": "Project A: expected return 100, standard deviation 20. Project B: expected return 150, standard deviation 27. Which has the lower relative risk?",
+"o": [
+"They have equal relative risk",
+"A, because its standard deviation is lower",
+"A, because its expected return is lower",
+"B, because its coefficient of variation is lower"
+],
+"a": 3,
+"e": "When expected values differ, compare CV = σ / E: A = 0.20, B = 0.18. B has lower risk per unit of return."
+},
+{
+"id": "pttc-34",
+"t": "C2",
+"q": "Sensitivity analysis in forecasting is best described as:",
+"o": [
+"A dynamic 'if … then' analysis that changes key drivers to see the range of outcomes",
+"A split of total assets into components",
+"A ranking of firms by credit score",
+"A chart pattern used to set price targets"
+],
+"a": 0,
+"e": "Set a base case, change one or more drivers (for example discount rate and growth), and read the effect on the forecast."
+},
+{
+"id": "pttc-35",
+"t": "C2",
+"q": "Vertical analysis of a balance sheet shows:",
+"o": [
+"Each item as a proportion of the total",
+"The change of each item over time",
+"The ranking of firms in the industry",
+"The trading volume of the company's shares"
+],
+"a": 0,
+"e": "Vertical = proportions (structure); horizontal = changes over time (absolute and %)."
+},
+{
+"id": "pttc-36",
+"t": "C2",
+"q": "Technical analysis differs from fundamental analysis because it relies mainly on:",
+"o": [
+"Interviews with management",
+"Financial statements and the business environment",
+"The intrinsic value of the company",
+"Past prices and trading volume"
+],
+"a": 3,
+"e": "Fundamental analysis estimates intrinsic value from statements and the environment; technical analysis studies price and volume data."
+},
+{
+"id": "pttc-37",
+"t": "C3",
+"q": "Which is NOT a requirement for documents used in financial analysis?",
+"o": [
+"They must all be audited by the State Audit Office",
+"They must be timely",
+"They must be complete",
+"They must be relevant to the content analysed"
+],
+"a": 0,
+"e": "The four requirements: complete, timely, relevant, updated. Most enterprise documents are not audited by the State Audit Office."
+},
+{
+"id": "pttc-38",
+"t": "C3",
+"q": "Classifying documents into ordinance, instruction and reference documents is based on:",
+"o": [
+"The method of collecting and processing",
+"The legality of the documents",
+"The content of the documents",
+"The provider of the documents"
+],
+"a": 1,
+"e": "Legality: binding ordinances, instruction documents, references."
+},
+{
+"id": "pttc-39",
+"t": "C3",
+"q": "Estimated, preliminary and official figures are types of:",
+"o": [
+"Management accounting documents",
+"Accounting vouchers",
+"Ordinance documents",
+"Statistical documents"
+],
+"a": 3,
+"e": "Statistical documents go through estimated → preliminary → official figures."
+},
+{
+"id": "pttc-40",
+"t": "C3",
+"q": "A report on labour use and labour productivity is an example of a:",
+"o": [
+"Financial accounting document",
+"Statistical document",
+"Management accounting document",
+"Political document"
+],
+"a": 2,
+"e": "Management accounting serves internal managers: detailed reports on equity changes, inventory norms, labour and productivity."
+},
+{
+"id": "pttc-41",
+"t": "C3",
+"q": "Accounting vouchers are important in financial analysis mainly because they:",
+"o": [
+"Are the legal basis for all accounting figures",
+"Replace the financial statements",
+"Are prepared by the tax authority",
+"Show macroeconomic forecasts"
+],
+"a": 0,
+"e": "Vouchers prove that a transaction happened; they are the legal basis for figures, for compliance checks and for settling disputes."
+},
+{
+"id": "pttc-42",
+"t": "C3",
+"q": "The financial statements of most Vietnamese enterprises follow the accounting regime in:",
+"o": [
+"The Law on Archives 2011",
+"Decision 16/2007/QĐ-NHNN",
+"Circular 155/2015/TT-BTC",
+"Circular 200/2014/TT-BTC"
+],
+"a": 3,
+"e": "Circular 200/2014 is the enterprise accounting regime. Circular 155/2015 deals with information disclosure on the securities market; Decision 16/2007 is for credit institutions."
+},
+{
+"id": "pttc-43",
+"t": "C3",
+"q": "By the method of collecting, processing and archiving, documents are divided into:",
+"o": [
+"Ordinance and reference documents",
+"Accounting documents and non-accounting documents",
+"Industry and entity documents",
+"Economic and political documents"
+],
+"a": 1,
+"e": "Accounting (financial and management accounting) vs non-accounting (statistical and other)."
+},
+{
+"id": "pttc-44",
+"t": "C4",
+"q": "A centralised financial analysis model is most suitable for:",
+"o": [
+"Large units operating centrally in one sector",
+"Multi-sector units with dispersed operations and limited finance",
+"Very small firms with no finance staff",
+"Units with no head office"
+],
+"a": 0,
+"e": "Centralised: a specialised department serving the top managers; costly, and hard to collect data from distant units."
+},
+{
+"id": "pttc-45",
+"t": "C4",
+"q": "The main advantage of the decentralised model is that:",
+"o": [
+"There is no overlap between departments",
+"Analysts are always full-time specialists",
+"Top managers receive a fully integrated analysis",
+"The cost of analysis is minimised"
+],
+"a": 3,
+"e": "Part-time staff in each department use on-site data, so cost is lowest and response is quick."
+},
+{
+"id": "pttc-46",
+"t": "C4",
+"q": "A key disadvantage of the decentralised model is that:",
+"o": [
+"It is the most expensive model",
+"It needs a separate department at head office",
+"It is hard to synthesise a systematic view of the whole entity",
+"Departments cannot react quickly"
+],
+"a": 2,
+"e": "Each department analyses only its own area, so overlap and poor coordination make whole-entity conclusions difficult."
+},
+{
+"id": "pttc-47",
+"t": "C4",
+"q": "A specialised department at head office plus part-time analysts in distant subsidiaries describes the:",
+"o": [
+"Centralised model",
+"Professional (external) model",
+"Combination model",
+"Decentralised model"
+],
+"a": 2,
+"e": "Combination (semi-centralised, semi-decentralised)."
+},
+{
+"id": "pttc-48",
+"t": "C4",
+"q": "Financial analysis performed by an independent auditing or consulting firm follows the:",
+"o": [
+"Combination internal model",
+"Professional (external) model",
+"Decentralised internal model",
+"Centralised internal model"
+],
+"a": 1,
+"e": "Independent providers specialise by client type, size and location, under supervision of State bodies and professional associations."
+},
+{
+"id": "pttc-49",
+"t": "C4",
+"q": "The correct order of the financial analysis process is:",
+"o": [
+"Planning → completion → implementation",
+"Planning → implementation → completion",
+"Implementation → planning → completion",
+"Completion → planning → implementation"
+],
+"a": 1,
+"e": "Plan the work, carry it out, then report and archive."
+},
+{
+"id": "pttc-50",
+"t": "C4",
+"q": "Deciding which indicators and analysis methods to use belongs to which stage?",
+"o": [
+"Archiving",
+"Completion",
+"Implementation",
+"Planning"
+],
+"a": 3,
+"e": "Planning sets objectives, scope, time, content, indicators, methods, documents, people and tools."
+},
+{
+"id": "pttc-51",
+"t": "C4",
+"q": "Finalising and archiving the analysis file belongs to which stage?",
+"o": [
+"Data collection",
+"Implementation",
+"Completion",
+"Planning"
+],
+"a": 2,
+"e": "Completion: write the report, present results, finalise and archive."
+},
+{
+"id": "pttc-52",
+"t": "C5",
+"q": "In a financial analysis report, the 'second party' is:",
+"o": [
+"The State Audit Office",
+"The accounting entity being analysed, which provides documents and implements recommendations",
+"The analyst who performs the analysis",
+"The users who order and pay for the report"
+],
+"a": 1,
+"e": "1st party: the analyst; 2nd: the accounting entity analysed; 3rd: the users (stakeholders)."
+},
+{
+"id": "pttc-53",
+"t": "C5",
+"q": "Which party sets the goals and tasks of the analysis through a contract or plan, receives the report and pays the costs?",
+"o": [
+"The tax authority",
+"The third party (users)",
+"The second party (entity analysed)",
+"The first party (analyst)"
+],
+"a": 1,
+"e": "Users (stakeholders) commission the work, receive the report and settle the contract."
+},
+{
+"id": "pttc-54",
+"t": "C5",
+"q": "Section 3 of a financial analysis report contains:",
+"o": [
+"Confirmation with names, signatures and seals of the related parties",
+"General information such as report number and date",
+"Objectives, scope and detailed analyses",
+"Macroeconomic forecasts only"
+],
+"a": 0,
+"e": "Section 1: general information; Section 2: detailed information; Section 3: confirmation of the parties."
+},
+{
+"id": "pttc-55",
+"t": "C5",
+"q": "Thematic and comprehensive financial analysis reports are classified by:",
+"o": [
+"The users of the report",
+"The scope of analysis",
+"The time of analysis",
+"The organiser of the analysis"
+],
+"a": 1,
+"e": "By time: regular vs periodic; by users: external vs internal; by organiser: independent vs internal."
+},
+{
+"id": "pttc-56",
+"t": "C5",
+"q": "Which is a requirement of a financial analysis report?",
+"o": [
+"Avoid comparisons with other firms",
+"Show only favourable results to support the client",
+"Be kept confidential from the users who ordered it",
+"Present the entity's entire financial position honestly and fairly"
+],
+"a": 3,
+"e": "Requirements: honest and fair; reliable, useful, comparable, understandable; consistent with the contract or internal requirements."
+},
+{
+"id": "pttc-57",
+"t": "C5",
+"q": "The usual order of content in a financial analysis report is:",
+"o": [
+"Entity analysis → macro analysis → industry analysis",
+"Industry analysis → entity analysis → macro analysis",
+"Conclusions → macro analysis → industry analysis",
+"Macro analysis → industry or local analysis → analysis of the entity"
+],
+"a": 3,
+"e": "Top-down: PESTEL for the macro environment, five forces for the industry, then the entity (general, specific, conclusions)."
+}
+]
