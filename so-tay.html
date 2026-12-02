@@ -57,16 +57,18 @@ h1 { font-size: clamp(28px, 4vw, 36px); line-height: 1.2; font-weight: 700; marg
 }
 
 article { min-width: 0; }
-section { padding: 30px 0 34px; border-top: 1px solid var(--line); scroll-margin-top: 12px; display: grid; gap: 14px; min-width: 0; }
+section { padding: 30px 0 34px; border-top: 1px solid var(--line); scroll-margin-top: 12px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; min-width: 0; }
 section:first-child { border-top: none; padding-top: 0; }
 h2 { font-size: clamp(22px, 2.6vw, 27px); line-height: 1.3; font-weight: 700; color: var(--green-dark); margin: 0 0 2px; text-wrap: balance; }
 h3 { font-size: 19px; line-height: 1.4; font-weight: 700; color: var(--green-dark); margin: 12px 0 0; }
 p { margin: 0; max-width: 74ch; }
-ul, ol { margin: 0; padding-left: 24px; display: grid; gap: 5px; max-width: 74ch; }
+ul, ol { margin: 0; padding-left: 24px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 5px; max-width: 74ch; }
 
 .math { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
 .flabel { font-weight: 600; margin-bottom: -10px; }
-.box { border-radius: 6px; padding: 14px 18px; display: grid; gap: 8px; min-width: 0; background: var(--green-soft); }
+.box { border-radius: 6px; padding: 14px 18px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; min-width: 0; background: var(--green-soft); }
+.box p, section > p { overflow-x: auto; overflow-y: hidden; }
+mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; }  /* công thức dài trong li tự cuộn; li không cuộn được vì sẽ mất dấu đầu dòng */
 .box > b:first-child { color: var(--green-dark); }
 .example { background: var(--bg); border: 1px solid var(--line); }
 .example .ans { border-top: 1px solid var(--line); padding-top: 8px; }
@@ -317,15 +319,28 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&d.open){d.open=fals
   </div>
 
   <h3>Kiểm định hệ số</h3>
-  <div class="math">\[T = \frac{\hat\beta_j - \beta_j^*}{se(\hat\beta_j)} \sim T(n-k) \qquad T = \frac{(a\hat\beta_j + b\hat\beta_k) - c}{se(a\hat\beta_j + b\hat\beta_k)} \sim T(n-k)\]</div>
+  <p class="flabel">Kiểm định một hệ số</p>
+  <div class="math">\[T = \frac{\hat\beta_j - \beta^*}{se(\hat\beta_j)} \sim T(n-k) \text{ khi } H_0 \text{ đúng}\]</div>
   <div class="tbl"><table>
-    <thead><tr><th>Cặp giả thuyết</th><th>Miền bác bỏ</th></tr></thead>
+    <thead><tr><th>Trường hợp</th><th>Giả thuyết \(H_0\)</th><th>Đối thuyết \(H_1\)</th><th>Miền bác bỏ \(W_\alpha\)</th></tr></thead>
     <tbody>
-      <tr><td>\(H_0: \beta_j \le \beta^*;\ H_1: \beta_j \gt \beta^*\)</td><td>\(t_{qs} \gt t_{\alpha}^{(n-k)}\)</td></tr>
-      <tr><td>\(H_0: \beta_j \ge \beta^*;\ H_1: \beta_j \lt \beta^*\)</td><td>\(t_{qs} \lt -t_{\alpha}^{(n-k)}\)</td></tr>
-      <tr><td>\(H_0: \beta_j = \beta^*;\ H_1: \beta_j \ne \beta^*\)</td><td>\(|t_{qs}| \gt t_{\alpha/2}^{(n-k)}\)</td></tr>
+      <tr><td>Hai phía</td><td>\(\beta_j = \beta^*\)</td><td>\(\beta_j \ne \beta^*\)</td><td>\(\{T: |T| \gt t_{\alpha/2}^{(n-k)}\}\)</td></tr>
+      <tr><td>Phía phải</td><td>\(\beta_j \le \beta^*\)</td><td>\(\beta_j \gt \beta^*\)</td><td>\(\{T: T \gt t_{\alpha}^{(n-k)}\}\)</td></tr>
+      <tr><td>Phía trái</td><td>\(\beta_j \ge \beta^*\)</td><td>\(\beta_j \lt \beta^*\)</td><td>\(\{T: T \lt -t_{\alpha}^{(n-k)}\}\)</td></tr>
     </tbody>
   </table></div>
+  <p>Kiểm định ý nghĩa thống kê là trường hợp \(\beta^* = 0\). Prob của Eviews là của kiểm định hai phía; với kiểm định một phía thì lấy Prob/2, nếu dấu của \(t_{qs}\) cùng chiều với \(H_1\). <b>Biến giả, biến tương tác</b> dùng đúng bảng này cho hệ số của D (hoặc của \(X \cdot D\)), ví dụ "nhóm D = 1 có Y cao hơn nhóm D = 0" thì \(H_0: \beta_D \le 0;\ H_1: \beta_D \gt 0\).</p>
+  <p class="flabel">Kiểm định tổ hợp hai hệ số</p>
+  <div class="math">\[T = \frac{(a\hat\beta_j + b\hat\beta_k) - c}{se(a\hat\beta_j + b\hat\beta_k)} \sim T(n-k) \text{ khi } H_0 \text{ đúng}\]</div>
+  <div class="tbl"><table>
+    <thead><tr><th>Trường hợp</th><th>Giả thuyết \(H_0\)</th><th>Đối thuyết \(H_1\)</th><th>Miền bác bỏ \(W_\alpha\)</th></tr></thead>
+    <tbody>
+      <tr><td>Hai phía</td><td>\(a\beta_j + b\beta_k = c\)</td><td>\(a\beta_j + b\beta_k \ne c\)</td><td>\(\{T: |T| \gt t_{\alpha/2}^{(n-k)}\}\)</td></tr>
+      <tr><td>Phía phải</td><td>\(a\beta_j + b\beta_k \le c\)</td><td>\(a\beta_j + b\beta_k \gt c\)</td><td>\(\{T: T \gt t_{\alpha}^{(n-k)}\}\)</td></tr>
+      <tr><td>Phía trái</td><td>\(a\beta_j + b\beta_k \ge c\)</td><td>\(a\beta_j + b\beta_k \lt c\)</td><td>\(\{T: T \lt -t_{\alpha}^{(n-k)}\}\)</td></tr>
+    </tbody>
+  </table></div>
+  <p>Hay gặp: so sánh hai hệ số (\(a = 1, b = -1, c = 0\), ví dụ \(H_1: \beta_2 \gt \beta_3\)) và hiệu suất theo quy mô (\(a = b = 1, c = 1\)).</p>
   <p>Cụm từ trong đề quyết định dấu của giả thuyết. Xem bảng đầy đủ ở <a href="#tra-nhanh">Bảng tra nhanh</a>. Một số dạng đặc biệt:</p>
   <ul>
     <li><b>Hàng hóa</b> (\(Q_A = \beta_1 + \beta_2 P_A + \beta_3 P_B + \beta_4 TN\)): B thay thế cho A khi \(\beta_3 \gt 0\), bổ sung khi \(\beta_3 \lt 0\); A thông thường khi \(\beta_4 \gt 0\), thứ cấp khi \(\beta_4 \lt 0\).</li>
@@ -341,11 +356,20 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&d.open){d.open=fals
   <div class="tbl"><table>
     <thead><tr><th>Dạng</th><th>Nhận ra khi</th><th>Thống kê</th></tr></thead>
     <tbody>
-      <tr><td><b>Sự phù hợp</b><br>\(H_0: R^2 = 0\)</td><td>"Mô hình có phù hợp không?", hoặc ý kiến "tất cả các biến độc lập đều không ảnh hưởng"</td><td>\(F = \dfrac{R^2/(k-1)}{(1-R^2)/(n-k)} \sim F(k-1,\ n-k)\)</td></tr>
-      <tr><td><b>Thu hẹp</b> (bỏ m biến)<br>\(H_0\): các hệ số bị bỏ đều = 0</td><td>Đề cho thêm một mô hình <i>ít biến hơn</i> mô hình gốc</td><td>\(F = \dfrac{(RSS_B - RSS)/m}{RSS/(n-k)} = \dfrac{(R^2 - R_B^2)/m}{(1 - R^2)/(n-k)}\)<br>\(\sim F(m,\ n-k)\), k của mô hình gốc</td></tr>
-      <tr><td><b>Mở rộng</b> (thêm m biến)<br>\(H_0\): các hệ số thêm vào đều = 0</td><td>Đề cho thêm một mô hình <i>nhiều biến hơn</i></td><td>\(F = \dfrac{(RSS - RSS_L)/m}{RSS_L/(n-k_L)} \sim F(m,\ n-k_L)\), \(k_L\) của mô hình lớn</td></tr>
+      <tr><td><b>Sự phù hợp</b></td><td>"Mô hình có phù hợp không?", hoặc ý kiến "tất cả các biến độc lập đều không ảnh hưởng"</td><td>\(F = \dfrac{R^2/(k-1)}{(1-R^2)/(n-k)} \sim F(k-1,\ n-k)\)</td></tr>
+      <tr><td><b>Thu hẹp</b> (bỏ m biến)</td><td>Đề cho thêm một mô hình <i>ít biến hơn</i> mô hình gốc</td><td>\(F = \dfrac{(RSS_B - RSS)/m}{RSS/(n-k)} = \dfrac{(R^2 - R_B^2)/m}{(1 - R^2)/(n-k)}\)<br>\(\sim F(m,\ n-k)\), k của mô hình gốc</td></tr>
+      <tr><td><b>Mở rộng</b> (thêm m biến)</td><td>Đề cho thêm một mô hình <i>nhiều biến hơn</i></td><td>\(F = \dfrac{(RSS - RSS_L)/m}{RSS_L/(n-k_L)} \sim F(m,\ n-k_L)\), \(k_L\) của mô hình lớn</td></tr>
     </tbody>
   </table></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Dạng</th><th>Giả thuyết \(H_0\)</th><th>Đối thuyết \(H_1\)</th><th>Miền bác bỏ \(W_\alpha\)</th></tr></thead>
+    <tbody>
+      <tr><td>Sự phù hợp</td><td>\(\beta_2 = \dots = \beta_k = 0\) (tức \(R^2 = 0\)): mô hình không phù hợp</td><td>Có ít nhất một \(\beta_j \ne 0\) (tức \(R^2 \gt 0\))</td><td>\(\{F: F \gt F_\alpha(k-1,\ n-k)\}\)</td></tr>
+      <tr><td>Thu hẹp</td><td>Các hệ số của m biến bị bỏ đều bằng 0</td><td>Có ít nhất một hệ số bị bỏ khác 0</td><td>\(\{F: F \gt F_\alpha(m,\ n-k)\}\)</td></tr>
+      <tr><td>Mở rộng</td><td>Các hệ số của m biến thêm vào đều bằng 0</td><td>Có ít nhất một hệ số thêm vào khác 0</td><td>\(\{F: F \gt F_\alpha(m,\ n-k_L)\}\)</td></tr>
+    </tbody>
+  </table></div>
+  <p>Kiểm định F chỉ có <b>một trường hợp</b>: miền bác bỏ luôn ở phía phải. F là tỷ số của hai phần không âm, \(H_0\) sai thì F lớn, nên không có dạng hai phía hay phía trái như kiểm định t.</p>
   <p>Dù thu hẹp hay mở rộng, mẫu số luôn lấy từ <b>mô hình lớn</b>. Dạng dùng \(R^2\) chỉ đúng khi hai mô hình có cùng biến phụ thuộc. Bác bỏ \(H_0\) nghĩa là các biến đang xét có ý nghĩa, nên giữ lại (thu hẹp) hoặc nên thêm vào (mở rộng).</p>
   <div class="box example"><b>Ví dụ (thu hẹp mô hình)</b>
     <p>\(n = 30\). Mô hình gốc có 4 biến độc lập, \(R^2 = 0.82\). Bỏ \(X_4, X_5\) thì \(R_B^2 = 0.76\). Có nên bỏ hai biến này không (\(\alpha = 5\%\))?</p>
@@ -365,10 +389,21 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&d.open){d.open=fals
   <p class="flabel">Hai phía</p>
   <div class="math">\[\frac{(n-k)\hat\sigma^2}{\chi^2_{\alpha/2}(n-k)} \le \sigma^2 \le \frac{(n-k)\hat\sigma^2}{\chi^2_{1-\alpha/2}(n-k)}\]</div>
   <p>Tử số chính là RSS. Nếu đề không cho RSS thì tính \(RSS = (1 - R^2)\,TSS\) hoặc \(\hat\sigma^2 = (1 - \bar R^2)\,SD^2(Y)\).</p>
-  <p><b>Kiểm định</b> \(H_0: \sigma^2 = \sigma_0^2\) (hoặc \(\le, \ge\)): \(\chi^2 = \dfrac{(n-k)\hat\sigma^2}{\sigma_0^2} \sim \chi^2(n-k)\). Bác bỏ khi \(\chi^2 \gt \chi^2_\alpha\) (H₁: lớn hơn), \(\chi^2 \lt \chi^2_{1-\alpha}\) (H₁: nhỏ hơn), hoặc nằm ngoài \([\chi^2_{1-\alpha/2},\ \chi^2_{\alpha/2}]\) (H₁: khác).</p>
+  <p class="flabel">Kiểm định</p>
+  <div class="math">\[\chi^2 = \frac{(n-k)\hat\sigma^2}{\sigma_0^2} = \frac{RSS}{\sigma_0^2} \sim \chi^2(n-k) \text{ khi } H_0 \text{ đúng}\]</div>
+  <div class="tbl"><table>
+    <thead><tr><th>Trường hợp</th><th>Giả thuyết \(H_0\)</th><th>Đối thuyết \(H_1\)</th><th>Miền bác bỏ \(W_\alpha\)</th></tr></thead>
+    <tbody>
+      <tr><td>Hai phía</td><td>\(\sigma^2 = \sigma_0^2\)</td><td>\(\sigma^2 \ne \sigma_0^2\)</td><td>\(\{\chi^2: \chi^2 \lt \chi^2_{1-\alpha/2}(n-k) \text{ hoặc } \chi^2 \gt \chi^2_{\alpha/2}(n-k)\}\)</td></tr>
+      <tr><td>Phía phải</td><td>\(\sigma^2 \le \sigma_0^2\)</td><td>\(\sigma^2 \gt \sigma_0^2\)</td><td>\(\{\chi^2: \chi^2 \gt \chi^2_{\alpha}(n-k)\}\)</td></tr>
+      <tr><td>Phía trái</td><td>\(\sigma^2 \ge \sigma_0^2\)</td><td>\(\sigma^2 \lt \sigma_0^2\)</td><td>\(\{\chi^2: \chi^2 \lt \chi^2_{1-\alpha}(n-k)\}\)</td></tr>
+    </tbody>
+  </table></div>
+  <p>"Mức độ biến động của sai số lớn hơn 1,5" là phía phải; "không vượt quá", "nhỏ hơn" là phía trái; "có thể bằng" là hai phía.</p>
   <div class="box example"><b>Ví dụ</b>
     <p>\(n = 25\), \(k = 3\), \(RSS = 44\). Với \(\alpha = 5\%\), \(\sigma^2\) tối đa là bao nhiêu?</p>
-    <div class="ans"><p>\(\sigma^2 \le 44 / \chi^2_{0.95}(22) = 44 / 12.338 = 3.566\). (Khoảng hai phía 95%: từ \(44/36.781 = 1.196\) đến \(44/10.982 = 4.007\).)</p></div>
+    <div class="ans"><p>\(\sigma^2 \le 44 / \chi^2_{0.95}(22) = 44 / 12.338 = 3.566\). (Khoảng hai phía 95%: từ \(44/36.781 = 1.196\) đến \(44/10.982 = 4.007\).)</p>
+      <p>Kiểm định ý kiến "phương sai sai số lớn hơn 1,5": \(H_0: \sigma^2 \le 1.5;\ H_1: \sigma^2 \gt 1.5\). \(\chi^2_{qs} = 44/1.5 = 29.333\); \(W_{0.05} = \{\chi^2 \gt \chi^2_{0.05}(22) = 33.924\}\). \(29.333 \notin W\): chưa đủ cơ sở bác bỏ \(H_0\), chưa thể nói phương sai lớn hơn 1,5.</p></div>
   </div>
   <div class="box trap"><b>Lỗi hay gặp</b><p>Chặn <i>trên</i> dùng giá trị \(\chi^2\) <i>nhỏ</i> (\(\chi^2_{1-\alpha}\)) vì nó nằm ở mẫu số. Đảo ngược hai giá trị này thì kết quả sai.</p></div>
 </section>
@@ -379,6 +414,17 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&d.open){d.open=fals
   <p class="drill"><a href="luyen-de.html#kt">Luyện 121 câu: Khuyết tật mô hình</a></p>
   <p>Cả bốn khuyết tật đều được phát hiện bằng một <b>hồi quy phụ</b>. Nhìn vào dạng hồi quy phụ đề cho là biết đang kiểm định gì. Trừ khi đề cho t của một hệ số, các kiểm định ở đây đều dùng F hoặc \(\chi^2\) phía phải, với \(k_1\) là số hệ số của hồi quy phụ.</p>
   <div class="math">\[F = \frac{R_1^2/(k_1-1)}{(1-R_1^2)/(n-k_1)} \sim F(k_1-1,\ n-k_1) \qquad \chi^2 = nR_1^2 \sim \chi^2(k_1-1)\]</div>
+  <div class="tbl"><table>
+    <thead><tr><th>Khuyết tật</th><th>Giả thuyết \(H_0\)</th><th>Đối thuyết \(H_1\)</th><th>Miền bác bỏ \(W_\alpha\)</th></tr></thead>
+    <tbody>
+      <tr><td>Đa cộng tuyến (hồi quy phụ \(X_j\) theo các X còn lại)</td><td>\(R_1^2 = 0\): không có đa cộng tuyến</td><td>\(R_1^2 \gt 0\): có đa cộng tuyến</td><td>\(\{F \gt F_\alpha(k_1-1,\ n-k_1)\}\)</td></tr>
+      <tr><td>Phương sai sai số thay đổi (White, Park, Glejser, theo \(\hat Y^2\))</td><td>Phương sai sai số không đổi (các hệ số góc của hồi quy phụ đều bằng 0)</td><td>Phương sai sai số thay đổi</td><td>\(\{F \gt F_\alpha(k_1-1,\ n-k_1)\}\) hoặc \(\{nR_1^2 \gt \chi^2_\alpha(k_1-1)\}\)</td></tr>
+      <tr><td>Tự tương quan bậc p (Breusch–Godfrey)</td><td>\(\rho_1 = \dots = \rho_p = 0\): không có tự tương quan</td><td>Có ít nhất một \(\rho_i \ne 0\)</td><td>\(\{(n-p)R_1^2 \gt \chi^2_\alpha(p)\}\) hoặc \(\{F \gt F_\alpha(p,\ n-k-p)\}\)</td></tr>
+      <tr><td>Bỏ sót biến (Ramsey RESET)</td><td>Hệ số của \(\hat Y^2, \dots, \hat Y^p\) đều bằng 0: không bỏ sót biến</td><td>Có ít nhất một hệ số khác 0: dạng hàm sai</td><td>\(\{F \gt F_\alpha(p-1,\ n-k-p+1)\}\) hoặc \(\{nR_1^2 \gt \chi^2_\alpha(p-1)\}\)</td></tr>
+      <tr><td>Phân phối chuẩn (Jarque–Bera)</td><td>Sai số có phân phối chuẩn</td><td>Sai số không có phân phối chuẩn</td><td>\(\{JB \gt \chi^2_\alpha(2)\}\)</td></tr>
+    </tbody>
+  </table></div>
+  <p>Các kiểm định F và \(\chi^2\) ở đây chỉ có <b>một trường hợp</b> (phía phải): \(H_1\) luôn là "có khuyết tật". Riêng khi hồi quy phụ chỉ có một biến và đề cho t của hệ số \(\alpha_2\): \(H_0: \alpha_2 = 0;\ H_1: \alpha_2 \ne 0\), \(W_\alpha = \{|T| \gt t_{\alpha/2}^{(n-2)}\}\). Durbin–Watson là kiểm định duy nhất trong phần này có đủ ba trường hợp (mục 7.3).</p>
 
   <h3>7.1 Đa cộng tuyến</h3>
   <p><b>Bản chất:</b> các biến độc lập có quan hệ tuyến tính với nhau. <b>Hậu quả:</b> OLS vẫn BLUE nhưng phương sai lớn, t nhỏ, dấu hệ số có thể sai, ước lượng nhạy với số liệu. Đa cộng tuyến hoàn hảo thì không ước lượng được.</p>
@@ -415,7 +461,15 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&d.open){d.open=fals
     <div class="z-no"><b>Không kết luận</b><small>4−d_U → 4−d_L</small></div>
     <div class="z-yes"><b>TTQ âm</b><small>4−d_L → 4</small></div>
   </div>
-  <p>DW chỉ dùng khi mô hình có hệ số chặn và vế phải không có \(Y_{t-1}\).</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Trường hợp</th><th>Giả thuyết \(H_0\)</th><th>Đối thuyết \(H_1\)</th><th>Bác bỏ \(H_0\) khi</th><th>Không kết luận khi</th></tr></thead>
+    <tbody>
+      <tr><td>Hai phía</td><td>\(\rho = 0\)</td><td>\(\rho \ne 0\)</td><td>\(d \lt d_L\) hoặc \(d \gt 4 - d_L\)</td><td>\(d_L \le d \le d_U\) hoặc \(4 - d_U \le d \le 4 - d_L\)</td></tr>
+      <tr><td>Phía phải (tự tương quan dương)</td><td>\(\rho \le 0\)</td><td>\(\rho \gt 0\)</td><td>\(d \lt d_L\)</td><td>\(d_L \le d \le d_U\)</td></tr>
+      <tr><td>Phía trái (tự tương quan âm)</td><td>\(\rho \ge 0\)</td><td>\(\rho \lt 0\)</td><td>\(d \gt 4 - d_L\)</td><td>\(4 - d_U \le d \le 4 - d_L\)</td></tr>
+    </tbody>
+  </table></div>
+  <p>Đề không nói rõ chiều thì dùng hai phía (đủ năm vùng như hình). DW chỉ dùng khi mô hình có hệ số chặn và vế phải không có \(Y_{t-1}\).</p>
   <p><b>Breusch–Godfrey</b> (bậc p): hồi quy \(e_t\) theo các biến độc lập gốc và \(e_{t-1}, \dots, e_{t-p}\), được \(R_1^2\). \(H_0\): không có tự tương quan bậc p.</p>
   <div class="math">\[\chi^2 = (n-p)R_1^2 \sim \chi^2(p) \qquad F = \frac{(R_1^2 - R_2^2)/p}{(1 - R_1^2)/(n-k-p)} \sim F(p,\ n-k-p)\]</div>
   <p>Giáo trình dùng \((n-p)R_1^2\); Eviews in ra "Obs*R-squared" kèm Prob. Chi-Square(p). Đọc bảng thì chỉ cần so Prob với α. <b>Hậu quả</b> giống phương sai thay đổi; với tự tương quan dương, se thường bị ước lượng thấp nên t bị phóng đại. <b>Khắc phục:</b> phương trình sai phân tổng quát \(Y_t - \rho Y_{t-1} = \beta_1(1-\rho) + \beta_2(X_t - \rho X_{t-1}) + \varepsilon_t\), với \(\hat\rho \approx 1 - d/2\).</p>
@@ -432,7 +486,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&d.open){d.open=fals
 <!-- ========== 08 ========== -->
 <section id="cd8">
   <h2>8. Kiểm định phân phối chuẩn của sai số</h2>
-  <p>Đề cho hệ số bất đối xứng S (skewness) và hệ số nhọn K (kurtosis) của phần dư thì dùng Jarque–Bera. \(H_0\): sai số có phân phối chuẩn.</p>
+  <p>Đề cho hệ số bất đối xứng S (skewness) và hệ số nhọn K (kurtosis) của phần dư thì dùng Jarque–Bera. \(H_0\): sai số có phân phối chuẩn; \(H_1\): sai số không có phân phối chuẩn. Chỉ có một trường hợp, bác bỏ ở phía phải.</p>
   <div class="math">\[JB = n\left[\frac{S^2}{6} + \frac{(K - 3)^2}{24}\right] \sim \chi^2(2) \qquad W_\alpha = \{JB \gt \chi^2_\alpha(2)\}\]</div>
   <div class="box example"><b>Ví dụ</b>
     <p>\(n = 20\), \(S = -0.4\), \(K = 2.6\), \(\alpha = 5\%\).</p>
