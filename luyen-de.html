@@ -162,7 +162,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&d.open){d.open=fals
   <div class="in">
     <div>
       <h1>Luyện đề Kinh tế lượng</h1>
-      <p>430 câu trắc nghiệm chia theo chủ đề. Chọn một đáp án để xem đúng sai và lời giải.</p>
+      <p>479 câu trắc nghiệm chia theo chủ đề. Chọn một đáp án để xem đúng sai và lời giải.</p>
       <a class="btn-link" href="so-tay.html">Xem Sổ tay lý thuyết</a>
     </div>
     <div class="stats" aria-live="polite">
@@ -212,11 +212,12 @@ const TOPICS = {
   f: "Kiểm định F & R²",
   s2: "Phương sai sai số σ²",
   d: "Biến giả",
-  kt: "Khuyết tật mô hình"
+  kt: "Khuyết tật mô hình",
+  de: "Đề thi tổng hợp"
 };
 
 // q: đề, o: 4 phương án, a: chỉ số đáp án đúng (0–3), e: giải thích, tb: bảng kết quả Eviews (tùy chọn)
-// 72 câu viết tay ở đây; ~360 câu sinh thêm nằm trong ngan-hang.json (tạo bằng tools/tao-ngan-hang.js)
+// 72 câu viết tay ở đây; ~410 câu sinh thêm (gồm 49 câu đề thi tổng hợp) nằm trong ngan-hang.json (tạo bằng tools/tao-ngan-hang.js)
 let QS = [
 /* ---------- Mô hình & hệ số ---------- */
 { id: "mh1", t: "mh",
