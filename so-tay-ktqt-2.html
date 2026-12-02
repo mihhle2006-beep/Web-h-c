@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>html{-webkit-text-size-adjust:100%}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Kế toán quản trị 2 (Management Information), Sổ tay ôn thi</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+:root {
+  --bg: #ffffff; --ink: #1c2620; --muted: #56645b; --line: #d9e6de;
+  --green: #1f7a4d; --green-dark: #155a38; --green-soft: #ecf6f0; --green-pale: #f6fbf8;
+  --font: "Noto Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--bg); color: var(--ink); font: 17px/1.75 var(--font); }
+a { color: var(--green); }
+a:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+
+.band { background: var(--green); color: #fff; }
+.band .in, .wrap {
+  max-width: 1100px; margin: 0 auto;
+  padding-left: max(18px, env(safe-area-inset-left, 0px));
+  padding-right: max(18px, env(safe-area-inset-right, 0px));
+}
+.band .in { padding-block: 30px 28px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 24px; }
+h1 { font-size: clamp(28px, 4vw, 36px); line-height: 1.2; font-weight: 700; margin: 0 0 6px; }
+.band p { margin: 0; color: #dcefe4; max-width: 60ch; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { display: inline-block; text-decoration: none; font-weight: 600; font-size: 15px; padding: 9px 16px; border-radius: 6px; background: #fff; color: var(--green-dark); border: 1px solid #fff; }
+.btn.alt { background: transparent; color: #fff; }
+
+.wrap { padding-block: 32px 64px; display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 40px; align-items: start; }
+.toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 20px); max-height: calc(100vh - 40px); overflow-y: auto; font-size: 15px; line-height: 1.45; }
+.toc p { font-weight: 700; margin: 14px 0 6px; color: var(--green-dark); }
+.toc p:first-child { margin-top: 0; }
+.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; max-width: none; }
+.toc a { display: block; padding: 4px 8px; border-radius: 4px; color: var(--ink); text-decoration: none; }
+.toc a:hover { background: var(--green-soft); color: var(--green-dark); }
+@media (max-width: 860px) {
+  .wrap { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .toc { position: static; max-height: none; border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; }
+  .toc ol { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+}
+
+article { min-width: 0; }
+section { grid-template-columns: minmax(0, 1fr); padding: 30px 0 34px; border-top: 1px solid var(--line); scroll-margin-top: 12px; display: grid; gap: 14px; min-width: 0; }
+section:first-child { border-top: none; padding-top: 0; }
+.part { font-size: 15px; font-weight: 700; color: var(--muted); margin: 0 0 -8px; }
+h2 { font-size: clamp(22px, 2.6vw, 27px); line-height: 1.3; font-weight: 700; color: var(--green-dark); margin: 0 0 2px; text-wrap: balance; }
+h3 { font-size: 19px; line-height: 1.4; font-weight: 700; color: var(--green-dark); margin: 12px 0 0; }
+p { margin: 0; max-width: 74ch; }
+ul, ol { margin: 0; padding-left: 24px; display: grid; gap: 5px; max-width: 74ch; }
+
+.math { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+.flabel { font-weight: 600; margin-bottom: -10px; }
+.box { border-radius: 6px; padding: 14px 18px; display: grid; gap: 8px; min-width: 0; background: var(--green-soft); }
+.box > b:first-child { color: var(--green-dark); }
+.box > * { min-width: 0; }
+.box p, .box li, section > p, section > ul li, section > ol li { overflow-x: auto; overflow-y: hidden; }
+/* li có overflow (để công thức dài cuộn ngang) làm mất dấu đầu dòng mặc định, nên tự vẽ dấu bên trong li */
+.box li, section > ul > li, section > ol > li { list-style: none; position: relative; padding-left: 22px; }
+.box ul, .box ol, section > ul, section > ol { padding-left: 2px; }
+.box ul > li::before, section > ul > li::before { content: ""; position: absolute; left: 6px; top: .72em; width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+.box ol, section > ol { counter-reset: n; }
+.box ol > li, section > ol > li { counter-increment: n; }
+.box ol > li::before, section > ol > li::before { content: counter(n) "."; position: absolute; left: 0; font-weight: 600; color: var(--green-dark); }
+.example { background: var(--bg); border: 1px solid var(--line); }
+.example .ans { border-top: 1px solid var(--line); padding-top: 8px; }
+.trap { background: var(--green-pale); border: 1px solid #c3e0cd; }
+
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; }
+table { border-collapse: collapse; width: 100%; font-size: 15.5px; line-height: 1.55; }
+th, td { text-align: left; padding: 10px 13px; border-top: 1px solid var(--line); vertical-align: top; }
+thead th { border-top: none; background: var(--green-soft); color: var(--green-dark); font-weight: 700; }
+tbody th { font-weight: 600; }
+.foot { font-size: 14px; color: var(--muted); padding-top: 18px; border-top: 1px solid var(--line); }
+mjx-container { max-width: 100%; }
+mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
+
+@page { size: A4; margin: 15mm 15mm 16mm; }
+@media print {
+  body { font-size: 11pt; line-height: 1.6; }
+  .band { background: none; color: var(--ink); }
+  .band .in { padding: 0 0 4mm; display: block; border-bottom: 2px solid var(--green); }
+  .band h1 { color: var(--green-dark); }
+  .band p { color: var(--muted); }
+  .links, .toc { display: none !important; }
+  .wrap { display: block; padding: 6mm 0 0; max-width: none; }
+  section { border: none; padding: 0; margin: 0 0 6mm; }
+  section + section { break-before: page; }
+  h1 { font-size: 22pt; }
+  h2 { font-size: 16pt; break-after: avoid; }
+  h3 { font-size: 12.5pt; break-after: avoid; }
+  .box, .tbl, .math, tr, li { break-inside: avoid; }
+  .tbl, .math { overflow: visible; }
+  a { color: inherit; text-decoration: none; }
+  html { scroll-behavior: auto; }
+}
+.vt { margin: -10px 0 0; font-size: 16px; font-weight: 600; color: var(--muted); }
+.cover { display: grid; gap: 2px; color: var(--muted); font-size: 15px; padding-bottom: 20px; }
+.cover p { max-width: none; }
+h4 { font-size: 17px; line-height: 1.4; font-weight: 700; color: var(--green-dark); margin: 6px 0 0; }
+.key ol { padding-left: 22px; }
+code { font: 14px/1.4 ui-monospace, Consolas, monospace; background: var(--green-soft); padding: 1px 5px; border-radius: 4px; }
+td ul { padding-left: 18px; gap: 2px; }
+@media (max-width: 600px) { th, td { min-width: 7.5em; padding: 8px 10px; } }
+td img { display: block; max-width: 320px; }
+.vn { font-style: italic; color: #3f5247; border-left: 3px solid #c3e0cd; padding: 2px 0 2px 12px; }
+.drill{margin:-4px 0 2px;display:flex;flex-wrap:wrap;gap:6px}.drill a{display:inline-block;font-weight:600;font-size:14px;padding:6px 12px;border-radius:999px;background:var(--green-soft);color:var(--green-dark);text-decoration:none}.drill a:hover{background:#d5ecdd}@media print{.drill{display:none}}
+.fig { margin: 4px 0; display: grid; gap: 6px; min-width: 0; }
+.fig .svg { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 6px; }
+.fig svg { display: block; width: 100%; min-width: 420px; height: auto; }
+.fig figcaption { font-size: 14px; color: var(--muted); }
+.fig img { display: block; width: 100%; max-width: 760px; height: auto; margin: 0 auto; }
+.fig svg text { font: 12px "Noto Sans", system-ui, sans-serif; fill: #3f5247; }
+.fig svg .lab { font-weight: 600; }
+.fig svg .note { font-size: 11.5px; fill: #3f5247; }
+.fig svg .bt { font-weight: 700; fill: #155a38; }
+.fig .gr { stroke: #e6efe9; } .fig .ax { stroke: #8aa595; stroke-width: 1.2; }
+.fig .ref { stroke: #9fb3a6; stroke-dasharray: 5 4; }
+.fig .s1, .fig .s2, .fig .s3 { fill: none; stroke-width: 2.6; stroke-linejoin: round; }
+.fig .s1 { stroke: #1f7a4d; } .fig .s2 { stroke: #c27c12; } .fig .s3 { stroke: #2f68ad; }
+.fig .dash { stroke-dasharray: 7 5; }
+.fig .pt { fill: #1f7a4d; } .fig .lgbg { fill: #fff; opacity: .9; }
+.fig .bx { fill: #ecf6f0; stroke: #8cc4a3; } .fig .bx2 { fill: #f4f8f5; stroke: #b9d4c3; } .fig .bx3 { fill: #fdf3e6; stroke: #e3b46b; }
+.fig .arw { stroke: #5a7a66; stroke-width: 1.6; } .fig .ahd { fill: #5a7a66; }
+.fig path.arw { fill: none; } .fig .dl { stroke-dasharray: 5 4; }
+@media print { .fig .svg { border: none; padding: 0; } .fig svg { min-width: 0; } .fig { break-inside: avoid; } }
+/* Sổ tay các môn chia theo chương: câu hỏi ôn tự luận bấm để mở gợi ý trả lời; bản in mở sẵn mọi câu. */
+details.qa { border: 1px solid var(--line); border-radius: 8px; background: var(--green-pale); min-width: 0; }
+details.qa > summary { cursor: pointer; list-style: none; position: relative; padding: 11px 16px 11px 42px; font-weight: 600; line-height: 1.55; }
+details.qa > summary::-webkit-details-marker { display: none; }
+details.qa > summary::before { content: "+"; position: absolute; left: 14px; top: 10px; width: 20px; height: 20px; border-radius: 50%; background: var(--green); color: #fff; font: 700 15px/20px var(--font); text-align: center; }
+details.qa[open] > summary::before { content: "−"; }
+details.qa > summary:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; border-radius: 8px; }
+details.qa > div { padding: 2px 16px 12px; border-top: 1px solid var(--line); display: grid; gap: 8px; min-width: 0; overflow-x: auto; }
+details.qa > div > p, details.qa > div > ul, details.qa > div > ol { margin: 8px 0 0; }
+details.qa ul, details.qa ol { padding-left: 22px; }
+.qa-list { display: grid; gap: 10px; }
+@media print {
+  details.qa { break-inside: avoid; background: none; }
+  details.qa > summary::before { display: none; }
+  details.qa > summary { padding-left: 16px; }
+  details.qa::details-content { content-visibility: visible; display: block; }
+}
+
+</style>
+
+
+<style>/* Thanh điều hướng chung: đổi môn (giữ nguyên chức năng đang dùng) và đổi giữa Sổ tay, Luyện đề, PDF của môn đang xem */
+.tn { background: #0f3b29; color: #fff; font: 600 14px/1.2 "Noto Sans", "Segoe UI", system-ui, sans-serif; position: relative; z-index: 30; }
+.tn-in { max-width: 1160px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.tn a { text-decoration: none; }
+.tn a:focus-visible { outline: 2px solid #9fdcb8; outline-offset: 2px; }
+.tn-home { color: #fff; font-weight: 800; font-size: 16px; padding: 6px 2px; }
+.tn-pick { position: relative; }
+.tn-pick summary { list-style: none; cursor: pointer; color: #fff; background: rgba(255, 255, 255, .1); padding: 7px 14px; border-radius: 999px; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; }
+.tn-pick summary::-webkit-details-marker { display: none; }
+.tn-pick summary::after { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); }
+.tn-pick[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+.tn-pick summary:hover { background: rgba(255, 255, 255, .16); }
+.tn-pick summary:focus-visible { outline: 2px solid #9fdcb8; outline-offset: 2px; }
+.tn-k { color: #9fdcb8; font-weight: 600; }
+.tn-menu { position: absolute; top: calc(100% + 8px); left: 0; z-index: 40; width: min(320px, calc(100vw - 32px)); max-height: min(70vh, 480px); overflow-y: auto; background: #fff; color: #13201a; border-radius: 12px; box-shadow: 0 12px 32px rgba(0, 0, 0, .22); padding: 10px; display: grid; gap: 6px; }
+.tn-menu input { font: 400 15px "Noto Sans", system-ui, sans-serif; padding: 8px 10px; border: 1px solid #d5e4db; border-radius: 8px; width: 100%; color: #13201a; background: #f6faf7; }
+.tn-g p { margin: 6px 8px 2px; font-size: 12px; font-weight: 700; color: #5a6a61; text-transform: uppercase; letter-spacing: .05em; }
+.tn-g a { display: block; padding: 8px 10px; border-radius: 8px; color: #13201a; font-weight: 600; }
+.tn-g a:hover { background: #eef5f1; }
+.tn-g a[aria-current] { background: #d4f0df; color: #0f3b29; }
+.tn-g a:focus-visible { outline-color: #1e7b4c; }
+.tn-func { display: flex; gap: 2px; background: rgba(255, 255, 255, .08); border-radius: 999px; padding: 3px; }
+.tn-f { color: #cfe9da; padding: 6px 13px; border-radius: 999px; white-space: nowrap; }
+.tn-f:hover { color: #fff; }
+.tn-f[aria-current] { background: #9fdcb8; color: #0f3b29; }
+.tn-func { margin-left: auto; }
+@media (max-width: 520px) { .tn-func { margin-left: 0; } }
+@media (min-width: 860px) {
+  .tn { position: sticky; top: env(safe-area-inset-top, 0px); }
+  .rail { top: calc(env(safe-area-inset-top, 0px) + 72px); }
+  .toc { top: calc(env(safe-area-inset-top, 0px) + 76px); max-height: calc(100vh - 100px); }
+  article section, main section { scroll-margin-top: 72px; }
+}
+@media print { .tn { display: none; } }
+</style>
+<nav class="tn" aria-label="Chuyển môn và chức năng"><div class="tn-in"><a class="tn-home" href="index.html">Góc ôn thi</a><details class="tn-pick"><summary><span class="tn-k">Tài chính – kế toán</span>Kế toán quản trị 2</summary><div class="tn-menu"><input type="search" placeholder="Tìm môn…" aria-label="Tìm môn"><div class="tn-g"><p>Toán – thống kê</p><a href="so-tay.html" data-ten="kinh tế lượng kinh tế lượng toán – thống kê">Kinh tế lượng</a><a href="so-tay-xstk.html" data-ten="lý thuyết xác suất và thống kê toán xác suất thống kê toán – thống kê">Xác suất thống kê</a></div><div class="tn-g"><p>CFA Level I</p><a href="so-tay-equity.html" data-ten="equity equity cfa level i">Equity</a><a href="so-tay-fixed-income.html" data-ten="fixed income fixed income cfa level i">Fixed Income</a><a href="so-tay-derivatives.html" data-ten="derivatives derivatives cfa level i">Derivatives</a><a href="so-tay-alternatives.html" data-ten="alternative investments alternatives cfa level i">Alternatives</a></div><div class="tn-g"><p>Tài chính – kế toán</p><a href="so-tay-pttc.html" data-ten="lý thuyết phân tích tài chính phân tích tài chính tài chính – kế toán">Phân tích tài chính</a><a href="so-tay-accounting-1.html" data-ten="accounting 1 (cfab) accounting 1 tài chính – kế toán">Accounting 1</a><a href="so-tay-ktqt-2.html" aria-current="page" data-ten="kế toán quản trị 2 (management information) kế toán quản trị 2 tài chính – kế toán">Kế toán quản trị 2</a><a href="so-tay-qltcc.html" data-ten="quản lý tài chính công quản lý tài chính công tài chính – kế toán">Quản lý tài chính công</a></div><div class="tn-g"><p>Luật &amp; đạo đức nghề nghiệp</p><a href="so-tay-law-1.html" data-ten="law 1 (cfab) luật 1 luật &amp; đạo đức nghề nghiệp">Luật 1</a><a href="so-tay-ethics.html" data-ten="ethics and professional standards ethics luật &amp; đạo đức nghề nghiệp">Ethics</a></div></div></details><div class="tn-func"><a class="tn-f" href="so-tay-ktqt-2.html" aria-current="page">Sổ tay</a><a class="tn-f" href="luyen-de-ktqt-2.html">Luyện đề</a><a class="tn-f" href="so-tay-ktqt-2.pdf" download>PDF</a></div></div></nav>
+<script>(()=>{const d=document.querySelector(".tn-pick");if(!d)return;const f=d.querySelector("input");
+f.addEventListener("input",()=>{const q=f.value.trim().toLowerCase();d.querySelectorAll(".tn-g").forEach(g=>{let any=false;g.querySelectorAll("a").forEach(a=>{const ok=!q||a.dataset.ten.includes(q);a.hidden=!ok;any=any||ok;});g.hidden=!any;});});
+d.addEventListener("toggle",()=>{if(d.open&&matchMedia("(hover: hover)").matches)setTimeout(()=>f.focus(),0);});
+document.addEventListener("click",e=>{if(d.open&&!d.contains(e.target))d.open=false;});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&d.open){d.open=false;d.querySelector("summary").focus();}});})();</script>
+<script>try{localStorage.setItem("on-thi-gan-day",JSON.stringify({href:location.pathname.split("/").pop()||"index.html",title:document.title}))}catch(_){}</script>
+<header class="band">
+  <div class="in">
+    <div>
+      <h1>Kế toán quản trị 2 (Management Information)</h1>
+      <p>ICAEW Management Information chương 6, 8, 9, 10: lập ngân sách, quản trị thành quả (ROI, RI), chi phí định mức và biến động, hòa vốn và yếu tố giới hạn.</p>
+    </div>
+    <div class="links"><a class="btn" href="luyen-de-ktqt-2.html">Luyện trắc nghiệm (147 câu)</a><a class="btn alt" href="so-tay-ktqt-2.pdf" download>Tải bản PDF</a></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="toc" aria-label="Mục lục">
+    <p>Mục lục</p>
+    <ol>
+      <li><a href="#c6">Chapter 6. Budgeting</a></li>
+      <li><a href="#c8">Chapter 8. Performance Management</a></li>
+      <li><a href="#c9">Chapter 9. Standard Costing and Variance Analysis</a></li>
+      <li><a href="#c10">Chapter 10. Breakeven Analysis and Limiting Factor Analysis</a></li>
+    </ol>
+  </nav>
+
+  <article>
+<section id="c6">
+  <h2>Chapter 6. Budgeting</h2>
+  <p class="drill"><a href="luyen-de-ktqt-2.html#C6">Luyện 54 câu của Chapter 6</a></p>
+  <div class="box key"><b>Key ideas</b><ol>
+    <li>A budget is a quantified plan for a period (usually a year), set within the long-term plan. A forecast is a prediction; a budget is what management intends.</li>
+    <li>Start from the principal budget factor (usually sales demand), then work down: sales → finished goods inventory → production → materials → purchases → master budget.</li>
+    <li>Cost estimation: high-low method or linear regression (y = a + bx), judged by correlation r and coefficient of determination r².</li>
+  </ol></div>
+
+  <h3>1. Purposes and administration</h3>
+  <ul>
+    <li>Purposes: plan, coordinate, communicate, motivate, authorise spending, allocate resources, and give a benchmark for control and performance evaluation. Budgets are internal and are not published to shareholders.</li>
+    <li><b>Budget committee</b> coordinates and administers; functional managers prepare their own budgets. The <b>budget manual</b> holds instructions, timetables, forms and responsibilities.</li>
+    <li><b>Principal budget factor</b>: whatever limits activity (sales demand, machine capacity, skilled labour, materials, cash). It must be identified, after the long-term objectives, before other budgets are prepared.</li>
+    <li><b>Functional budgets</b>: sales, production, materials, labour, overheads, marketing costs… The <b>master budget</b> (budgeted income statement, budgeted statement of financial position on the accruals basis, cash budget) is prepared last, from the functional budgets.</li>
+  </ul>
+
+  <h3>2. Preparing the budgets</h3>
+  <figure class="fig"><div class="svg"><svg viewBox="0 0 560 182" role="img" aria-label="Order of budget preparation"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahd"/></marker></defs><rect class="bx3" x="6" y="12" width="100" height="46" rx="8"/><text x="56.0" y="30.0" text-anchor="middle" class="bt">Long-term</text><text x="56.0" y="48.0" text-anchor="middle" class="note">objectives</text><line class="arw" x1="106" y1="35" x2="116" y2="35" marker-end="url(#ah)"/><rect class="bx3" x="117" y="12" width="100" height="46" rx="8"/><text x="167.0" y="30.0" text-anchor="middle" class="bt">Principal</text><text x="167.0" y="48.0" text-anchor="middle" class="note">budget factor</text><line class="arw" x1="217" y1="35" x2="227" y2="35" marker-end="url(#ah)"/><rect class="bx" x="228" y="12" width="100" height="46" rx="8"/><text x="278.0" y="30.0" text-anchor="middle" class="bt">Sales</text><text x="278.0" y="48.0" text-anchor="middle" class="note">budget</text><line class="arw" x1="328" y1="35" x2="338" y2="35" marker-end="url(#ah)"/><rect class="bx" x="339" y="12" width="100" height="46" rx="8"/><text x="389.0" y="30.0" text-anchor="middle" class="bt">Finished goods</text><text x="389.0" y="48.0" text-anchor="middle" class="note">inventory</text><line class="arw" x1="439" y1="35" x2="449" y2="35" marker-end="url(#ah)"/><rect class="bx" x="450" y="12" width="100" height="46" rx="8"/><text x="500.0" y="30.0" text-anchor="middle" class="bt">Production</text><text x="500.0" y="48.0" text-anchor="middle" class="note">budget</text><path class="arw" d="M500,58 C500,82 70,74 70,98" marker-end="url(#ah)"/><rect class="bx" x="20" y="100" width="118" height="46" rx="8"/><text x="79.0" y="118.0" text-anchor="middle" class="bt">Materials</text><text x="79.0" y="136.0" text-anchor="middle" class="note">usage</text><line class="arw" x1="138" y1="123" x2="154" y2="123" marker-end="url(#ah)"/><rect class="bx" x="156" y="100" width="118" height="46" rx="8"/><text x="215.0" y="118.0" text-anchor="middle" class="bt">Materials</text><text x="215.0" y="136.0" text-anchor="middle" class="note">purchases</text><line class="arw" x1="274" y1="123" x2="290" y2="123" marker-end="url(#ah)"/><rect class="bx" x="292" y="100" width="118" height="46" rx="8"/><text x="351.0" y="118.0" text-anchor="middle" class="bt">Labour and</text><text x="351.0" y="136.0" text-anchor="middle" class="note">overheads</text><line class="arw" x1="410" y1="123" x2="426" y2="123" marker-end="url(#ah)"/><rect class="bx2" x="428" y="100" width="118" height="46" rx="8"/><text x="487.0" y="118.0" text-anchor="middle" class="bt">Master budget</text><text x="487.0" y="136.0" text-anchor="middle" class="note">IS, SFP, cash</text><text x="280" y="172" text-anchor="middle" class="note">Production = sales + closing − opening inventory;  purchases = usage + closing − opening material</text></svg></div><figcaption>Budget preparation when sales demand is the principal budget factor.</figcaption></figure>
+  <div class="math">\[\begin{gathered}\text{Production} = \text{Sales} + \text{Closing FG} - \text{Opening FG} \\ \text{Purchases} = \text{Usage} + \text{Closing RM} - \text{Opening RM}\end{gathered}\]</div>
+  <ul>
+    <li>If a percentage of output is rejected: production = good units needed ÷ (1 − reject rate), not good units × (1 + rate).</li>
+    <li>A retailer's purchases are at cost: cost of sales (sales × (1 − margin)) + closing inventory − opening inventory.</li>
+    <li>Purchases greater than usage means raw material inventory is budgeted to rise.</li>
+    <li>Budgeted profit uses the accruals basis (depreciation, not the asset payment); the cash budget uses cash timing (receipts after discounts, payables' credit periods).</li>
+  </ul>
+  <div class="box example"><b>Worked example: production and purchases</b>
+    <p>Sales 10,000 units; finished goods 800 at the start, 1,000 planned at the end. Each unit uses 3 kg of material at £4; material inventory 2,000 kg at the start, 2,500 kg at the end.</p>
+    <p class="ans">Production = 10,000 + 1,000 − 800 = 10,200 units. Usage = 30,600 kg. Purchases = 30,600 + 2,500 − 2,000 = 31,100 kg × £4 = £124,400.</p>
+  </div>
+  <div class="box example"><b>Worked example: cash receipts</b>
+    <p>Sales: January £60,000, February £80,000. 40% are paid in the month of sale with a 2% discount; the rest the following month.</p>
+    <p class="ans">February receipts = 40% × 80,000 × 98% + 60% × 60,000 = 31,360 + 36,000 = £67,360. Receivables at the end of February = 60% × 80,000 = £48,000.</p>
+  </div>
+
+  <h3>3. Estimating costs</h3>
+  <ul>
+    <li><b>High-low method</b>: take the highest and lowest <i>activity</i> levels (not costs). Variable cost per unit = difference in cost ÷ difference in activity; fixed cost = total cost − variable part. Simple, but uses only two points and is unreliable outside the observed range. Also used to flex budgets to actual activity.</li>
+    <li>If cost per unit is given at two volumes, multiply back to totals first; a cost whose total does not change is fixed.</li>
+    <li><b>Linear regression</b> y = a + bx: a is the fixed element, b the variable cost per unit. Assumes a linear relationship and that the past predicts the future.</li>
+    <li><b>Correlation coefficient r</b> (−1 to +1): positive means the variables move together, negative in opposite directions; ±1 is perfect. <b>r²</b> (0 to 1) is the share of variation in y explained by x.</li>
+    <li>Forecast reliability depends on the amount of data, linearity, the strength of correlation, and whether you extrapolate beyond the data.</li>
+  </ul>
+  <div class="box example"><b>Worked example: high-low</b>
+    <p>2,000 units cost £30,000; 5,000 units cost £48,000 (lowest and highest activity).</p>
+    <p class="ans">Variable = 18,000 ÷ 3,000 = £6 per unit; fixed = 30,000 − 12,000 = £18,000. Cost at 4,000 units = 18,000 + 24,000 = £42,000.</p>
+  </div>
+  <p class="vn">VN: r = 0,8 nghĩa là r² = 0,64: 64% biến động của y được giải thích bởi x. Đọc kỹ đơn vị của x và y trong phương trình (nghìn, chục nghìn).</p>
+
+  <h3>4. Budgeting approaches</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Approach</th><th>Meaning</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Top-down (imposed)</td><td>Senior management sets the budget with little input from below</td><td>Quick, aligned with strategy; low commitment</td></tr>
+      <tr><td>Bottom-up (participative)</td><td>Managers who run operations prepare their budgets</td><td>More commitment, uses local knowledge; slower, risk of slack</td></tr>
+      <tr><td>Incremental</td><td>This year's results adjusted for expected changes</td><td>Quick, but carries forward inefficiency, encourages slack and "spend it or lose it"</td></tr>
+      <tr><td>Zero-based (ZBB)</td><td>Every activity re-evaluated and justified from zero each time</td><td>Removes waste; time consuming</td></tr>
+      <tr><td>Rolling (continuous)</td><td>A new month or quarter is added as each one passes</td><td>Always a year ahead, more realistic; more effort</td></tr>
+      <tr><td>Flexible</td><td>Costs and revenues shown at different activity levels</td><td>Only variable items flex</td></tr>
+    </tbody>
+  </table></div>
+  <p>Budget structures: <b>product-based</b> (each distinct product with its own cost and revenue responsibility), <b>responsibility-based</b> (each manager's controllable items), <b>activity-based</b> (cost pools and drivers, when support activities vary widely between products).</p>
+
+  <h3>5. Big data</h3>
+  <ul>
+    <li>Four Vs: <b>volume</b>, <b>velocity</b>, <b>variety</b> (including unstructured data such as social media, video, sensor data), <b>veracity</b> (reliability is a concern).</li>
+    <li>Uses: predicting customer preferences, analysing responses to targeted promotions, spotting trends quickly. It needs skilled analysts and systems that handle unstructured data, which is why specialist analytics firms are growing.</li>
+  </ul>
+</section>
+
+<section id="c8">
+  <h2>Chapter 8. Performance Management</h2>
+  <p class="drill"><a href="luyen-de-ktqt-2.html#C8">Luyện 34 câu của Chapter 8</a></p>
+  <div class="box key"><b>Key ideas</b><ol>
+    <li>Control cycle: plans → budgets and standards → actual results → compare → control action.</li>
+    <li>Responsibility centres: cost, profit, investment (increasing autonomy). Judge managers only on what they control.</li>
+    <li>ROI = controllable profit ÷ capital employed; RI = profit − imputed interest on capital. RI supports goal congruence better.</li>
+  </ol></div>
+
+  <h3>1. Control and reporting</h3>
+  <figure class="fig"><div class="svg"><svg viewBox="0 0 560 200" role="img" aria-label="The control cycle"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahd"/></marker></defs><rect class="bx" x="20" y="20" width="130" height="44" rx="8"/><text x="85.0" y="37.0" text-anchor="middle" class="bt">Plans</text><text x="85.0" y="55.0" text-anchor="middle" class="note">objectives</text><line class="arw" x1="150" y1="42" x2="210" y2="42" marker-end="url(#ah)"/><rect class="bx3" x="212" y="20" width="136" height="44" rx="8"/><text x="280.0" y="37.0" text-anchor="middle" class="bt">Budgets and</text><text x="280.0" y="55.0" text-anchor="middle" class="note">standards</text><line class="arw" x1="348" y1="42" x2="408" y2="42" marker-end="url(#ah)"/><rect class="bx" x="410" y="20" width="130" height="44" rx="8"/><text x="475.0" y="37.0" text-anchor="middle" class="bt">Operations</text><text x="475.0" y="55.0" text-anchor="middle" class="note">actual results</text><line class="arw" x1="475" y1="64" x2="475" y2="118" marker-end="url(#ah)"/><rect class="bx" x="410" y="120" width="130" height="44" rx="8"/><text x="475.0" y="137.0" text-anchor="middle" class="bt">Measure</text><text x="475.0" y="155.0" text-anchor="middle" class="note">actual outputs</text><line class="arw" x1="410" y1="142" x2="350" y2="142" marker-end="url(#ah)"/><rect class="bx3" x="212" y="120" width="136" height="44" rx="8"/><text x="280.0" y="137.0" text-anchor="middle" class="bt">Compare</text><text x="280.0" y="155.0" text-anchor="middle" class="note">variances (feedback)</text><line class="arw" x1="212" y1="142" x2="152" y2="142" marker-end="url(#ah)"/><rect class="bx" x="20" y="120" width="130" height="44" rx="8"/><text x="85.0" y="137.0" text-anchor="middle" class="bt">Control action</text><text x="85.0" y="155.0" text-anchor="middle" class="note">or revise plan</text><path class="arw" d="M85,120 L85,64" marker-end="url(#ah)"/><text x="280" y="190" text-anchor="middle" class="note">Feedback compares actual with plan; feedforward compares the latest forecast with plan</text></svg></div><figcaption>The control cycle: plans become budgets and standards, actual results are compared and corrected.</figcaption></figure>
+  <ul>
+    <li>Good feedback reports: timely, regular, accurate enough for the purpose, clear and comprehensive, sent to the responsible manager. Taking no action can be a valid decision.</li>
+    <li><b>Exception reporting</b>: only variances above a set limit are reported.</li>
+    <li><b>Budget bias (slack)</b>: deliberately overstating costs or understating revenue to make targets easy, or overstating revenue to impress.</li>
+    <li>Management control can compare the latest forecast with the original budget, not only actual with budget.</li>
+  </ul>
+  <div class="tbl"><table>
+    <thead><tr><th>Hopwood style</th><th>Focus</th><th>Typical effect</th></tr></thead>
+    <tbody>
+      <tr><td>Budget constrained</td><td>Meeting the short-term budget</td><td>Job-related tension, budget bias, manipulation</td></tr>
+      <tr><td>Profit conscious</td><td>Long-term effectiveness, using budget data flexibly</td><td>Moderate tension, little bias</td></tr>
+      <tr><td>Non-accounting</td><td>Budget data unimportant</td><td>Less focus on cost control</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>2. Decentralisation and responsibility centres</h3>
+  <ul>
+    <li>Decentralisation gives faster local decisions and motivates managers, but risks poor goal congruence and duplication.</li>
+    <li><b>Cost centre</b>: controls costs only (least autonomy). <b>Profit centre</b>: costs and revenues. <b>Investment centre</b>: also capital investment, inventory, credit terms (most autonomy). Apportioned head office costs are never controllable.</li>
+    <li>For controllable residual income, use profit before uncontrollable head office charges and charge interest only on assets the manager controls (for example, not centrally held inventory or a head office bank account).</li>
+  </ul>
+
+  <h3>3. ROI and RI</h3>
+  <div class="math">\[\begin{gathered}\text{ROI} = \frac{\text{Controllable profit}}{\text{Capital employed}} \times 100\% \\ \text{RI} = \text{Profit} - \text{Capital employed} \times \text{imputed rate}\end{gathered}\]</div>
+  <div class="box example"><b>Worked example</b>
+    <p>A division earns £240,000 on net assets of £1,500,000; the cost of capital is 12%. A project would invest £200,000 and earn £28,000 a year.</p>
+    <p class="ans">ROI now 16%; RI = 240,000 − 180,000 = £60,000. The project earns 14%: ROI would fall to 268/1,700 = 15.8%, so an ROI-judged manager rejects it; RI rises by 28,000 − 24,000 = £4,000, so an RI-judged manager accepts it. The company gains (14% > 12%), so RI gives goal congruence here.</p>
+  </div>
+  <ul>
+    <li>ROI problems: rejects projects below the current ROI though above the cost of capital; rises as assets depreciate (net book value); can be boosted by selling assets cheaply or cutting investment near the year end.</li>
+    <li>RI is an absolute figure, so it is hard to compare divisions of different sizes. ROI based on gross book value with straight-line depreciation stays constant over an asset's life.</li>
+    <li>To maximise divisional ROI, add projects in descending order of return while each beats the running ROI.</li>
+  </ul>
+  <p class="vn">VN: ROI cao chưa chắc tốt cho công ty. Bán tài sản dưới giá thị trường có thể làm ROI bộ phận tăng nhưng làm cả tập đoàn thiệt (không đồng thuận mục tiêu).</p>
+
+  <h3>4. Balanced scorecard and flexible budgets</h3>
+  <ul>
+    <li>Balanced scorecard perspectives: <b>financial</b>, <b>customer</b> (for example complaints, on-time delivery), <b>internal business process</b>, <b>innovation and learning</b> (for example training days). It sits alongside financial measures such as ROI and RI.</li>
+    <li>A <b>flexible budget</b> shows costs at different activity levels; it needs knowledge of cost behaviour. Fixed budgets still work for fixed costs and stable activity.</li>
+  </ul>
+  <div class="box example"><b>Worked example: flexing a semi-variable cost</b>
+    <p>Overhead is £50,000 at 60% activity and £60,000 at 80%.</p>
+    <p class="ans">Variable = 10,000 ÷ 20 = £500 per 1%; fixed = 50,000 − 30,000 = £20,000. At 75%: 20,000 + 37,500 = £57,500.</p>
+  </div>
+
+  <h3>5. Cloud accounting and shared service centres</h3>
+  <ul>
+    <li><b>Cloud accounting</b>: access from anywhere online, multi-user, updates handled by the provider (no in-house update manager). Data security risks remain; staff, reporting timetables and internet access are still needed.</li>
+    <li><b>Shared service centre</b>: one centre provides finance, payroll, HR or IT to the whole group: best practice, consistent data, lower cost; risk of losing sight of local needs. Measure it on accuracy (error rates), timeliness and customer satisfaction (complaints, reports on time).</li>
+  </ul>
+</section>
+
+<section id="c9">
+  <h2>Chapter 9. Standard Costing and Variance Analysis</h2>
+  <p class="drill"><a href="luyen-de-ktqt-2.html#C9">Luyện 33 câu của Chapter 9</a></p>
+  <div class="box key"><b>Key ideas</b><ol>
+    <li>Compare actual results with the standard cost of the <b>actual</b> output (flexed), never with the original fixed budget.</li>
+    <li>Price/rate variances use actual quantity; usage/efficiency variances are valued at standard price.</li>
+    <li>Budgeted profit ± all sales and cost variances = actual profit.</li>
+  </ol></div>
+
+  <h3>1. Standards</h3>
+  <ul>
+    <li>Standard cost card: quantity × standard price for each input. Standard material prices use supplier contracts, discounts available and forecast price trends.</li>
+    <li>Types: <b>ideal</b> (perfect conditions), <b>attainable</b> (allowing normal losses), <b>current</b>, <b>basic</b> (unchanged over time).</li>
+    <li>Budgets can be used where output cannot be measured; standards need measurable output. Standards also serve planning and pricing, not only control.</li>
+  </ul>
+
+  <h3>2. Cost variances</h3>
+  <figure class="fig"><div class="svg"><svg viewBox="0 0 560 256" role="img" aria-label="Variance tree"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahd"/></marker></defs><rect class="bx3" x="190" y="6" width="180" height="40" rx="8"/><text x="280.0" y="21.0" text-anchor="middle" class="bt">Profit variance</text><text x="280.0" y="39.0" text-anchor="middle" class="note">budget → actual</text><line class="arw" x1="280" y1="46" x2="70" y2="74" marker-end="url(#ah)"/><rect class="bx" x="10" y="76" width="120" height="34" rx="8"/><text x="70.0" y="97.0" text-anchor="middle" class="bt">Sales</text><rect class="bx2" x="16" y="122" width="108" height="28" rx="8"/><text x="70.0" y="140.0" text-anchor="middle" class="bt">price</text><rect class="bx2" x="16" y="156" width="108" height="28" rx="8"/><text x="70.0" y="174.0" text-anchor="middle" class="bt">volume (contribution)</text><line class="arw" x1="280" y1="46" x2="210" y2="74" marker-end="url(#ah)"/><rect class="bx" x="150" y="76" width="120" height="34" rx="8"/><text x="210.0" y="97.0" text-anchor="middle" class="bt">Materials</text><rect class="bx2" x="156" y="122" width="108" height="28" rx="8"/><text x="210.0" y="140.0" text-anchor="middle" class="bt">price</text><rect class="bx2" x="156" y="156" width="108" height="28" rx="8"/><text x="210.0" y="174.0" text-anchor="middle" class="bt">usage</text><line class="arw" x1="280" y1="46" x2="350" y2="74" marker-end="url(#ah)"/><rect class="bx" x="290" y="76" width="120" height="34" rx="8"/><text x="350.0" y="97.0" text-anchor="middle" class="bt">Labour</text><rect class="bx2" x="296" y="122" width="108" height="28" rx="8"/><text x="350.0" y="140.0" text-anchor="middle" class="bt">rate</text><rect class="bx2" x="296" y="156" width="108" height="28" rx="8"/><text x="350.0" y="174.0" text-anchor="middle" class="bt">efficiency</text><line class="arw" x1="280" y1="46" x2="490" y2="74" marker-end="url(#ah)"/><rect class="bx" x="430" y="76" width="120" height="34" rx="8"/><text x="490.0" y="97.0" text-anchor="middle" class="bt">Overheads</text><rect class="bx2" x="436" y="122" width="108" height="28" rx="8"/><text x="490.0" y="140.0" text-anchor="middle" class="bt">var. expenditure</text><rect class="bx2" x="436" y="156" width="108" height="28" rx="8"/><text x="490.0" y="174.0" text-anchor="middle" class="bt">var. efficiency</text><rect class="bx2" x="436" y="190" width="108" height="28" rx="8"/><text x="490.0" y="208.0" text-anchor="middle" class="bt">fixed expenditure</text><text x="280" y="246" text-anchor="middle" class="note">Marginal costing: budgeted profit ± sales variances ± cost variances = actual profit</text></svg></div><figcaption>Variance tree used to reconcile budgeted and actual profit (marginal costing).</figcaption></figure>
+  <div class="tbl"><table>
+    <thead><tr><th>Variance</th><th>Formula (positive = favourable)</th></tr></thead>
+    <tbody>
+      <tr><td>Material price</td><td>Actual quantity × standard price − actual cost (on quantity <b>purchased</b> if inventory is held at standard)</td></tr>
+      <tr><td>Material usage</td><td>(Standard quantity for actual output − actual quantity used) × standard price</td></tr>
+      <tr><td>Labour rate</td><td>Actual hours paid × standard rate − actual cost</td></tr>
+      <tr><td>Labour efficiency</td><td>(Standard hours for actual output − actual hours worked) × standard rate</td></tr>
+      <tr><td>Variable overhead expenditure</td><td>Actual hours × standard rate per hour − actual variable overhead</td></tr>
+      <tr><td>Variable overhead efficiency</td><td>(Standard hours − actual hours) × standard rate per hour</td></tr>
+      <tr><td>Fixed overhead expenditure</td><td>Budgeted fixed overhead − actual fixed overhead (not flexed)</td></tr>
+      <tr><td>Total cost variance</td><td>Standard cost of actual output − actual cost</td></tr>
+    </tbody>
+  </table></div>
+  <div class="box example"><b>Worked example</b>
+    <p>Standard per unit: 4 kg × £2.50 = £10; 3 h × £9 = £27; variable overhead 3 h × £2 = £6. Actual output 1,100 units: 4,600 kg bought and used for £11,040; 3,250 hours cost £30,550; variable overhead £6,800.</p>
+    <p class="ans">Material price = 4,600 × 2.50 − 11,040 = £460 F; usage = (4,400 − 4,600) × 2.50 = £500 A.<br>
+    Labour rate = 3,250 × 9 − 30,550 = £1,300 A; efficiency = (3,300 − 3,250) × 9 = £450 F.<br>
+    Variable overhead expenditure = 3,250 × 2 − 6,800 = £300 A; efficiency = (3,300 − 3,250) × 2 = £100 F.</p>
+  </div>
+
+  <h3>3. Sales variances and reconciliation</h3>
+  <div class="math">\[\begin{gathered}\text{Sales price} = (\text{Actual price} - \text{Standard price}) \times \text{Actual units} \\ \text{Sales volume} = (\text{Actual} - \text{Budget units}) \times \text{Standard contribution}\end{gathered}\]</div>
+  <ul>
+    <li>Under marginal costing the volume variance uses standard <b>contribution</b> per unit (under absorption costing, standard profit).</li>
+    <li>Budgeted contribution ± sales variances ± variable cost variances = actual contribution; less fixed overhead (budget ± expenditure variance) = actual profit. Do not add a sub-variance as well as its total.</li>
+  </ul>
+  <div class="box example"><b>Worked example (continued)</b>
+    <p>Standard price £60, so standard contribution = 60 − 10 − 27 − 6 = £17. Budget 1,000 units; actual 1,100 sold at £62.</p>
+    <p class="ans">Sales price = (62 − 60) × 1,100 = £2,200 F. Sales volume = 100 × £17 = £1,700 F.</p>
+  </div>
+
+  <h3>4. Interpreting and investigating variances</h3>
+  <ul>
+    <li>Variances are interdependent: better (dearer) material → adverse price, favourable usage and often favourable labour efficiency; cheaper unskilled labour → favourable rate, adverse efficiency. A pay rise causes an adverse rate variance; settlement discounts do not affect the price variance.</li>
+    <li>A favourable variance is not always good (poor quality, poor standard), and an adverse one may be outside the manager's control.</li>
+    <li>Decide whether to investigate by materiality, controllability, cost versus benefit, trend over several periods and the type of standard. Random deviations are uncontrollable.</li>
+    <li>Working backwards: standard quantity = actual quantity ± usage variance ÷ standard price; standard hours = actual hours ± efficiency variance ÷ standard rate (always the standard rate).</li>
+  </ul>
+  <p class="vn">VN: Biến động thuận (favourable) chưa chắc tốt: mua vật liệu rẻ, kém chất lượng thì biến động giá thuận nhưng hao hụt tăng, biến động lượng bất lợi.</p>
+</section>
+
+<section id="c10">
+  <h2>Chapter 10. Breakeven Analysis and Limiting Factor Analysis</h2>
+  <p class="drill"><a href="luyen-de-ktqt-2.html#C10">Luyện 26 câu của Chapter 10</a></p>
+  <div class="box key"><b>Key ideas</b><ol>
+    <li>Breakeven units = fixed costs ÷ contribution per unit; breakeven revenue = fixed costs ÷ C/S ratio.</li>
+    <li>Margin of safety = budgeted (or actual) sales − breakeven sales.</li>
+    <li>With one scarce resource, rank products by contribution per unit of that resource.</li>
+  </ol></div>
+
+  <h3>1. Cost-volume-profit analysis</h3>
+  <div class="math">\[\begin{gathered}\text{BEP (units)} = \frac{\text{Fixed costs}}{\text{Contribution per unit}} \\ \text{BEP (£)} = \frac{\text{Fixed costs}}{\text{C/S ratio}} \\ \text{Units for target profit} = \frac{\text{Fixed costs} + \text{Target profit}}{\text{Contribution per unit}}\end{gathered}\]</div>
+  <ul>
+    <li>Contribution required to break even = total fixed costs. C/S ratio = contribution ÷ sales.</li>
+    <li>If unit costs are given at two volumes, split fixed and variable costs first (a fixed cost per unit falls as volume rises).</li>
+    <li>When a percentage of sales is a variable cost (commission, other expenses), deduct it from the gross margin to get the C/S ratio.</li>
+  </ul>
+  <figure class="fig"><div class="svg"><svg viewBox="0 0 560 300" role="img" aria-label="£ theo Units"><line class="gr" x1="58" x2="542" y1="254.0" y2="254.0"/><text x="50" y="258.0" text-anchor="end">0k</text><line class="gr" x1="58" x2="542" y1="198.5" y2="198.5"/><text x="50" y="202.5" text-anchor="end">40k</text><line class="gr" x1="58" x2="542" y1="142.9" y2="142.9"/><text x="50" y="146.9" text-anchor="end">80k</text><line class="gr" x1="58" x2="542" y1="87.4" y2="87.4"/><text x="50" y="91.4" text-anchor="end">120k</text><line class="gr" x1="58" x2="542" y1="31.9" y2="31.9"/><text x="50" y="35.9" text-anchor="end">160k</text><line class="gr" y1="18" y2="254" x1="58.0" x2="58.0"/><text x="58.0" y="272" text-anchor="middle">0</text><line class="gr" y1="18" y2="254" x1="179.0" x2="179.0"/><text x="179.0" y="272" text-anchor="middle">2000</text><line class="gr" y1="18" y2="254" x1="300.0" x2="300.0"/><text x="300.0" y="272" text-anchor="middle">4000</text><line class="gr" y1="18" y2="254" x1="421.0" x2="421.0"/><text x="421.0" y="272" text-anchor="middle">6000</text><line class="gr" y1="18" y2="254" x1="542.0" x2="542.0"/><text x="542.0" y="272" text-anchor="middle">8000</text><line class="ax" x1="58" x2="542" y1="254" y2="254"/><line class="ax" x1="58" x2="58" y1="18" y2="254"/><text x="300" y="292" text-anchor="middle" class="lab">Units</text><text transform="translate(14 136) rotate(-90)" text-anchor="middle" class="lab">£</text><line class="ref" y1="18" y2="254" x1="360.5" x2="360.5"/><text x="365.5" y="30" class="note">Breakeven</text><line class="ref" y1="18" y2="254" x1="542.0" x2="542.0"/><text x="547.0" y="30" class="note"></text><path class="s1" d="M58.0,254.0 L542.0,31.9"/><path class="s2" d="M58.0,198.5 L542.0,65.2"/><path class="s3 dash" d="M58.0,198.5 L542.0,198.5"/><circle class="pt" cx="360.5" cy="115.2" r="4"/><text x="352.5" y="105.2" text-anchor="end" class="note">BEP 5,000 units = £100k</text><circle class="pt" cx="542.0" cy="31.9" r="4"/><text x="534.0" y="49.9" text-anchor="end" class="note">Profit £24k</text><text x="451.2" y="226.2" text-anchor="middle" class="note">Margin of safety 3,000 units</text><rect x="70" y="21" width="135" height="17" rx="3" class="lgbg"/><line class="s1" x1="76" x2="100" y1="29" y2="29"/><text x="106" y="33">Sales revenue</text><rect x="70" y="39" width="135" height="17" rx="3" class="lgbg"/><line class="s2" x1="76" x2="100" y1="47" y2="47"/><text x="106" y="51">Total cost</text><rect x="70" y="57" width="135" height="17" rx="3" class="lgbg"/><line class="s3 dash" x1="76" x2="100" y1="65" y2="65"/><text x="106" y="69">Fixed cost</text></svg></div><figcaption>Breakeven chart: price £20, variable cost £12, fixed costs £40,000; budget 8,000 units.</figcaption></figure>
+  <div class="box example"><b>Worked example</b>
+    <p>Price £20, variable cost £12, fixed costs £40,000; budgeted sales 8,000 units.</p>
+    <p class="ans">Breakeven = 40,000 ÷ 8 = 5,000 units (£100,000). Margin of safety = 3,000 units = 37.5% of budget. Profit at budget = 3,000 × 8 = £24,000. To make £30,000: (40,000 + 30,000) ÷ 8 = 8,750 units.</p>
+  </div>
+  <ul>
+    <li>Traditional breakeven chart: sales line from the origin; fixed costs horizontal; total cost line starts at the fixed cost level; breakeven where sales meets <b>total</b> cost.</li>
+    <li>Assumptions: constant price and variable cost per unit, fixed costs constant in total, single product or constant mix, production = sales.</li>
+  </ul>
+
+  <h3>2. Limiting factor analysis</h3>
+  <ol>
+    <li>Check each resource: needed for maximum demand vs available. A resource is limiting if it falls short.</li>
+    <li>Calculate contribution per unit of the limiting factor and rank (fixed costs are irrelevant).</li>
+    <li>Make contracted or committed units first, then products in rank order until the resource runs out.</li>
+  </ol>
+  <div class="box example"><b>Worked example</b>
+    <p>A: contribution £30, 2 labour hours, demand 500. B: contribution £40, 4 hours, demand 400. 2,000 hours available.</p>
+    <p class="ans">Per hour: A £15, B £10. Make 500 A (1,000 h), then 250 B (1,000 h). Contribution = 15,000 + 10,000 = £25,000. Ranking by contribution per unit (B first) would give only 400 B (1,600 h) + 200 A = £22,000.</p>
+  </div>
+  <ul>
+    <li><b>Shadow price</b>: extra contribution from one more unit of the scarce resource. The most to pay for extra material = normal cost + shadow price (because the normal cost is already deducted in contribution).</li>
+    <li><b>Make or buy</b> with a scarce resource: rank by extra cost of buying per unit of scarce resource saved; buy the component with the lowest figure first.</li>
+    <li>If only absorbed fixed overhead per unit is given, total fixed costs (and so profit) cannot be calculated.</li>
+  </ul>
+  <p class="vn">VN: Khi có nguồn lực khan hiếm, xếp hạng theo lãi góp trên một đơn vị nguồn lực khan hiếm, không theo lãi góp hay lợi nhuận trên một sản phẩm.</p>
+</section>
+
+      <p class="foot">Tổng hợp từ slide, giáo trình và tài liệu ôn tập của môn. Ví dụ, số liệu và câu hỏi là tự đặt.</p>
+  </article>
+</div>
+
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] },
+  svg: { fontCache: "global" },
+  options: { enableMenu: false }
+};
+</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+<script>addEventListener("beforeprint", () => document.querySelectorAll("details").forEach(d => d.open = true));</script>
+
+</html>

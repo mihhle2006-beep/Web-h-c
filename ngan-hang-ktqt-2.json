@@ -1,0 +1,1913 @@
+[
+{
+"id": "ktqt-2-1",
+"t": "C6",
+"q": "Which of the following are objectives of budgeting? (1) Planning (2) Expansion (3) Control (4) Communication",
+"o": [
+"(4) only",
+"(1), (2) and (4) only",
+"(1), (3) and (4) only",
+"(1), (2) and (3) only"
+],
+"a": 2,
+"e": "Budgets plan, coordinate, communicate, motivate, authorise, allocate resources and provide a basis for control. Expansion may be a strategy behind the budget, but it is not an objective of budgeting itself."
+},
+{
+"id": "ktqt-2-2",
+"t": "C6",
+"q": "Which of the following is NOT one of the main purposes of a budget?",
+"o": [
+"To publish performance targets to shareholders and the public",
+"To provide a benchmark for controlling actual results",
+"To coordinate the activities of different departments",
+"To motivate managers to improve performance"
+],
+"a": 0,
+"e": "Budgets are internal management documents; they are not normally published to shareholders."
+},
+{
+"id": "ktqt-2-3",
+"t": "C6",
+"q": "Which TWO statements about budget administration are correct?",
+"o": [
+"A budget manual sets out instructions for preparing budgets, and the budget committee coordinates budget preparation",
+"The budget committee prepares every functional budget itself, and a budget manual sets out instructions for preparing budgets",
+"A budget usually covers several years and is used for strategic planning, and the budget committee coordinates budget preparation",
+"Shareholders usually prepare the budget, and a budget manual sets out instructions for preparing budgets"
+],
+"a": 0,
+"e": "The committee coordinates and administers; functional managers prepare their own budgets. A budget (usually one year) sits within the long-term strategic plan."
+},
+{
+"id": "ktqt-2-4",
+"t": "C6",
+"q": "When preparing the master budget, which task is normally carried out first?",
+"o": [
+"Establish the organisation's long-term objectives",
+"Prepare the sales budget",
+"Calculate overhead absorption rates",
+"Identify the principal budget factor"
+],
+"a": 0,
+"e": "Every budget is set within the long-term plan, so objectives come first; then the principal budget factor, then usually the sales budget."
+},
+{
+"id": "ktqt-2-5",
+"t": "C6",
+"q": "Which THREE are steps in preparing a budget?",
+"o": [
+"Arrange overdraft facilities, finish the audit of last year's accounts and prepare a budgeted income statement",
+"Identify the principal budget factor, budget the production resources and prepare a budgeted income statement",
+"Finish the audit of last year's accounts, budget the production resources and identify the principal budget factor",
+"Arrange overdraft facilities, identify the principal budget factor and prepare a budgeted income statement"
+],
+"a": 1,
+"e": "Arranging finance may follow from the cash budget but is not a budget step; the prior-year audit is usually not finished when the budget is prepared."
+},
+{
+"id": "ktqt-2-6",
+"t": "C6",
+"q": "A principal budget factor is:",
+"o": [
+"A factor shared by all budget centres",
+"The factor that limits the organisation's activities",
+"The largest single item of cost",
+"A factor the budget centre manager can control"
+],
+"a": 1,
+"e": "It drives the whole budget because it limits activity, for example sales demand or a scarce resource."
+},
+{
+"id": "ktqt-2-7",
+"t": "C6",
+"q": "Which of the following could be a principal budget factor? (1) Shortage of skilled labour (2) Sales demand (3) Factory space (4) Availability of finance",
+"o": [
+"(2) and (3) only",
+"(1), (2) and (3) only",
+"(1) and (2) only",
+"(1), (2), (3) and (4)"
+],
+"a": 3,
+"e": "Whatever limits activity is the principal budget factor; usually sales demand, but any scarce resource, including cash, can be."
+},
+{
+"id": "ktqt-2-8",
+"t": "C6",
+"q": "Which of the following is NOT a functional budget?",
+"o": [
+"Budgeted statement of financial position",
+"Production budget",
+"Selling costs budget",
+"Labour budget"
+],
+"a": 0,
+"e": "The budgeted SFP, budgeted income statement and cash budget form the master budget, prepared from the functional budgets."
+},
+{
+"id": "ktqt-2-9",
+"t": "C6",
+"q": "A company has no production constraints, so sales demand is the principal budget factor. The correct order of budget preparation is:",
+"o": [
+"Production, finished goods inventory, sales, materials usage",
+"Sales, production, finished goods inventory, materials usage",
+"Sales, finished goods inventory, production, materials usage",
+"Sales, finished goods inventory, materials usage, production"
+],
+"a": 2,
+"e": "Sales first; the finished goods inventory policy gives production; production gives materials usage (then purchases)."
+},
+{
+"id": "ktqt-2-10",
+"t": "C6",
+"q": "Which TWO statements about the master budget are correct?",
+"o": [
+"It is prepared before the functional budgets, and it includes a cash budget",
+"It includes a cash budget, and it includes a budgeted income statement and statement of financial position on the accruals basis",
+"It sets out the budget timetable, and it includes a cash budget",
+"It contains the instructions for completing budget forms, and it is prepared before the functional budgets"
+],
+"a": 1,
+"e": "The master budget is prepared last, from the functional budgets. Timetables and instructions belong in the budget manual."
+},
+{
+"id": "ktqt-2-11",
+"t": "C6",
+"q": "Budgeted production in units equals:",
+"o": [
+"Sales + opening inventory − closing inventory",
+"Sales + closing inventory − opening inventory",
+"Closing inventory − sales − opening inventory",
+"Sales + opening inventory + closing inventory"
+],
+"a": 1,
+"e": "Opening inventory + production = sales + closing inventory."
+},
+{
+"id": "ktqt-2-12",
+"t": "C6",
+"q": "Budgeted sales of product K are 2,400 units. Opening inventory is 300 units and the company plans to cut inventory by 20% by the year end. How many units should be produced?",
+"o": [
+"2,400",
+"2,340",
+"2,280",
+"2,460"
+],
+"a": 1,
+"e": "Closing inventory = 300 × 80% = 240. Production = 2,400 + 240 − 300 = 2,340."
+},
+{
+"id": "ktqt-2-13",
+"t": "C6",
+"q": "A company refines a raw liquid (1 litre of raw makes 1 litre of refined product). Budgeted sales: January 30,000 litres, February 40,000, March 35,000. Month-end refined inventory = 20% of next month's sales; month-end raw inventory = 20% of next month's production. Opening inventories meet these policies. What are January's raw material purchases?",
+"o": [
+"30,600 litres",
+"32,000 litres",
+"33,400 litres",
+"39,000 litres"
+],
+"a": 2,
+"e": "Production Jan = 30,000 + 8,000 − 6,000 = 32,000; Feb = 40,000 + 7,000 − 8,000 = 39,000. Purchases Jan = 32,000 + 20% × 39,000 − 20% × 32,000 = 32,000 + 7,800 − 6,400 = 33,400."
+},
+{
+"id": "ktqt-2-14",
+"t": "C6",
+"q": "In a material purchases budget, the quantity to buy is:",
+"o": [
+"Material required for production − opening inventory + closing inventory",
+"Opening inventory + closing inventory − material required for production",
+"Opening inventory − material required − closing inventory",
+"Material required for production − opening inventory − closing inventory"
+],
+"a": 0,
+"e": "Buy what production needs, plus what you want left at the end, less what you already hold."
+},
+{
+"id": "ktqt-2-15",
+"t": "C6",
+"q": "A company will make 3,000 units of P and 1,000 units of Q. Each P uses 2 kg of X and 3 kg of Y; each Q uses 4 kg of X and 1 kg of Y. Opening inventory: 1,000 kg of X and 400 kg of Y; planned closing inventory: 600 kg of X and 900 kg of Y. X costs £3 per kg, Y £2 per kg. Total budgeted material purchases are:",
+"o": [
+"£50,700",
+"£49,800",
+"£50,000",
+"£50,200"
+],
+"a": 1,
+"e": "Usage: X 6,000 + 4,000 = 10,000 kg; Y 9,000 + 1,000 = 10,000 kg. Purchases X = 10,000 + 600 − 1,000 = 9,600 kg × £3 = 28,800; Y = 10,000 + 900 − 400 = 10,500 kg × £2 = 21,000. Total 49,800."
+},
+{
+"id": "ktqt-2-16",
+"t": "C6",
+"q": "A retailer earns a gross margin of 20% on sales. July sales are budgeted at £40,000. Opening inventory is £8,000 and the retailer plans to increase inventory by 15% during July. Budgeted purchases for July are:",
+"o": [
+"£33,200",
+"£30,800",
+"£41,200",
+"£32,000"
+],
+"a": 0,
+"e": "Cost of sales = 80% × 40,000 = 32,000. Closing inventory = 8,000 × 1.15 = 9,200. Purchases = 32,000 + 9,200 − 8,000 = 33,200 (at cost, not selling price)."
+},
+{
+"id": "ktqt-2-17",
+"t": "C6",
+"q": "Budgeted sales are 12,000 units. 4% of units produced fail inspection and are scrapped. Opening finished goods inventory is 3,000 units and closing inventory will be 2,400 units (only good units are held). The production budget is:",
+"o": [
+"12,500 units",
+"11,875 units",
+"11,856 units",
+"11,400 units"
+],
+"a": 1,
+"e": "Good units needed = 12,000 + 2,400 − 3,000 = 11,400. Production = 11,400 / 0.96 = 11,875 (not 11,400 × 1.04)."
+},
+{
+"id": "ktqt-2-18",
+"t": "C6",
+"q": "The material purchases budget shows a higher quantity than the material usage budget. What can be inferred?",
+"o": [
+"Raw material inventory is budgeted to increase",
+"Raw material inventory is budgeted to decrease",
+"Finished goods inventory is budgeted to increase",
+"Material is wasted in production"
+],
+"a": 0,
+"e": "Purchases − usage = change in raw material inventory. Waste would already be in usage."
+},
+{
+"id": "ktqt-2-19",
+"t": "C6",
+"q": "A sole trader forecasts sales of £6,000 in July, £7,500 in each of August and September and £8,000 a month from October. The gross margin is 25% of sales. Overheads (excluding depreciation) are £900 a month. On 1 July he buys equipment for £9,000, paid in September, with a 3-year life and nil residual value. Budgeted net profit for the six months to 31 December is:",
+"o": [
+"£5,850",
+"£4,350",
+"£2,850",
+"£8,100"
+],
+"a": 1,
+"e": "Sales = 6,000 + 15,000 + 24,000 = 45,000; gross profit 25% = 11,250. Less overheads 5,400 and depreciation 9,000/3 × 6/12 = 1,500. Profit = 4,350. The payment date does not affect profit."
+},
+{
+"id": "ktqt-2-20",
+"t": "C6",
+"q": "Receivables at 1 May are £50,000. May sales are budgeted at £120,000, of which 70% will be received in May after a 2% cash discount. 30% of the opening receivables will still be unpaid at 31 May. Budgeted receivables at 31 May are:",
+"o": [
+"£86,000",
+"£36,000",
+"£52,680",
+"£51,000"
+],
+"a": 3,
+"e": "Unpaid May sales = 30% × 120,000 = 36,000; unpaid opening balances = 30% × 50,000 = 15,000. Total 51,000. The discount reduces cash and is a cost; it does not leave anything owing."
+},
+{
+"id": "ktqt-2-21",
+"t": "C6",
+"q": "A retailer holds month-end inventory equal to the next month's sales requirement (at cost) and receives two months' credit from suppliers. Gross margin is 25% of sales. Budgeted sales: January £40,000, February £36,000, March £44,000, April £48,000. Payables at the end of March are:",
+"o": [
+"£69,000",
+"£60,000",
+"£92,000",
+"£36,000"
+],
+"a": 0,
+"e": "Purchases in a month = next month's cost of sales. Feb purchases = 75% × 44,000 = 33,000; Mar purchases = 75% × 48,000 = 36,000. Two months' credit: 33,000 + 36,000 = 69,000."
+},
+{
+"id": "ktqt-2-22",
+"t": "C6",
+"q": "Budget: 4,000 units at £30 = £120,000 revenue; variable materials £28,000; variable labour £36,000; variable overhead £12,000; fixed overhead £38,000; profit £6,000. A cheaper material would cut material cost per unit by 20%, but the selling price would fall by 3% and volume by 10%. The revised budgeted profit is:",
+"o": [
+"£1,400 loss",
+"£6,000 profit",
+"£3,400 profit",
+"£6,640 profit"
+],
+"a": 2,
+"e": "3,600 units: revenue 3,600 × £29.10 = 104,760; materials 3,600 × £5.60 = 20,160; labour 3,600 × £9 = 32,400; variable overhead 3,600 × £3 = 10,800; fixed 38,000. Profit = 3,400."
+},
+{
+"id": "ktqt-2-23",
+"t": "C6",
+"q": "Which TWO statements are correct?",
+"o": [
+"The sales budget must always be prepared first, and a budget must be quantified to be useful",
+"A forecast and a budget are the same thing, and the long-term plan provides the framework for the annual budget",
+"A budget provides the unit rates used to set standards, and a forecast and a budget are the same thing",
+"A budget must be quantified to be useful, and the long-term plan provides the framework for the annual budget"
+],
+"a": 3,
+"e": "A forecast predicts; a budget is a quantified plan. The sales budget comes first only when sales is the principal budget factor; standards feed into the budget, not the other way round."
+},
+{
+"id": "ktqt-2-24",
+"t": "C6",
+"q": "Costs for five months: 1,000 units £26,000; 1,800 units £36,000; 1,200 units £27,800; 2,200 units £35,000; 1,400 units £29,200. Using the high-low method, the cost equation is:",
+"o": [
+"£13,500 + £12.50 per unit",
+"£13,500 + £7.50 per unit",
+"£18,500 + £12.50 per unit",
+"£18,500 + £7.50 per unit"
+],
+"a": 3,
+"e": "Use the highest and lowest ACTIVITY, not cost: (35,000 − 26,000)/(2,200 − 1,000) = £7.50; fixed = 26,000 − 7,500 = 18,500."
+},
+{
+"id": "ktqt-2-25",
+"t": "C6",
+"q": "Costs for four months: 1,100 units £17,000; 1,400 units £20,500; 700 units £14,200; 900 units £16,400. Using the high-low method, the expected cost of 1,000 units is:",
+"o": [
+"£20,286",
+"£16,900",
+"£14,643",
+"£16,700"
+],
+"a": 1,
+"e": "Variable = (20,500 − 14,200)/(1,400 − 700) = £9; fixed = 14,200 − 6,300 = 7,900. Cost at 1,000 = 7,900 + 9,000 = 16,900."
+},
+{
+"id": "ktqt-2-26",
+"t": "C6",
+"q": "Production costs are £300,000 at 25,000 units and £450,000 at 50,000 units. Budgeted output is 50,000 units a year, fixed costs accrue evenly, and the company uses absorption costing. In the first quarter 14,000 units were made and 12,000 sold. Fixed production overhead absorbed in the quarter is:",
+"o": [
+"£37,500",
+"£42,000",
+"£36,000",
+"£84,000"
+],
+"a": 1,
+"e": "Variable = 150,000/25,000 = £6; fixed = 300,000 − 150,000 = 150,000 a year. Absorption rate = 150,000/50,000 = £3 per unit, applied to units PRODUCED: 14,000 × £3 = 42,000."
+},
+{
+"id": "ktqt-2-27",
+"t": "C6",
+"q": "Budget working papers show cost per unit at 2,000 and 4,000 units: materials £5.00 / £5.00; labour £2.50 / £2.50; department 1 overhead £8.00 / £5.00; department 2 overhead £3.00 / £2.00. Total fixed cost and variable cost per unit are:",
+"o": [
+"Fixed £16,000; variable £7.50",
+"Fixed £16,000; variable £10.50",
+"Fixed £12,000; variable £10.50",
+"Fixed £4,000; variable £12.50"
+],
+"a": 1,
+"e": "Dept 1 totals 16,000 and 20,000: variable £2, fixed 12,000. Dept 2 totals 6,000 and 8,000: variable £1, fixed 4,000. Variable per unit = 5 + 2.50 + 2 + 1 = 10.50; fixed 16,000."
+},
+{
+"id": "ktqt-2-28",
+"t": "C6",
+"q": "Which factors affect the reliability of a forecast made by linear regression? (1) The number of observations used (2) Extrapolating beyond the range of the data (3) The assumption that the relationship is linear (4) The correlation coefficient",
+"o": [
+"(2) and (4) only",
+"(1) and (2) only",
+"(1), (2) and (3) only",
+"(1), (2), (3) and (4)"
+],
+"a": 3,
+"e": "All four matter: few data points, extrapolation, a non-linear relationship and weak correlation all reduce reliability."
+},
+{
+"id": "ktqt-2-29",
+"t": "C6",
+"q": "Which TWO are underlying assumptions of regression forecasts?",
+"o": [
+"There is a perfect linear relationship, and one variable can be predicted from another",
+"A curvilinear relationship exists, and there is a perfect linear relationship",
+"A curvilinear relationship exists, and the past is a reliable guide to the future",
+"One variable can be predicted from the value of another, and the past is a reliable guide to the future"
+],
+"a": 3,
+"e": "Linear regression assumes a linear (not necessarily perfect) relationship and that past patterns continue."
+},
+{
+"id": "ktqt-2-30",
+"t": "C6",
+"q": "A regression of weekly cost (£C) on output (P) gives C = 250 + 12P. Which statement is correct?",
+"o": [
+"Fixed costs are £262 a week and variable cost is £12 per unit",
+"Fixed costs are £12 a week and variable cost is £250 per unit",
+"Fixed costs are £250 a week and variable cost is £12 per unit",
+"Fixed costs are £250 a week and variable cost is £262 per unit"
+],
+"a": 2,
+"e": "In y = a + bx, a is the fixed element and b the variable cost per unit."
+},
+{
+"id": "ktqt-2-31",
+"t": "C6",
+"q": "Which TWO statements are correct?",
+"o": [
+"Positive correlation: high values of one variable go with high values of the other; negative correlation: high values of one go with low values of the other",
+"Positive correlation: high values of one go with low values of the other; negative correlation: high values of one go with high values of the other",
+"Positive correlation: low values of one go with high values of the other; negative correlation: low values of one go with high values of the other",
+"Positive correlation: high values go with high values; negative correlation: low values go with low values"
+],
+"a": 0,
+"e": "Positive: the variables move together; negative: they move in opposite directions."
+},
+{
+"id": "ktqt-2-32",
+"t": "C6",
+"q": "Scatter diagram (a): all points lie exactly on a downward-sloping straight line. Scatter diagram (b): points are spread loosely around an upward-sloping line. Which is correct?",
+"o": [
+"(a) imperfect negative correlation; (b) perfect positive correlation",
+"(a) perfect positive correlation; (b) negative correlation",
+"(a) no correlation; (b) perfect positive correlation",
+"(a) perfect negative correlation; (b) imperfect positive correlation"
+],
+"a": 3,
+"e": "All points on the line means perfect correlation; the slope gives the sign."
+},
+{
+"id": "ktqt-2-33",
+"t": "C6",
+"q": "The correlation coefficient between x and y is +0.6. What proportion of the variation in y is explained by x?",
+"o": [
+"0.36",
+"0.60",
+"0.77",
+"1.20"
+],
+"a": 0,
+"e": "Coefficient of determination r² = 0.6² = 0.36, i.e. 36%."
+},
+{
+"id": "ktqt-2-34",
+"t": "C6",
+"q": "Which TWO statements are correct?",
+"o": [
+"The coefficient of determination lies between −1 and +1, and the high-low method uses all the available data",
+"The coefficient of determination lies between 0 and +1, and the correlation coefficient lies between −1 and +1",
+"The correlation coefficient lies between 0 and +1, and the coefficient of determination lies between −1 and +1",
+"The high-low method uses all the available data, and its estimates are reliable at any activity level"
+],
+"a": 1,
+"e": "r is from −1 to +1; r² is from 0 to 1. High-low uses only two points and is unreliable outside the observed range."
+},
+{
+"id": "ktqt-2-35",
+"t": "C6",
+"q": "The correlation coefficient between training hours and output is 0.9. Which statement is true?",
+"o": [
+"90% of the variation in output is explained by training hours",
+"81% of the variation in output is explained by the variation in training hours",
+"There is a weak relationship between training and output",
+"Output rises 90% faster than training hours"
+],
+"a": 1,
+"e": "r² = 0.81. An r of 0.9 indicates a strong relationship, but correlation does not give a rate of increase."
+},
+{
+"id": "ktqt-2-36",
+"t": "C6",
+"q": "The relationship between advertising X (£'000) and sales Y (£'0,000, i.e. tens of thousands of pounds) is Y = 4 + 3X. Which TWO statements are correct?",
+"o": [
+"With no advertising, average sales are £40,000; each extra £1,000 of advertising adds £3,000 of sales on average",
+"With no advertising, average sales are £30,000; each extra £1,000 of advertising adds £40,000 of sales on average",
+"With no advertising, average sales are £4,000; each extra £1,000 of advertising adds £3,000 of sales on average",
+"With no advertising, average sales are £40,000; each extra £1,000 of advertising adds £30,000 of sales on average"
+],
+"a": 3,
+"e": "Y is in tens of thousands: a = 4 → £40,000; b = 3 → £30,000 per £1,000 (one unit of X). VN: chú ý đơn vị của X và Y."
+},
+{
+"id": "ktqt-2-37",
+"t": "C6",
+"q": "Which is the best description of a 'top-down' budget?",
+"o": [
+"The budget starts with sales and then moves to production and other functional budgets",
+"The top-level budget is in non-financial terms and lower budgets are financial",
+"Senior management sets the budget with little or no input from operational staff",
+"Budgets are prepared from the most optimistic down to the most pessimistic outcome"
+],
+"a": 2,
+"e": "Top-down = imposed; bottom-up = participative."
+},
+{
+"id": "ktqt-2-38",
+"t": "C6",
+"q": "Which TWO are advantages of 'bottom-up' (participative) budgeting?",
+"o": [
+"It improves coordination between divisions, and it reduces budgetary slack",
+"It reduces budgetary slack, and it takes less time to prepare",
+"Operational managers become more committed to the targets, and the budget uses the knowledge of staff closest to daily operations",
+"It takes less time to prepare, and operational managers become more committed to the targets"
+],
+"a": 2,
+"e": "Participation increases commitment and uses local knowledge, but takes longer and can encourage slack."
+},
+{
+"id": "ktqt-2-39",
+"t": "C6",
+"q": "Which are criticisms of incremental budgeting? (1) Past inefficiencies are built into the budget (2) It encourages budgetary slack (3) It is time consuming because every budget starts from zero (4) It encourages managers to spend up to the budget",
+"o": [
+"(2), (3) and (4) only",
+"(1), (2) and (4) only",
+"(1) and (2) only",
+"(1), (3) and (4) only"
+],
+"a": 1,
+"e": "Starting from zero describes zero-based budgeting; incremental budgeting is quick, which is its main advantage."
+},
+{
+"id": "ktqt-2-40",
+"t": "C6",
+"q": "Incremental budgeting is best described as:",
+"o": [
+"Basing each period's budget on the current year's results, adjusted for expected changes",
+"Adding capacity in steps until production requirements are met",
+"Comparing each increment of spending with the benefit it brings",
+"Adding a new budget period each time a period ends"
+],
+"a": 0,
+"e": "The last option is a rolling budget; the second describes decision packages in zero-based budgeting."
+},
+{
+"id": "ktqt-2-41",
+"t": "C6",
+"q": "Which TWO are characteristics of rolling budgets?",
+"o": [
+"The budget stays more realistic because it is revised often, and the annual budget is updated only for foreseeable events",
+"The annual budget is updated only for foreseeable events, and every item must be justified from zero",
+"A new period is added as each period ends, and the budget stays more realistic because it is revised often",
+"Every item must be justified from zero, and a new period is added as each period ends"
+],
+"a": 2,
+"e": "Rolling (continuous) budgets keep a full year ahead by adding a month or quarter as each one passes."
+},
+{
+"id": "ktqt-2-42",
+"t": "C6",
+"q": "Zero-based budgeting is best described as:",
+"o": [
+"Setting costs and revenues of each budget centre to net to zero",
+"A budget that flexes with the level of activity",
+"Trying to keep every cost heading as close to zero as possible",
+"Re-evaluating all activities and justifying every cost each time the budget is prepared"
+],
+"a": 3,
+"e": "ZBB starts from a zero base: nothing is carried forward automatically."
+},
+{
+"id": "ktqt-2-43",
+"t": "C6",
+"q": "Three new companies: X Ltd makes one product and has a specialist manager for each production and support activity. Y Ltd makes a wide range of products whose need for support activities varies greatly. Z Ltd makes a small range of very different products, each with its own cost and revenue responsibilities. Which budget structure suits each?",
+"o": [
+"Product-based: Z; responsibility-based: Y; activity-based: X",
+"Product-based: X; responsibility-based: Z; activity-based: Y",
+"Product-based: Y; responsibility-based: X; activity-based: Z",
+"Product-based: Z; responsibility-based: X; activity-based: Y"
+],
+"a": 3,
+"e": "Distinct products with their own responsibilities → product-based; specialist managers per activity → responsibility-based; widely varying support costs → activity-based."
+},
+{
+"id": "ktqt-2-44",
+"t": "C6",
+"q": "Which TWO statements about budgeting are correct?",
+"o": [
+"A forecast predicts what will happen, and a budget is a plan of what is intended to happen",
+"All budgets are in financial terms, and a forecast predicts what will happen",
+"A flexible budget flexes both fixed and variable costs, and all budgets are in financial terms",
+"The master budget is only a budgeted income statement and SFP, and a budget is a plan of what is intended to happen"
+],
+"a": 0,
+"e": "Budgets can be in physical units; the master budget also includes the cash budget; a flexible budget flexes only variable costs."
+},
+{
+"id": "ktqt-2-45",
+"t": "C6",
+"q": "A firm using zero-based budgeting for its overheads has:",
+"o": [
+"Zero variance between budgeted and actual overheads",
+"Assumed zero sales when budgeting overheads",
+"An overhead budget of zero",
+"Zero as the starting point for budgeting next year's overheads"
+],
+"a": 3,
+"e": "Each overhead must be justified afresh from a zero base."
+},
+{
+"id": "ktqt-2-46",
+"t": "C6",
+"q": "The high-low method of cost estimation is useful for:",
+"o": [
+"Predicting the range of costs for the period",
+"Finding the highest and lowest costs in the period",
+"Estimating the budgeted cost for the actual level of activity",
+"Measuring actual cost at the budgeted activity"
+],
+"a": 2,
+"e": "Splitting fixed and variable elements lets you flex the budget to actual activity."
+},
+{
+"id": "ktqt-2-47",
+"t": "C6",
+"q": "Budgeted closing raw material inventory is £30,000 for month 5 and £18,000 for month 6. Manufacturing cost of production is £150,000 in month 6, of which materials are 30%. Budgeted material purchases for month 6 are:",
+"o": [
+"£45,000",
+"£63,000",
+"£33,000",
+"£57,000"
+],
+"a": 2,
+"e": "Usage = 30% × 150,000 = 45,000. Purchases = 45,000 + closing 18,000 − opening 30,000 = 33,000."
+},
+{
+"id": "ktqt-2-48",
+"t": "C6",
+"q": "January sales are £180,000 at £3 per unit; gross margin 25%. Opening inventory is 5,000 units. Sales volume grows 10% a month and closing inventory is 10% of next month's sales. Budgeted cost of production for January is:",
+"o": [
+"£135,000",
+"£184,800",
+"£138,600",
+"£180,000"
+],
+"a": 2,
+"e": "Jan sales 60,000 units; Feb 66,000; closing 6,600. Production = 60,000 + 6,600 − 5,000 = 61,600 units × cost £2.25 = 138,600."
+},
+{
+"id": "ktqt-2-49",
+"t": "C6",
+"q": "Which statements about big data are correct? (1) It includes unstructured data such as social media posts (2) It is always accurate (3) It is useful only to large technology firms",
+"o": [
+"(1) only",
+"(2) and (3) only",
+"(1) and (2) only",
+"(1), (2) and (3)"
+],
+"a": 0,
+"e": "Veracity is a known problem with big data, and businesses of many kinds use it, for example to predict customer preferences."
+},
+{
+"id": "ktqt-2-50",
+"t": "C6",
+"q": "A gym chain wants to spot fitness trends faster than rivals. Which TWO are sources of big data for it?",
+"o": [
+"Its staff rota, and activity data shared by members through its app",
+"Activity data shared by members through its app, and posts about fitness on social media",
+"Its fixed asset register, and posts about fitness on social media",
+"Its monthly membership price list, and its fixed asset register"
+],
+"a": 1,
+"e": "Big data is high-volume, fast, varied data such as app and social media streams; internal registers and price lists are ordinary structured records."
+},
+{
+"id": "ktqt-2-51",
+"t": "C6",
+"q": "(1) Big data analytics gives businesses a deeper understanding of customer behaviour. (2) Big data needs analysis by skilled data analysts. Which is correct?",
+"o": [
+"(1) is correct and (2) is incorrect",
+"Both are correct",
+"Both are incorrect",
+"(2) is correct and (1) is incorrect"
+],
+"a": 1,
+"e": "Both are true: insight into customers, but it requires specialist skills."
+},
+{
+"id": "ktqt-2-52",
+"t": "C6",
+"q": "What are the four 'V's of big data?",
+"o": [
+"Velocity, visibility, variety, variability",
+"Volume, visibility, velocity, value",
+"Volume, velocity, variety, veracity",
+"Variability, volume, verification, veracity"
+],
+"a": 2,
+"e": "Volume (amount), velocity (speed), variety (types), veracity (reliability)."
+},
+{
+"id": "ktqt-2-53",
+"t": "C6",
+"q": "A bakery chain collects data from its website reviews and a loyalty app scanned at each purchase. Which TWO are suitable uses of this data?",
+"o": [
+"Setting branch managers' bonuses, and understanding individual customers' preferences",
+"Understanding individual customers' preferences, and measuring the response to targeted offers",
+"Updating the fixed asset register, and setting branch managers' bonuses",
+"Measuring the response to targeted offers, and updating the fixed asset register"
+],
+"a": 1,
+"e": "Customer-level data suits preference analysis and promotion tracking."
+},
+{
+"id": "ktqt-2-54",
+"t": "C6",
+"q": "More businesses now use specialist data analytics firms. Which TWO reasons explain this?",
+"o": [
+"Traditional systems cannot process unstructured data, and outsourcing removes all cybersecurity risk",
+"Firms lack staff with data analytics skills, and traditional systems cannot easily process unstructured data",
+"Outsourcing removes all cybersecurity risk, and firms lack staff with analytics skills",
+"Big data is usually wrong and specialists spot errors faster, and outsourcing removes all cybersecurity risk"
+],
+"a": 1,
+"e": "Skills gaps and unstructured data drive outsourcing; outsourcing does not remove privacy or security risks."
+},
+{
+"id": "ktqt-2-55",
+"t": "C8",
+"q": "In the control cycle, actual outputs are measured and compared with ______ before control action is decided.",
+"o": [
+"Budgets and standards",
+"Fixed costs",
+"Activity levels",
+"Feedback"
+],
+"a": 0,
+"e": "Plans are expressed as budgets and standards; comparison with actual results gives feedback for control action."
+},
+{
+"id": "ktqt-2-56",
+"t": "C8",
+"q": "Which is NOT a feature of effective feedback reports?",
+"o": [
+"They are produced regularly",
+"They are sent to as many managers as possible",
+"They are accurate enough for their purpose",
+"They are available promptly"
+],
+"a": 1,
+"e": "Reports should go to the manager responsible, not to everyone."
+},
+{
+"id": "ktqt-2-57",
+"t": "C8",
+"q": "Exception reporting means:",
+"o": [
+"Reporting only variances that exceed a set limit",
+"Reporting every variance to the manager",
+"Reporting only controllable items",
+"Reporting unusual events in the organisation"
+],
+"a": 0,
+"e": "Management by exception focuses attention on significant variances."
+},
+{
+"id": "ktqt-2-58",
+"t": "C8",
+"q": "Which TWO statements about management control reports are correct?",
+"o": [
+"Reports should exclude all uncontrollable items, and a manager may decide to take no action",
+"Reports should be clear and comprehensive, and after reading them a manager may decide to take no action",
+"Reports must be completely accurate, and they should exclude all uncontrollable items",
+"Reports must be completely accurate, and they should be clear and comprehensive"
+],
+"a": 1,
+"e": "Timeliness usually beats perfect accuracy; uncontrollable items can be shown separately for information."
+},
+{
+"id": "ktqt-2-59",
+"t": "C8",
+"q": "Which is NOT an example of budget bias?",
+"o": [
+"A manager overstates expected costs to make the budget easy to meet",
+"A department's training budget is large compared with its size",
+"A manager understates expected revenue so it is easy to beat",
+"A manager overstates expected revenue to impress senior management"
+],
+"a": 1,
+"e": "Bias (slack) is deliberate misstatement of estimates; a large allocation is not in itself bias."
+},
+{
+"id": "ktqt-2-60",
+"t": "C8",
+"q": "Which statement is correct?",
+"o": [
+"Management accounts and financial reports need no consistency at all",
+"Management control may compare the latest forecast with the original budget",
+"Directors do not need regular management reports",
+"Setting performance measures guarantees effective performance management"
+],
+"a": 1,
+"e": "Forecasts updated during the year are compared with the budget to anticipate problems."
+},
+{
+"id": "ktqt-2-61",
+"t": "C8",
+"q": "Which is NOT one of Hopwood's styles of performance evaluation?",
+"o": [
+"Non-accounting",
+"Profit conscious",
+"Budget constrained",
+"Cash focused"
+],
+"a": 3,
+"e": "Hopwood identified budget constrained, profit conscious and non-accounting styles."
+},
+{
+"id": "ktqt-2-62",
+"t": "C8",
+"q": "Which Hopwood style is most likely to cause each effect: (1) job-related tension, (2) less focus on cost control, (3) budget bias?",
+"o": [
+"(1) budget constrained, (2) profit conscious, (3) profit conscious",
+"(1) budget constrained, (2) non-accounting, (3) budget constrained",
+"(1) profit conscious, (2) budget constrained, (3) non-accounting",
+"(1) non-accounting, (2) non-accounting, (3) budget constrained"
+],
+"a": 1,
+"e": "Rigid short-term focus on meeting the budget causes tension and bias; the non-accounting style gives least attention to costs."
+},
+{
+"id": "ktqt-2-63",
+"t": "C8",
+"q": "A budgetary planning and control system is NOT designed to:",
+"o": [
+"Increase the selling price of products",
+"Improve control of actual performance",
+"Improve coordination of activities",
+"Improve communication of plans"
+],
+"a": 0,
+"e": "Budgets plan, coordinate, communicate and control; they do not set market prices."
+},
+{
+"id": "ktqt-2-64",
+"t": "C8",
+"q": "A reason for choosing a decentralised rather than centralised structure is:",
+"o": [
+"Faster management response to local changes",
+"Better communication between all managers",
+"Better goal congruence between divisions and the company",
+"Objective performance measures are always available"
+],
+"a": 0,
+"e": "Local managers can act quickly; goal congruence is a risk of decentralisation, not a benefit."
+},
+{
+"id": "ktqt-2-65",
+"t": "C8",
+"q": "The manager of an investment centre is likely to control: (1) divisional capital expenditure (2) credit terms to the division's customers (3) discretionary costs (4) the share of head office costs",
+"o": [
+"(1), (2) and (3) only",
+"(1) and (2) only",
+"(1), (2), (3) and (4)",
+"(3) only"
+],
+"a": 0,
+"e": "Apportioned head office costs are outside the divisional manager's control."
+},
+{
+"id": "ktqt-2-66",
+"t": "C8",
+"q": "A division controls its own non-current assets (N), receivables (D) and local bank account (B). Inventory is held centrally and allocated to it (S), and head office pays all suppliers. Contribution is C, controllable fixed costs F, head office charges H, and the required return R. Controllable residual income is:",
+"o": [
+"(C − F − H) − (N + D + B) × R",
+"(C − F) − (N + D + B) × R",
+"(C − F) − (N + D + B + S) × R",
+"C − (N + D) × R"
+],
+"a": 1,
+"e": "Include only items the manager controls: deduct controllable fixed costs (not head office charges) and charge interest on controllable assets only."
+},
+{
+"id": "ktqt-2-67",
+"t": "C8",
+"q": "A division earns an ROI of 15%. A project would add profit of £13,000 for an investment of £100,000. The target ROI is 12% and the imputed interest rate is 11%. Would ROI and RI motivate the manager to act in the company's interest?",
+"o": [
+"ROI: no; RI: no",
+"ROI: yes; RI: no",
+"ROI: yes; RI: yes",
+"ROI: no; RI: yes"
+],
+"a": 3,
+"e": "The project returns 13% (above the 11–12% the company needs), but it would lower the division's 15% ROI, so ROI discourages it. RI = 13,000 − 11,000 = +2,000, so RI encourages it."
+},
+{
+"id": "ktqt-2-68",
+"t": "C8",
+"q": "A house-building division expects profit of £6m on capital employed of £40m (ROI 15%); the target ROI is 12%. The manager could sell slow-moving houses with a market value of £10m, carried at cost of £7m, for £8m (the cash goes to head office). Which is true?",
+"o": [
+"Revised ROI will be above the target, and the decision is not goal congruent",
+"Revised ROI will be above the target, and the decision is goal congruent",
+"Revised ROI will be below the target, and the decision is not goal congruent",
+"Revised ROI will be below the target, and the decision is goal congruent"
+],
+"a": 0,
+"e": "ROI = (6 + 1)/(40 − 7) = 21.2%, which pleases the manager, but selling £10m of houses for £8m loses value for the group."
+},
+{
+"id": "ktqt-2-69",
+"t": "C8",
+"q": "On the last day of the year a division has net assets of £400,000 and an ROI of 15%. It sells a non-current asset with a carrying amount of £20,000 for £24,000, keeping the cash. ROI immediately after the sale is:",
+"o": [
+"15.0%",
+"16.8%",
+"16.0%",
+"15.8%"
+],
+"a": 3,
+"e": "Profit = 60,000 + 4,000 = 64,000. Net assets = 400,000 − 20,000 + 24,000 = 404,000. ROI = 15.8%."
+},
+{
+"id": "ktqt-2-70",
+"t": "C8",
+"q": "Which is NOT a perspective of the balanced scorecard?",
+"o": [
+"Customer",
+"Competitor",
+"Financial",
+"Innovation and learning"
+],
+"a": 1,
+"e": "The four perspectives: financial, customer, internal business process, innovation and learning."
+},
+{
+"id": "ktqt-2-71",
+"t": "C8",
+"q": "Which is true? (1) Companies using a balanced scorecard never use ROI or RI. (2) RI rises whenever an investment earning above the cost of capital is accepted. (3) The internal business perspective deals only with transfer prices. (4) RI makes it easy to compare divisions of different sizes.",
+"o": [
+"(3) only",
+"(2) only",
+"(1) and (4) only",
+"(1) only"
+],
+"a": 1,
+"e": "RI is an absolute figure, so it favours large divisions; ROI is the ratio that allows size comparison."
+},
+{
+"id": "ktqt-2-72",
+"t": "C8",
+"q": "A flexible budget is:",
+"o": [
+"A budget showing costs and revenues at different levels of activity",
+"A budget prepared on a spreadsheet",
+"A budget of variable costs only",
+"A budget updated with actual figures during the year"
+],
+"a": 0,
+"e": "It is flexed to the actual activity for control comparisons."
+},
+{
+"id": "ktqt-2-73",
+"t": "C8",
+"q": "Which is correct? (1) Flexible budgeting requires knowledge of cost behaviour. (2) Budgetary control is useful only for controlling expenditure. (3) Fixed budgets can never be used for control.",
+"o": [
+"(1), (2) and (3)",
+"(1) only",
+"(2) and (3) only",
+"(1) and (2) only"
+],
+"a": 1,
+"e": "Budgets also control revenue; fixed budgets still suit fixed costs and situations with stable activity."
+},
+{
+"id": "ktqt-2-74",
+"t": "C8",
+"q": "A flexed budget shows total costs at 50%, 60% and 70% activity: materials £100,000 / £120,000 / £140,000; labour £80,000 / £96,000 / £112,000; production overhead £46,000 / £50,000 / £54,000; other overhead £30,000 at all levels. Total cost at 75% activity is:",
+"o": [
+"£360,000",
+"£356,000",
+"£384,000",
+"£354,000"
+],
+"a": 1,
+"e": "Per 1% of activity: materials 2,000, labour 1,600, production overhead 400 (fixed element 26,000). At 75%: 150,000 + 120,000 + (26,000 + 30,000) + 30,000 = 356,000."
+},
+{
+"id": "ktqt-2-75",
+"t": "C8",
+"q": "Which statement about responsibility centres is true?",
+"o": [
+"Profit centres have the most autonomy and cost centres the least",
+"Cost centres have more autonomy than profit centres",
+"Investment centres have the least autonomy",
+"Investment centres have the most autonomy and cost centres the least"
+],
+"a": 3,
+"e": "Cost centre: costs only; profit centre: costs and revenues; investment centre: also capital investment."
+},
+{
+"id": "ktqt-2-76",
+"t": "C8",
+"q": "A division manager controls non-current assets (K) and inventory (V). Head office runs the bank account, collects from receivables and pays suppliers, charging a management fee. Profit before head office charges is G, net profit after charges N, total net assets T, and the required return R. Controllable RI is:",
+"o": [
+"N − (K + V) × R",
+"N − T × R",
+"G − T × R",
+"G − (K + V) × R"
+],
+"a": 3,
+"e": "Use profit before the uncontrollable fee and charge interest only on assets the manager controls."
+},
+{
+"id": "ktqt-2-77",
+"t": "C8",
+"q": "Which is most necessary for a responsibility accounting system to work?",
+"o": [
+"Each manager knows the criteria used to judge his or her performance",
+"Every employee receives a separate performance report",
+"Subordinates' reports add up to their superior's report",
+"Service department costs are apportioned to user departments"
+],
+"a": 0,
+"e": "Managers can only be held responsible for what they control, judged on criteria they know."
+},
+{
+"id": "ktqt-2-78",
+"t": "C8",
+"q": "Division A has capital of £800,000 and ROI 10%; B £1,000,000 and 11%; C £1,400,000 and 12%. What is the highest imputed interest rate below that ranks the divisions the same (C, B, A) under residual income?",
+"o": [
+"14.4%",
+"9.9%",
+"14.9%",
+"11.9%"
+],
+"a": 0,
+"e": "RI ranking holds while C > B: 1,400(12% − r) > 1,000(11% − r) gives r < 14.5%; B > A needs r < 15%. So 14.4% is the highest option that works."
+},
+{
+"id": "ktqt-2-79",
+"t": "C8",
+"q": "A division has residual income of £300,000 and profit before imputed interest of £900,000, using an imputed rate of 12%. Its ROI is:",
+"o": [
+"6%",
+"18%",
+"30%",
+"12%"
+],
+"a": 1,
+"e": "Imputed interest = 600,000 = 12% × capital, so capital = 5,000,000. ROI = 900,000/5,000,000 = 18%."
+},
+{
+"id": "ktqt-2-80",
+"t": "C8",
+"q": "Division X earns profit of £600,000 on average net assets of £3,000,000 (ROI 20%). A project would add £36,000 profit and £200,000 of assets. The company imposes a 15% capital charge. Would ROI and RI motivate the managers to accept it?",
+"o": [
+"ROI: no; RI: no",
+"ROI: yes; RI: yes",
+"ROI: no; RI: yes",
+"ROI: yes; RI: no"
+],
+"a": 2,
+"e": "Project return 18% lowers ROI from 20% to 636/3,200 = 19.9%. RI = 36,000 − 30,000 = +6,000."
+},
+{
+"id": "ktqt-2-81",
+"t": "C8",
+"q": "A division has ROI of 18% on £1,000,000. Possible projects (outlay, annual profit): P £200,000, £70,000 (35%); Q £400,000, £112,000 (28%); R £300,000, £66,000 (22%); S £100,000, £19,000 (19%). Which combination maximises divisional ROI?",
+"o": [
+"P, Q, R and S",
+"P and Q only",
+"P, Q and R only",
+"P only"
+],
+"a": 1,
+"e": "Add projects in order while each beats the running ROI: 18% → with P 20.8% → with Q 22.6%. R (22%) would lower it."
+},
+{
+"id": "ktqt-2-82",
+"t": "C8",
+"q": "Equal annual cash flows over a 5-year asset life. Which bases give a constant ROI each year?",
+"o": [
+"Capital at net book value; profit after reducing-balance depreciation",
+"Capital at net book value; profit after straight-line depreciation",
+"Capital at gross book value; profit after reducing-balance depreciation",
+"Capital at gross book value; profit after straight-line depreciation"
+],
+"a": 3,
+"e": "Gross book value stays constant and straight-line keeps profit constant; net book value makes ROI rise as the asset ages."
+},
+{
+"id": "ktqt-2-83",
+"t": "C8",
+"q": "(1) Cloud accounting lets several users work at the same time. (2) Cloud accounting removes the need for an internet connection. Which is correct?",
+"o": [
+"Both are incorrect",
+"(1) is correct and (2) is incorrect",
+"(2) is correct and (1) is incorrect",
+"Both are correct"
+],
+"a": 1,
+"e": "Cloud software is accessed over the internet, which allows multi-user access."
+},
+{
+"id": "ktqt-2-84",
+"t": "C8",
+"q": "Which TWO are true when management information comes from a shared service centre (SSC)?",
+"o": [
+"Each department's special finance issues are always covered, and costs rise",
+"Quality improves as best practice is applied, and each department's special issues are always covered",
+"Costs rise, and business data is managed more consistently",
+"Quality improves as best practice is applied, and business data is managed more consistently"
+],
+"a": 3,
+"e": "Standardisation brings consistency and efficiency; the risk is losing sight of local needs."
+},
+{
+"id": "ktqt-2-85",
+"t": "C8",
+"q": "Which statements about cloud accounting are correct? (1) Data can be reached from anywhere with internet access (2) It helps keep up with technology updates (3) It removes the risk of data theft",
+"o": [
+"(2) and (3) only",
+"(1), (2) and (3)",
+"(1) and (2) only",
+"(3) only"
+],
+"a": 2,
+"e": "Cyber risk remains; it shifts partly to the provider."
+},
+{
+"id": "ktqt-2-86",
+"t": "C8",
+"q": "When a company moves to cloud accounting, which does it no longer need?",
+"o": [
+"Someone to manage in-house software updates",
+"Trained accounts staff",
+"Internet access",
+"Management reporting timetables"
+],
+"a": 0,
+"e": "The provider updates the software; staff, deadlines and internet access are still needed."
+},
+{
+"id": "ktqt-2-87",
+"t": "C8",
+"q": "An SSC's service level agreement stresses accuracy. Which measure best reflects accuracy?",
+"o": [
+"Average time to answer IT queries",
+"Number of purchase invoices processed",
+"Days taken to set up new starters on payroll",
+"Percentage of payslips issued without errors"
+],
+"a": 3,
+"e": "Error rates measure accuracy; the others measure speed or volume."
+},
+{
+"id": "ktqt-2-88",
+"t": "C8",
+"q": "An SSC handling payroll and finance uses a balanced scorecard. Which TWO belong in its customer perspective?",
+"o": [
+"Cost per transaction processed, and percentage of reports sent on time",
+"Number of complaints about processing delays, and percentage of reports sent to department heads on time",
+"Training days per employee, and number of complaints about processing delays",
+"Cost per transaction processed, and training days per employee"
+],
+"a": 1,
+"e": "Customer measures show how internal clients experience the service; cost is financial, training is innovation and learning."
+},
+{
+"id": "ktqt-2-89",
+"t": "C9",
+"q": "Which would NOT be used to set a standard material price?",
+"o": [
+"Available bulk purchase discounts",
+"Forecast market price movements",
+"Agreed supplier contracts",
+"Labour efficiency standards"
+],
+"a": 3,
+"e": "Labour efficiency affects labour standards, not material prices."
+},
+{
+"id": "ktqt-2-90",
+"t": "C9",
+"q": "Which is correct? (1) Budgets can be used where output cannot be measured, but standards cannot. (2) Standards are always based on ideal conditions. (3) Standards are used only for control.",
+"o": [
+"(2) and (3) only",
+"(1) and (2) only",
+"(1) only",
+"(1), (2) and (3)"
+],
+"a": 2,
+"e": "Standards may be ideal, attainable or current; they are also used for planning and pricing."
+},
+{
+"id": "ktqt-2-91",
+"t": "C9",
+"q": "Which is NOT a cause of variances?",
+"o": [
+"Actual output differs from budgeted output",
+"Actual usage differs from standard usage",
+"Actual prices differ from standard prices",
+"Actual costs differ from last year's actual costs"
+],
+"a": 3,
+"e": "Variances compare actual results with standards or budget, not with last year."
+},
+{
+"id": "ktqt-2-92",
+"t": "C9",
+"q": "Standard: 5 kg at £1.20 per kg = £6 per unit. Budgeted output 1,000 units; actual output 1,040 units. 5,500 kg were bought for £6,325 and 5,300 kg used. Inventory is valued at standard. The material price variance is:",
+"o": [
+"£275 favourable",
+"£275 adverse",
+"£265 adverse",
+"£265 favourable"
+],
+"a": 0,
+"e": "With inventory at standard, the price variance is on quantity PURCHASED: 5,500 × £1.20 = 6,600 − 6,325 = 275 F."
+},
+{
+"id": "ktqt-2-93",
+"t": "C9",
+"q": "Same data (5 kg at £1.20; actual output 1,040 units; 5,300 kg used). The material usage variance is:",
+"o": [
+"£360 adverse",
+"£120 adverse",
+"£115 adverse",
+"£120 favourable"
+],
+"a": 1,
+"e": "Standard usage = 1,040 × 5 = 5,200 kg; 100 kg extra × £1.20 = 120 A (valued at standard price; compare with actual, not budgeted, output)."
+},
+{
+"id": "ktqt-2-94",
+"t": "C9",
+"q": "A budget includes labour of £96,000 for 4,000 units at 3 hours each. Actual output was 3,900 units using 12,100 hours, costing £95,550. The labour rate variance is:",
+"o": [
+"£1,950 adverse",
+"£1,250 adverse",
+"£450 favourable",
+"£1,250 favourable"
+],
+"a": 3,
+"e": "Standard rate = 96,000/12,000 = £8. 12,100 × £8 = 96,800 − 95,550 = 1,250 F."
+},
+{
+"id": "ktqt-2-95",
+"t": "C9",
+"q": "Same data (standard 3 hours at £8; 3,900 units; 12,100 hours). The labour efficiency variance is:",
+"o": [
+"£800 adverse",
+"£3,200 favourable",
+"£3,200 adverse",
+"£3,158.68 adverse"
+],
+"a": 2,
+"e": "Standard hours = 11,700; 400 extra hours × £8 = 3,200 A (at standard rate)."
+},
+{
+"id": "ktqt-2-96",
+"t": "C9",
+"q": "Budget: 400 units, variable overhead £2,400, 1,200 labour hours. Actual: 450 units, variable overhead £3,150, 1,500 hours. The variable overhead total variance is:",
+"o": [
+"£150 adverse",
+"£450 adverse",
+"£450 favourable",
+"£750 adverse"
+],
+"a": 1,
+"e": "Standard £6 per unit; flexed = 450 × 6 = 2,700; actual 3,150 → 450 A."
+},
+{
+"id": "ktqt-2-97",
+"t": "C9",
+"q": "Same data (rate £2 per hour; 1,500 hours; actual overhead £3,150). The variable overhead expenditure variance is:",
+"o": [
+"£450 adverse",
+"£300 adverse",
+"£150 adverse",
+"£150 favourable"
+],
+"a": 2,
+"e": "Hours worked × standard rate = 3,000 vs actual 3,150 → 150 A."
+},
+{
+"id": "ktqt-2-98",
+"t": "C9",
+"q": "Same data (3 hours per unit at £2; 450 units; 1,500 hours). The variable overhead efficiency variance is:",
+"o": [
+"£600 adverse",
+"£300 adverse",
+"£450 adverse",
+"£300 favourable"
+],
+"a": 1,
+"e": "Standard hours 1,350; 150 extra hours × £2 = 300 A. Check: 150 + 300 = 450 total."
+},
+{
+"id": "ktqt-2-99",
+"t": "C9",
+"q": "Budgeted fixed overhead is £8 per unit on budgeted output of 2,000 units. Actual output was 2,300 units and actual fixed overhead £15,400. The fixed overhead expenditure variance is:",
+"o": [
+"£3,000 adverse",
+"£600 favourable",
+"£600 adverse",
+"£3,000 favourable"
+],
+"a": 1,
+"e": "Budget 16,000 − actual 15,400 = 600 F. Fixed costs are not flexed for output."
+},
+{
+"id": "ktqt-2-100",
+"t": "C9",
+"q": "Standard price £30, variable cost £18 (contribution £12). Actual price £32. Budgeted sales 2,000 units; actual 1,850. The sales price and sales volume contribution variances are:",
+"o": [
+"Price £4,000 F; volume £4,500 A",
+"Price £3,700 F; volume £1,800 A",
+"Price £4,000 F; volume £1,800 A",
+"Price £3,700 F; volume £4,500 A"
+],
+"a": 1,
+"e": "Price: (32 − 30) × 1,850 actual units = 3,700 F. Volume: 150 units × £12 standard contribution = 1,800 A."
+},
+{
+"id": "ktqt-2-101",
+"t": "C9",
+"q": "To reconcile budgeted contribution to actual contribution, which must be included?",
+"o": [
+"All variable cost variances only",
+"All sales variances only",
+"All sales variances and all variable cost variances",
+"Neither"
+],
+"a": 2,
+"e": "Under marginal costing: budgeted contribution ± sales variances ± variable cost variances = actual contribution."
+},
+{
+"id": "ktqt-2-102",
+"t": "C9",
+"q": "Budget: 50,000 units at standard contribution £6; budgeted fixed overhead £120,000. Variances: sales volume contribution £18,000 A; sales price £4,500 F; material total £3,200 F (of which price £5,000 F); labour total £2,700 A; variable overhead total £1,600 A; fixed overhead expenditure £2,400 A. Actual profit is:",
+"o": [
+"£167,800",
+"£168,000",
+"£163,000",
+"£283,000"
+],
+"a": 2,
+"e": "Budgeted profit = 300,000 − 120,000 = 180,000; − 18,000 + 4,500 + 3,200 − 2,700 − 1,600 − 2,400 = 163,000. Do not add the price sub-variance again."
+},
+{
+"id": "ktqt-2-103",
+"t": "C9",
+"q": "8,400 kg were used at a total standard cost of £33,600. The material usage variance was £800 adverse. The standard quantity allowed for actual output was:",
+"o": [
+"8,600 kg",
+"8,400 kg",
+"8,000 kg",
+"8,200 kg"
+],
+"a": 3,
+"e": "Standard price = £4; 800/4 = 200 kg over standard; 8,400 − 200 = 8,200."
+},
+{
+"id": "ktqt-2-104",
+"t": "C9",
+"q": "12,000 hours were worked at a standard rate of £7.50. The labour efficiency variance was £4,500 favourable. Standard hours for actual output were:",
+"o": [
+"11,400",
+"600",
+"12,600",
+"12,000"
+],
+"a": 2,
+"e": "4,500/7.50 = 600 hours saved, so standard hours = 12,600."
+},
+{
+"id": "ktqt-2-105",
+"t": "C9",
+"q": "80,000 kg were bought and used; standard usage for actual output was 75,000 kg; actual cost £204,000; price variance £12,000 adverse. The standard price per kg is:",
+"o": [
+"£2.40",
+"£2.56",
+"£2.55",
+"£2.72"
+],
+"a": 0,
+"e": "Standard cost of actual purchases = 204,000 − 12,000 = 192,000; ÷ 80,000 kg = £2.40."
+},
+{
+"id": "ktqt-2-106",
+"t": "C9",
+"q": "(1) An adverse variance always means a manager performed badly. (2) Variances should compare actual results with the original fixed budget. Which is correct?",
+"o": [
+"(1) is incorrect and (2) is correct",
+"(1) is correct and (2) is incorrect",
+"Both are correct",
+"Both are incorrect"
+],
+"a": 3,
+"e": "Adverse variances can come from outside causes or poor standards; comparisons should use a flexed budget."
+},
+{
+"id": "ktqt-2-107",
+"t": "C9",
+"q": "Variances that are simply random deviations are:",
+"o": [
+"Uncontrollable",
+"Either controllable or uncontrollable",
+"Fixed cost variances",
+"Controllable"
+],
+"a": 0,
+"e": "Random fluctuations around the standard cannot be controlled and are not worth investigating."
+},
+{
+"id": "ktqt-2-108",
+"t": "C9",
+"q": "Which factors affect whether to investigate a variance? (1) Controllability (2) Cost of investigation (3) Seniority of the staff involved (4) Trend over several periods",
+"o": [
+"(1), (2) and (3) only",
+"(2) and (4) only",
+"(2), (3) and (4) only",
+"(1), (2) and (4) only"
+],
+"a": 3,
+"e": "Also materiality and the type of standard; who the staff are does not decide whether to investigate."
+},
+{
+"id": "ktqt-2-109",
+"t": "C9",
+"q": "Which would NOT help explain a favourable material usage variance?",
+"o": [
+"Relaxed quality inspection, so fewer units rejected",
+"Producing fewer units than budgeted",
+"Buying better quality material",
+"Lower wastage rates"
+],
+"a": 1,
+"e": "Usage variances are based on standard usage for actual output, so the output level itself does not cause them."
+},
+{
+"id": "ktqt-2-110",
+"t": "C9",
+"q": "What is the likely effect on the material price variance of each event: (1) the standard price was set too high; (2) a settlement discount was taken for prompt payment; (3) higher quality material was bought?",
+"o": [
+"(1) adverse, (2) no impact, (3) favourable",
+"(1) favourable, (2) no impact, (3) adverse",
+"(1) favourable, (2) favourable, (3) favourable",
+"(1) adverse, (2) favourable, (3) adverse"
+],
+"a": 1,
+"e": "A generous standard gives favourable variances; settlement discounts are finance items, not purchase price; better material usually costs more."
+},
+{
+"id": "ktqt-2-111",
+"t": "C9",
+"q": "Which could cause a favourable variable overhead efficiency variance (overhead absorbed on labour hours)?",
+"o": [
+"Fixed overhead below budget",
+"Paying less per variable overhead hour than standard",
+"Working fewer hours than standard for the actual output",
+"Using less material than standard"
+],
+"a": 2,
+"e": "The efficiency variance follows labour hours; spending per hour is the expenditure variance."
+},
+{
+"id": "ktqt-2-112",
+"t": "C9",
+"q": "The labour total variance was favourable. Which pair is CERTAIN to have caused it?",
+"o": [
+"A lower rate than standard and fewer hours than budgeted",
+"A lower rate than standard and fewer hours than standard for actual output",
+"A lower rate than standard and more hours than budgeted",
+"A lower rate than standard and more hours than standard for actual output"
+],
+"a": 1,
+"e": "Both components favourable guarantees a favourable total; compare hours with standard for actual output, not budget."
+},
+{
+"id": "ktqt-2-113",
+"t": "C9",
+"q": "Standard material cost is £5 per kg, 2 kg per unit; budget £20,000 for 2,000 units. Actual: 1,800 units used 3,700 kg costing £17,575. The material total variance is:",
+"o": [
+"£425 favourable",
+"£2,425 adverse",
+"£425 adverse",
+"£2,425 favourable"
+],
+"a": 0,
+"e": "Flexed standard cost = 1,800 × £10 = 18,000; actual 17,575 → 425 F (not against the 20,000 fixed budget)."
+},
+{
+"id": "ktqt-2-114",
+"t": "C9",
+"q": "Standard labour cost is £12 per unit. Budget 8,000 units; actual 7,500 units; actual labour cost £93,600. The labour total variance as a percentage of the flexed budget is:",
+"o": [
+"2.5% adverse",
+"4.0% adverse",
+"4.0% favourable",
+"2.5% favourable"
+],
+"a": 1,
+"e": "Flexed = 7,500 × 12 = 90,000; variance 3,600 A = 4.0% of 90,000."
+},
+{
+"id": "ktqt-2-115",
+"t": "C9",
+"q": "Output was 15,000 units; variable overhead was as budgeted at £4 per unit. Total overhead spending was £95,000, and fixed overhead was £5,000 over budget. Budgeted fixed overhead was:",
+"o": [
+"£95,000",
+"£40,000",
+"£30,000",
+"£35,000"
+],
+"a": 2,
+"e": "Variable = 60,000, so actual fixed = 35,000; it was 5,000 over budget, so budget = 30,000."
+},
+{
+"id": "ktqt-2-116",
+"t": "C9",
+"q": "Variable overhead is absorbed on machine hours. The total variable overhead variance compares actual variable overhead with the absorption rate multiplied by:",
+"o": [
+"Budgeted output × actual machine hours per unit",
+"Actual output × standard machine hours per unit",
+"Budgeted output × standard machine hours per unit",
+"Actual output × actual machine hours per unit"
+],
+"a": 1,
+"e": "This is the standard overhead allowed for actual output."
+},
+{
+"id": "ktqt-2-117",
+"t": "C9",
+"q": "Standard cost 80p per kg. In March 4,000 kg were bought for £3,400 and 3,600 kg used. Inventory is held at standard; there was no opening inventory. The material price variance is:",
+"o": [
+"£180 favourable",
+"£200 favourable",
+"£180 adverse",
+"£200 adverse"
+],
+"a": 3,
+"e": "On purchases: 4,000 × £0.80 = 3,200 vs 3,400 → 200 A."
+},
+{
+"id": "ktqt-2-118",
+"t": "C9",
+"q": "Budgeted contribution £200,000. Variances: labour rate £4,000 A; labour efficiency £7,000 F; material price £9,000 A; material usage £5,000 F; actual contribution £199,000. Better-quality, dearer material was bought; it reduced waste and let labour work faster. A pay rise caused the labour rate variance. The material decision changed profit by:",
+"o": [
+"A fall of £4,000",
+"A fall of £1,000",
+"A rise of £7,000",
+"A rise of £3,000"
+],
+"a": 3,
+"e": "Material price −9,000 + usage +5,000 + labour efficiency +7,000 = +3,000. The rate variance is due to the pay rise."
+},
+{
+"id": "ktqt-2-119",
+"t": "C9",
+"q": "Actual: 8,200 units, sales value £99,220, variable cost at standard £73,800. Budget: 8,000 units, sales value £96,000, variable cost £72,000. The favourable sales volume contribution variance is:",
+"o": [
+"£600",
+"£1,420",
+"£1,800",
+"£2,400"
+],
+"a": 0,
+"e": "Standard contribution = 24,000/8,000 = £3; 200 extra units × £3 = 600 F."
+},
+{
+"id": "ktqt-2-120",
+"t": "C9",
+"q": "Standard rate £5 per hour, actual rate £6; 50,000 hours worked; labour efficiency variance £15,000 favourable. Standard hours for actual output were:",
+"o": [
+"53,000",
+"47,500",
+"52,500",
+"47,000"
+],
+"a": 0,
+"e": "Efficiency is valued at standard rate: 15,000/5 = 3,000 hours saved → 53,000."
+},
+{
+"id": "ktqt-2-121",
+"t": "C9",
+"q": "What is the effect on the sales volume variance of each event: (1) a competitor launches a cheaper product; (2) the company cuts its selling price; (3) material prices rise?",
+"o": [
+"(1) adverse, (2) adverse, (3) adverse",
+"(1) favourable, (2) favourable, (3) no impact",
+"(1) adverse, (2) favourable, (3) no impact",
+"(1) adverse, (2) no impact, (3) favourable"
+],
+"a": 2,
+"e": "Lost customers cut volume; a lower price usually raises volume; cost changes do not affect the volume variance (valued at standard contribution)."
+},
+{
+"id": "ktqt-2-122",
+"t": "C10",
+"q": "The contribution required to break even equals:",
+"o": [
+"Fixed costs ÷ contribution ratio",
+"Contribution per unit × units sold",
+"Total fixed costs",
+"Selling price per unit less variable cost per unit"
+],
+"a": 2,
+"e": "At breakeven, contribution exactly covers fixed costs. The last option gives breakeven revenue."
+},
+{
+"id": "ktqt-2-123",
+"t": "C10",
+"q": "Which TWO formulas give the breakeven point in units?",
+"o": [
+"Contribution ÷ sales, and fixed costs ÷ contribution per unit",
+"Fixed costs ÷ contribution per unit, and contribution required to break even ÷ contribution per unit",
+"Fixed costs ÷ cost-to-sales ratio, and contribution ÷ sales",
+"Contribution required to break even ÷ contribution per unit, and fixed costs ÷ cost-to-sales ratio"
+],
+"a": 1,
+"e": "Contribution required to break even is the same as fixed costs."
+},
+{
+"id": "ktqt-2-124",
+"t": "C10",
+"q": "Fixed costs are £48,000 a month, variable cost £9 per unit, selling price £21. Monthly demand is 9,000 units. The breakeven point is:",
+"o": [
+"5,333 units",
+"2,286 units",
+"4,000 units",
+"3,000 units"
+],
+"a": 2,
+"e": "48,000 ÷ (21 − 9) = 4,000 units."
+},
+{
+"id": "ktqt-2-125",
+"t": "C10",
+"q": "Selling price £20, variable cost £14, fixed costs £120,000 a month, budgeted sales 25,000 units. The margin of safety as a percentage of budgeted sales is:",
+"o": [
+"25%",
+"20%",
+"80%",
+"125%"
+],
+"a": 1,
+"e": "Breakeven = 120,000/6 = 20,000; margin of safety = 5,000 ÷ 25,000 = 20%."
+},
+{
+"id": "ktqt-2-126",
+"t": "C10",
+"q": "A product sells for £25 with a contribution ratio of 30%. Fixed costs are £90,000 a month. In a month with sales of £400,000, the margin of safety in units is:",
+"o": [
+"16,000",
+"12,000",
+"4,000",
+"13,333"
+],
+"a": 2,
+"e": "Breakeven revenue = 90,000/0.3 = 300,000; margin of safety = 100,000 ÷ £25 = 4,000 units."
+},
+{
+"id": "ktqt-2-127",
+"t": "C10",
+"q": "Budgeted revenue £800,000 with contribution £320,000. Fixed production costs £200,000 and fixed selling costs £40,000. Breakeven revenue is:",
+"o": [
+"£500,000",
+"£480,000",
+"£240,000",
+"£600,000"
+],
+"a": 3,
+"e": "C/S ratio 40%; all fixed costs 240,000 ÷ 0.4 = 600,000."
+},
+{
+"id": "ktqt-2-128",
+"t": "C10",
+"q": "The margin of safety is 25% of budgeted sales of 8,000 units a month; contribution is £15 per unit. Monthly fixed costs are:",
+"o": [
+"£30,000",
+"£105,000",
+"£90,000",
+"£120,000"
+],
+"a": 2,
+"e": "Breakeven = 75% × 8,000 = 6,000 units; fixed costs = 6,000 × £15 = 90,000."
+},
+{
+"id": "ktqt-2-129",
+"t": "C10",
+"q": "A product sells for £24 with contribution of £8 per unit. Fixed costs are £18,400 a year. How many units give a profit of £21,600?",
+"o": [
+"5,000",
+"2,700",
+"2,300",
+"1,667"
+],
+"a": 0,
+"e": "(18,400 + 21,600) ÷ 8 = 5,000."
+},
+{
+"id": "ktqt-2-130",
+"t": "C10",
+"q": "A venture earns a gross profit of 40% of sales. Fixed salaries are £30,000 a month and other costs are 10% of sales. Sales needed for a monthly profit of £45,000 are:",
+"o": [
+"£150,000",
+"£250,000",
+"£187,500",
+"£100,000"
+],
+"a": 1,
+"e": "Contribution ratio = 40% − 10% = 30%; (30,000 + 45,000) ÷ 0.3 = 250,000."
+},
+{
+"id": "ktqt-2-131",
+"t": "C10",
+"q": "Unit costs at 50,000 and 80,000 units: materials £12 / £12; labour £6 / £6; production overhead £8 / £5; marketing £4 / £2.50; administration £2 / £1.25. Fixed costs do not change with volume. At a price of £32, breakeven is:",
+"o": [
+"50,000 units",
+"133,333 units",
+"38,889 units",
+"21,875 units"
+],
+"a": 0,
+"e": "Overheads, marketing and admin are wholly fixed: 400,000 + 200,000 + 100,000 = 700,000. Variable £18; contribution £14; 700,000 ÷ 14 = 50,000."
+},
+{
+"id": "ktqt-2-132",
+"t": "C10",
+"q": "A company earns 15% contribution on weekly sales of £200,000. A new product will be sold at an offer price of £2.50 (variable cost £2.80 plus £0.10 delivery), 4,000 units a week, and will lift sales of other products by 6%. Weekly profit changes by:",
+"o": [
+"An increase of £10,400",
+"An increase of £1,800",
+"A decrease of £1,600",
+"An increase of £200"
+],
+"a": 3,
+"e": "Other products: 12,000 × 15% = +1,800. New product: 4,000 × (2.50 − 2.90) = −1,600. Net +200."
+},
+{
+"id": "ktqt-2-133",
+"t": "C10",
+"q": "Price £20, variable cost £12, fixed costs £36,000, demand 10,000 units. A new method would raise fixed costs by 25%, cut variable cost by £1 and allow a price of £21. Units needed to keep the same profit are:",
+"o": [
+"11,125",
+"8,000",
+"4,500",
+"8,900"
+],
+"a": 3,
+"e": "Current profit = 80,000 − 36,000 = 44,000. New: (44,000 + 45,000) ÷ (21 − 11) = 8,900."
+},
+{
+"id": "ktqt-2-134",
+"t": "C10",
+"q": "A breakeven chart shows sales revenue from £0 to £120,000 at 8,000 units; total cost from £40,000 (at zero output) to £104,000 at 8,000 units; and a horizontal fixed cost line at £40,000. Which are correct? (1) Selling price £15 (2) Variable cost £13 per unit (3) Fixed costs £40,000 (4) Profit £16,000 at 8,000 units",
+"o": [
+"(1), (3) and (4) only",
+"(3) and (4) only",
+"(1), (2) and (3) only",
+"(1) and (3) only"
+],
+"a": 0,
+"e": "Price = 120,000/8,000 = 15; variable cost = (104,000 − 40,000)/8,000 = £8, not 13; profit = 120,000 − 104,000 = 16,000."
+},
+{
+"id": "ktqt-2-135",
+"t": "C10",
+"q": "Which TWO statements about a traditional breakeven chart are correct?",
+"o": [
+"Fixed costs are a line parallel to the vertical axis, and the sales line passes through the origin",
+"The sales line passes through the origin, and the total cost line meets the vertical axis at the fixed cost level",
+"Fixed costs are a line parallel to the vertical axis, and breakeven is where sales cross the fixed cost line",
+"Breakeven is where sales cross the fixed cost line, and the total cost line meets the vertical axis at fixed costs"
+],
+"a": 1,
+"e": "Fixed costs are horizontal (parallel to the activity axis); breakeven is where sales meet TOTAL cost."
+},
+{
+"id": "ktqt-2-136",
+"t": "C10",
+"q": "Which THREE assumptions does limiting factor analysis make?",
+"o": [
+"Total fixed costs are unchanged, variable cost per unit is constant, and demand, prices and resource needs are known with certainty",
+"Total variable costs are unchanged, total fixed costs are unchanged, and prices are known with certainty",
+"Fixed cost per unit is unchanged, variable cost per unit is constant, and demand is known with certainty",
+"Fixed cost per unit is unchanged, total variable costs are unchanged, and resource needs are known with certainty"
+],
+"a": 0,
+"e": "Fixed costs are constant in total (so per unit they change); variable costs are constant per unit."
+},
+{
+"id": "ktqt-2-137",
+"t": "C10",
+"q": "Per unit: material £12 (at £3 per kg), labour £20 (at £5 per hour). Demand is 5,000 units; 22,000 labour hours and 18,000 kg of material are available. The limiting factor is:",
+"o": [
+"Labour only",
+"Both material and labour",
+"Material only",
+"Sales demand"
+],
+"a": 2,
+"e": "Needs: material 4 kg × 5,000 = 20,000 kg (only 18,000); labour 4 h × 5,000 = 20,000 h (22,000 available)."
+},
+{
+"id": "ktqt-2-138",
+"t": "C10",
+"q": "Products P, Q, R: price £80 / £105 / £130; labour (£10/h) £20 / £30 / £30; material (£5/kg) £10 / £20 / £40; fixed overhead £20 each. Demand 1,000 each. Material is limited to 9,000 kg; labour is not limiting. The production priority is:",
+"o": [
+"R, then Q, then P",
+"P, then Q, then R",
+"P, then R, then Q",
+"Q, then P, then R"
+],
+"a": 1,
+"e": "Contribution 50 / 55 / 60; kg 2 / 4 / 8; per kg £25 / £13.75 / £7.50. Rank by contribution per kg of the scarce material."
+},
+{
+"id": "ktqt-2-139",
+"t": "C10",
+"q": "Products X, Y, Z: price £90 / £70 / £60; material £20 / £25 / £10; labour £30 / £15 / £10; fixed overhead £30 / £10 / £30. The same labour is used for all. Any mix can be sold. With labour spending limited to £40,000 a month, the maximum contribution and profit are:",
+"o": [
+"Contribution £160,000; profit cannot be calculated",
+"Both cannot be calculated",
+"Contribution cannot be calculated; profit £40,000",
+"Contribution £160,000; profit £40,000"
+],
+"a": 0,
+"e": "Contribution per £ of labour: X 1.33, Y 2, Z 4. Make only Z: 4,000 units × £40 = 160,000. Total fixed costs are unknown (only absorbed rates are given), so profit cannot be found."
+},
+{
+"id": "ktqt-2-140",
+"t": "C10",
+"q": "Products A, B, C: contribution £10 / £12 / £15; labour 2 / 3 / 4 hours. Only 3,000 hours are available; demand is 600 units of each; fixed costs are £2,000. Maximum profit is:",
+"o": [
+"£13,200",
+"£11,200",
+"£20,200",
+"£9,400"
+],
+"a": 1,
+"e": "Per hour: A £5, B £4, C £3.75. A: 1,200 h → 6,000; B: 1,800 h → 7,200; no hours left for C. 13,200 − 2,000 = 11,200."
+},
+{
+"id": "ktqt-2-141",
+"t": "C10",
+"q": "M: price £150, materials £30, labour £48 (4 h), contribution £72, demand 800. N: price £200, materials £40, labour £72 (6 h), contribution £88, demand 1,000. 7,000 hours are available and the optimal plan is used. If 60 more hours become available at the normal rate of £12, profit rises by:",
+"o": [
+"£1,080",
+"£1,600",
+"£160",
+"£880"
+],
+"a": 3,
+"e": "Per hour: M £18, N £14.67. M uses 3,200 h; N gets the rest and is not fully met, so extra hours go to N: 10 units × £88 = 880 (labour cost already deducted in contribution)."
+},
+{
+"id": "ktqt-2-142",
+"t": "C10",
+"q": "Three products use the same material (£2 per kg): N contribution £5, 1 kg; M £6, 2 kg; P £2.40, 1.2 kg. Demand: N 2,000, M 1,000, P 3,000. 5,000 kg are available. The most the company should pay for an extra 1,000 kg is:",
+"o": [
+"£4,000",
+"£2,000",
+"£7,000",
+"£5,000"
+],
+"a": 0,
+"e": "Per kg: N £5, M £3, P £2. N and M use 4,000 kg; P gets 1,000 kg. Extra kg go to P: 1,000 × £2 contribution + £2 normal price = 4,000."
+},
+{
+"id": "ktqt-2-143",
+"t": "C10",
+"q": "X, Y, Z: price £120 / £150 / £160; material (£10/kg) £20 / £10 / £40; labour £24 / £40 / £32; variable overhead £12 / £20 / £16. Demand 400 / 600 / 500, including a contract for 100 Y and 50 Z. Material is limited to 1,500 kg. The profit-maximising plan is:",
+"o": [
+"X 350, Y 600, Z 50",
+"X 400, Y 600, Z 25",
+"X 0, Y 600, Z 225",
+"X 400, Y 500, Z 50"
+],
+"a": 0,
+"e": "Contract first: 100 Y + 50 Z use 300 kg. Per kg: Y £80, X £32, Z £18. Rest of Y (500 kg), then X with the remaining 700 kg = 350 units."
+},
+{
+"id": "ktqt-2-144",
+"t": "C10",
+"q": "Components Alpha and Beta: 5,000 of each needed. Machine hours 2 / 4 per unit; variable cost £30 / £45; bought-in price £36 / £53. Only 18,000 machine hours are available. The cheapest plan is:",
+"o": [
+"Alpha: buy 5,000; Beta: make 4,500, buy 500",
+"Alpha: make 5,000; Beta: make 2,000, buy 3,000",
+"Alpha: buy 5,000; Beta: buy 5,000",
+"Alpha: make 5,000; Beta: make 5,000"
+],
+"a": 1,
+"e": "Extra cost of buying per machine hour saved: Alpha £3, Beta £2. Buy Beta first. Make all Alpha (10,000 h), then 8,000 h make 2,000 Beta."
+},
+{
+"id": "ktqt-2-145",
+"t": "C10",
+"q": "Components X and Y: 300 of each needed. Machine hours 25 / 15 per unit; variable cost £300 / £300; bought-in price £330 / £340. 10,000 machine hours are available. The cheapest plan is:",
+"o": [
+"X: make 220, buy 80; Y: make 300",
+"X: make 300; Y: make 300",
+"X: make 300; Y: make 166, buy 134",
+"X: buy 300; Y: make 300"
+],
+"a": 0,
+"e": "Extra cost per hour saved: X £30/25 = £1.20, Y £40/15 = £2.67. Buy X first. Make all Y (4,500 h); 5,500 h make 220 X; buy 80 X."
+},
+{
+"id": "ktqt-2-146",
+"t": "C10",
+"q": "5,000 kg of a scarce material is available. X: demand 3,000, price £4, variable cost £2, 0.5 kg. Y: demand 2,000, price £6, variable cost £3, 0.6 kg. Z: demand 4,000, price £7, variable cost £4, 1 kg. Fixed cost per unit is £1 for each. Which plan maximises profit?",
+"o": [
+"X 3,000, Y 2,000, Z 2,300",
+"X 3,000, Y 2,000, Z 4,000",
+"X 2,000, Y 2,000, Z 2,800",
+"X 0, Y 2,000, Z 3,800"
+],
+"a": 0,
+"e": "Per kg: Y £5, X £4, Z £3. Y uses 1,200 kg, X 1,500 kg, leaving 2,300 kg for Z. Fixed cost per unit is irrelevant."
+},
+{
+"id": "ktqt-2-147",
+"t": "C10",
+"q": "Budget: 8,000 units at £150; variable cost £60; fixed cost £15 per unit (at 8,000 units). Actual volume was 10,000 units, otherwise as budgeted. Next year all costs rise 8% and the price rises 4%. Sales needed to keep this year's actual profit are about:",
+"o": [
+"9,869 units",
+"10,400 units",
+"8,000 units",
+"9,974 units"
+],
+"a": 3,
+"e": "Fixed costs = 120,000. This year's profit = 10,000 × 90 − 120,000 = 780,000. Next year: price 156, variable 64.80, fixed 129,600. (780,000 + 129,600) ÷ 91.20 = 9,974."
+}
+]
